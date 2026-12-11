@@ -70,3 +70,7 @@ Total run latency includes unsuccessful tasks. Unavailable measurements are JSON
 The Python kernel stores agent specifications, dependency states, findings, and bounded JSON outputs in SQLite. Agents can be suspended, resumed, cancelled, or recovered after a runner interruption. Cancelling an in-flight request discards its result when it returns. Backend cancellation is cooperative. A single backend receives one inference request at a time. Dependent agents receive structured upstream outputs, and the experiment scores the integrated patch with an external command. The kernel is an experiment and is separate from the supported CLI strategies.
 
 See [Contributing](CONTRIBUTING.md) for development and [Release status](RELEASE.md) for licensing and publication.
+
+## License
+
+MicroForge is licensed under the [Apache License 2.0](LICENSE).
