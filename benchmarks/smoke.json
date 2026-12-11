@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "clamp",
+      "category": "localized_repair",
+      "task": "Fix clamp in limits.py so values are restricted to the inclusive lower and upper bounds.",
+      "repo": "fixtures/clamp",
+      "verify": [
+        "{python}",
+        "-c",
+        "import pathlib; [compile(p.read_bytes(), str(p), 'exec') for p in pathlib.Path('.').rglob('*.py')]"
+      ],
+      "accept": [
+        "{python}",
+        "-c",
+        "from limits import clamp; assert clamp(-1, 0, 10) == 0; assert clamp(12, 0, 10) == 10"
+      ],
+      "regression": [
+        "{python}",
+        "-c",
+        "from limits import clamp; assert clamp(3, 0, 10) == 3"
+      ],
+      "replay": [
+        {
+          "text": "[{\"path\": \"limits.py\", \"old\": \"max(upper, min(lower, value))\", \"new\": \"max(lower, min(upper, value))\"}]"
+        }
+      ]
+    },
+    {
+      "id": "cart",
+      "category": "multi_file",
+      "task": "Apply a configurable percentage discount to the subtotal in cart.py and expose it as an optional percent_off argument in receipt.py, defaulting to zero. Keep the receipt formatted with two decimal places.",
+      "repo": "fixtures/cart",
+      "verify": [
+        "{python}",
+        "-c",
+        "import pathlib; [compile(p.read_bytes(), str(p), 'exec') for p in pathlib.Path('.').rglob('*.py')]"
+      ],
+      "accept": [
+        "{python}",
+        "-c",
+        "from receipt import receipt; assert receipt([10, 30], percent_off=25) == '30.00'"
+      ],
+      "regression": [
+        "{python}",
+        "-c",
+        "from receipt import receipt; assert receipt([2, 3]) == '5.00'"
+      ],
+      "replay": [
+        {
+          "text": "[{\"path\": \"cart.py\", \"old\": \"subtotal(prices):\\n    return sum(prices)\", \"new\": \"subtotal(prices, percent_off=0):\\n    return sum(prices) * (1 - percent_off / 100)\"}, {\"path\": \"receipt.py\", \"old\": \"receipt(prices):\\n    return f'{subtotal(prices):.2f}'\", \"new\": \"receipt(prices, percent_off=0):\\n    return f'{subtotal(prices, percent_off):.2f}'\"}]"
+        }
+      ]
+    },
+    {
+      "id": "event",
+      "category": "debugging",
+      "task": "Correct event.py so separate Event objects have separate default tag lists. Preserve explicit tags.",
+      "repo": "fixtures/event",
+      "verify": [
+        "{python}",
+        "-c",
+        "import pathlib; [compile(p.read_bytes(), str(p), 'exec') for p in pathlib.Path('.').rglob('*.py')]"
+      ],
+      "accept": [
+        "{python}",
+        "-c",
+        "from event import Event; a,b=Event(),Event(); a.tags.append('a'); assert b.tags == []"
+      ],
+      "regression": [
+        "{python}",
+        "-c",
+        "from event import Event; assert Event(['x']).tags == ['x']"
+      ],
+      "replay": [
+        {
+          "text": "[{\"path\": \"event.py\", \"old\": \"tags=[]):\\n        self.tags = tags\", \"new\": \"tags=None):\\n        self.tags = [] if tags is None else tags\"}]"
+        }
+      ]
+    },
+    {
+      "id": "labels",
+      "category": "refactoring",
+      "task": "Refactor labels.py to share the stripping and lowercasing logic in a function normalize(value). Keep label() and slug() outputs identical.",
+      "repo": "fixtures/labels",
+      "verify": [
+        "{python}",
+        "-c",
+        "import pathlib; [compile(p.read_bytes(), str(p), 'exec') for p in pathlib.Path('.').rglob('*.py')]"
+      ],
+      "accept": [
+        "{python}",
+        "-c",
+        "from labels import normalize; assert normalize('  A B  ') == 'a b'"
+      ],
+      "regression": [
+        "{python}",
+        "-c",
+        "from labels import label, slug; assert label(' Hi  B ') == 'hi  b'; assert slug(' Hi  B ') == 'hi--b'"
+      ],
+      "replay": [
+        {
+          "text": "[{\"path\": \"labels.py\", \"old\": \"def label(value):\\n    return value.strip().lower()\\n\\ndef slug(value):\\n    return value.strip().lower().replace(' ', '-')\", \"new\": \"def normalize(value):\\n    return value.strip().lower()\\n\\ndef label(value):\\n    return normalize(value)\\n\\ndef slug(value):\\n    return normalize(value).replace(' ', '-')\"}]"
+        }
+      ]
+    },
+    {
+      "id": "tally",
+      "category": "application_development",
+      "task": "Create tally.py as a command-line app. For each nonempty stripped line on stdin, count its occurrences. Print one line per unique value, sorted lexicographically, in the format VALUE:COUNT.",
+      "repo": "fixtures/tally",
+      "verify": [
+        "{python}",
+        "-c",
+        "import pathlib; [compile(p.read_bytes(), str(p), 'exec') for p in pathlib.Path('.').rglob('*.py')]"
+      ],
+      "accept": [
+        "{python}",
+        "-c",
+        "import subprocess,sys; p=subprocess.run([sys.executable,'tally.py'],input=' b \\na\\nb\\n\\n',text=True,capture_output=True,check=True); assert p.stdout == 'a:1\\nb:2\\n'"
+      ],
+      "regression": [
+        "{python}",
+        "-c",
+        "import subprocess,sys; p=subprocess.run([sys.executable,'tally.py'],input='',text=True,capture_output=True,check=True); assert not p.stdout"
+      ],
+      "replay": [
+        {
+          "text": "[{\"path\": \"tally.py\", \"old\": null, \"new\": \"import sys\\nfrom collections import Counter\\n\\nif __name__ == '__main__':\\n    counts = Counter(line.strip() for line in sys.stdin if line.strip())\\n    for value in sorted(counts):\\n        print(f'{value}:{counts[value]}')\\n\"}]"
+        }
+      ]
+    },
+    {
+      "id": "parse",
+      "category": "localized_repair",
+      "repo": "fixtures/parse",
+      "task": "In settings.py, change parse_setting to accept yes regardless of case and surrounding whitespace. Keep no false.",
+      "verify": [],
+      "accept": [
+        "{python}",
+        "-c",
+        "from settings import parse_setting; assert parse_setting(' YES ') is True"
+      ],
+      "regression": [
+        "{python}",
+        "-c",
+        "from settings import parse_setting; assert parse_setting('no') is False"
+      ],
+      "replay": [
+        {
+          "text": "[{\"path\": \"settings.py\", \"old\": \"value == 'yes'\", \"new\": \"value.strip().lower() == 'yes'\"}]"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+include .github/workflows/ci.yml
+include CONTRIBUTING.md RELEASE.md SECURITY.md
+recursive-include benchmarks *.py *.md *.json
+recursive-include research *.py *.md *.json
+recursive-include tests *.py

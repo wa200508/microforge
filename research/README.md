@@ -1,0 +1,52 @@
+# Smoke experiments
+
+These are development experiments on six bundled synthetic fixtures. Each strategy gets one attempt, a 1,200-character repository context limit, at most 512 generated tokens per task, and seed 0. Baseline orders files by path. Hybrid ranks by task terms while keeping the same edit and verification scaffold. The `parse` fixture exercises ranking under truncation. Independent acceptance, compilation, and regression commands score emitted candidates.
+
+The CPU machine was Linux x86-64 with an AMD EPYC 9V74, three visible vCPUs, a two-core cgroup quota and an 8 GiB cgroup memory limit. The inference server was llama.cpp b13146 (commit `ade310008`), using three threads, zero GPU layers, a 4,096-token context and one server slot. Runs were sequential by strategy on the same server process for each model. Backend prompt cache state was not reset between cases and server startup time is excluded. Other development commands also ran on this machine. Treat elapsed times as descriptive.
+
+| Model | GGUF repository revision | SHA-256 |
+| --- | --- | --- |
+| Qwen2.5-Coder 1.5B Instruct Q4_K_M | `Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF@f86cb2c1fa58255f8052cc32aeede1b7482d4361` | `cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046` |
+| Qwen3 4B Q4_K_M | `Qwen/Qwen3-4B-GGUF@bc640142c66e1fdd12af0bd68f40445458f3869b` | `7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5` |
+
+The llama.cpp Linux CPU release archive `llama-b13146-bin-ubuntu-x64.tar.gz` had SHA-256 `804a500dba2cd0096970128fa826a8ba9b60c614ec190407d6ca520183aa9dda`. Model weights and server binaries are obtained separately.
+
+## Results
+
+| CPU model | Strategy | Passed | Regressions / checked | Logical input tokens | Prompt tokens actually evaluated | Output tokens | Total seconds |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen2.5-Coder 1.5B | Baseline | 1/6 | 0/3 | 1,182 | 307 | 488 | 30.67 |
+| Qwen2.5-Coder 1.5B | Hybrid | 1/6 | 1/3 | 1,185 | 354 | 560 | 32.87 |
+| Qwen3 4B | Baseline | 4/6 | 0/5 | 1,206 | 681 | 561 | 105.06 |
+| Qwen3 4B | Hybrid | 4/6 | 0/6 | 1,209 | 348 | 562 | 89.44 |
+
+Ranking exposed the target file on the truncated `parse` fixture. With 4B, it changed the failure from an invalid anchor to a valid edit that failed acceptance. Both strategies solved the same cases for each model. A broader task set and controlled cache resets are needed to estimate the effect of ranking.
+
+Logical input counts come from the API. Prompt tokens actually evaluated were summed from the six llama.cpp `prompt eval time` records in each run window, after backend cache reuse. Prompt evaluation took 3.42 and 4.17 seconds for the two 1.5B runs and 24.97 and 11.17 seconds for the two 4B runs. Server lifetime Linux `VmHWM` was 2,034,057,216 bytes for 1.5B and 5,346,828,288 bytes for 4B. These process peaks span all inference on their respective servers, including the kernel experiment.
+
+The kernel registered 100 logical agents and dispatched two with one backend and one inference slot. The integration check passed with Qwen3 4B. The 1.5B implementation response lacked the required edit payload. In the separate mock load test, all 100 agents completed through one serial backend. Use `python research/kernel_experiment.py --activate-standby` to reproduce the mock load. The recorded CPU dispatch overhead was below 4 ms per activated agent in these runs. It covers SQLite scheduling and message reconstruction and excludes backend prefill, generation, and cache management.
+
+The complete [per-case reports](results/) include unsuccessful attempts. The private replay bundle comes from a preliminary five-task 1.5B CPU run with the default 8,000-character context budget. It is archived separately from the six-task comparison.
+
+## Reproduce
+
+After installing MicroForge, start the CPU server with the pinned GGUF and a model alias:
+
+```sh
+llama-server -m /path/to/model.gguf -ngl 0 -t 3 -c 4096 -np 1 --port 18080 --alias local-coder
+```
+
+For Qwen3 4B add `--reasoning off`. From the project root run:
+
+```sh
+for strategy in baseline hybrid; do
+  microbench benchmarks/smoke.json --evidence cpu --api openai \
+    --endpoint http://127.0.0.1:18080/v1 --model local-coder \
+    --strategy "$strategy" --context-chars 1200 --attempts 1 --output-tokens 512
+done
+python research/kernel_experiment.py --evidence cpu --endpoint http://127.0.0.1:18080/v1 --model local-coder
+```
+
+The mock benchmark and kernel run use authored responses and exercise integration. The CPU reports use actual local inference. Memory fields in the MicroBench JSON refer to full-system measurement and remain null when instrumentation is unavailable. Linux server process high-water RSS, where listed, is a narrower measurement. Energy and GPU deployment evidence are unavailable. No larger-model baseline or held-out evaluation has run.
+
+The [held-out protocol](evaluation-protocol.md) states the proposed comparison and success criteria. The initial experiments do not establish an advantage from broader hierarchical decomposition, adaptive selection, additional concurrent inference slots, or retained per-agent KV caches.

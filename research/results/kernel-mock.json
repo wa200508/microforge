@@ -1,0 +1,36 @@
+{
+  "evidence": "mock",
+  "logical_agents": 100,
+  "activated_agents": 2,
+  "suspended_agents": 98,
+  "backend_instances": 1,
+  "max_inference_concurrency": 1,
+  "setup_seconds": 0.23292917700007365,
+  "dispatch": [
+    {
+      "id": "contract",
+      "reserved_tokens": 128,
+      "dispatch_seconds": 0.0031229979999807256,
+      "input_tokens": null,
+      "output_tokens": null,
+      "processed_input_tokens": null,
+      "prompt_seconds": null,
+      "inference_and_decode_seconds": 3.275899996424414e-05,
+      "state": "completed"
+    },
+    {
+      "id": "implement",
+      "reserved_tokens": 256,
+      "dispatch_seconds": 0.0011213000000225293,
+      "input_tokens": null,
+      "output_tokens": null,
+      "processed_input_tokens": null,
+      "prompt_seconds": null,
+      "inference_and_decode_seconds": 1.8987999965247582e-05,
+      "state": "completed"
+    }
+  ],
+  "integration_passed": true,
+  "error": null,
+  "model": null
+}

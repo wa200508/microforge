@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "evidence": "cpu",
+  "strategy": "baseline",
+  "model": "qwen3:4b",
+  "seed": 0,
+  "budget": {
+    "attempts": 1,
+    "context_chars": 1200,
+    "output_tokens": 512,
+    "seconds": 120,
+    "check_seconds": 30
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "manifest_sha256": "cce52ddb68998cb80e80fa8c184d41b9a60b4201309120cd5993e2318564a16f",
+  "summary": {
+    "cases": 6,
+    "successes": 4,
+    "regressions": 0,
+    "regression_evaluated": 5,
+    "total_seconds": 105.06495580700005,
+    "input_tokens": 1206,
+    "output_tokens": 561,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "clamp",
+      "category": "localized_repair",
+      "snapshot_sha256": "035b5b77afb7a922754aff95cf2186af92aaebb28336c5c3e3a87185a568bc10",
+      "success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "prompt_chars": 668,
+          "input_tokens": 157,
+          "output_tokens": 66,
+          "inference_seconds": 14.434942633999981,
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.032944965000069715
+        }
+      ],
+      "agent_seconds": 14.468086005000032,
+      "total_seconds": 14.508011104999923,
+      "failure": null
+    },
+    {
+      "id": "cart",
+      "category": "multi_file",
+      "snapshot_sha256": "395946cab868fca72a2cfb1bec74a2049c9529e6ac9d4f1cd9b56c7e49ed459e",
+      "success": false,
+      "agent_status": "passed",
+      "acceptance": "failed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "prompt_chars": 859,
+          "input_tokens": 196,
+          "output_tokens": 145,
+          "inference_seconds": 27.355097083000032,
+          "status": "passed",
+          "files_changed": 2,
+          "verification_seconds": 0.03793320199997652
+        }
+      ],
+      "agent_seconds": 27.39350719899994,
+      "total_seconds": 27.431994779999968,
+      "failure": "acceptance_failed"
+    },
+    {
+      "id": "event",
+      "category": "debugging",
+      "snapshot_sha256": "8b5db4f264261e86e54fc1a9dd5c8370e4030fb6babc204faaa50986e63b6e07",
+      "success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "prompt_chars": 676,
+          "input_tokens": 157,
+          "output_tokens": 80,
+          "inference_seconds": 11.489798662999988,
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.0697845550000693
+        }
+      ],
+      "agent_seconds": 11.559782756000004,
+      "total_seconds": 11.598057777999998,
+      "failure": null
+    },
+    {
+      "id": "labels",
+      "category": "refactoring",
+      "snapshot_sha256": "39079e0c5c5c6225ed80eeb948851dc60463cbc78f437b179ed4537fe40fd34d",
+      "success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "prompt_chars": 765,
+          "input_tokens": 175,
+          "output_tokens": 97,
+          "inference_seconds": 16.82576837199997,
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.03229551399999764
+        }
+      ],
+      "agent_seconds": 16.858235322999917,
+      "total_seconds": 16.896425213000043,
+      "failure": null
+    },
+    {
+      "id": "tally",
+      "category": "application_development",
+      "snapshot_sha256": "e3d818837e71ca5dab089b56125c0e348ba8c6ef26ecd7a60a67388ff463d479",
+      "success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "prompt_chars": 709,
+          "input_tokens": 166,
+          "output_tokens": 115,
+          "inference_seconds": 17.505352383999934,
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.03930929099999503
+        }
+      ],
+      "agent_seconds": 17.54485075900004,
+      "total_seconds": 17.64751413900001,
+      "failure": null
+    },
+    {
+      "id": "parse",
+      "category": "localized_repair",
+      "snapshot_sha256": "05c07cd979448d69f782f5c52a6dfe573c44fdda60dde2a2a7e9521a9cad47cf",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "prompt_chars": 1800,
+          "input_tokens": 355,
+          "output_tokens": 58,
+          "inference_seconds": 16.97540764000007,
+          "status": "invalid_edit",
+          "detail": "Expected exactly one occurrence of the old anchor in settings.py"
+        }
+      ],
+      "agent_seconds": 16.975518577000003,
+      "total_seconds": 16.982952792000106,
+      "failure": "exhausted"
+    }
+  ]
+}

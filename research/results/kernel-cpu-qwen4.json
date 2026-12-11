@@ -1,0 +1,32 @@
+{
+  "evidence": "cpu",
+  "logical_agents": 100,
+  "activated_agents": 2,
+  "suspended_agents": 98,
+  "backend_instances": 1,
+  "max_inference_concurrency": 1,
+  "setup_seconds": 0.3002872600000046,
+  "dispatch": [
+    {
+      "id": "contract",
+      "reserved_tokens": 128,
+      "dispatch_seconds": 0.0017002160000174626,
+      "input_tokens": 69,
+      "output_tokens": 34,
+      "inference_and_decode_seconds": 6.532106534000036,
+      "state": "completed"
+    },
+    {
+      "id": "implement",
+      "reserved_tokens": 256,
+      "dispatch_seconds": 0.0036462609999716733,
+      "input_tokens": 141,
+      "output_tokens": 54,
+      "inference_and_decode_seconds": 10.720660973999998,
+      "state": "completed"
+    }
+  ],
+  "integration_passed": true,
+  "error": null,
+  "model": "qwen3:4b"
+}

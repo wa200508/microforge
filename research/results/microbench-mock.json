@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "evidence": "mock",
+  "strategy": "baseline",
+  "model": null,
+  "seed": 0,
+  "budget": {
+    "attempts": 3,
+    "context_chars": 8000,
+    "output_tokens": 1536,
+    "seconds": 120,
+    "check_seconds": 30
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "manifest_sha256": "cce52ddb68998cb80e80fa8c184d41b9a60b4201309120cd5993e2318564a16f",
+  "summary": {
+    "cases": 6,
+    "successes": 6,
+    "regressions": 0,
+    "regression_evaluated": 6,
+    "total_seconds": 0.5174303649998819,
+    "input_tokens": null,
+    "output_tokens": null,
+    "processed_input_tokens": null,
+    "prompt_seconds": null,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "clamp",
+      "category": "localized_repair",
+      "snapshot_sha256": "035b5b77afb7a922754aff95cf2186af92aaebb28336c5c3e3a87185a568bc10",
+      "success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "prompt_chars": 668,
+          "input_tokens": null,
+          "output_tokens": null,
+          "processed_input_tokens": null,
+          "prompt_seconds": null,
+          "inference_seconds": 3.7460000612554722e-06,
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.06456466100007674
+        }
+      ],
+      "agent_seconds": 0.06473040999992463,
+      "total_seconds": 0.1296663709999848,
+      "failure": null
+    },
+    {
+      "id": "cart",
+      "category": "multi_file",
+      "snapshot_sha256": "395946cab868fca72a2cfb1bec74a2049c9529e6ac9d4f1cd9b56c7e49ed459e",
+      "success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "prompt_chars": 859,
+          "input_tokens": null,
+          "output_tokens": null,
+          "processed_input_tokens": null,
+          "prompt_seconds": null,
+          "inference_seconds": 7.891999985076836e-06,
+          "status": "passed",
+          "files_changed": 2,
+          "verification_seconds": 0.032043016999978136
+        }
+      ],
+      "agent_seconds": 0.03224117400009163,
+      "total_seconds": 0.06466468700000405,
+      "failure": null
+    },
+    {
+      "id": "event",
+      "category": "debugging",
+      "snapshot_sha256": "8b5db4f264261e86e54fc1a9dd5c8370e4030fb6babc204faaa50986e63b6e07",
+      "success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "prompt_chars": 676,
+          "input_tokens": null,
+          "output_tokens": null,
+          "processed_input_tokens": null,
+          "prompt_seconds": null,
+          "inference_seconds": 6.078999945202668e-06,
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.03218094400006066
+        }
+      ],
+      "agent_seconds": 0.03233569500002886,
+      "total_seconds": 0.06457578799995645,
+      "failure": null
+    },
+    {
+      "id": "labels",
+      "category": "refactoring",
+      "snapshot_sha256": "39079e0c5c5c6225ed80eeb948851dc60463cbc78f437b179ed4537fe40fd34d",
+      "success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "prompt_chars": 765,
+          "input_tokens": null,
+          "output_tokens": null,
+          "processed_input_tokens": null,
+          "prompt_seconds": null,
+          "inference_seconds": 6.239000072127965e-06,
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.03204224599994632
+        }
+      ],
+      "agent_seconds": 0.03218146400001842,
+      "total_seconds": 0.06447447000005013,
+      "failure": null
+    },
+    {
+      "id": "tally",
+      "category": "application_development",
+      "snapshot_sha256": "e3d818837e71ca5dab089b56125c0e348ba8c6ef26ecd7a60a67388ff463d479",
+      "success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "prompt_chars": 709,
+          "input_tokens": null,
+          "output_tokens": null,
+          "processed_input_tokens": null,
+          "prompt_seconds": null,
+          "inference_seconds": 6.920000032550888e-06,
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.03204097400009687
+        }
+      ],
+      "agent_seconds": 0.032235324999987824,
+      "total_seconds": 0.1611403759999348,
+      "failure": null
+    },
+    {
+      "id": "parse",
+      "category": "localized_repair",
+      "snapshot_sha256": "05c07cd979448d69f782f5c52a6dfe573c44fdda60dde2a2a7e9521a9cad47cf",
+      "success": true,
+      "agent_status": "unchecked",
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "prompt_chars": 6312,
+          "input_tokens": null,
+          "output_tokens": null,
+          "processed_input_tokens": null,
+          "prompt_seconds": null,
+          "inference_seconds": 6.891000111863832e-06,
+          "status": "unchecked",
+          "files_changed": 1,
+          "verification_seconds": 4.416000024320965e-06
+        }
+      ],
+      "agent_seconds": 0.00013463100003718864,
+      "total_seconds": 0.032908672999951705,
+      "failure": null
+    }
+  ]
+}

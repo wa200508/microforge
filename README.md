@@ -1,0 +1,72 @@
+# MicroForge
+
+MicroForge is an experimental local coding agent. It proposes a Git patch for a software task, checks candidate changes in a temporary workspace, and leaves the working tree untouched. MicroBench runs repeatable comparisons across strategies and models.
+
+The current implementation targets scoped changes in small UTF-8 repositories. The [research notes](research/README.md) contain CPU smoke results and the planned held-out evaluation.
+
+## Install
+
+Install Python 3.11 or newer and Git. From this checkout, run:
+
+```sh
+python -m pip install .
+```
+
+The runtime has no third-party Python dependencies. It runs on CPU-only systems and delegates hardware acceleration to the inference server.
+
+## Use a local model
+
+With Ollama running on its default loopback port, download a model once and then run locally:
+
+```sh
+ollama pull qwen2.5-coder:7b
+microforge --repo path/to/project --model qwen2.5-coder:7b "Fix the rounding in invoice.py" --verify python -m unittest discover -s tests
+```
+
+The patch goes to stdout and attempt status goes to stderr. Redirect stdout to a file **outside** the input repository, inspect it, and run `git apply --check` from the repository before applying it. Place `--verify` last. If you omit it, the emitted patch is marked `unchecked`. Exit codes are 0 when MicroForge emits a patch, 1 when it has no accepted candidate to emit, and 2 for invalid CLI configuration or input.
+
+For llama.cpp, obtain a GGUF model from a compatible Hugging Face repository and start the server:
+
+```sh
+llama-server -m /path/to/model.gguf --alias local-coder -ngl 0 --host 127.0.0.1 --port 8080
+microforge --api openai --endpoint http://127.0.0.1:8080/v1 --model local-coder "Add input validation to parser.py"
+```
+
+Use the same OpenAI-compatible adapter with a local server exposing `/v1/chat/completions`. The runtime accepts literal HTTP loopback addresses, disables proxies and redirects, and requests non-streaming responses. Use your backend's hardware controls for Metal, CPU, CUDA, Vulkan, or other supported accelerators. Verify model and backend license terms before downloading or redistributing artifacts.
+
+**Run against trusted repositories with trusted verification commands.** Candidate code executes with your user permissions. For untrusted inputs, use an OS sandbox or container with a restricted filesystem, network, and credentials. See [Security](SECURITY.md).
+
+## Strategies
+
+| Strategy | Context | Candidate behavior |
+| --- | --- | --- |
+| `baseline` | Files in path order | Retry against the original snapshot with bounded verifier feedback |
+| `hybrid` | Deterministic lexical ranking based on task terms and paths | Same retry and verification logic as baseline |
+| `candidates` | Files in path order | Independent seeded proposals against the same snapshot. Return the first verified candidate |
+
+Set `--attempts`, `--output-tokens`, `--context-chars`, `--seconds`, and `--check-seconds` to control a run. Output token reservations are shared across attempts. Context is bounded in characters. Reported token usage comes from the server. Wall-clock limits are best-effort with a local server, whose generation may continue after the client disconnects.
+
+The snapshot includes regular files up to a 32 MB and 10,000-file limit, skips symlinks and selected metadata, dependency, and secret paths, and does not implement Git ignore rules. Supply a curated repository or export when it contains private or large generated files. Edits support text replacements and creation, with case and path collision checks. File deletion and renaming are outside the current edit protocol.
+
+## MicroBench
+
+```sh
+microbench benchmarks/smoke.json --evidence mock
+microbench benchmarks/smoke.json --evidence cpu --model qwen2.5-coder:7b --strategy hybrid
+python -m unittest discover -s tests -v
+python research/kernel_experiment.py
+```
+
+A version 1 manifest contains a `cases` array. Each case has an `id`, relative `repo` directory, `task`, and `accept` command array. Optional fields are `category`, `verify` for feedback available to the agent, `regression` for existing behavior, and `replay` for scripted mock replies. Use `{python}` as an argv element to invoke the current Python. Keep acceptance checks outside the model-visible snapshot, and establish that regression checks pass on the starting revision. Manifests can point to prepared checkouts of owner-provided or public tasks. The bundled cases are synthetic smoke fixtures.
+
+`--evidence` identifies mock, replay, CPU, or deployment runs. For real runs the operator declares the hardware class. Add `--trace` to include raw model responses and patches, then pass the saved JSON with `--evidence replay --replay-report /path/to/report.json` and the original strategy, seed, and budgets. Trace reports can include repository content. Store them privately. Replay validates the manifest and snapshot hashes and measures the local replay, with reported token counts taken from the trace. Transport errors and wall-clock behavior can differ from the original run.
+
+For a portable replay bundle, add `--bundle /private/path/run.zip` to the original benchmark command. The ZIP contains the exact snapshotted files, a rebased manifest and private responses. Unpack into a new directory with `microbench unpack run.zip unpacked`, then replay `unpacked/manifest.json` using `unpacked/report.private.json`. Use a compatible OS and install any dependencies required by verifier commands. Local command paths and external services remain dependencies of the bundle.
+
+Total run latency includes unsuccessful tasks. Unavailable measurements are JSON `null`. By design MicroBench exits successfully after writing a valid report even if some or all tasks fail.
+
+## Experimental kernel
+
+The Python kernel stores agent specifications, dependency states, findings, and bounded JSON outputs in SQLite. Agents can be suspended, resumed, cancelled, or recovered after a runner interruption. Cancelling an in-flight request discards its result when it returns. Backend cancellation is cooperative. A single backend receives one inference request at a time. Dependent agents receive structured upstream outputs, and the experiment scores the integrated patch with an external command. The kernel is an experiment and is separate from the supported CLI strategies.
+
+See [Contributing](CONTRIBUTING.md) for development and [Release status](RELEASE.md) for licensing and publication.
