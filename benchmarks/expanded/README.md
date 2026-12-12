@@ -47,6 +47,10 @@ python -m pip install .
 python benchmarks/expanded/check_suite.py
 ```
 
+The authoring checker has a 125-second default timeout per judge invocation.
+Use `--seconds 240` on slower or shared CPUs. The flag changes the authoring
+check's process timeout. Live experiment time limits remain in their profiles.
+
 The authored reference is used for judge validation. The test also rejects
 fault controls for interpolation at the exact gap threshold, variance
 denominator, and accepting invalid numeric syntax. The authored reference

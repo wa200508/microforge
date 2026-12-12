@@ -1,0 +1,45 @@
+{
+  "evidence": "replay",
+  "source_evidence": "cpu",
+  "case": "rill-connectivity",
+  "case_sha256": "4d126fd6be71ced8c7acc435a049c9dbbdbd3425fe9b4391e32aa657d089851b",
+  "judge_sha256": {
+    "support/rill_judge.py": "394fb4f1d1a70ccb00c73ea6b307e4dc020b58d1c874a8bd5d500443c8bb4e61",
+    "support/rill_baseline.py": "1ce0f600dbc1da5a0d5a2885a585a9f8217af52ec67889b13f87b7afd8037939"
+  },
+  "manifest_sha256": "dc8ccbe2ce207bc3302610cccd66b7db48f8663fd59e9595ca9b0a6753dc2a24",
+  "recorded_reply_sha256": "35f1862e0aa8f4a3f480b77aa69ff4b2424220f10c6225ac19240d7994e897ba",
+  "source_runtime_sha256": "a4cd3cea871efc7ca0ba69aa8d81d8fe4a2936a4f4205e6baa9abb94a223d075",
+  "replay_runtime_sha256": "78db44efc3895a5bba0c5b2321cb18390849b33275b9877cbaac8a93b6bd3b84",
+  "model": "qwen35:4b",
+  "seed": 29,
+  "budget": {
+    "attempts": 1,
+    "context_chars": 3800,
+    "output_tokens": 640,
+    "seconds": 135.0,
+    "check_seconds": 15.0
+  },
+  "arms": [
+    {
+      "strategy": "indexed",
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "recorded_replies_consumed": 1,
+      "deterministic_repairs": [],
+      "new_inference_calls": 0
+    },
+    {
+      "strategy": "indexed-repair",
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "recorded_replies_consumed": 1,
+      "deterministic_repairs": [
+        "closure_scope_repair"
+      ],
+      "new_inference_calls": 0
+    }
+  ]
+}

@@ -45,6 +45,13 @@ and the runner source, plan, model digest, and Python version before task
 selection. The first invocation separately locks the case snapshots,
 manifest, and judge file hashes. Keep the lock and results together.
 
+Use `benchmarks/expanded/profiles/complex-engineering-cpu.json` to compare
+scaffold, indexed, and adaptive on the Crew, Aster, Plate, or Quarry
+manifest. Apply the same frozen plan to each manifest with separate output
+directories. Each arm has three attempts, 4,000 generated tokens, a
+14,000-character retrieval budget, and a 900-second wall limit. This is
+a runnable configuration for deployment and has no live results yet.
+
 ## Owner-provided suites
 
 1. Prepare a MicroBench version 1 manifest outside the development
@@ -217,3 +224,54 @@ The authored reference reduced median CPU time on 1,200 stations and
 59,216 bytes to 42,144 bytes. On the 480-station workload, allocations
 increased from 17,920 bytes to 19,944 bytes.
 [Authored reference profile](results/rill-authored-reference-profile.json).
+
+In the matched 4B run without the offline note, scaffold reproduced the
+starting file. Indexed produced a candidate that passed the public and
+regression checks while still running a graph search for each pair. It
+failed the independent adjacency-work bound. Both scored 0/1. The authored
+FluxGrid checks shared the CPU during part of the experiment. Use these
+arms for correctness and token comparisons.
+[Live baseline arms](results/rill-cpu.json).
+
+The post-failure knowledge-acquisition arm stages a general note on
+connected-component labels. It keeps the indexed strategy, model, seed,
+retrieval budget, output budget, and independent judge fixed. Only the
+document collection changes. The note provides the algorithm without a
+Python implementation.
+
+```sh
+python research/expanded/stage_reference.py benchmarks/expanded/rill-optimization.json \
+  research/expanded/references/graph-query-optimization.md /private/path/rill-reference
+python research/expanded/run_matrix.py freeze benchmarks/expanded/profiles/rill-reference-cpu.json \
+  /private/path/rill-reference-lock.private.json --weights /path/to/weights.gguf
+python research/expanded/run_matrix.py run /private/path/rill-reference-lock.private.json \
+  /private/path/rill-reference/rill-optimization.json /private/path/rill-reference-runs
+```
+
+The 4B model used the note to generate a component-labeling implementation
+in 296 output tokens. The public smoke test raised `UnboundLocalError` when
+a nested helper updated its enclosing numeric counter. That arm scored 0/1.
+[Live reference arm](results/rill-reference-cpu.json).
+
+`indexed-repair` keeps the indexed prompt and adds one deterministic
+edit proposal for this class of traceback. It requires a new or changed
+nested Python function, a numeric binding in its immediate enclosing
+function, one additive update, and a matching fault location in the
+candidate workspace. It proposes `nonlocal` and reruns the public check.
+Existing declarations, unrecognized scope patterns, and dependency frames
+are outside this rule. Tests exercise an unrelated cursor counter and
+cases where there is no valid enclosing binding.
+
+The exact recorded reply fails under `indexed` and passes both independent
+judges under `indexed-repair`. Replay uses zero new model calls. This
+post-failure result establishes the effect of the repair on that reply.
+[Replay comparison](results/rill-closure-repair-replay.json).
+
+```sh
+python research/expanded/scope_repair_probe.py /private/path/rill-reference/rill-optimization.json \
+  /private/path/rill-reference-runs/indexed-29/report.private.json
+```
+
+For a fresh inference run with the same fixture and budgets, freeze
+`benchmarks/expanded/profiles/rill-closure-repair-cpu.json` and use the same
+staged manifest with a separate output directory.

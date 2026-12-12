@@ -1,7 +1,8 @@
 """Validate the original snapshot, authored references, and fault controls."""
 
+import argparse
 import json
-import sys
+import math
 from pathlib import Path
 
 from microforge.bench import command_args, read_support
@@ -11,7 +12,7 @@ from microforge.workspace import snapshot, verify
 ROOT = Path(__file__).resolve().parent
 
 
-def validate(manifest):
+def validate(manifest, seconds=125):
     suite = json.loads(manifest.read_bytes())
     support = read_support(manifest.parent, suite["support_files"])
     for case in suite["cases"]:
@@ -29,7 +30,7 @@ def validate(manifest):
             *((f"reference {phase}", original | reference, phase, "passed") for phase in commands),
         ]
         for label, files, phase, expected in checks:
-            result = verify(files, commands[phase], 125)
+            result = verify(files, commands[phase], seconds)
             if result.status != expected:
                 raise SystemExit(f"{case['id']} {label}: {result.status}\n{result.output}")
         quality_path = ROOT / "quality" / f"{case['id']}.json"
@@ -41,7 +42,7 @@ def validate(manifest):
             if data.count(search) != 1:
                 raise ValueError(f"Mutation needs one anchor: {mutant['id']}")
             changed = original | reference | {path: (data.replace(search, mutant["new"].encode(), 1), mode)}
-            result = verify(changed, commands["accept"], 125)
+            result = verify(changed, commands["accept"], seconds)
             if result.status != "failed":
                 raise SystemExit(f"{case['id']} mutant {mutant['id']}: {result.status}\n{result.output}")
         print(f"{case['id']}: stock rejected, regression green, reference accepted, "
@@ -49,6 +50,10 @@ def validate(manifest):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 2:
-        raise SystemExit("Usage: check_suite.py [manifest.json]")
-    validate(Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "fluxgrid-translation.json")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("manifest", nargs="?", type=Path, default=ROOT / "fluxgrid-translation.json")
+    parser.add_argument("--seconds", type=float, default=125, help="Timeout per judge invocation")
+    args = parser.parse_args()
+    if not math.isfinite(args.seconds) or args.seconds <= 0:
+        parser.error("--seconds must be positive and finite")
+    validate(args.manifest.resolve(), args.seconds)

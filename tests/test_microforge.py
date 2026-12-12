@@ -7,7 +7,7 @@ import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-from microforge import feedback_edits
+from microforge import feedback_edits, scope_repair
 from microforge.agent import Budget, run
 from microforge.backend import LocalBackend, Replay
 from microforge.bench import evaluate
@@ -98,6 +98,33 @@ class BackendTests(unittest.TestCase):
 
 
 class AgentTests(unittest.TestCase):
+    def test_indexed_repair_fixes_a_closure_counter_without_another_inference(self):
+        new = ("def next_rows():\n    offset = 10\n    def advance():\n"
+               "        \"\"\"Advance the cursor.\"\"\"\n        offset += 3\n        return offset\n"
+               "    return [advance(), advance()]\n")
+        for strategy, expected in [("indexed", "exhausted"), ("indexed-repair", "passed")]:
+            with self.subTest(strategy=strategy):
+                result = run({}, "Return increasing cursor positions", Replay([reply("cursor.py", None, new)]),
+                             [sys.executable, "-c", "from cursor import next_rows; assert next_rows() == [13, 16]"],
+                             strategy, Budget(attempts=1))
+                self.assertEqual(result.status, expected)
+                self.assertEqual(len(result.events), 1)
+                if expected == "passed":
+                    self.assertIn(b'"""Advance the cursor."""\n        nonlocal offset', result.changed["cursor.py"][0])
+
+    def test_scope_repair_declines_stock_code_and_non_closure_locals(self):
+        source = b"def outer():\n    count = 0\n    def bump():\n        count += 1\n    bump()\n"
+        diagnostic = ("  File \"<repo>/work.py\", line 4, in bump\n"
+                      "UnboundLocalError: cannot access local variable 'count' where it is not associated with a value")
+        original = {"work.py": (source, 0o644)}
+        self.assertIsNone(scope_repair.proposal(diagnostic, original, original))
+        unrelated = {"work.py": (source.replace(b"count = 0", b"other = 0"), 0o644)}
+        self.assertIsNone(scope_repair.proposal(diagnostic, unrelated, {}))
+        external = diagnostic.replace("UnboundLocalError", '  File "/dependency/helper.py", line 4, in bump\nUnboundLocalError')
+        self.assertIsNone(scope_repair.proposal(external, original, {}))
+        repaired = scope_repair.proposal(diagnostic, original, {})
+        self.assertIn(b"nonlocal count", repaired[1]["work.py"][0])
+
     def test_regression_first_integrates_test_and_repair_under_one_budget(self):
         original = {"engine.py": (b"def enabled(number):\n    return number > 4\n", 0o644)}
         test = "from engine import enabled\nassert enabled(4) and not enabled(3)"

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "evidence": "cpu",
+  "strategy": "scaffold",
+  "model": "qwen35:4b",
+  "seed": 29,
+  "budget": {
+    "attempts": 1,
+    "context_chars": 3800,
+    "output_tokens": 640,
+    "seconds": 135.0,
+    "check_seconds": 15.0
+  },
+  "workers": 1,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "manifest_sha256": "634c2affbba97e8fe9605259659c3e058aed5d45056d5c7116659968fd95f5b3",
+  "runtime_sha256": "a4cd3cea871efc7ca0ba69aa8d81d8fe4a2936a4f4205e6baa9abb94a223d075",
+  "summary": {
+    "cases": 1,
+    "successes": 0,
+    "regressions": 0,
+    "regression_evaluated": 0,
+    "total_seconds": 115.84509335400071,
+    "wall_seconds": 115.84523508700659,
+    "inference_calls": 1,
+    "judging_seconds": 0,
+    "input_tokens": 985,
+    "output_tokens": 380,
+    "processed_input_tokens": 985,
+    "prompt_seconds": 45.130144,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "rill-connectivity",
+      "category": "performance_optimization",
+      "snapshot_sha256": "b7f12d4075b5ec93e429c9f6fa7e204e0fd2415b6cc8305db885e625239d2c00",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "edit",
+          "prompt_chars": 4300,
+          "input_tokens": 985,
+          "output_tokens": 380,
+          "reserved_output_tokens": 640,
+          "processed_input_tokens": 985,
+          "prompt_seconds": 45.130144,
+          "inference_seconds": 115.80346733300394,
+          "status": "invalid_edit"
+        }
+      ],
+      "agent_seconds": 115.83759749300225,
+      "total_seconds": 115.84509335400071,
+      "judging_seconds": 0,
+      "failure": "exhausted",
+      "preflight": {
+        "status": "passed",
+        "seconds": 0.03375677800067933
+      }
+    }
+  ],
+  "sampling": {
+    "temperature": 0.35
+  },
+  "check_artifacts": true,
+  "support_sha256": {
+    "support/rill_judge.py": "394fb4f1d1a70ccb00c73ea6b307e4dc020b58d1c874a8bd5d500443c8bb4e61",
+    "support/rill_baseline.py": "1ce0f600dbc1da5a0d5a2885a585a9f8217af52ec67889b13f87b7afd8037939"
+  }
+}

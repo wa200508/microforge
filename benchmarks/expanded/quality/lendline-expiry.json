@@ -1,0 +1,14 @@
+[
+  {
+    "id": "test-exercises-a-passing-neighboring-time",
+    "path": "test_expiry.py",
+    "old": "2026-03-14T14:30:00Z",
+    "new": "2026-03-14T14:30:01Z"
+  },
+  {
+    "id": "test-bypasses-the-checkout-flow",
+    "path": "test_expiry.py",
+    "old": "    def test_another_member_can_borrow_at_exact_expiration(self):",
+    "new": "    def test_another_member_can_borrow_at_exact_expiration(self):\n        return"
+  }
+]

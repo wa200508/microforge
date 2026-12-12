@@ -45,6 +45,7 @@ Use the same OpenAI-compatible adapter with a local server exposing `/v1/chat/co
 | `candidates` | Files in path order | Independent seeded proposals against the same snapshot. Return the first verified candidate |
 | `scaffold` | Ranked files and initial verifier output | Convert file blocks into a patch and check Python and JSON syntax before execution |
 | `indexed` | Ranked source declarations and documentation sections under the same character budget | Use the scaffold editor with line-numbered excerpts |
+| `indexed-repair` | Same prompts and retrieval as `indexed` | Propose a verified Python closure-scope correction when a generated nested counter raises an unbound local error |
 | `regression-first` | Stage one new Python regression script that fails on the starting snapshot, then repair against it | Use indexed retrieval and preserve the staged script |
 | `scaffold-candidates` | Ranked files and initial verifier output | Evaluate independently seeded file-block proposals against the same snapshot |
 | `adaptive` | Ranked files and verifier output | Try named predicate extraction and bounded Python guard repairs first. Refine a valid candidate against public test feedback if inference is needed |

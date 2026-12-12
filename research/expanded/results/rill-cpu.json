@@ -1,0 +1,53 @@
+{
+  "role": "development",
+  "evidence": "cpu",
+  "plan_sha256": "6973d8028d94cebde069199d48da68760523509e3cc801db83c8aa367ca7d679",
+  "runtime_sha256": "a4cd3cea871efc7ca0ba69aa8d81d8fe4a2936a4f4205e6baa9abb94a223d075",
+  "manifest_sha256": "634c2affbba97e8fe9605259659c3e058aed5d45056d5c7116659968fd95f5b3",
+  "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+  "quantization": "Q4_K_M",
+  "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+  "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+  "arms": [
+    {
+      "strategy": "scaffold",
+      "seed": 29,
+      "cases": 1,
+      "successes": 0,
+      "regressions": 0,
+      "regression_evaluated": 0,
+      "total_seconds": 115.84509335400071,
+      "wall_seconds": 115.84523508700659,
+      "inference_calls": 1,
+      "judging_seconds": 0,
+      "input_tokens": 985,
+      "output_tokens": 380,
+      "processed_input_tokens": 985,
+      "prompt_seconds": 45.130144,
+      "peak_host_bytes": null,
+      "peak_gpu_bytes": null,
+      "energy_joules": null
+    },
+    {
+      "strategy": "indexed",
+      "seed": 29,
+      "cases": 1,
+      "successes": 0,
+      "regressions": 0,
+      "regression_evaluated": 1,
+      "total_seconds": 104.33642003800196,
+      "wall_seconds": 104.33664131099795,
+      "inference_calls": 1,
+      "judging_seconds": 0.12885975300014252,
+      "input_tokens": 1060,
+      "output_tokens": 472,
+      "processed_input_tokens": 1060,
+      "prompt_seconds": 33.639333,
+      "peak_host_bytes": null,
+      "peak_gpu_bytes": null,
+      "energy_joules": null
+    }
+  ],
+  "runtime_revision": "a5af4278b593cca726a06027adbda778e15a521f",
+  "cpu_contention": "The authored FluxGrid validation shared the CPU during part of the run."
+}
