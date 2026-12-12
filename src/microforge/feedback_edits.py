@@ -212,6 +212,25 @@ def strict_integer_type(report, data, owner):
     return data[:start] + f"(type({name}) is int)".encode() + data[end:]
 
 
+def preserve_inner_iteration(_report, data, owner):
+    matches = set()
+    for loop in ast.walk(owner):
+        if not isinstance(loop, ast.For):
+            continue
+        for nested in ast.walk(loop):
+            if nested is loop or not isinstance(nested, ast.For):
+                continue
+            sort = nested.iter
+            if (isinstance(sort, ast.Call) and isinstance(sort.func, ast.Name) and sort.func.id == "sorted"
+                    and len(sort.args) == 1 and not sort.keywords):
+                matches.add(sort)
+    if len(matches) != 1:
+        return None
+    target = matches.pop()
+    start, end = span(data.splitlines(keepends=True), target)
+    return data[:start] + ast.unparse(target.args[0]).encode() + data[end:]
+
+
 def reuse_dependency(report, data, owner):
     parameter, method = report.get("parameter"), report.get("method")
     arguments = owner.args.posonlyargs + owner.args.args + owner.args.kwonlyargs
@@ -291,6 +310,7 @@ REPAIRS = {
     "json_array_pairs": ("array_pairs_repair", array_pairs),
     "mapping_columns_as_pairs": ("mapping_columns_repair", mapping_columns),
     "exact_integer_type": ("integer_type_repair", strict_integer_type),
+    "preserve_inner_iteration": ("inner_iteration_order_repair", preserve_inner_iteration),
     "use_injected_dependency": ("reuse_dependency_repair", reuse_dependency),
     "scope_exception_handlers": ("isolate_handlers_repair", isolate_handlers),
 }

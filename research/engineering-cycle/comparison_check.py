@@ -1,6 +1,7 @@
 """Report concrete public counterexamples for the language-port case."""
 import json
 import subprocess
+from collections import Counter
 
 inputs = [
     ([{"ts": 13, "series": "later", "delta": 7},
@@ -44,6 +45,17 @@ for (events, span), wanted in zip(inputs, expected, strict=True):
             if zipped == wanted:
                 evidence = {"kind": "mapping_columns_as_pairs", "path": "buckets.py", "function": "bucketize"}
                 print("MICROFORGE_DIAGNOSTIC " + json.dumps(evidence), flush=True)
+            else:
+                try:
+                    same_entries = len(actual) == len(wanted) and all(
+                        start == expected_start and Counter(map(tuple, entries)) == Counter(map(tuple, required))
+                        for (start, entries), (expected_start, required) in zip(actual, wanted, strict=True)
+                    )
+                except (TypeError, ValueError):
+                    same_entries = False
+                if same_entries:
+                    evidence = {"kind": "preserve_inner_iteration", "path": "buckets.py", "function": "bucketize"}
+                    print("MICROFORGE_DIAGNOSTIC " + json.dumps(evidence), flush=True)
         raise SystemExit(f"Counterexample for bucketize({events!r}, {span}):\nExpected {wanted!r}\nGot {actual!r}")
 
 for invalid in (True, -1, 2**53):
