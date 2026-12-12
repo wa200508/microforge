@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "evidence": "cpu",
+  "strategy": "structured-report",
+  "model": "qwen35:4b",
+  "seed": 29,
+  "budget": {
+    "attempts": 4,
+    "context_chars": 6000,
+    "output_tokens": 1450,
+    "seconds": 345.0,
+    "check_seconds": 20.0
+  },
+  "workers": 1,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "manifest_sha256": "8d1e4f874a15b2dafa4e028c7fc3c9c63304ea2a0ff573ad4b5752261fa479a3",
+  "runtime_sha256": "9a7fbb16b24caffb458486aa9abdedd0bf2be0cc17e21fd11a805f6992b9c3ff",
+  "summary": {
+    "cases": 1,
+    "successes": 0,
+    "regressions": 0,
+    "regression_evaluated": 1,
+    "total_seconds": 84.18459898400033,
+    "wall_seconds": 84.19055875200138,
+    "inference_calls": 3,
+    "judging_seconds": 1.8955988170055207,
+    "input_tokens": 1848,
+    "output_tokens": 303,
+    "processed_input_tokens": 1782,
+    "prompt_seconds": 49.328549,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null,
+    "observation_seconds": 0.6583246040027007,
+    "observation_steps": 8
+  },
+  "cases": [
+    {
+      "id": "lendline-architecture",
+      "category": "architecture_reconstruction",
+      "snapshot_sha256": "5f92faca80c338114fad95bfb5f2d4e0baceaae0665271926ab6ede432575f25",
+      "success": false,
+      "agent_status": "passed",
+      "acceptance": "failed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "report/purpose",
+          "prompt_chars": 968,
+          "input_tokens": 221,
+          "output_tokens": 34,
+          "reserved_output_tokens": 100,
+          "processed_input_tokens": 199,
+          "prompt_seconds": 6.030515,
+          "inference_seconds": 9.587985163001576,
+          "evidence_chars": 155,
+          "status": "assembled_section"
+        },
+        {
+          "attempt": 2,
+          "seed": 30,
+          "phase": "report/sources",
+          "prompt_chars": 4772,
+          "input_tokens": 1214,
+          "output_tokens": 216,
+          "reserved_output_tokens": 790,
+          "processed_input_tokens": 1192,
+          "prompt_seconds": 33.380192,
+          "inference_seconds": 55.547889763001876,
+          "evidence_chars": 3686,
+          "status": "assembled_section"
+        },
+        {
+          "attempt": 3,
+          "seed": 31,
+          "phase": "report/boundaries",
+          "prompt_chars": 1663,
+          "input_tokens": 413,
+          "output_tokens": 53,
+          "reserved_output_tokens": 240,
+          "processed_input_tokens": 391,
+          "prompt_seconds": 9.917842,
+          "inference_seconds": 14.839560882996011,
+          "evidence_chars": 812,
+          "status": "assembled_section"
+        }
+      ],
+      "agent_seconds": 82.06629873999918,
+      "total_seconds": 84.18459898400033,
+      "judging_seconds": 1.8955988170055207,
+      "failure": "acceptance_failed",
+      "observations": {
+        "steps": [
+          {
+            "name": "initial-import",
+            "status": "observed",
+            "exit": 0,
+            "included": true
+          },
+          {
+            "name": "initial-view",
+            "status": "observed",
+            "exit": 0,
+            "included": true
+          },
+          {
+            "name": "repeat-import",
+            "status": "observed",
+            "exit": 0,
+            "included": true
+          },
+          {
+            "name": "clock-advance",
+            "status": "observed",
+            "exit": 0,
+            "included": true
+          },
+          {
+            "name": "failed-batch",
+            "status": "observed",
+            "exit": 2,
+            "included": true
+          },
+          {
+            "name": "post-failure-view",
+            "status": "observed",
+            "exit": 0,
+            "included": true
+          },
+          {
+            "name": "initial-member-after-advance",
+            "status": "observed",
+            "exit": 0,
+            "included": true
+          },
+          {
+            "name": "member-from-failed-batch",
+            "status": "observed",
+            "exit": 2,
+            "included": true
+          }
+        ],
+        "chars": 903,
+        "sha256": "ffe651fdb87add376003ea42da26be5d626e1ec4c3e7544affd828be7f2aad49",
+        "seconds": 0.6583246040027007
+      },
+      "bound_report_sections": {
+        "trace": "bound"
+      },
+      "descriptive_field_matches": {
+        "purpose": {
+          "matched": 1,
+          "expected": 3
+        },
+        "trace": {
+          "matched": 8,
+          "expected": 8
+        },
+        "boundaries": {
+          "matched": 3,
+          "expected": 5
+        },
+        "sources": {
+          "matched": 8,
+          "expected": 14
+        }
+      }
+    }
+  ],
+  "sampling": {
+    "temperature": 0.35
+  },
+  "support_sha256": {
+    "support/lendline_judge.py": "d4bc4a470b53dffe8551b5f7ca402de1db04c089a01bc5cfd5b2e5fd9cab42bc"
+  },
+  "experiment": {
+    "role": "architecture-validation",
+    "evidence": "cpu",
+    "plan_sha256": "bf201ddd64d2c0d0336895fd754d6d6dd16658033e6c1ea765502d5f830119c1",
+    "runtime_sha256": "9a7fbb16b24caffb458486aa9abdedd0bf2be0cc17e21fd11a805f6992b9c3ff",
+    "manifest_sha256": "8d1e4f874a15b2dafa4e028c7fc3c9c63304ea2a0ff573ad4b5752261fa479a3",
+    "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+    "quantization": "Q4_K_M",
+    "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+    "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+    "runtime_revision": "2dab3839a913a6f4f9ddf75aaf1dae1739db2e05",
+    "same_remaining_reply_texts": true,
+    "equal_assembled_report": true
+  }
+}

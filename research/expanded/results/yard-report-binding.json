@@ -1,0 +1,27 @@
+{
+  "evidence": "deterministic_authored_fixture",
+  "runtime_sha256": "9a7fbb16b24caffb458486aa9abdedd0bf2be0cc17e21fd11a805f6992b9c3ff",
+  "probe_sha256": "aecc17623bb2e29c8a956ceb6f6349f455406c12132c28694be03e33974a8fd6",
+  "cases": [
+    {
+      "source": "starter",
+      "snapshot_sha256": "1de77644510bd66c9ad2691575437fc517768342cd41cdc265549cc4f3f55607",
+      "status": "incomplete_report",
+      "observation": "invalid_output",
+      "bound_sections": {
+        "schedule": "invalid_observation"
+      },
+      "inference_calls": 0
+    },
+    {
+      "source": "authored_reference",
+      "snapshot_sha256": "2b6a95d1a6ba7058a9cdd49d6204842f0f4f738c166484ed4b2e0d354935d6ec",
+      "status": "passed",
+      "observation": "observed",
+      "bound_sections": {
+        "schedule": "bound"
+      },
+      "inference_calls": 0
+    }
+  ]
+}

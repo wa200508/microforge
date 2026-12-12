@@ -510,8 +510,28 @@ of the four-call arm. Binding removed the trace call, which had consumed
 outcomes stayed the same. Both replays used zero fresh model calls.
 [Binding replay](results/lendline-report-binding-replay.json).
 
+On an unrelated Yard simulation, the same binding primitive recorded
+completion order and final tick from the authored simulator with zero
+inference calls. An analytical check agreed with the report. The starter's
+output lacked a required event, and the binding declined to assemble a
+report. [Yard binding probe](results/yard-report-binding.json).
+
 ```sh
 python research/expanded/report_binding_probe.py /private/path/lendline-structured/architecture-validation.json \
   /private/path/lendline-structured-runs/structured-report-29/report.private.json \
   research/expanded/report_contracts/lendline-bound.json
 ```
+
+The fresh CPU binding run reproduced the first three reply texts and the
+same assembled report. It used three model calls, 1,782 processed input
+tokens, and 303 generated tokens. Regression passed and acceptance failed
+on the unchanged remainder of the report. Use the structured-report CPU
+profile with `lendline-bound.json` in place of `lendline.json` to reproduce
+this arm. [Fresh bound run](results/lendline-bound-cpu.json).
+
+| Live 4B arm | Calls | Generated tokens | Source roles | Trace fields | Task success |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Focused | 1 | 387 | 8/14 | 1/8 | 0/1 |
+| Observed | 1 | 423 | 6/14 | 6/8 | 0/1 |
+| Structured report | 4 | 396 | 8/14 | 8/8 | 0/1 |
+| Structured report with trace binding | 3 | 303 | 8/14 | 8/8 | 0/1 |
