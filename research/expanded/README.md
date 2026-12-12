@@ -430,3 +430,12 @@ python research/expanded/lendline_prompt_probe.py /private/path/lendline-focused
   research/expanded/lendline-retrieval.json
 python research/expanded/focused_manual_probe.py
 ```
+
+In the fresh 4B CPU run with focused retrieval, the report matched eight
+of 14 source roles and all three purpose fields. The earlier indexed
+report matched zero source roles and two purpose fields. Both used one
+attempt under the same 6,000-character limit. Focused generated 387
+tokens, passed the public and regression checks, and failed the independent
+execution trace with one of eight trace fields correct. The final task
+score stayed 0/1. This comparison changes both the supplied questions
+and selection method. [Live focused run](results/lendline-focused-cpu.json).
