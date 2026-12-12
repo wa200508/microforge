@@ -1,0 +1,2 @@
+{"id":"reg-c","at":"2026-03-14T14:40:00Z","kind":"register","data":{"member":"cy","display":"Cy","tier":"member"}}
+{"id":"bad-borrow","at":"2026-03-14T14:45:00Z","kind":"borrow","data":{"loan":"late","member":"cy","copy":"hand-drill"}}

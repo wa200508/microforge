@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "group": "development",
+  "cases": [
+    {
+      "id": "lendline-architecture",
+      "category": "architecture_reconstruction",
+      "difficulty": "challenging",
+      "repo": "fixtures/lendline",
+      "task": "Reconstruct the Lendline lending desk architecture. Read BRIEF.md, the example event files, and the Python package. Add only architecture.json with source references, operational boundaries, and a structured execution trace as specified. Preserve the supplied repository and use the public report shape check.",
+      "artifacts": ["architecture.json"],
+      "verify": ["{python}", "smoke.py"],
+      "accept": ["{python}", "{support}/lendline_judge.py", "accept"],
+      "regression": ["{python}", "{support}/lendline_judge.py", "regression"]
+    }
+  ],
+  "support_files": ["support/lendline_judge.py"]
+}

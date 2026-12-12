@@ -1,0 +1,10 @@
+[
+  {"id":"repeat","question":"What decides whether rerunning an identical import with an equivalent time offset is a duplicate or a conflict?", "sources":["lendline/types.py:stamp","lendline/ingest.py:fingerprint","lendline/workflow.py:handle"]},
+  {"id":"rollback","question":"Which code controls the database write lock and rolls back a whole batch after a failed desk operation?", "sources":["lendline/schema.py:transaction","lendline/workflow.py:apply_batch"]},
+  {"id":"routing","question":"How does waiting request priority increase over time and when is a good copy available to be held?", "sources":["lendline/policy.py:queue_order","lendline/state.py:available","lendline/allocation.py:promote"]},
+  {"id":"delivery","question":"Where is a notice persisted and how is the pending outbox exported independently of acknowledgement?", "sources":["lendline/state.py:notices","lendline/delivery.py:pending","lendline/delivery.py:acknowledge"]},
+  {"id":"report","question":"When is a projection file written during an import and how does it replace a destination?", "sources":["lendline/cli.py:apply","lendline/output.py:put"]},
+  {"id":"expiry","question":"What removes an expired reservation and what path can advance the desk clock?", "sources":["lendline/allocation.py:discard_expired","lendline/circulation.py:advance","lendline/workflow.py:handle"]},
+  {"id":"diagnosis","question":"Where are overlapping loans and holds, stale holds, and inconsistent notices detected?", "sources":["lendline/audit.py:RULES","lendline/audit.py:inspect"]},
+  {"id":"duration","question":"How does the historical report calculate occupied seconds when loans run past the interval boundary?", "sources":["lendline/history.py:usage"]}
+]

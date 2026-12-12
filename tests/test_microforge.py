@@ -98,6 +98,32 @@ class BackendTests(unittest.TestCase):
 
 
 class AgentTests(unittest.TestCase):
+    def test_indexed_strategy_retrieves_sections_and_preserves_unshown_code(self):
+        class Capture(Replay):
+            def complete(self, messages, limit, timeout, seed):
+                self.prompt = messages[-1]["content"]
+                return super().complete(messages, limit, timeout, seed)
+
+        filler = "".join(f"def unrelated_{index}():\n    return {index}\n\n" for index in range(22))
+        original = filler + "def checksum(value):\n    return value ^ 1\n"
+        files = {
+            "decoder.py": (original.encode(), 0o644),
+            "device.md": (b"# Calibration\n" + b"details\n" * 100
+                           + b"\n# Checksum rule\nUse XOR with the integer seven.\n", 0o644),
+        }
+        reply = "<<<PYTHON decoder.py:checksum>>>\ndef checksum(value):\n    return value ^ 7\n<<<END>>>"
+        backend = Capture([{"text": reply}])
+        result = run(files, "Implement the checksum rule", backend, strategy="indexed",
+                     budget=Budget(attempts=1, context_chars=290))
+        self.assertIn("def checksum(value)", backend.prompt)
+        self.assertIn("Use XOR", backend.prompt)
+        self.assertEqual(result.changed["decoder.py"][0].decode(), original.replace("^ 1", "^ 7"))
+
+        whole = Capture([{"text": "<<<FILE decoder.py>>>\ndef checksum(value): return value ^ 7\n<<<END>>>"}])
+        blocked = run(files, "Implement the checksum rule", whole, strategy="indexed",
+                      budget=Budget(attempts=1, context_chars=290))
+        self.assertEqual(blocked.events[0]["status"], "invalid_edit")
+
     def test_failed_candidate_isolated_and_retry_validated(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

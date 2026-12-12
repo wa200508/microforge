@@ -1,0 +1,52 @@
+{
+  "role": "development",
+  "evidence": "cpu",
+  "plan_sha256": "1edc573ef6d48678c2cc0327865ad8cf0b53a1e9a64dba41ff5e6203b6d82438",
+  "runtime_sha256": "51511d2ebdaeaa5dab1d352da73c03bdb541a1059c7c4e605fb95ce7a0af3277",
+  "manifest_sha256": "4e1e6c47c9ea4a81a21f0f4c8dbe5bdab136307972e77078a72fff88869f2e3d",
+  "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+  "quantization": "Q4_K_M",
+  "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+  "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+  "arms": [
+    {
+      "strategy": "baseline",
+      "seed": 29,
+      "cases": 1,
+      "successes": 0,
+      "regressions": 0,
+      "regression_evaluated": 0,
+      "total_seconds": 540.0905484430004,
+      "wall_seconds": 540.090871239001,
+      "input_tokens": null,
+      "output_tokens": null,
+      "processed_input_tokens": null,
+      "prompt_seconds": null,
+      "peak_host_bytes": null,
+      "peak_gpu_bytes": null,
+      "energy_joules": null
+    },
+    {
+      "strategy": "scaffold",
+      "seed": 29,
+      "cases": 1,
+      "successes": 0,
+      "regressions": 0,
+      "regression_evaluated": 0,
+      "total_seconds": 168.97220815000037,
+      "wall_seconds": 168.9726266689977,
+      "input_tokens": 5185,
+      "output_tokens": 147,
+      "processed_input_tokens": 5185,
+      "prompt_seconds": 148.58742900000001,
+      "peak_host_bytes": null,
+      "peak_gpu_bytes": null,
+      "energy_joules": null
+    }
+  ],
+  "case": "fluxgrid-julia",
+  "timeout_observation": {
+    "baseline_seed29_generated_tokens_lower_bound": 2321,
+    "source": "llama.cpp slot progress immediately before timeout cancellation"
+  }
+}

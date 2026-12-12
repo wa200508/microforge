@@ -1,0 +1,5 @@
+[
+  {"id": "notice-handoff-confused-with-durable-write", "path": "architecture.json", "old": "lendline/state.py:notices", "new": "lendline/delivery.py:pending"},
+  {"id": "assumed-tier-without-aging", "path": "architecture.json", "old": "\"initial_holder\":\"ari-req\"", "new": "\"initial_holder\":\"bo-req\""},
+  {"id": "assumed-projection-in-transaction", "path": "architecture.json", "old": "\"failed_projection\":\"committed\"", "new": "\"failed_projection\":\"rolled-back\""}
+]

@@ -1,0 +1,6 @@
+{"id":"item-a","at":"2026-03-10T08:00:00Z","kind":"item","data":{"item":"drill","display":"Hand drill","category":"tools"}}
+{"id":"reg-a","at":"2026-03-10T08:00:00Z","kind":"register","data":{"member":"ari","display":"Ari","tier":"guest"}}
+{"id":"reg-b","at":"2026-03-10T08:00:00Z","kind":"register","data":{"member":"bo","display":"Bo","tier":"member"}}
+{"id":"ask-first","at":"2026-03-10T08:30:00Z","kind":"request","data":{"request":"ari-req","member":"ari","item":"drill"}}
+{"id":"ask-second","at":"2026-03-12T08:30:00Z","kind":"request","data":{"request":"bo-req","member":"bo","item":"drill","source":"stockroom"}}
+{"id":"copy-a","at":"2026-03-14T08:30:00Z","kind":"copy","data":{"copy":"hand-drill","item":"drill"}}

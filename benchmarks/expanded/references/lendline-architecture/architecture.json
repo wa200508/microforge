@@ -1,0 +1,28 @@
+{
+  "purpose": {"domain":"tool-lending","runtime_boundary":"offline-cli","durable_store":"sqlite"},
+  "sources": {
+    "entry": "lendline/cli.py:main",
+    "normalization": "lendline/types.py:document",
+    "intake": "lendline/ingest.py:read_events",
+    "fingerprint": "lendline/ingest.py:fingerprint",
+    "batch_boundary": "lendline/workflow.py:apply_batch",
+    "write_lock": "lendline/schema.py:transaction",
+    "dispatch": "lendline/workflow.py:handle",
+    "availability": "lendline/state.py:available",
+    "ordering": "lendline/policy.py:queue_order",
+    "expiry": "lendline/allocation.py:discard_expired",
+    "event_extension": "lendline/workflow.py:OPERATIONS",
+    "durable_notices": "lendline/state.py:notices",
+    "notice_handoff": "lendline/delivery.py:pending",
+    "projection_write": "lendline/output.py:put"
+  },
+  "boundaries": {
+    "same_event":"skipped", "changed_event":"rejected", "failed_batch":"rolled-back",
+    "failed_projection":"committed", "lease_expiry":"before-action"
+  },
+  "trace": {
+    "initial_holder":"ari-req", "new_holder":"bo-req", "expired_stage":"closed",
+    "dup_count":6, "pending_topics":["held","released","held"], "bad_batch_status":2,
+    "receipts_after_error":7, "failed_member_present":false
+  }
+}

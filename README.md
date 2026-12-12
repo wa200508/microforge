@@ -44,6 +44,7 @@ Use the same OpenAI-compatible adapter with a local server exposing `/v1/chat/co
 | `hybrid` | Deterministic lexical ranking based on task terms and paths | Same retry and verification logic as baseline |
 | `candidates` | Files in path order | Independent seeded proposals against the same snapshot. Return the first verified candidate |
 | `scaffold` | Ranked files and initial verifier output | Convert file blocks into a patch and check Python and JSON syntax before execution |
+| `indexed` | Ranked source declarations and documentation sections under the same character budget | Use the scaffold editor with line-numbered excerpts |
 | `scaffold-candidates` | Ranked files and initial verifier output | Evaluate independently seeded file-block proposals against the same snapshot |
 | `adaptive` | Ranked files and verifier output | Try named predicate extraction and bounded Python guard repairs first. Refine a valid candidate against public test feedback if inference is needed |
 | `planned` | Adaptive context plus bounded planning notes | Spend one attempt on a structured plan before editing with the same model |

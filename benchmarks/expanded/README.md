@@ -8,6 +8,7 @@ historical results. FluxGrid is the primary translation benchmark here.
 | --- | --- | --- | --- | --- |
 | FluxGrid scientific port | Development | Hard | Julia CLI and optional Julia modules | [fluxgrid-translation.json](fluxgrid-translation.json) |
 | Ribbon binary archive | Development | Challenging | Python writer and structured layout report | [ribbon-binary.json](ribbon-binary.json) |
+| Lendline architectural handover | Development | Challenging | Structured report and source references | [lendline-architecture.json](lendline-architecture.json) |
 
 Each manifest names an agent-visible repository, public verifier,
 independent judge, and regression check. Reference solutions live under
@@ -58,3 +59,14 @@ and both integrity checks. The judge compares independently generated
 bytes and decoded semantics, including signed widths, multibyte text,
 invalid values, and preservation of an existing output on failure.
 Run `python benchmarks/expanded/check_suite.py benchmarks/expanded/ribbon-binary.json`.
+
+## Lendline
+
+Lendline is an offline tool lending application split across intake,
+normalization, state, policy, circulation, reporting, and delivery modules.
+The starter fixture has 1,012 lines of Python and roughly 39 KB of total
+agent-visible material. The handover judge checks source references and
+executes independent traces for a repeated import, a priority tie,
+reservation expiration, failed borrowing, and projection failure after
+commit. Its fault controls verify failures in a source reference, a
+predicted priority decision, and a transaction boundary.

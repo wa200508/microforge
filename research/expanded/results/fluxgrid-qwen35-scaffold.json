@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "evidence": "cpu",
+  "strategy": "scaffold",
+  "model": "qwen35:4b",
+  "seed": 29,
+  "budget": {
+    "attempts": 1,
+    "context_chars": 21400,
+    "output_tokens": 3200,
+    "seconds": 540.0,
+    "check_seconds": 115.0
+  },
+  "workers": 1,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "manifest_sha256": "4e1e6c47c9ea4a81a21f0f4c8dbe5bdab136307972e77078a72fff88869f2e3d",
+  "runtime_sha256": "51511d2ebdaeaa5dab1d352da73c03bdb541a1059c7c4e605fb95ce7a0af3277",
+  "summary": {
+    "cases": 1,
+    "successes": 0,
+    "regressions": 0,
+    "regression_evaluated": 0,
+    "total_seconds": 168.97220815000037,
+    "wall_seconds": 168.9726266689977,
+    "input_tokens": 5185,
+    "output_tokens": 147,
+    "processed_input_tokens": 5185,
+    "prompt_seconds": 148.58742900000001,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "fluxgrid-julia",
+      "category": "scientific_transcoding",
+      "snapshot_sha256": "9089e1e2ad35fe6bf40a94a5503127f8bbdeebd268762c28919749a8e95b41c1",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "edit",
+          "prompt_chars": 19815,
+          "input_tokens": 5185,
+          "output_tokens": 147,
+          "reserved_output_tokens": 3200,
+          "processed_input_tokens": 5185,
+          "prompt_seconds": 148.58742900000001,
+          "inference_seconds": 167.0331828849994,
+          "status": "invalid_edit"
+        }
+      ],
+      "agent_seconds": 168.96363230600036,
+      "total_seconds": 168.97220815000037,
+      "failure": "exhausted",
+      "preflight": {
+        "status": "failed",
+        "seconds": 1.9265518160027568
+      }
+    }
+  ],
+  "sampling": {
+    "temperature": 0.35
+  },
+  "support_sha256": {
+    "support/fluxgrid_judge.py": "1bd5504951aa7d640292bd53293f2174563f36be56805d744769f5d8f3da8a28"
+  }
+}

@@ -69,3 +69,33 @@ manifest, and judge file hashes. Keep the lock and results together.
 Use the separate [held-out protocol](../evaluation-protocol.md) for sample
 size, pairing, and comparison with stronger models. Generalization and
 larger-model parity claims require the held-out comparison.
+
+## Initial results
+
+The first FluxGrid CPU comparison used one attempt per strategy. The direct
+editor timed out at 540 seconds. The server logged at least 2,321 generated
+tokens before cancellation. The client received no final token accounting.
+Scaffold generated 147 tokens and targeted the Python entry point. Its
+symbol block failed validation. Both arms scored 0/1. No emitted candidate
+reached the independent judge. [Run summary](results/fluxgrid-qwen35-cpu.json).
+
+The authored Julia reference passed all 23 differential cases. Median
+cold CLI latency was 4.16 seconds for Julia and 0.05 seconds for Python on
+the validation machine. The Julia figure includes compilation and startup.
+Process memory was unavailable during this measurement.
+[Authored reference profile](results/fluxgrid-reference-profile.json).
+
+The Lendline retrieval probe scores complete source references on eight
+questions. It reuses path-order and lexical retrieval from MicroForge and
+compares an index over source declarations and documentation sections.
+
+| Context characters | Path order | Lexical | Indexed sections |
+| ---: | ---: | ---: | ---: |
+| 2,400 | 0/19 | 0/19 | 5/19 |
+| 6,000 | 2/19 | 6/19 | 12/19 |
+| 12,000 | 4/19 | 13/19 | 13/19 |
+
+These are deterministic retrieval results on development questions. The
+opt-in `indexed` strategy uses the same scaffold editor as `scaffold`, with
+line-numbered excerpts and the same budget. The live comparison uses both
+strategies at 6,000 characters. [Retrieval report](results/lendline-retrieval.json).
