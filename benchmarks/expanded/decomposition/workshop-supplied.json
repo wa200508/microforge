@@ -1,0 +1,23 @@
+[
+  {
+    "id": "storage",
+    "depends": [],
+    "files": ["workshop/store.py"],
+    "max_tokens": 980,
+    "contract": "Expose connect(path) returning a sqlite3 connection with sqlite3.Row and autocommit, foreign keys enabled, and an initialized schema. Expose a transaction(db) context manager starting an immediate write transaction with rollback on errors and commit on success. Tables and columns: items(id, kind, qty DEFAULT 0, value DEFAULT 0); bills(parent, part, units); purchases(id,item,qty,unit_cost,received DEFAULT 0); machines(id,rate); works(id,item,qty,status,machine,start,end,cost); requirements(work_id,part,units); holds(work_id,part,units). Text IDs are unique in entity tables and pair keys unique in join tables."
+  },
+  {
+    "id": "planning",
+    "depends": ["storage"],
+    "files": ["workshop/service.py"],
+    "max_tokens": 2500,
+    "contract": "Implement all operation functions named in the requirements. Each receives db followed by the documented request fields as keyword arguments. Return a dict for stock, order and explode and None for mutations. Raise ValueError for invalid operations. The CLI owns the transaction. Use the storage schema exactly as listed: items(id,kind,qty,value); bills(parent,part,units); purchases(id,item,qty,unit_cost,received); machines(id,rate); works(id,item,qty,status,machine,start,end,cost); requirements(work_id,part,units); holds(work_id,part,units)."
+  },
+  {
+    "id": "cli",
+    "depends": ["storage", "planning"],
+    "files": ["workshop/__init__.py", "workshop/__main__.py"],
+    "max_tokens": 720,
+    "contract": "Import workshop.store and workshop.service. Open store.connect(path) and close the connection. Dispatch documented operations to service.<op>(db, **fields) in store.transaction(db), enabling full rollback. Return each query dict and map None to {ok:true}. Report invalid operations as required and reject unknown commands."
+  }
+]

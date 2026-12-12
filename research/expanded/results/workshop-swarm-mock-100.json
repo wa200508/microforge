@@ -1,0 +1,101 @@
+{
+  "evidence": "mock_authored_reference",
+  "architecture": "supplied-decomposition",
+  "artifact_format": "json",
+  "registered_agents": 100,
+  "activated_agents": 3,
+  "backend_instances": 1,
+  "max_inference_concurrency": 1,
+  "model": null,
+  "seed": 29,
+  "temperature": 0.35,
+  "token_budget": 4200,
+  "elapsed_seconds": 4.411407056999451,
+  "model_input_tokens": null,
+  "model_output_tokens": null,
+  "runtime_sha256": "db2fc3af00c14e3a57c7878b5b1b172d9cd750132f00f1b36f21f0b15115c71f",
+  "plan_sha256": "303d7182ac7c6c23971d8212c84c2febf3865b5404d512648be8195d2b3478fe",
+  "manifest_sha256": "97c5c1612f90796a76260b605c017c6b013c4f93fe68edcb05201c1fc0964213",
+  "snapshot_sha256": "f178ee89ed2274757f324b2f3ecb0bd16ba46b105d1c0ee944b83b4b791db62c",
+  "judge_sha256": {
+    "support/workshop_judge.py": "7ca7050a356720ba51725ffac16233cb684ec05700bf4820f7bfe94e91c3543b"
+  },
+  "components": {
+    "storage": {
+      "phase": "completed",
+      "inference_seconds": 1.5183002687990665e-05,
+      "input_tokens": null,
+      "output_tokens": null,
+      "processed_input_tokens": null,
+      "prompt_seconds": null,
+      "component": "passed",
+      "verification_seconds": 0.032772366001154296
+    },
+    "planning": {
+      "phase": "completed",
+      "inference_seconds": 9.485000191489235e-06,
+      "input_tokens": null,
+      "output_tokens": null,
+      "processed_input_tokens": null,
+      "prompt_seconds": null,
+      "component": "passed",
+      "verification_seconds": 0.03274530500129913
+    },
+    "cli": {
+      "phase": "completed",
+      "inference_seconds": 8.772996807238087e-06,
+      "input_tokens": null,
+      "output_tokens": null,
+      "processed_input_tokens": null,
+      "prompt_seconds": null,
+      "component": "passed",
+      "verification_seconds": 0.25073163799970644
+    }
+  },
+  "dispatch": [
+    {
+      "id": "storage",
+      "reserved_tokens": 980,
+      "dispatch_seconds": 0.001822230999096064,
+      "input_tokens": null,
+      "output_tokens": null,
+      "processed_input_tokens": null,
+      "prompt_seconds": null,
+      "inference_and_decode_seconds": 0.03331905899904086,
+      "state": "completed"
+    },
+    {
+      "id": "planning",
+      "reserved_tokens": 2500,
+      "dispatch_seconds": 0.002926271001342684,
+      "input_tokens": null,
+      "output_tokens": null,
+      "processed_input_tokens": null,
+      "prompt_seconds": null,
+      "inference_and_decode_seconds": 0.034443219999957364,
+      "state": "completed"
+    },
+    {
+      "id": "cli",
+      "reserved_tokens": 720,
+      "dispatch_seconds": 0.002241010999568971,
+      "input_tokens": null,
+      "output_tokens": null,
+      "processed_input_tokens": null,
+      "prompt_seconds": null,
+      "inference_and_decode_seconds": 0.2512979589992028,
+      "state": "completed"
+    }
+  ],
+  "integration": {
+    "accept": {
+      "status": "passed",
+      "seconds": 3.5954877260010107
+    },
+    "regression": {
+      "status": "passed",
+      "seconds": 0.07916265099993325
+    }
+  },
+  "success": true
+}

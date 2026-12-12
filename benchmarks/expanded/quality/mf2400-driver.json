@@ -1,0 +1,5 @@
+[
+  {"id": "standard-byte-wrap", "path": "daq/mf2400.py", "old": "% 251", "new": "% 256"},
+  {"id": "retry-uncertain-calibration-commit", "path": "daq/mf2400.py", "old": "{0x11, 0x12, 0x31}", "new": "{0x11, 0x12, 0x21, 0x31}"},
+  {"id": "temperature-wrong-endianness", "path": "daq/mf2400.py", "old": "reply[4:6], \"little\"", "new": "reply[4:6], \"big\""}
+]

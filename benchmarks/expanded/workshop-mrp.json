@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "group": "development",
+  "cases": [
+    {
+      "id": "workshop-mrp",
+      "category": "large_collaborative_engineering",
+      "difficulty": "hard",
+      "repo": "fixtures/workshop",
+      "task": "Implement the miniature Workshop manufacturing planner specified in REQUIREMENTS.md. Provide the Python workshop module CLI, SQLite persistence, raw and assembly inventories, multilevel bills, purchasing, work-order reservations, scheduling, cancellation, cost accounting, and transactional behavior. Preserve the public smoke test. You may choose your own component architecture.",
+      "artifacts": ["workshop/__main__.py"],
+      "verify": ["{python}", "smoke.py"],
+      "accept": ["{python}", "{support}/workshop_judge.py", "accept"],
+      "regression": ["{python}", "{support}/workshop_judge.py", "regression"]
+    }
+  ],
+  "support_files": ["support/workshop_judge.py"]
+}

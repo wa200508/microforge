@@ -99,3 +99,34 @@ These are deterministic retrieval results on development questions. The
 opt-in `indexed` strategy uses the same scaffold editor as `scaffold`, with
 line-numbered excerpts and the same budget. The live comparison uses both
 strategies at 6,000 characters. [Retrieval report](results/lendline-retrieval.json).
+
+Both Lendline model arms scored 0/1 at the declared budget. Scaffold emitted
+an invalid file block. Indexed emitted a report that passed the public
+shape check and regression. The independent execution trace disagreed.
+[Live results](results/lendline-qwen35-cpu.json).
+
+## Supplied decomposition
+
+Workshop supplies three component contracts with disjoint paths and a
+dependency graph. The experimental process uses one backend. Each
+component's files pass an isolated verifier before its successors are
+eligible. Successors receive a receipt of artifact paths and SHA-256
+hashes, plus the supplied interface. The complete patch then runs the
+same independent acceptance and regression judges as the direct task.
+
+```sh
+python research/expanded/swarm_workshop.py --evidence mock --artifact-format blocks --population 3
+python research/expanded/swarm_workshop.py --evidence mock --population 100
+```
+
+The mock arms use the authored reference and activate three agents in
+each population. The 97 surplus registrations in the second arm are
+suspended. Both arms passed component and end-to-end checks. This
+measures coordination and integration plumbing. The initial live JSON
+artifact arm stopped at storage artifact validation after one call.
+[Live JSON report](results/workshop-swarm-cpu-json.json).
+
+The next live arm uses the same task decomposition and model with file
+blocks for artifact transfer. Autonomous decomposition, concurrent
+advancement of independent tasks, and fixed-time versus fixed-token
+population sweeps remain separate experiments.

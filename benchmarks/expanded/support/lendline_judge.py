@@ -1,5 +1,6 @@
 """Check operational traces and source-grounded architectural facts."""
 import argparse
+import hashlib
 import ast
 import json
 import sqlite3
@@ -7,6 +8,31 @@ import subprocess
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
+
+FIXTURES = {
+    'BRIEF.md': 'a6977cbeaeaa3b65665f7526482d93614def64da1ed5bc250202386cb5660227',
+    'advance.jsonl': '3d699d244b82662b9a156d4d62077a9cc1709ae971e72deff788a3775edb69e2',
+    'bad.jsonl': 'cf7043fc95107f199581b0dd3a7d822de08ecf22e77bf4fe11d382a9f31454d6',
+    'example.jsonl': '5c95096dfb8c39e7f8cb9ae790cd45e6087425d41f637a1772859c7e89edfa38',
+    'lendline/__init__.py': '90bb5c33b83705a800e63207a676c40979eb9595cdbe4fd86134db17395752a8',
+    'lendline/allocation.py': '36aafdbe27c1d25aa03d002113db97e44fb3c9b4ea1adddacad75337f1192872',
+    'lendline/audit.py': '7bd0ec4077a013c3d008958dde5849370d2c3e0079f079d308ff829444ec86aa',
+    'lendline/catalog.py': '3161df38a75fe603f5c8da417444ffc51d7d0368ff4883f7cc448408d90d265e',
+    'lendline/circulation.py': '1d213bfa567378e86f4ed6ac9237311b370b8ccadb7bf8a44a0d1da03931e5ca',
+    'lendline/cli.py': '5ec4aa6a6cefff092e44c6961c840936cd5070ed29a85ef5aed7d8345380eec9',
+    'lendline/delivery.py': 'b020dae3b35ccd7c6810fdec61b81bfb2109c8c3e3917f3a7e87e52b8621ba20',
+    'lendline/history.py': '8e3a4f0f4e94c497461d151e3e24defc47eecd94d42ff97e8b5c531c1756fcc1',
+    'lendline/ingest.py': '816672d2c75d81f94caa84215eab184ce36f2d87a7f3c21314964c2a774f3d9a',
+    'lendline/output.py': '4dbd612d7c373b44c3af6bd3fbb36a814f195f8269023b53bf53d2a662b46617',
+    'lendline/policy.py': '7e512ead42df533bd1394e40cb934cb586e206ace649883a556b64c640192ea4',
+    'lendline/report.py': '424cb7cba3007927d7c3153c1ba9027740c81e0da3bd51b9ddef21923f170e42',
+    'lendline/schema.py': '977dc2eaf4f2045b1eeab8f1a125ab9c03a3b124a3c9ae331392d9a170ff8f5f',
+    'lendline/state.py': '3184330b78a4b0661c28d6401b0794f28dc89a52232483fb9393eba624680989',
+    'lendline/types.py': 'a20054f53046452bcbe30603ce9ba44f8d39affd920966af3b549b18fab8e354',
+    'lendline/workflow.py': '0b2b2888f2c8cee7cae639f1b23f0b49a3cea5bda0ca29249f037e1565b61217',
+    'smoke.py': '35bc28c19d3f9192dcfff7c6e0a6b587c1c11653690b7ce30ea6f89a6755bb54',
+}
+
 
 
 SOURCES = {
@@ -101,6 +127,8 @@ def source_defined(reference):
 
 
 def validate(mode):
+    for name, sha256 in FIXTURES.items():
+        assert hashlib.sha256(Path(name).read_bytes()).hexdigest() == sha256, f"Fixture changed: {name}"
     with TemporaryDirectory() as temp:
         root = Path(temp)
         observed = trace(root)

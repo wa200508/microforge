@@ -9,6 +9,10 @@ historical results. FluxGrid is the primary translation benchmark here.
 | FluxGrid scientific port | Development | Hard | Julia CLI and optional Julia modules | [fluxgrid-translation.json](fluxgrid-translation.json) |
 | Ribbon binary archive | Development | Challenging | Python writer and structured layout report | [ribbon-binary.json](ribbon-binary.json) |
 | Lendline architectural handover | Development | Challenging | Structured report and source references | [lendline-architecture.json](lendline-architecture.json) |
+| MF-2400 recorder | Development | Hard | Driver integrated into collector | [mf2400-integration.json](mf2400-integration.json) |
+| Workshop manufacturing planner | Development | Hard | Persistent planner CLI | [workshop-mrp.json](workshop-mrp.json) |
+| Instrument summaries | Development | Localized | Stable numerical implementation and diagnostic note | [spread-stability.json](spread-stability.json) |
+| Lendline checkout investigation | Architecture validation | Moderate | Repair and executable regression | [Variant generator](variants/materialize_lendline.py) |
 
 Each manifest names an agent-visible repository, public verifier,
 independent judge, and regression check. Reference solutions live under
@@ -70,3 +74,41 @@ executes independent traces for a repeated import, a priority tie,
 reservation expiration, failed borrowing, and projection failure after
 commit. Its fault controls verify failures in a source reference, a
 predicted priority decision, and a transaction boundary.
+
+The architecture-validation variant reproduces a checkout failure at the
+exact reservation expiration time. Its judge runs earlier, exact, and
+later checkouts and repeats a successful checkout to check idempotency.
+It runs the submitted regression test against both the repaired code and
+the separately staged original defective repository.
+
+```sh
+python benchmarks/expanded/variants/materialize_lendline.py /path/to/new-suite
+python benchmarks/expanded/check_suite.py /path/to/new-suite/architecture-validation.json
+```
+
+## MF-2400
+
+The fictional protocol has a mixed-endian frame, a rotating check value,
+a sequence modulus of 251, two firmware handshakes, calibration, two
+measurement scales, and asynchronous alarms. Public verification uses
+one fixed transcript. The independent emulator exercises fragmented input,
+bad checks, stale replies, busy and timeout recovery, rollover, mode
+selection, and uncertain commits. The case executes the existing collector
+with the candidate driver over an in-process link.
+
+## Workshop planning
+
+The end-to-end judge exercises purchasing, multilevel recipes, frozen
+material requirements, reservations, persistent orders, machine slots,
+production cost, cancellation, and invalid transitions. Each CLI
+invocation opens a fresh process. The direct assignment gives the agent
+freedom to choose a software architecture. A separate supplied
+decomposition and component verifiers are used by the swarm experiment.
+
+## Instrument summaries
+
+The fixture computes population variance from raw moments and loses
+precision for large offsets. The judge uses a high-precision Decimal
+reference with controlled seeded inputs. It covers constant series,
+overflow-prone magnitudes, near-zero variance, very small values, and
+ordinary behavior. The reference and the agent receive no extra packages.

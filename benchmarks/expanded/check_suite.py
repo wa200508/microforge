@@ -21,8 +21,8 @@ def validate(manifest):
             for phase in ("verify", "accept", "regression")
         }
         reference = snapshot(ROOT / "references" / case["id"])
-        if set(reference) & set(original):
-            raise ValueError("Reference artifacts must be separate from the supplied repository")
+        if set(reference) & set(original) != set(case.get("reference_replacements", [])):
+            raise ValueError("Reference modifies an unexpected set of starting paths")
         checks = [
             ("stock acceptance", original, "accept", "failed"),
             ("stock regression", original, "regression", "passed"),

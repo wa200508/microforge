@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "group": "development",
+  "cases": [
+    {
+      "id": "mf2400-driver",
+      "category": "technical_protocol_integration",
+      "difficulty": "hard",
+      "repo": "fixtures/mf2400",
+      "task": "Implement the fictional MF-2400 recorder driver in daq/mf2400.py so the existing collector can use it. Read MANUAL.md and the public wire transcript. Use the provided Link, DeviceError, Reading and Alarm contracts, and preserve the collector interface. Implement the mixed-endian framing, checksum, firmware handshake, sequence rollover, calibration, retry distinctions, fragmented reads and alarms as documented.",
+      "artifacts": ["daq/mf2400.py"],
+      "verify": ["{python}", "smoke.py"],
+      "accept": ["{python}", "-c", "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')", "{support}/mf2400_judge.py", "accept"],
+      "regression": ["{python}", "-c", "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')", "{support}/mf2400_judge.py", "regression"]
+    }
+  ],
+  "support_files": ["support/mf2400_judge.py"]
+}

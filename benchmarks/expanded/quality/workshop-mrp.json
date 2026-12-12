@@ -1,0 +1,5 @@
+[
+  {"id": "overlapping-machine-slots", "path": "workshop/service.py", "old": "if conflict:", "new": "if False and conflict:"},
+  {"id": "ignore-assembly-labor", "path": "workshop/service.py", "old": "cost = (entry[\"end\"] - entry[\"start\"]) * row(db, \"machines\", entry[\"machine\"])[\"rate\"]", "new": "cost = 0"},
+  {"id": "retain-cancelled-reservations", "path": "workshop/service.py", "old": "    work_state(db, id, (\"planned\", \"reserved\", \"scheduled\", \"running\"))\n    db.execute(\"DELETE FROM holds WHERE work_id=?\", (id,))", "new": "    work_state(db, id, (\"planned\", \"reserved\", \"scheduled\", \"running\"))"}
+]

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "evidence": "cpu",
+  "strategy": "indexed",
+  "model": "qwen35:4b",
+  "seed": 29,
+  "budget": {
+    "attempts": 1,
+    "context_chars": 6000,
+    "output_tokens": 1450,
+    "seconds": 345.0,
+    "check_seconds": 20.0
+  },
+  "workers": 1,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "manifest_sha256": "68580014c701a9a5f6796cec9a3b6f8f0eddee11a0fd1b0437a68db988ca0332",
+  "runtime_sha256": "db2fc3af00c14e3a57c7878b5b1b172d9cd750132f00f1b36f21f0b15115c71f",
+  "summary": {
+    "cases": 1,
+    "successes": 0,
+    "regressions": 0,
+    "regression_evaluated": 1,
+    "total_seconds": 108.02096068800165,
+    "wall_seconds": 108.02128063000055,
+    "input_tokens": 2166,
+    "output_tokens": 424,
+    "processed_input_tokens": 2166,
+    "prompt_seconds": 58.377105,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "lendline-architecture",
+      "category": "architecture_reconstruction",
+      "snapshot_sha256": "07c363fb34007b42bdc3079659dd5c1f3f5418eae6deebb5ba60b6fb54c7c925",
+      "success": false,
+      "agent_status": "passed",
+      "acceptance": "failed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "edit",
+          "prompt_chars": 8189,
+          "input_tokens": 2166,
+          "output_tokens": 424,
+          "reserved_output_tokens": 1450,
+          "processed_input_tokens": 2166,
+          "prompt_seconds": 58.377105,
+          "inference_seconds": 106.51477359499768,
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.021755083002062747
+        }
+      ],
+      "agent_seconds": 106.61811367100017,
+      "total_seconds": 108.02096068800165,
+      "failure": "acceptance_failed",
+      "preflight": {
+        "status": "failed",
+        "seconds": 0.06669140699887066
+      }
+    }
+  ],
+  "sampling": {
+    "temperature": 0.35
+  },
+  "support_sha256": {
+    "support/lendline_judge.py": "7c3983e2eb1262439b3f6ef166cd65c8437b1ae8001993d22f42bf777aaabaca"
+  }
+}

@@ -1,0 +1,4 @@
+[
+  {"id": "sample-variance", "path": "spread.py", "old": "float(pvariance(values))", "new": "float(pvariance(values)) * len(values) / max(1, len(values) - 1)"},
+  {"id": "round-mean-before-centering", "path": "spread.py", "old": "float(pvariance(values))", "new": "sum((x - float(mean(values))) ** 2 for x in values) / len(values)"}
+]

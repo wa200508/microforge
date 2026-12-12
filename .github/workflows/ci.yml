@@ -47,3 +47,10 @@ jobs:
       - run: python benchmarks/expanded/check_suite.py
       - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/ribbon-binary.json
       - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/lendline-architecture.json
+      - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/mf2400-integration.json
+      - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/workshop-mrp.json
+      - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/spread-stability.json
+      - run: python benchmarks/expanded/variants/materialize_lendline.py "$RUNNER_TEMP/lendline-validation"
+      - run: python benchmarks/expanded/check_suite.py "$RUNNER_TEMP/lendline-validation/architecture-validation.json"
+      - run: python research/expanded/swarm_workshop.py --evidence mock --artifact-format blocks --population 3
+      - run: python research/expanded/swarm_workshop.py --evidence mock --population 100
