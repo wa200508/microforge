@@ -96,7 +96,7 @@ def write(path, body):
     path.write_text(body, encoding="utf-8", newline="\n")
 
 
-def generate(destination, sites, focus=None, observations=None):
+def generate(destination, sites, focus=None, observations=None, report_contract=None):
     if not 0 <= sites <= 3000:
         raise ValueError("Expected between 0 and 3000 satellite desks")
     destination.mkdir(parents=True)
@@ -136,6 +136,8 @@ def generate(destination, sites, focus=None, observations=None):
         case["retrieval_focus"] = focus
     if observations is not None:
         case["public_observations"] = observations
+    if report_contract is not None:
+        case["report_contract"] = report_contract
     manifest = destination / "architecture-validation.json"
     write(manifest, json.dumps(original, indent=2) + "\n")
     return manifest
@@ -147,7 +149,9 @@ if __name__ == "__main__":
     parser.add_argument("--sites", type=int, required=True)
     parser.add_argument("--focus", type=Path, help="Optional JSON array of retrieval questions")
     parser.add_argument("--observations", type=Path, help="Optional JSON observation plan")
+    parser.add_argument("--report-contract", type=Path, help="Optional JSON report contract")
     args = parser.parse_args()
     focus = json.loads(args.focus.read_bytes()) if args.focus is not None else None
     observations = json.loads(args.observations.read_bytes()) if args.observations is not None else None
-    print(generate(args.destination, args.sites, focus, observations))
+    contract = json.loads(args.report_contract.read_bytes()) if args.report_contract is not None else None
+    print(generate(args.destination, args.sites, focus, observations, contract))

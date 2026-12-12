@@ -47,6 +47,7 @@ Use the same OpenAI-compatible adapter with a local server exposing `/v1/chat/co
 | `indexed` | Ranked source declarations and documentation sections under the same character budget | Use the scaffold editor with line-numbered excerpts |
 | `focused` | Prioritize excerpts that serve several supplied questions within one character budget | Use the indexed scaffold editor |
 | `observed` | Share the context budget between focused retrieval and output from trusted starting-state commands | Use the indexed scaffold editor |
+| `structured-report` | Divide the evidence and generated-token budgets across typed JSON sections | Assemble one report and verify the complete file |
 | `indexed-repair` | Same prompts and retrieval as `indexed` | Propose a verified Python closure-scope correction when a generated nested counter raises an unbound local error |
 | `regression-first` | Stage one new Python regression script that fails on the starting snapshot, then repair against it | Use indexed retrieval and preserve the staged script |
 | `scaffold-candidates` | Ranked files and initial verifier output | Evaluate independently seeded file-block proposals against the same snapshot |
@@ -77,6 +78,8 @@ Use `--strategy observed --observations plan.json` to supply starting-state comm
 ```
 
 Each step has a unique `name` and an `argv` array, with `{python}` expanding to the current interpreter. `expect` sets the expected exit code and defaults to 0. `select` optionally extracts values through JSON pointers from command output. Commands stop at an unexpected exit, invalid output, or timeout. Whole records that fit the character allowance go into the model prompt. The supplied evidence and source excerpts share `--context-chars`. Reports record time, step status, and an evidence digest. Replays check that digest against the original run.
+
+Use `--strategy structured-report --report-contract contract.json` to assemble a JSON report. MicroBench supplies the contract through `report_contract`. The contract declares the output `path` and a `sections` array. Every section specifies its `name`, `objective`, output `fields` and their types, `context_chars`, and `output_tokens`. Field types are `string`, `integer`, `boolean`, and `strings` for a list of strings. `--attempts` must cover all sections. Section limits share the run's global limits. A section can supply `focus` questions and, if the task supplies an observation plan, one section can set `observes: true`. The artifact is assembled after all section responses meet their contracts and then sent through the public verifier. [Report contract example](research/expanded/report_contracts/lendline.json)
 
 The snapshot includes regular files up to a 32 MB and 10,000-file limit, skips symlinks and selected metadata, dependency, and secret paths, and does not implement Git ignore rules. Supply a curated repository or export when it contains private or large generated files. Edits support text replacements and creation, with case and path collision checks. File deletion and renaming are outside the current edit protocol.
 

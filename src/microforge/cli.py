@@ -50,17 +50,19 @@ def main():
                         help="Require a repository-relative output path")
     parser.add_argument("--focus", action="append", default=[], metavar="QUESTION",
                         help="Supply a question for focused or observed retrieval (repeatable)")
-    parser.add_argument("--observations", type=Path, help="Trusted observation plan JSON for the observed strategy")
+    parser.add_argument("--observations", type=Path, help="Trusted observation plan JSON")
+    parser.add_argument("--report-contract", type=Path, help="JSON contract for the structured-report strategy")
     parser.add_argument("--verify", nargs=argparse.REMAINDER, help="Trusted verifier argv, must appear last")
     args = parser.parse_args()
     try:
         if args.focus and args.strategy not in ("focused", "observed"):
             raise ValueError("--focus requires the focused or observed strategy")
         plan = json.loads(args.observations.read_bytes()) if args.observations else None
+        contract = json.loads(args.report_contract.read_bytes()) if args.report_contract else None
         result = run(snapshot(args.repo), args.task,
                      Replay.load(args.replay) if args.replay else local(args),
                      args.verify, args.strategy, budget(args), args.seed, artifacts=args.require_artifact, focus=args.focus,
-                     observation_plan=plan)
+                     observation_plan=plan, report_contract=contract)
         if args.trace:
             with private_open(args.trace) as handle:
                 handle.write(json_bytes(result.replay))

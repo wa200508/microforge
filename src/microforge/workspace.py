@@ -211,4 +211,5 @@ def verify(files, argv, timeout):
     if not argv:
         return Check("unchecked", "")
     with staged(files) as root:
-        return check_command(root, argv, timeout)
+        result = check_command(root, argv, timeout)
+        return Check(result.status, result.output)

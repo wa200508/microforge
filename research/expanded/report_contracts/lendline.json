@@ -1,0 +1,94 @@
+{
+  "path": "architecture.json",
+  "sections": [
+    {
+      "name": "purpose",
+      "objective": "Identify the application domain, execution boundary and durable store. Domain choices are tool-lending, inventory-only and online-store. Boundary choices are offline-cli, http-service and desktop-gui. Use the lowercase name of the persistence engine for durable_store.",
+      "fields": {
+        "domain": "string",
+        "runtime_boundary": "string",
+        "durable_store": "string"
+      },
+      "context_chars": 420,
+      "output_tokens": 100,
+      "focus": [
+        "Lendline workshop handover purpose volunteer desk",
+        "import sqlite database command line"
+      ]
+    },
+    {
+      "name": "sources",
+      "objective": "Find declarations that directly perform these source roles. Return one exact path/to/module.py:symbol per field. An event normalization declaration turns a decoded event into its envelope, and event_extension selects new handlers. Include names visible in the excerpts.",
+      "fields": {
+        "entry": "string",
+        "normalization": "string",
+        "intake": "string",
+        "fingerprint": "string",
+        "batch_boundary": "string",
+        "write_lock": "string",
+        "dispatch": "string",
+        "availability": "string",
+        "ordering": "string",
+        "expiry": "string",
+        "event_extension": "string",
+        "durable_notices": "string",
+        "notice_handoff": "string",
+        "projection_write": "string"
+      },
+      "context_chars": 3740,
+      "output_tokens": 790,
+      "focus": [
+        "command line entry parser",
+        "decoded event normalization envelope",
+        "read intake event json lines",
+        "event fingerprint duplicate canonical",
+        "batch atomic operations transaction application",
+        "SQLite write lock immediate transaction",
+        "dispatch routes an event",
+        "available copies reservation conditions",
+        "priority queue ordering rank waiting",
+        "discard expired holds",
+        "operations handler registry extension",
+        "persist notices durable outbox",
+        "notice handoff pending export",
+        "atomic projection write replace destination"
+      ]
+    },
+    {
+      "name": "boundaries",
+      "objective": "Describe whether the equivalent-offset replay and changed replay are skipped or rejected, whether the failing batch and failing projection are partial-write, rolled-back or committed, and whether lease expiry occurs before-action or after-action.",
+      "fields": {
+        "same_event": "string",
+        "changed_event": "string",
+        "failed_batch": "string",
+        "failed_projection": "string",
+        "lease_expiry": "string"
+      },
+      "context_chars": 850,
+      "output_tokens": 240,
+      "focus": [
+        "fingerprint duplicate conflicting imported events",
+        "workflow database transaction atomic batch rollback",
+        "projection outside write transaction apply",
+        "discard expiration before executing operation"
+      ]
+    },
+    {
+      "name": "trace",
+      "objective": "Read the actual command observations in order. Use the first notice subject as the initial request holder and the final notice subject as the new request holder. The original member record gives its request stage after the time advance. Report the repeated import duplicate count, final notice topics in delivery order, failed batch exit status, receipts after failure, and whether the member from the failed batch is present.",
+      "fields": {
+        "initial_holder": "string",
+        "new_holder": "string",
+        "expired_stage": "string",
+        "dup_count": "integer",
+        "pending_topics": "strings",
+        "bad_batch_status": "integer",
+        "receipts_after_error": "integer",
+        "failed_member_present": "boolean"
+      },
+      "context_chars": 990,
+      "output_tokens": 320,
+      "observes": true
+    }
+  ]
+}

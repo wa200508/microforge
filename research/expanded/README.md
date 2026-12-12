@@ -466,3 +466,30 @@ python research/expanded/run_matrix.py freeze benchmarks/expanded/profiles/lendl
 python research/expanded/run_matrix.py run /private/path/lendline-observed-lock.private.json \
   /private/path/lendline-observed/architecture-validation.json /private/path/lendline-observed-runs
 ```
+
+## Supplied report decomposition
+
+The structured-report arm divides the handover into purpose, source roles,
+boundaries, and an execution trace. Each call returns one typed JSON
+object, and deterministic integration writes the final report only after
+all contracts pass. The trace section receives the eight command
+observations. The source section receives the relevant indexed excerpts.
+The complete artifact runs the same public, acceptance, and regression
+checks as the other arms.
+
+Both observed and structured-report have limits of 6,000 evidence
+characters, 1,450 generated tokens, and 345 seconds. The structure arm has
+four calls. Its repeated task and contract text is accounted for in
+processed input tokens. This is an authored decomposition experiment on
+an inspected task.
+
+```sh
+python benchmarks/expanded/variants/materialize_lendline_scale.py /private/path/lendline-structured \
+  --sites 2304 --focus research/expanded/focus/lendline.json \
+  --observations research/expanded/observations/lendline-trace.json \
+  --report-contract research/expanded/report_contracts/lendline.json
+python research/expanded/run_matrix.py freeze benchmarks/expanded/profiles/lendline-structured-report-cpu.json \
+  /private/path/lendline-structured-lock.private.json --weights /path/to/weights.gguf
+python research/expanded/run_matrix.py run /private/path/lendline-structured-lock.private.json \
+  /private/path/lendline-structured/architecture-validation.json /private/path/lendline-structured-runs
+```

@@ -145,9 +145,10 @@ def evaluate(manifest, strategy, budget, seed, make_backend, evidence, model,
             backend = make_backend()
         artifacts = case.get("artifacts", []) if check_artifacts else ()
         focus = case.get("retrieval_focus", ()) if strategy in ("focused", "observed") else ()
-        plan = case.get("public_observations") if strategy == "observed" else None
+        plan = case.get("public_observations") if strategy in ("observed", "structured-report") else None
+        contract = case.get("report_contract") if strategy == "structured-report" else None
         result = run(files, case["task"], backend, public, strategy, budget, seed, artifacts=artifacts, focus=focus,
-                     observation_plan=plan)
+                     observation_plan=plan, report_contract=contract)
         if evidence == "replay" and result.observations is not None:
             recorded = saved[identity].get("observations", {})
             if recorded.get("sha256") != result.observations["sha256"]:
@@ -227,8 +228,8 @@ def evaluate(manifest, strategy, budget, seed, make_backend, evidence, model,
     }
     if restored:
         report["resumed_cases"] = [row["id"] for row in rows if row["id"] in restored]
-    if strategy == "observed":
-        collected = [row["observations"] for row in rows]
+    collected = [row["observations"] for row in rows if "observations" in row]
+    if collected:
         report["summary"]["observation_seconds"] = sum(entry["seconds"] for entry in collected)
         report["summary"]["observation_steps"] = sum(len(entry["steps"]) for entry in collected)
     if sampling is not None:
