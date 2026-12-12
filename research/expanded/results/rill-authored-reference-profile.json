@@ -1,0 +1,105 @@
+{
+  "evidence": "authored_reference",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "measurement": "Repeated CPU process-time samples without tracing, then a separate peak traced Python allocation sample. Input graph and queries are prebuilt.",
+  "sha256": {
+    "benchmarks/expanded/rill-optimization.json": "634c2affbba97e8fe9605259659c3e058aed5d45056d5c7116659968fd95f5b3",
+    "benchmarks/expanded/support/rill_baseline.py": "1ce0f600dbc1da5a0d5a2885a585a9f8217af52ec67889b13f87b7afd8037939",
+    "benchmarks/expanded/support/rill_judge.py": "394fb4f1d1a70ccb00c73ea6b307e4dc020b58d1c874a8bd5d500443c8bb4e61",
+    "benchmarks/expanded/references/rill-connectivity/rill.py": "3d919e84cfd49c4fcccbb740ae78925db9439230d979b3b72b89a1a21aa98bc5"
+  },
+  "seed": 19173,
+  "profile": [
+    {
+      "stations": 160,
+      "queries": 240,
+      "measurements": {
+        "starter": {
+          "cpu_ns": [
+            3713928,
+            3580520,
+            3599078,
+            3503295,
+            3510526
+          ],
+          "median_cpu_ns": 3580520,
+          "peak_python_allocation_bytes": 13984,
+          "adjacency_reads": 16930
+        },
+        "candidate": {
+          "cpu_ns": [
+            102563,
+            62173,
+            58737,
+            76483,
+            47390
+          ],
+          "median_cpu_ns": 62173,
+          "peak_python_allocation_bytes": 5456,
+          "adjacency_reads": 160
+        }
+      }
+    },
+    {
+      "stations": 480,
+      "queries": 720,
+      "measurements": {
+        "starter": {
+          "cpu_ns": [
+            31601411,
+            27904571,
+            28379625,
+            29143451,
+            32273401
+          ],
+          "median_cpu_ns": 29143451,
+          "peak_python_allocation_bytes": 17920,
+          "adjacency_reads": 154397
+        },
+        "candidate": {
+          "cpu_ns": [
+            236562,
+            131325,
+            115822,
+            106969,
+            102933
+          ],
+          "median_cpu_ns": 115822,
+          "peak_python_allocation_bytes": 19944,
+          "adjacency_reads": 480
+        }
+      }
+    },
+    {
+      "stations": 1200,
+      "queries": 1800,
+      "measurements": {
+        "starter": {
+          "cpu_ns": [
+            183516973,
+            184570220,
+            171636575,
+            170823785,
+            177549282
+          ],
+          "median_cpu_ns": 177549282,
+          "peak_python_allocation_bytes": 59216,
+          "adjacency_reads": 962504
+        },
+        "candidate": {
+          "cpu_ns": [
+            542076,
+            381737,
+            368758,
+            349169,
+            424961
+          ],
+          "median_cpu_ns": 381737,
+          "peak_python_allocation_bytes": 42144,
+          "adjacency_reads": 1200
+        }
+      }
+    }
+  ]
+}

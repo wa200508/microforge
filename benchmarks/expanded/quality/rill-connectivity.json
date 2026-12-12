@@ -1,0 +1,20 @@
+[
+  {
+    "id": "queries-unknown-stations",
+    "path": "rill.py",
+    "old": "origin in labels and target in labels and labels[origin] == labels[target]",
+    "new": "labels.get(origin) == labels.get(target)"
+  },
+  {
+    "id": "labels-isolated-stations-using-the-first-component",
+    "path": "rill.py",
+    "old": "labels[origin] = origin",
+    "new": "labels[origin] = next(iter(graph))"
+  },
+  {
+    "id": "rebuilds-the-component-index-for-each-query",
+    "path": "rill.py",
+    "old": "def connections(graph, queries):",
+    "new": "def connections(graph, queries):\n    return [single_batch(graph, [(origin, target)])[0] for origin, target in queries]\n\n\ndef single_batch(graph, queries):"
+  }
+]

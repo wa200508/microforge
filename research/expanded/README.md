@@ -186,6 +186,13 @@ time and token budgets. The independent judge tests the accepted candidate
 and runs the submitted regression separately against the original defect.
 This is a post-failure comparison on an inspected validation task.
 
+The 4B model exhausted the first call's 850-token allocation during the
+test-writing phase. The unfinished script failed syntax validation after
+193 seconds, so the repair phase did not run. The same protocol is covered
+by deterministic replay tests for a valid two-phase repair, a test that
+passes on the original snapshot, and an attempted test rewrite.
+[Run report](results/lendline-expiry-regression-first-cpu.json).
+
 ```sh
 python benchmarks/expanded/variants/materialize_lendline.py /private/path/lendline-validation
 python research/expanded/run_matrix.py freeze benchmarks/expanded/profiles/lendline-expiry-regression-first-cpu.json \
@@ -193,3 +200,20 @@ python research/expanded/run_matrix.py freeze benchmarks/expanded/profiles/lendl
 python research/expanded/run_matrix.py run /private/path/regression-first-lock.private.json \
   /private/path/lendline-validation/architecture-validation.json /private/path/regression-first-runs
 ```
+
+## Algorithmic performance
+
+Rill compares a batch connectivity algorithm with a pinned pairwise
+breadth-first search on identical graphs and queries. Acceptance combines
+differential correctness, a bound on adjacency reads, and repeated CPU
+timing on the largest workload. Reproduce the separate performance profile
+by running `support/rill_judge.py profile` from a temporary copy of the
+fixture containing the candidate `rill.py`. The profile excludes input
+construction and separately measures traced Python allocations.
+
+The authored reference reduced median CPU time on 1,200 stations and
+1,800 queries from 177.5 ms to 0.38 ms. Adjacency reads decreased from
+962,504 to 1,200. Peak traced allocations on that workload changed from
+59,216 bytes to 42,144 bytes. On the 480-station workload, allocations
+increased from 17,920 bytes to 19,944 bytes.
+[Authored reference profile](results/rill-authored-reference-profile.json).

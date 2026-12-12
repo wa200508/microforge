@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "group": "development",
+  "cases": [
+    {
+      "id": "rill-connectivity",
+      "category": "performance_optimization",
+      "difficulty": "moderate",
+      "repo": "fixtures/rill",
+      "task": "Optimize the Rill irrigation network query application. Follow REQUIREMENTS.md for near-linear batch performance and compatibility. Retain the CLI and run the public smoke test.",
+      "artifacts": ["rill.py"],
+      "reference_replacements": ["rill.py"],
+      "verify": ["{python}", "smoke.py"],
+      "accept": ["{python}", "{support}/rill_judge.py", "accept"],
+      "regression": ["{python}", "{support}/rill_judge.py", "regression"]
+    }
+  ],
+  "support_files": ["support/rill_judge.py", "support/rill_baseline.py"]
+}

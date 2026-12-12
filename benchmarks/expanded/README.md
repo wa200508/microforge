@@ -16,6 +16,7 @@ historical results. FluxGrid is the primary translation benchmark here.
 | Aster service integration | Development | Hard | Signed, resumable client integrated with an inventory cache | [aster-api.json](aster-api.json) |
 | Plate survey interoperability | Development | Challenging | Bidirectional command-line bridge with loss reporting | [plate-interoperability.json](plate-interoperability.json) |
 | Quarry import recovery | Development | Hard | Recoverable SQLite batch import and receipt publication | [quarry-recovery.json](quarry-recovery.json) |
+| Rill network queries | Development | Moderate | Faster batch graph queries with the same observable behavior | [rill-optimization.json](rill-optimization.json) |
 | Lendline checkout investigation | Architecture validation | Moderate | Repair and executable regression | [Variant generator](variants/materialize_lendline.py) |
 
 Each manifest names an agent-visible repository, public verifier,
@@ -149,3 +150,11 @@ receipt staging, and publication. The judge starts a fresh process for each
 operation and interrupts recovery again after publication. It checks
 idempotent re-import, conflicting inputs, recovery without source files,
 payload validation, and preservation of data written by the earlier CLI.
+
+## Rill network queries
+
+The judge compares results with the pinned starter algorithm across seeded
+networks with changing topology, isolated stations, repeated edges, and
+unknown identifiers. It limits adjacency reads on increasing graph sizes
+and checks a relative CPU speedup on equivalent large batches. A separate
+profile records repeated CPU times and peak traced Python allocations.
