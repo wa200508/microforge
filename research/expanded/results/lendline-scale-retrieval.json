@@ -1,0 +1,2113 @@
+{
+  "evidence": "deterministic_retrieval",
+  "group": "architecture-validation",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "runtime_sha256": "dcff2410091f9b2b7cbcfe6f3a2576992063d71e56edcb7314b0903eeb905cf7",
+  "queries_sha256": "33784c56a5d057319612a0b0c14f250085a4fdfbcb2d54f573a9cdefb93b0c87",
+  "generator_sha256": "b049d3020afad282fe40d9e7ce14fcb3cb5ba5fcf109f3a5aa5aff392c26b1c1",
+  "retrieval_probe_sha256": "698a7434ceed8878ee7cb289783c0d9f8a5aacc83aa468f1011f8a35c61087b1",
+  "scaling_probe_sha256": "8408043d283ee19b887f3a728c44b943ff4e4e804fa54cdc574633ac3a279c97",
+  "scales": [
+    {
+      "evidence": "deterministic_retrieval",
+      "snapshot_sha256": "07c363fb34007b42bdc3079659dd5c1f3f5418eae6deebb5ba60b6fb54c7c925",
+      "source_bytes": 39128,
+      "results": [
+        {
+          "strategy": "path",
+          "budget_chars": 2400,
+          "paths_found": 0,
+          "symbols_found": 0,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "lexical",
+          "budget_chars": 2400,
+          "paths_found": 1,
+          "symbols_found": 0,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 0,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "sections",
+          "budget_chars": 2400,
+          "paths_found": 10,
+          "symbols_found": 5,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 1,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 3,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 1,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "path",
+          "budget_chars": 6000,
+          "paths_found": 4,
+          "symbols_found": 2,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "lexical",
+          "budget_chars": 6000,
+          "paths_found": 6,
+          "symbols_found": 6,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "sections",
+          "budget_chars": 6000,
+          "paths_found": 14,
+          "symbols_found": 12,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 3,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 3,
+              "symbols_found": 3,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "path",
+          "budget_chars": 12000,
+          "paths_found": 5,
+          "symbols_found": 4,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "lexical",
+          "budget_chars": 12000,
+          "paths_found": 14,
+          "symbols_found": 13,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 1,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 3,
+              "symbols_found": 3,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "sections",
+          "budget_chars": 12000,
+          "paths_found": 17,
+          "symbols_found": 13,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 3,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 3,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 3,
+              "symbols_found": 3,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 1
+            }
+          ]
+        }
+      ],
+      "retrieval_probe_cpu_ns": 109609274,
+      "manifest_sha256": "97e57a2ba1735f19a6fd44e563be5d8ad1eb12ef76e9ef551cdbc5b20d56321c",
+      "satellite_desks": 0,
+      "python_files": 17,
+      "python_lines": 1020
+    },
+    {
+      "evidence": "deterministic_retrieval",
+      "snapshot_sha256": "e827b788f288f478f8aad85710e2f618467ee85e8be97fa6c2bbf96969373b98",
+      "source_bytes": 185415,
+      "results": [
+        {
+          "strategy": "path",
+          "budget_chars": 2400,
+          "paths_found": 0,
+          "symbols_found": 0,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "lexical",
+          "budget_chars": 2400,
+          "paths_found": 1,
+          "symbols_found": 0,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 0,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "sections",
+          "budget_chars": 2400,
+          "paths_found": 10,
+          "symbols_found": 7,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "path",
+          "budget_chars": 6000,
+          "paths_found": 4,
+          "symbols_found": 2,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "lexical",
+          "budget_chars": 6000,
+          "paths_found": 6,
+          "symbols_found": 6,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "sections",
+          "budget_chars": 6000,
+          "paths_found": 14,
+          "symbols_found": 12,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 3,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 3,
+              "symbols_found": 3,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "path",
+          "budget_chars": 12000,
+          "paths_found": 5,
+          "symbols_found": 4,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "lexical",
+          "budget_chars": 12000,
+          "paths_found": 12,
+          "symbols_found": 12,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 3,
+              "symbols_found": 3,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "sections",
+          "budget_chars": 12000,
+          "paths_found": 16,
+          "symbols_found": 13,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 3,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 3,
+              "symbols_found": 3,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 1
+            }
+          ]
+        }
+      ],
+      "retrieval_probe_cpu_ns": 404530599,
+      "manifest_sha256": "97e57a2ba1735f19a6fd44e563be5d8ad1eb12ef76e9ef551cdbc5b20d56321c",
+      "satellite_desks": 96,
+      "python_files": 116,
+      "python_lines": 5374
+    },
+    {
+      "evidence": "deterministic_retrieval",
+      "snapshot_sha256": "73107785fc9daa465d5f366489fa839b259c035c87ff321b81fa4af0191f84c6",
+      "source_bytes": 620239,
+      "results": [
+        {
+          "strategy": "path",
+          "budget_chars": 2400,
+          "paths_found": 0,
+          "symbols_found": 0,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "lexical",
+          "budget_chars": 2400,
+          "paths_found": 1,
+          "symbols_found": 0,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 0,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "sections",
+          "budget_chars": 2400,
+          "paths_found": 11,
+          "symbols_found": 8,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "path",
+          "budget_chars": 6000,
+          "paths_found": 4,
+          "symbols_found": 2,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "lexical",
+          "budget_chars": 6000,
+          "paths_found": 6,
+          "symbols_found": 6,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "sections",
+          "budget_chars": 6000,
+          "paths_found": 15,
+          "symbols_found": 12,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 3,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 3,
+              "symbols_found": 3,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "path",
+          "budget_chars": 12000,
+          "paths_found": 5,
+          "symbols_found": 4,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "lexical",
+          "budget_chars": 12000,
+          "paths_found": 12,
+          "symbols_found": 12,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 3,
+              "symbols_found": 3,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "sections",
+          "budget_chars": 12000,
+          "paths_found": 16,
+          "symbols_found": 13,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 3,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 3,
+              "symbols_found": 3,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 1
+            }
+          ]
+        }
+      ],
+      "retrieval_probe_cpu_ns": 1410988722,
+      "manifest_sha256": "97e57a2ba1735f19a6fd44e563be5d8ad1eb12ef76e9ef551cdbc5b20d56321c",
+      "satellite_desks": 384,
+      "python_files": 404,
+      "python_lines": 18334
+    },
+    {
+      "evidence": "deterministic_retrieval",
+      "snapshot_sha256": "5f92faca80c338114fad95bfb5f2d4e0baceaae0665271926ab6ede432575f25",
+      "source_bytes": 3521800,
+      "results": [
+        {
+          "strategy": "path",
+          "budget_chars": 2400,
+          "paths_found": 0,
+          "symbols_found": 0,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "lexical",
+          "budget_chars": 2400,
+          "paths_found": 1,
+          "symbols_found": 0,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 0,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "sections",
+          "budget_chars": 2400,
+          "paths_found": 13,
+          "symbols_found": 10,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 3,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 3,
+              "symbols_found": 3,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "path",
+          "budget_chars": 6000,
+          "paths_found": 4,
+          "symbols_found": 2,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "lexical",
+          "budget_chars": 6000,
+          "paths_found": 6,
+          "symbols_found": 6,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "sections",
+          "budget_chars": 6000,
+          "paths_found": 15,
+          "symbols_found": 12,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 3,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 3,
+              "symbols_found": 3,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "path",
+          "budget_chars": 12000,
+          "paths_found": 5,
+          "symbols_found": 4,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "lexical",
+          "budget_chars": 12000,
+          "paths_found": 12,
+          "symbols_found": 12,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 0,
+              "symbols_found": 0,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 3,
+              "symbols_found": 3,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 1
+            }
+          ]
+        },
+        {
+          "strategy": "sections",
+          "budget_chars": 12000,
+          "paths_found": 16,
+          "symbols_found": 12,
+          "symbols": 19,
+          "queries": [
+            {
+              "id": "repeat",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "rollback",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "routing",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 3
+            },
+            {
+              "id": "delivery",
+              "paths_found": 3,
+              "symbols_found": 2,
+              "symbols": 3
+            },
+            {
+              "id": "report",
+              "paths_found": 2,
+              "symbols_found": 2,
+              "symbols": 2
+            },
+            {
+              "id": "expiry",
+              "paths_found": 3,
+              "symbols_found": 3,
+              "symbols": 3
+            },
+            {
+              "id": "diagnosis",
+              "paths_found": 2,
+              "symbols_found": 1,
+              "symbols": 2
+            },
+            {
+              "id": "duration",
+              "paths_found": 1,
+              "symbols_found": 1,
+              "symbols": 1
+            }
+          ]
+        }
+      ],
+      "retrieval_probe_cpu_ns": 8823533245,
+      "manifest_sha256": "97e57a2ba1735f19a6fd44e563be5d8ad1eb12ef76e9ef551cdbc5b20d56321c",
+      "satellite_desks": 2304,
+      "python_files": 2324,
+      "python_lines": 104734
+    }
+  ]
+}

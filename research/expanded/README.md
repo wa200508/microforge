@@ -290,3 +290,60 @@ was 173.8 ms for the starter and 0.46 ms for the generated patch. The
 meter recorded 962,504 and 1,200 adjacency reads respectively. Peak
 traced allocations were 59,216 and 42,424 bytes.
 [Generated-candidate profile](results/rill-closure-repair-candidate-profile.json).
+
+## Plugin contracts and simulation
+
+Relay adds a public interface to a tightly coupled report generator. In
+the first indexed-repair CPU arm, the 4B model passed the public smoke
+test and legacy checks but failed to parse the documented three-part CLI
+plugin flag. The generated code also missed cleanup paths and used
+dynamic evaluation in its malformed-flag fallback. It scored 0/1 after
+1,126 output tokens. [Live baseline](results/relay-cpu.json).
+
+The follow-up supplies an offline package-plugin and lifecycle reference
+using `stage_reference.py`. Both runs use `relay-cpu.json`, the same
+checkpoint, seed, budgets, and independent judge. The note illustrates
+identifier parsing, deep option copies, and exception-safe cleanup with
+generic plugin examples.
+
+Yard supplies a discrete-event maintenance simulation. To test transfer
+of the closure correction, the probe removes a declaration from an
+authored event-queue implementation. Indexed alone exhausts its one
+authored reply. Indexed-repair restores the declaration and passes the
+independent tick oracle, sparse case, and regression checks. The probe
+also rejects a second behavioral error after repair and declines a binding
+outside its AST contract. These controls use zero fresh inference calls.
+[Authored failure replay](results/yard-authored-scope-transfer.json).
+
+```sh
+python research/expanded/yard_scope_probe.py
+```
+
+## Repository scale
+
+The scalable Lendline generator preserves the architecture assignment,
+underlying lending code and judge. It adds an executable satellite-desk
+planner that consumes a Lendline CLI export and runs generated local
+policies. Every additional policy participates in report generation.
+This isolates growth in related supporting code while keeping required
+source locations fixed.
+
+```sh
+python research/expanded/lendline_scale_probe.py /private/path/lendline-scales
+python benchmarks/expanded/check_suite.py \
+  /private/path/lendline-scales/sites-2304/architecture-validation.json
+```
+
+| Python lines | Python files | Lexical, 6,000 chars | Indexed, 6,000 chars |
+| ---: | ---: | ---: | ---: |
+| 1,020 | 17 | 6/19 | 12/19 |
+| 5,374 | 116 | 6/19 | 12/19 |
+| 18,334 | 404 | 6/19 | 12/19 |
+| 104,734 | 2,324 | 6/19 | 12/19 |
+
+These are full source-reference retrieval counts. The probe measures CPU
+time for snapshot loading, indexing, and the full set of retrieval queries.
+It also executes the generated planner with a real CLI export and a
+synthetic supply-and-demand scenario. Final task success on the scaled
+repositories still requires live agent trials.
+[Scale report](results/lendline-scale-retrieval.json).
