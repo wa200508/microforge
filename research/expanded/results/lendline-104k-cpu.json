@@ -1,0 +1,58 @@
+{
+  "role": "architecture-validation",
+  "evidence": "cpu",
+  "plan_sha256": "b7b7a3495b4af5129287f6161a0c73f6cf51f73bedb1709d611c70813ac4ca91",
+  "runtime_sha256": "dcff2410091f9b2b7cbcfe6f3a2576992063d71e56edcb7314b0903eeb905cf7",
+  "manifest_sha256": "97e57a2ba1735f19a6fd44e563be5d8ad1eb12ef76e9ef551cdbc5b20d56321c",
+  "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+  "quantization": "Q4_K_M",
+  "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+  "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+  "arms": [
+    {
+      "strategy": "scaffold",
+      "seed": 29,
+      "cases": 1,
+      "successes": 0,
+      "regressions": 0,
+      "regression_evaluated": 0,
+      "total_seconds": 113.51862573900144,
+      "wall_seconds": 113.52917781800352,
+      "inference_calls": 1,
+      "judging_seconds": 0,
+      "input_tokens": 1956,
+      "output_tokens": 433,
+      "processed_input_tokens": 1956,
+      "prompt_seconds": 53.253012000000005,
+      "peak_host_bytes": null,
+      "peak_gpu_bytes": null,
+      "energy_joules": null
+    },
+    {
+      "strategy": "indexed",
+      "seed": 29,
+      "cases": 1,
+      "successes": 0,
+      "regressions": 0,
+      "regression_evaluated": 1,
+      "total_seconds": 134.18360445399594,
+      "wall_seconds": 134.18967768400034,
+      "inference_calls": 1,
+      "judging_seconds": 1.6270783939980902,
+      "input_tokens": 2039,
+      "output_tokens": 440,
+      "processed_input_tokens": 2039,
+      "prompt_seconds": 81.460985,
+      "peak_host_bytes": null,
+      "peak_gpu_bytes": null,
+      "energy_joules": null
+    }
+  ],
+  "runtime_revision": "95ca5ca50fa68921170e883e40a51c07f1c68492",
+  "fixture": {
+    "satellite_desks": 2304,
+    "python_lines": 104734,
+    "python_files": 2324
+  },
+  "timing_conditions": "The index profiler shared the host during part of this run."
+}

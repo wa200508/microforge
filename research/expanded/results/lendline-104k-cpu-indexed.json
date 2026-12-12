@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "evidence": "cpu",
+  "strategy": "indexed",
+  "model": "qwen35:4b",
+  "seed": 29,
+  "budget": {
+    "attempts": 1,
+    "context_chars": 6000,
+    "output_tokens": 1450,
+    "seconds": 345.0,
+    "check_seconds": 20.0
+  },
+  "workers": 1,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "manifest_sha256": "97e57a2ba1735f19a6fd44e563be5d8ad1eb12ef76e9ef551cdbc5b20d56321c",
+  "runtime_sha256": "dcff2410091f9b2b7cbcfe6f3a2576992063d71e56edcb7314b0903eeb905cf7",
+  "summary": {
+    "cases": 1,
+    "successes": 0,
+    "regressions": 0,
+    "regression_evaluated": 1,
+    "total_seconds": 134.18360445399594,
+    "wall_seconds": 134.18967768400034,
+    "inference_calls": 1,
+    "judging_seconds": 1.6270783939980902,
+    "input_tokens": 2039,
+    "output_tokens": 440,
+    "processed_input_tokens": 2039,
+    "prompt_seconds": 81.460985,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "lendline-architecture",
+      "category": "architecture_reconstruction",
+      "snapshot_sha256": "5f92faca80c338114fad95bfb5f2d4e0baceaae0665271926ab6ede432575f25",
+      "success": false,
+      "agent_status": "passed",
+      "acceptance": "failed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "edit",
+          "prompt_chars": 8204,
+          "input_tokens": 2039,
+          "output_tokens": 440,
+          "reserved_output_tokens": 1450,
+          "processed_input_tokens": 2039,
+          "prompt_seconds": 81.460985,
+          "inference_seconds": 130.70642731100088,
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.24303064600098878
+        }
+      ],
+      "agent_seconds": 132.37941613399744,
+      "total_seconds": 134.18360445399594,
+      "judging_seconds": 1.6270783939980902,
+      "failure": "acceptance_failed",
+      "preflight": {
+        "status": "failed",
+        "seconds": 0.2128038720038603
+      },
+      "descriptive_field_matches": {
+        "purpose": {
+          "matched": 2,
+          "expected": 3
+        },
+        "trace": {
+          "matched": 0,
+          "expected": 8
+        },
+        "boundaries": {
+          "matched": 2,
+          "expected": 5
+        },
+        "sources": {
+          "matched": 0,
+          "expected": 14
+        }
+      }
+    }
+  ],
+  "sampling": {
+    "temperature": 0.35
+  },
+  "support_sha256": {
+    "support/lendline_judge.py": "d4bc4a470b53dffe8551b5f7ca402de1db04c089a01bc5cfd5b2e5fd9cab42bc"
+  },
+  "task_query_source_coverage": {
+    "complete_roles": 1,
+    "expected_roles": 14,
+    "budget_chars": 6000,
+    "method": "A role is present when at least one supported source declaration is included in full."
+  }
+}

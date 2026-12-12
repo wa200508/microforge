@@ -379,3 +379,24 @@ same generated fixture. It records rank digests, CPU time, and allocations.
 python research/expanded/index_cost_probe.py \
   /private/path/lendline-scales/sites-2304/repo research/expanded/lendline-retrieval.json
 ```
+
+## Live evaluation at 104,734 lines
+
+The pinned 4B CPU comparison gave scaffold and indexed one attempt each
+with 6,000 context characters and up to 1,450 output tokens. Both scored
+0/1. Scaffold produced an invalid edit block. Indexed passed the public
+shape and regression checks but failed the independent purpose check.
+Its report matched zero of the 14 supported source roles and zero of the
+eight trace fields on a descriptive inspection of the candidate. The live
+comparison ran on the revision preceding the index optimization.
+[CPU comparison](results/lendline-104k-cpu.json).
+
+The broad task query included one complete required source declaration
+out of 14 in each arm's retrieved context. The earlier 12/19 retrieval
+result used focused questions with a separate budget per question. A
+round-robin merge of those authored questions found two of 14 roles in a
+single shared 6,000-character context. That merge was a deterministic
+probe with no model inference. These findings identify context coverage
+as a problem in the complete assignment alongside inaccurate reasoning
+about the program's observable behavior.
+[Prompt coverage](results/lendline-104k-prompt-coverage.json).
