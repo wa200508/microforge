@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "group": "development",
+  "cases": [
+    {
+      "id": "aster-client",
+      "category": "fictional_api_integration",
+      "difficulty": "hard",
+      "repo": "fixtures/aster",
+      "task": "Implement the fictional Aster catalogue client in aster.py. Follow API.md for request signing, ticket renewal, cursor pagination, version normalization, retries, and idempotent submission. Preserve the existing transport and atomic catalogue refresh integration. Use the standard library and the public smoke test.",
+      "artifacts": ["aster.py"],
+      "verify": ["{python}", "smoke.py"],
+      "accept": ["{python}", "-c", "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')", "{support}/aster_judge.py", "accept"],
+      "regression": ["{python}", "-c", "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')", "{support}/aster_judge.py", "regression"]
+    }
+  ],
+  "support_files": ["support/aster_judge.py"]
+}

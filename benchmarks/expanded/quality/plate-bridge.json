@@ -1,0 +1,5 @@
+[
+  {"id": "east-west-orientation-lost", "path": "bridge.py", "old": "result.append(converted[::-1])", "new": "result.append(converted)"},
+  {"id": "negative-time-truncated-toward-zero", "path": "bridge.py", "old": "EPOCH + clock // 2", "new": "EPOCH + int(clock / 2)"},
+  {"id": "booleans-as-readings", "path": "bridge.py", "old": "type(item) is not int", "new": "not isinstance(item, int)"}
+]

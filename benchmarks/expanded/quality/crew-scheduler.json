@@ -1,0 +1,5 @@
+[
+  {"id": "free-capacity-before-worker-stops", "path": "scheduler.py", "old": "SELECT requirements FROM jobs WHERE state IN ('running','cancelling')", "new": "SELECT requirements FROM jobs WHERE state='running'"},
+  {"id": "ignore-worker-identity", "path": "scheduler.py", "old": "WHERE worker=? AND lease=?", "new": "WHERE (? IS NOT NULL) AND lease=?"},
+  {"id": "forget-dependency-readiness", "path": "scheduler.py", "old": "if any(existing[dep] != \"succeeded\" for dep in json.loads(row[\"dependencies\"])):", "new": "if False:"}
+]

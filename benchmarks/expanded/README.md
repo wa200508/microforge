@@ -12,6 +12,9 @@ historical results. FluxGrid is the primary translation benchmark here.
 | MF-2400 recorder | Development | Hard | Driver integrated into collector | [mf2400-integration.json](mf2400-integration.json) |
 | Workshop manufacturing planner | Development | Hard | Persistent planner CLI | [workshop-mrp.json](workshop-mrp.json) |
 | Instrument summaries | Development | Localized | Stable numerical implementation and diagnostic note | [spread-stability.json](spread-stability.json) |
+| Crew job scheduler | Development | Hard | Persistent scheduler with a command-line interface | [crew-scheduler.json](crew-scheduler.json) |
+| Aster service integration | Development | Hard | Signed, resumable client integrated with an inventory cache | [aster-api.json](aster-api.json) |
+| Plate survey interoperability | Development | Challenging | Bidirectional command-line bridge with loss reporting | [plate-interoperability.json](plate-interoperability.json) |
 | Lendline checkout investigation | Architecture validation | Moderate | Repair and executable regression | [Variant generator](variants/materialize_lendline.py) |
 
 Each manifest names an agent-visible repository, public verifier,
@@ -112,3 +115,27 @@ precision for large offsets. The judge uses a high-precision Decimal
 reference with controlled seeded inputs. It covers constant series,
 overflow-prone magnitudes, near-zero variance, very small values, and
 ordinary behavior. The reference and the agent receive no extra packages.
+
+## Crew scheduler
+
+The judge opens multiple scheduler instances against the same database and
+uses a thread barrier to coordinate competing claims. It checks dependency
+and priority ordering, capacity limits, cancellation, lease expiration,
+retry, failure propagation, and restart. An active cancelled job holds
+capacity until its worker acknowledges it or the lease expires.
+
+## Aster service
+
+The supplied manual specifies a fictional HTTP service. The independent
+loopback server verifies signed requests and exercises expiring tickets,
+opaque pagination, rate limits, malformed records, and an interrupted
+reply after a successful submission. It checks that retries preserve the
+idempotency key and that a partial refresh preserves the existing cache.
+
+## Plate survey interoperability
+
+Two survey workstations store the same measurements with different axes,
+units, timestamps, identifiers, enumerations, and missing-value conventions.
+The judge checks exact conversions, signed rounding and its loss report,
+dimension and input validation, and seeded round trips. Both workstation
+formats are documented in the fixture.

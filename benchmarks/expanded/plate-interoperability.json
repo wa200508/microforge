@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "group": "development",
+  "cases": [
+    {
+      "id": "plate-bridge",
+      "category": "conflicting_data_conventions",
+      "difficulty": "challenging",
+      "repo": "fixtures/plate",
+      "task": "Implement the bidirectional survey bridge in bridge.py. Follow SOUTH.md, NORTH.md and TASK.md for array axes, units, timestamps, IDs, enum values, missing and rejected readings, validation and precise loss reporting. Preserve the supplied workstation programs and run the public smoke test.",
+      "artifacts": ["bridge.py"],
+      "verify": ["{python}", "smoke.py"],
+      "accept": ["{python}", "-c", "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')", "{support}/plate_judge.py", "accept"],
+      "regression": ["{python}", "-c", "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')", "{support}/plate_judge.py", "regression"]
+    }
+  ],
+  "support_files": ["support/plate_judge.py"]
+}

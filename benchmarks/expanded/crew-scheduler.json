@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "group": "development",
+  "cases": [
+    {
+      "id": "crew-scheduler",
+      "category": "persistent_concurrent_scheduling",
+      "difficulty": "hard",
+      "repo": "fixtures/crew",
+      "task": "Implement Scheduler in scheduler.py according to REQUIREMENTS.md and integrate it with the supplied worker runner. Use SQLite transaction isolation, dependency propagation, persistent leases, resource accounting, priorities, cancellation, retries and recovery. Preserve the existing runner and public smoke test.",
+      "artifacts": ["scheduler.py"],
+      "verify": ["{python}", "smoke.py"],
+      "accept": ["{python}", "-c", "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')", "{support}/crew_judge.py", "accept"],
+      "regression": ["{python}", "-c", "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')", "{support}/crew_judge.py", "regression"]
+    }
+  ],
+  "support_files": ["support/crew_judge.py"]
+}

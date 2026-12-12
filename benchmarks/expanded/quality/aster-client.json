@@ -1,0 +1,5 @@
+[
+  {"id": "empty-cursor-treated-as-terminal", "path": "aster.py", "old": "if next_handle is None:", "new": "if not next_handle:"},
+  {"id": "forgot-idempotency-header", "path": "aster.py", "old": "headers[\"X-Aster-Once\"] = key", "new": "pass"},
+  {"id": "wrong-millisecond-rate-limit-units", "path": "aster.py", "old": "self.sleep(int(pause) / 1000)", "new": "self.sleep(int(pause))"}
+]
