@@ -1,0 +1,40 @@
+{
+  "evidence": "replay_with_deterministic_binding",
+  "source_evidence": "cpu",
+  "equal_remaining_prompts": true,
+  "equal_assembled_report": true,
+  "manifest_sha256": "8064a26f9f37995fddb5f8fd442a13e77835ced92dda70ce3b3e5f3c681f76b4",
+  "snapshot_sha256": "5f92faca80c338114fad95bfb5f2d4e0baceaae0665271926ab6ede432575f25",
+  "trace_reply_sha256": "b9e643d5d630b4035923781fdbe411e10c677a33dc9418f6103e7bb687431bd6",
+  "observation_sha256": "ffe651fdb87add376003ea42da26be5d626e1ec4c3e7544affd828be7f2aad49",
+  "judge_sha256": {
+    "support/lendline_judge.py": "d4bc4a470b53dffe8551b5f7ca402de1db04c089a01bc5cfd5b2e5fd9cab42bc"
+  },
+  "source_runtime_sha256": "05161db83620f68ffa1fa15cd4d641237d69c1fd2ddfe5920c867a20ac6580dc",
+  "runtime_sha256": "9a7fbb16b24caffb458486aa9abdedd0bf2be0cc17e21fd11a805f6992b9c3ff",
+  "bound_contract_sha256": "fc2276d73e5ef7006f0ea5edf2af4653d3211a64fddefa8aae5b49efadb8e2df",
+  "arms": [
+    {
+      "section_source": "generated",
+      "bound_sections": {},
+      "recorded_calls_consumed": 4,
+      "new_inference_calls": 0,
+      "recorded_input_tokens": 2372,
+      "recorded_output_tokens": 396,
+      "acceptance": "failed",
+      "regression": "passed"
+    },
+    {
+      "section_source": "bound",
+      "bound_sections": {
+        "trace": "bound"
+      },
+      "recorded_calls_consumed": 3,
+      "new_inference_calls": 0,
+      "recorded_input_tokens": 1848,
+      "recorded_output_tokens": 303,
+      "acceptance": "failed",
+      "regression": "passed"
+    }
+  ]
+}

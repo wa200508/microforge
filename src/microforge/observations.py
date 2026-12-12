@@ -31,6 +31,11 @@ class Plan:
     steps: tuple[Step, ...]
 
 
+def valid_pointer(pointer):
+    return (isinstance(pointer, str) and (not pointer or pointer.startswith("/"))
+            and all(POINTER_TOKEN.fullmatch(token) for token in pointer.split("/")[1:]))
+
+
 def parse(spec, context_chars):
     if not isinstance(spec, dict) or spec.keys() != {"chars", "seconds", "steps"}:
         raise ValueError("Observation plan requires chars, seconds and steps")
@@ -56,9 +61,7 @@ def parse(spec, context_chars):
         if type(expect) is not int or not 0 <= expect <= 255:
             raise ValueError("Expected an exit status from 0 to 255")
         if not isinstance(select, dict) or len(select) > 24 or any(
-            not isinstance(key, str) or not key or not isinstance(pointer, str)
-            or (pointer and not pointer.startswith("/"))
-            or any(not POINTER_TOKEN.fullmatch(token) for token in pointer.split("/")[1:])
+            not isinstance(key, str) or not key or not valid_pointer(pointer)
             for key, pointer in select.items()
         ):
             raise ValueError("Observation select must map names to valid JSON pointers")

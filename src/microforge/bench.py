@@ -176,6 +176,8 @@ def evaluate(manifest, strategy, budget, seed, make_backend, evidence, model,
             row["preflight"] = result.preflight
         if result.observations is not None:
             row["observations"] = result.observations
+        if result.bound_sections:
+            row["bound_report_sections"] = result.bound_sections
         if trace or archive is not None:
             row["replay"] = result.replay
             row["patch"] = result.patch

@@ -500,3 +500,18 @@ python research/expanded/run_matrix.py freeze benchmarks/expanded/profiles/lendl
 python research/expanded/run_matrix.py run /private/path/lendline-structured-lock.private.json \
   /private/path/lendline-structured/architecture-validation.json /private/path/lendline-structured-runs
 ```
+
+A deterministic binding variant fills the eight trace fields directly
+from the same public observations. It uses JSON pointers, ordered value
+collection, and an exit-status comparison. In the controlled replay, the
+remaining three prompts and the assembled report contents matched those
+of the four-call arm. Binding removed the trace call, which had consumed
+524 logical input and 93 generated tokens. The regression and acceptance
+outcomes stayed the same. Both replays used zero fresh model calls.
+[Binding replay](results/lendline-report-binding-replay.json).
+
+```sh
+python research/expanded/report_binding_probe.py /private/path/lendline-structured/architecture-validation.json \
+  /private/path/lendline-structured-runs/structured-report-29/report.private.json \
+  research/expanded/report_contracts/lendline-bound.json
+```

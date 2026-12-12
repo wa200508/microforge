@@ -71,6 +71,8 @@ def main():
     report = {"status": result.status, "seconds": result.elapsed_seconds, "attempts": result.events}
     if result.observations is not None:
         report["observations"] = result.observations
+    if result.bound_sections:
+        report["bound_report_sections"] = result.bound_sections
     print(json.dumps(report), file=sys.stderr)
     if result.patch:
         sys.stdout.buffer.write(result.patch.encode("utf-8"))
