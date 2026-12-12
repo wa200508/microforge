@@ -534,6 +534,12 @@ assert len(entries) == 1 and entries['1'].delta == -5
         self.assertEqual(result.status, "passed")
         self.assertTrue(result.events[0]["compiled_ledger_debit"])
 
+        recipe["ledger_debit"].update({"class": "Journal", "method": "post", "eligible": True, "ledger": "self"})
+        task = "Reserve stock through Warehouse with a negative ledger entry against the balance. Only available stock is eligible."
+        recovered = run(files, task, Replay([{"text": json.dumps(recipe)}]), command, strategy="declarative")
+        self.assertEqual(recovered.status, "passed")
+        self.assertTrue(recovered.events[0]["compiled_ledger_debit"])
+
     def test_declarative_sqlite_accumulator_uses_supplied_names_and_preserves_module_scope(self):
         before = b"'use strict';\n\nconst PREFIX = 'sample';\n\n"
         source = before + b"""function load(file) {

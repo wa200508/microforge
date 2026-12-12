@@ -340,3 +340,11 @@ three attempts, a 2,800-token output budget, a 425-second limit per case,
 temperature 0.35, and two workers. Stage the offline reference and public
 diagnostic profile above before starting the runs. The private journal
 allows recovery after an interruption with the same code and run settings.
+
+The first fresh seed-29 run passed **8/9** with 1,357 generated tokens
+across all nine tasks. Refund was the only miss. All three model replies
+located the dispatch route but targeted the journal class. The compiler now
+checks for a uniquely named service with the state transition stated in the
+task and a journal matching the proposed methods. A fixed-reply replay of
+the run then passed **9/9**. [CPU report](results/cpu-qwen35-reliability-seed29.json)
+and [replay report](results/replay-qwen35-declarative-service-binding.json).

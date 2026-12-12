@@ -2,6 +2,7 @@
 import ast
 import json
 import keyword
+import re
 from pathlib import PurePosixPath
 
 from .workspace import parse_json, safe_path
@@ -79,7 +80,7 @@ def declaration(method, body):
 """
 
 
-def recipe_blocks(reply, original):
+def recipe_blocks(reply, original, task):
     document = parse_json(reply)
     if not isinstance(document, dict) or document.keys() != {"ledger_debit", "route"}:
         raise ValueError("Expected ledger_debit and route bindings")
@@ -92,12 +93,69 @@ def recipe_blocks(reply, original):
     if spec.keys() == COMPACT_FIELDS:
         if isinstance(spec["ledger"], str):
             spec = spec | {"ledger": spec["ledger"].removeprefix("self.")}
-        spec = spec | existing_bindings(original, path, spec)
+        try:
+            bindings = existing_bindings(original, path, spec)
+        except ValueError as failure:
+            recovered = recover_service(task, document["route"], spec, original)
+            if recovered is None:
+                raise failure
+            spec, bindings = recovered
+            path, owner, method = spec["path"], spec["class"], spec["method"]
+        spec = spec | bindings
     bindings = json.dumps({name: spec[name] for name in sorted(FIELDS)})
     blocks = f"<<<LEDGER_DEBIT {path}:{owner}.{method}>>>\n{bindings}\n<<<END>>>\n"
     if document["route"] is not None:
         blocks += dispatch_block(document["route"], original, method)
     return blocks
+
+
+def recover_service(task, route, proposal, original):
+    """Bind a named service and the eligibility condition stated in the task."""
+    if not isinstance(route, dict) or not identifier(route.get("action")):
+        return None
+    keys = route.get("request_fields")
+    if not isinstance(keys, list) or len(keys) != 3 or not all(map(identifier, keys)):
+        return None
+    eligibility = re.findall(r"\bonly\b([^.!?\n]{1,120})\b(?:eligible|allowed)\b", task, re.IGNORECASE)
+    if len(eligibility) != 1:
+        return None
+    states = set(re.findall(r"[A-Za-z_]\w*", eligibility[0]))
+    named_classes = set(re.findall(r"[A-Za-z_]\w*", task))
+    candidates = []
+    method = route["action"]
+    remaining = 256_000
+    for path, (data, _) in sorted(original.items()):
+        if not path.endswith(".py") or len(data) > remaining:
+            continue
+        remaining -= len(data)
+        try:
+            module = python_tree(original, path)
+        except ValueError:
+            continue
+        for owner in module.body:
+            if not isinstance(owner, ast.ClassDef) or owner.name not in named_classes:
+                continue
+            if any(isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == method
+                   for node in owner.body):
+                continue
+            attributes = {target.attr for node in ast.walk(owner) if isinstance(node, ast.Assign)
+                          and isinstance(node.value, ast.Call) for target in node.targets
+                          if isinstance(target, ast.Attribute) and isinstance(target.value, ast.Name)
+                          and target.value.id == "self"}
+            for eligible in sorted(states):
+                try:
+                    service_lookup(owner, eligible)
+                except ValueError:
+                    continue
+                for ledger in sorted(attributes):
+                    spec = proposal | {"path": path, "class": owner.name, "method": method,
+                                       "arguments": keys, "ledger": ledger, "eligible": eligible}
+                    try:
+                        bindings = existing_bindings(original, path, spec)
+                    except ValueError:
+                        continue
+                    candidates.append((spec, bindings))
+    return candidates[0] if len(candidates) == 1 else None
 
 
 def python_path(path, original):

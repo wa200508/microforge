@@ -236,7 +236,7 @@ def run(files, task, backend, argv=(), strategy="baseline", budget=Budget(), see
                 text = status_migration.file_block(text, files)
                 event["compiled_status_migration"] = True
             elif debit_allowed and scaffold.unfence(text).startswith("{"):
-                text = ledger_debit.recipe_blocks(text, files)
+                text = ledger_debit.recipe_blocks(text, files, task)
             elif sqlite_allowed and scaffold.unfence(text).startswith("{"):
                 text = sqlite_accumulator.file_block(text, files)
                 event["compiled_sqlite_accumulator"] = True
