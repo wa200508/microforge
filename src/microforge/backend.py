@@ -1,6 +1,7 @@
 """A single inference interface shared by local servers and replay."""
 import ipaddress
 import json
+import math
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -28,7 +29,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class LocalBackend:
-    def __init__(self, endpoint: str, model: str, api: str):
+    def __init__(self, endpoint: str, model: str, api: str, temperature: float = 0.2):
         url = urlsplit(endpoint)
         try:
             loopback = ipaddress.ip_address(url.hostname or "").is_loopback
@@ -36,6 +37,9 @@ class LocalBackend:
             loopback = False
         if url.scheme != "http" or not loopback or url.username or url.query or url.fragment:
             raise ValueError("Use an HTTP loopback endpoint such as http://127.0.0.1:11434")
+        if not math.isfinite(temperature) or temperature < 0:
+            raise ValueError("Temperature must be finite and nonnegative")
+        self.temperature = temperature
         self.endpoint = endpoint.rstrip("/")
         self.model = model
         self.api = api
@@ -45,10 +49,10 @@ class LocalBackend:
         body = {"model": self.model, "messages": messages, "stream": False}
         if self.api == "ollama":
             path = "/api/chat"
-            body["options"] = {"num_predict": limit, "seed": seed, "temperature": 0.2}
+            body["options"] = {"num_predict": limit, "seed": seed, "temperature": self.temperature}
         else:
             path = "/chat/completions"
-            body.update(max_tokens=limit, seed=seed, temperature=0.2)
+            body.update(max_tokens=limit, seed=seed, temperature=self.temperature)
         request = urllib.request.Request(
             self.endpoint + path, json.dumps(body).encode(),
             {"Content-Type": "application/json"},

@@ -43,8 +43,13 @@ Use the same OpenAI-compatible adapter with a local server exposing `/v1/chat/co
 | `baseline` | Files in path order | Retry against the original snapshot with bounded verifier feedback |
 | `hybrid` | Deterministic lexical ranking based on task terms and paths | Same retry and verification logic as baseline |
 | `candidates` | Files in path order | Independent seeded proposals against the same snapshot. Return the first verified candidate |
+| `scaffold` | Ranked files and initial verifier output | Convert file blocks into a patch and check Python and JSON syntax before execution |
+| `scaffold-candidates` | Ranked files and initial verifier output | Evaluate independently seeded file-block proposals against the same snapshot |
+| `adaptive` | Ranked files and verifier output | Try named predicate extraction and bounded Python guard repairs first. Refine a valid candidate against public test feedback if inference is needed |
+| `planned` | Adaptive context plus bounded planning notes | Spend one attempt on a structured plan before editing with the same model |
+| `declarative` | Adaptive context and a recipe-specific prompt when applicable | Compile Git workflows, status migrations, ledger debits with dispatch, and SQLite accumulators from bindings. Use adaptive editing on other tasks |
 
-Set `--attempts`, `--output-tokens`, `--context-chars`, `--seconds`, and `--check-seconds` to control a run. Output token reservations are shared across attempts. Context is bounded in characters. Reported token usage comes from the server. Wall-clock limits are best-effort with a local server, whose generation may continue after the client disconnects.
+Set `--temperature` to vary sampling for local inference. Set `--attempts`, `--output-tokens`, `--context-chars`, `--seconds`, and `--check-seconds` to control a run. Output token reservations are shared across attempts. Context is bounded in characters. Reported token usage comes from the server. Wall-clock limits are best-effort with a local server, whose generation may continue after the client disconnects.
 
 The snapshot includes regular files up to a 32 MB and 10,000-file limit, skips symlinks and selected metadata, dependency, and secret paths, and does not implement Git ignore rules. Supply a curated repository or export when it contains private or large generated files. Edits support text replacements and creation, with case and path collision checks. File deletion and renaming are outside the current edit protocol.
 
@@ -57,11 +62,15 @@ python -m unittest discover -s tests -v
 python research/kernel_experiment.py
 ```
 
-A version 1 manifest contains a `cases` array. Each case has an `id`, relative `repo` directory, `task`, and `accept` command array. Optional fields are `category`, `verify` for feedback available to the agent, `regression` for existing behavior, and `replay` for scripted mock replies. Use `{python}` as an argv element to invoke the current Python. Keep acceptance checks outside the model-visible snapshot, and establish that regression checks pass on the starting revision. Manifests can point to prepared checkouts of owner-provided or public tasks. The bundled cases are synthetic smoke fixtures.
+A version 1 manifest contains a `cases` array. Each case has an `id`, relative `repo` directory, `task`, and `accept` command array. Optional fields are `category`, `verify` for feedback available to the agent, `regression` for existing behavior, and `replay` for scripted mock replies. Use `{python}` as an argv element to invoke the current Python. Keep acceptance checks outside the model-visible snapshot, and establish that regression checks pass on the starting revision. Manifests can point to prepared checkouts of owner-provided or public tasks. Run the [engineering suite](benchmarks/engineering/README.md) after the synthetic smoke suite.
+
+For judge scripts outside agent-visible repos, list their relative paths under `support/` in the manifest's top-level `support_files` array. Use `{support}/script.py` as a command argument. Input bundles include these files, and replay checks their hashes.
 
 `--evidence` identifies mock, replay, CPU, or deployment runs. For real runs the operator declares the hardware class. Add `--trace` to include raw model responses and patches, then pass the saved JSON with `--evidence replay --replay-report /path/to/report.json` and the original strategy, seed, and budgets. Trace reports can include repository content. Store them privately. Replay validates the manifest and snapshot hashes and measures the local replay, with reported token counts taken from the trace. Transport errors and wall-clock behavior can differ from the original run.
 
 For a portable replay bundle, add `--bundle /private/path/run.zip` to the original benchmark command. The ZIP contains the exact snapshotted files, a rebased manifest and private responses. Unpack into a new directory with `microbench unpack run.zip unpacked`, then replay `unpacked/manifest.json` using `unpacked/report.private.json`. Use a compatible OS and install any dependencies required by verifier commands. Local command paths and external services remain dependencies of the bundle.
+
+Use `--case ID` repeatedly to run a subset, and `--progress` for per-case updates on stderr. `--workers N` bounds how many independent cases can run at once. A compatible inference server can batch these requests against one resident model. The report includes elapsed wall time and the sum of case durations. Use `--journal PATH` to keep completed case rows if a run is interrupted. Repeat the same command with `--resume-from PATH` and a fresh journal path to evaluate only unfinished cases. MicroBench verifies the runtime, case inputs, and run settings before reusing a row. A resumed report includes the cumulative case times and the wall time of the current invocation. The journal includes private trace data when tracing or bundling is enabled.
 
 Total run latency includes unsuccessful tasks. Unavailable measurements are JSON `null`. By design MicroBench exits successfully after writing a valid report even if some or all tasks fail.
 

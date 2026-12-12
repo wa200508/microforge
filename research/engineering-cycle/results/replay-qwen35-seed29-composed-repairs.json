@@ -1,0 +1,326 @@
+{
+  "evidence": "replay",
+  "model": "qwen35:4b",
+  "strategy": "adaptive",
+  "seed": 29,
+  "new_model_calls": 0,
+  "runtime_sha256": "4a9b7f36ae6f890d24e8f0bd9afb4abe0d762ed751fd322306147bcf256b8f51",
+  "original_runtime_sha256": "c157f5b38f2a071c062ee9e728ab84c7c0b71cd22d8b24b5673eb1a0c9c9decd",
+  "original_manifest_sha256": "575e1131a8aaca399126bb1a28aa3d51b968810110fe9c619e194b9cea471f3c",
+  "manifest_sha256": "575e1131a8aaca399126bb1a28aa3d51b968810110fe9c619e194b9cea471f3c",
+  "support_sha256": {
+    "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+    "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+    "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+    "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+    "support/lease_api.py": "9791f8fcc799c30583f1cf2645d7336e6f5e8cb172a06b49187d02ad65cea7be",
+    "support/sqlite_store.py": "efa50c6a74f959a39646df87e4c6074299449836447efdf4b87317c59ea6ace9",
+    "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+    "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+    "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20",
+    "support/public_checks.py": "d61521168b3632baa7584b619d16f72c0ad37b7eff41c488cfe3d530a41aed67",
+    "support/contract_checks.py": "4ef5f57684c4303b08d98f2423d2be8f720395926355851043aac5201d7597ac",
+    "support/comparison_check.py": "6066a37d6bc4fc363fb8509d0361bb7666ad0b4ff8e15d86765baf7e6fc88679",
+    "support/repair_checks.py": "925161aeb05228521a0369970a61e0ae02f2bbf90cee80bc42609ca58155e7b2"
+  },
+  "cases": [
+    {
+      "id": "delayed-retry",
+      "snapshot_sha256": "135ee7eb2e113268651c777ce0e2dda2b8c6f003739302eb07d852e51c5c0d14",
+      "original_success": true,
+      "success": true,
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": []
+    },
+    {
+      "id": "port-buckets",
+      "snapshot_sha256": "281ae16649e53d79c1731b5854f8f89eaebbaf178a563ceb7e6ca18194229864",
+      "original_success": false,
+      "success": true,
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "edit",
+          "prompt_chars": 2756,
+          "input_tokens": 715,
+          "output_tokens": 341,
+          "reserved_output_tokens": 1866,
+          "processed_input_tokens": 715,
+          "prompt_seconds": 19.505727,
+          "inference_seconds": 1.1387000085960608e-05,
+          "array_pairs_repair": "failed",
+          "integer_bound_repair": "passed",
+          "verified_repair_chain": [
+            "array_pairs_repair",
+            "integer_bound_repair"
+          ],
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.44394992800016553
+        }
+      ]
+    },
+    {
+      "id": "earth-models",
+      "snapshot_sha256": "19ab29c1e2a6f20ab41af13dd1b9fedb391f22edb701a13b4364e7673cc9f10e",
+      "original_success": false,
+      "success": false,
+      "acceptance": "failed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "edit",
+          "prompt_chars": 2902,
+          "input_tokens": 821,
+          "output_tokens": 253,
+          "reserved_output_tokens": 1866,
+          "processed_input_tokens": 622,
+          "prompt_seconds": 20.169881,
+          "inference_seconds": 1.1756999811041169e-05,
+          "status": "failed",
+          "files_changed": 1,
+          "verification_seconds": 0.2988370979996944
+        },
+        {
+          "attempt": 2,
+          "seed": 30,
+          "phase": "edit",
+          "prompt_chars": 3520,
+          "input_tokens": 1038,
+          "output_tokens": 253,
+          "reserved_output_tokens": 1273,
+          "processed_input_tokens": 839,
+          "prompt_seconds": 22.618246,
+          "inference_seconds": 9.27400014916202e-06,
+          "status": "invalid_edit"
+        },
+        {
+          "attempt": 3,
+          "seed": 31,
+          "phase": "edit",
+          "prompt_chars": 2933,
+          "input_tokens": 785,
+          "output_tokens": 236,
+          "reserved_output_tokens": 2294,
+          "processed_input_tokens": 586,
+          "prompt_seconds": 15.782461999999999,
+          "inference_seconds": 2.8940003176103346e-06,
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.29824532199972964
+        }
+      ]
+    },
+    {
+      "id": "access-policy",
+      "snapshot_sha256": "d23ff8cb9a5a61a8b0b9e59545c2087b4d0f18b0c00dec11b0b7782ae6632b2f",
+      "original_success": true,
+      "success": true,
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": []
+    },
+    {
+      "id": "lease-api",
+      "snapshot_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+      "original_success": false,
+      "success": true,
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "edit",
+          "prompt_chars": 4552,
+          "input_tokens": 1085,
+          "output_tokens": 192,
+          "reserved_output_tokens": 1866,
+          "processed_input_tokens": 886,
+          "prompt_seconds": 23.670621,
+          "inference_seconds": 9.994999800255755e-06,
+          "reuse_dependency_repair": "failed",
+          "isolate_handlers_repair": "passed",
+          "verified_repair_chain": [
+            "reuse_dependency_repair",
+            "isolate_handlers_repair"
+          ],
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.8065939929997512
+        }
+      ]
+    },
+    {
+      "id": "sqlite-store",
+      "snapshot_sha256": "732598c21fbf0b91b0a93d6a5f9eee7f37c4af78cd779a358b65b2ad70c9c55e",
+      "original_success": false,
+      "success": false,
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "edit",
+          "prompt_chars": 3280,
+          "input_tokens": 808,
+          "output_tokens": 250,
+          "reserved_output_tokens": 1866,
+          "processed_input_tokens": 609,
+          "prompt_seconds": 16.833994999999998,
+          "inference_seconds": 1.0736000149336178e-05,
+          "status": "failed",
+          "files_changed": 1,
+          "verification_seconds": 0.4512121309999202
+        },
+        {
+          "attempt": 2,
+          "seed": 30,
+          "phase": "edit",
+          "prompt_chars": 3981,
+          "input_tokens": 943,
+          "output_tokens": 250,
+          "reserved_output_tokens": 1275,
+          "processed_input_tokens": 651,
+          "prompt_seconds": 17.177564999999998,
+          "inference_seconds": 1.0696000117604854e-05,
+          "status": "invalid_edit"
+        },
+        {
+          "attempt": 3,
+          "seed": 31,
+          "phase": "edit",
+          "prompt_chars": 3426,
+          "input_tokens": 802,
+          "output_tokens": 230,
+          "reserved_output_tokens": 2300,
+          "processed_input_tokens": 510,
+          "prompt_seconds": 14.458491,
+          "inference_seconds": 3.2950001696008258e-06,
+          "status": "failed",
+          "files_changed": 1,
+          "verification_seconds": 0.3455735399998048
+        }
+      ]
+    },
+    {
+      "id": "release-history",
+      "snapshot_sha256": "1f1ff58f070304c63dd0e6bde929db53839ad3b412479d4ca4bbc764acca95af",
+      "original_success": true,
+      "success": true,
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "edit",
+          "prompt_chars": 3204,
+          "input_tokens": 760,
+          "output_tokens": 180,
+          "reserved_output_tokens": 1866,
+          "processed_input_tokens": 760,
+          "prompt_seconds": 20.947077,
+          "inference_seconds": 9.804999990592478e-06,
+          "git_backport_repair": "passed",
+          "verified_repair_chain": [
+            "git_backport_repair"
+          ],
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.896726395999849
+        }
+      ]
+    },
+    {
+      "id": "partial-refunds",
+      "snapshot_sha256": "2bb2862002e4ce499c96741c8b843bf68f4d6bc2d972e1c108e441cdf29bb94b",
+      "original_success": false,
+      "success": false,
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "edit",
+          "prompt_chars": 7671,
+          "input_tokens": 1917,
+          "output_tokens": 338,
+          "reserved_output_tokens": 1866,
+          "processed_input_tokens": 1917,
+          "prompt_seconds": 52.109297,
+          "inference_seconds": 9.403999683854636e-06,
+          "status": "invalid_edit"
+        },
+        {
+          "attempt": 2,
+          "seed": 30,
+          "phase": "edit",
+          "prompt_chars": 7890,
+          "input_tokens": 1963,
+          "output_tokens": 331,
+          "reserved_output_tokens": 1231,
+          "processed_input_tokens": 562,
+          "prompt_seconds": 16.897818,
+          "inference_seconds": 3.7059999158373103e-06,
+          "status": "invalid_edit"
+        },
+        {
+          "attempt": 3,
+          "seed": 31,
+          "phase": "edit",
+          "prompt_chars": 7855,
+          "input_tokens": 1955,
+          "output_tokens": 738,
+          "reserved_output_tokens": 2131,
+          "processed_input_tokens": 508,
+          "prompt_seconds": 14.206892,
+          "inference_seconds": 4.1860002966132015e-06,
+          "status": "invalid_edit"
+        }
+      ]
+    },
+    {
+      "id": "checkpoint-upgrade",
+      "snapshot_sha256": "7bae08f83a1fe5c9b83fe853546c640e34f173412b50cbe9a4eb8cfdb5ead288",
+      "original_success": false,
+      "success": false,
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "edit",
+          "prompt_chars": 4265,
+          "input_tokens": 996,
+          "output_tokens": 1866,
+          "reserved_output_tokens": 1866,
+          "processed_input_tokens": 996,
+          "prompt_seconds": 28.193851,
+          "inference_seconds": 1.0105999990628334e-05,
+          "status": "invalid_edit"
+        },
+        {
+          "attempt": 2,
+          "seed": 30,
+          "phase": "edit",
+          "prompt_chars": 4483,
+          "input_tokens": null,
+          "output_tokens": null,
+          "reserved_output_tokens": 467,
+          "status": "backend_error",
+          "inference_seconds": 5.819000307383249e-06
+        }
+      ]
+    }
+  ]
+}

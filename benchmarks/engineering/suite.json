@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "support_files": [
+    "support/delayed_retry.py",
+    "support/port_buckets.py",
+    "support/earth_models.py",
+    "support/access_policy.py",
+    "support/lease_api.py",
+    "support/sqlite_store.py",
+    "support/release_history.py",
+    "support/partial_refunds.py",
+    "support/checkpoint_upgrade.py"
+  ],
+  "cases": [
+    {
+      "id": "delayed-retry",
+      "category": "python_debugging",
+      "repo": "fixtures/delayed-retry",
+      "task": "Fix the delayed-job queue in jobs.py. Putting a new job under an existing key supersedes the previous pending job even if the original deadline comes first. Cancelling then reusing a key must not revive the cancelled heap entry. Drain must return due jobs ordered by deadline and insertion order for ties. Keep the public Job and Queue interfaces.",
+      "accept": [
+        "{python}",
+        "-c",
+        "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')",
+        "{support}/delayed_retry.py",
+        "accept"
+      ],
+      "regression": [
+        "{python}",
+        "-c",
+        "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')",
+        "{support}/delayed_retry.py",
+        "regression"
+      ],
+      "replay": [
+        {
+          "text": "[{\"path\": \"jobs.py\", \"old\": \"if job.key not in self.scheduled:\", \"new\": \"if self.scheduled.get(job.key) is not entry:\"}]"
+        }
+      ],
+      "verify": [
+        "{python}",
+        "smoke.py"
+      ]
+    },
+    {
+      "id": "port-buckets",
+      "category": "language_translation",
+      "repo": "fixtures/port-buckets",
+      "task": "Port the JavaScript buckets.cjs implementation to a Python standard-library module buckets.py exporting bucketize(events, span). Preserve the CommonJS implementation as the reference. Follow its observable behavior, including negative timestamp boundaries, the order of series within each bucket, and the JSON array shape. A valid span in Python is a positive int no greater than 2**53 - 1, excluding bool. Raise ValueError for an invalid span. The Python port must work without launching JavaScript.",
+      "accept": [
+        "{python}",
+        "-c",
+        "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')",
+        "{support}/port_buckets.py",
+        "accept"
+      ],
+      "regression": [
+        "{python}",
+        "-c",
+        "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')",
+        "{support}/port_buckets.py",
+        "regression"
+      ],
+      "replay": [
+        {
+          "text": "[{\"path\": \"buckets.py\", \"old\": null, \"new\": \"def bucketize(events, span):\\n    if type(span) is not int or not 0 < span <= 2**53 - 1:\\n        raise ValueError(\\\"span\\\")\\n    buckets = {}\\n    for item in events:\\n        start = item[\\\"ts\\\"] // span * span\\n        series = item[\\\"series\\\"]\\n        totals = buckets.setdefault(start, {})\\n        totals[series] = totals.get(series, 0) + item[\\\"delta\\\"]\\n    return [[start, [[key, total] for key, total in buckets[start].items()]]\\n            for start in sorted(buckets)]\\n\"}]"
+        }
+      ]
+    },
+    {
+      "id": "earth-models",
+      "category": "conceptual_comprehension",
+      "repo": "fixtures/earth-models",
+      "task": "Review track.py and route.py. Two poorly named implementations turn angles into Cartesian coordinates. Determine whether they model the same geometry and what distance the consumer actually measures. Add only diagnosis.json. Use this schema: coordinate_system (frame acronym), inputs (use labels geodetic_latitude_deg and longitude_deg in call order), units (SI symbol), distance (chord or surface), streams (mapping survey and other to qualified function names), models (mapping track.w and track.z to objects with shape, equator_radius_m and pole_radius_m, and inverse_flattening when applicable). Use shape sphere or ellipsoid. Infer dimensions from the implementation rather than common rounded Earth radii.",
+      "accept": [
+        "{python}",
+        "-c",
+        "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')",
+        "{support}/earth_models.py",
+        "accept"
+      ],
+      "regression": [
+        "{python}",
+        "-c",
+        "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')",
+        "{support}/earth_models.py",
+        "regression"
+      ],
+      "replay": [
+        {
+          "text": "[{\"path\": \"diagnosis.json\", \"old\": null, \"new\": \"{\\n  \\\"coordinate_system\\\": \\\"ECEF\\\",\\n  \\\"inputs\\\": [\\n    \\\"geodetic_latitude_deg\\\",\\n    \\\"longitude_deg\\\"\\n  ],\\n  \\\"units\\\": \\\"m\\\",\\n  \\\"distance\\\": \\\"chord\\\",\\n  \\\"streams\\\": {\\n    \\\"survey\\\": \\\"track.w\\\",\\n    \\\"other\\\": \\\"track.z\\\"\\n  },\\n  \\\"models\\\": {\\n    \\\"track.w\\\": {\\n      \\\"shape\\\": \\\"sphere\\\",\\n      \\\"equator_radius_m\\\": 6371008.8,\\n      \\\"pole_radius_m\\\": 6371008.8\\n    },\\n    \\\"track.z\\\": {\\n      \\\"shape\\\": \\\"ellipsoid\\\",\\n      \\\"equator_radius_m\\\": 6378137.0,\\n      \\\"pole_radius_m\\\": 6356752.314245,\\n      \\\"inverse_flattening\\\": 298.257223563\\n    }\\n  }\\n}\\n\"}]"
+        }
+      ]
+    },
+    {
+      "id": "access-policy",
+      "category": "refactoring",
+      "repo": "fixtures/access-policy",
+      "task": "Extract the catalog visibility decision into policy.py as can_view(row, actor), returning a bool. Route both filters.browse and exports.export_csv through policy.can_view at runtime so the policy can be replaced or instrumented in one place. Preserve public signatures, row order, iterator support, CSV formatting, and the handling of optional attributes. Keep CSV serialization separate from the shared policy.",
+      "accept": [
+        "{python}",
+        "-c",
+        "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')",
+        "{support}/access_policy.py",
+        "accept"
+      ],
+      "regression": [
+        "{python}",
+        "-c",
+        "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')",
+        "{support}/access_policy.py",
+        "regression"
+      ],
+      "replay": [
+        {
+          "text": "[{\"path\": \"policy.py\", \"old\": null, \"new\": \"def can_view(row, actor):\\n    return (\\n        row[\\\"workspace\\\"] == actor[\\\"workspace\\\"]\\n        and not row.get(\\\"deleted\\\", False)\\n        and bool(actor.get(\\\"admin\\\") or row[\\\"owner\\\"] == actor[\\\"id\\\"] or row.get(\\\"published\\\"))\\n    )\\n\"}, {\"path\": \"filters.py\", \"old\": \"def browse(rows, actor):\", \"new\": \"import policy\\n\\n\\ndef browse(rows, actor):\"}, {\"path\": \"filters.py\", \"old\": \"        if row[\\\"workspace\\\"] != actor[\\\"workspace\\\"] or row.get(\\\"deleted\\\", False):\\n            continue\\n        if actor.get(\\\"admin\\\") or row[\\\"owner\\\"] == actor[\\\"id\\\"] or row.get(\\\"published\\\"):\", \"new\": \"        if policy.can_view(row, actor):\"}, {\"path\": \"exports.py\", \"old\": \"import io\\n\", \"new\": \"import io\\n\\nimport policy\\n\"}, {\"path\": \"exports.py\", \"old\": \"        if row.get(\\\"deleted\\\", False) or actor[\\\"workspace\\\"] != row[\\\"workspace\\\"]:\\n            continue\\n        if not (row.get(\\\"published\\\") or actor[\\\"id\\\"] == row[\\\"owner\\\"] or actor.get(\\\"admin\\\")):\\n            continue\", \"new\": \"        if not policy.can_view(row, actor):\\n            continue\"}]"
+        }
+      ]
+    },
+    {
+      "id": "lease-api",
+      "category": "unfamiliar_api",
+      "repo": "fixtures/lease-api",
+      "task": "Migrate worker.drain(source, send, limit=10) to the new Lease v2 API documented in API-V2.md. Use the public contract only. Acquire batches with the requested limit and finish each batch in order. Pass each payload to send once. If send raises OSError, retry that lease with delay_seconds=5 and continue the batch. Otherwise acknowledge it. If ack raises StaleLease, count it as stale and continue without further action on that lease. Return a dict with sent (successful acknowledgements), retried, and stale counts. Stop at the first empty batch. Other errors should propagate.",
+      "accept": [
+        "{python}",
+        "-c",
+        "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')",
+        "{support}/lease_api.py",
+        "accept"
+      ],
+      "regression": [
+        "{python}",
+        "-c",
+        "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')",
+        "{support}/lease_api.py",
+        "regression"
+      ],
+      "replay": [
+        {
+          "text": "[{\"path\": \"worker.py\", \"old\": \"def drain(source, send, limit=10):\\n    stats = {\\\"sent\\\": 0}\\n    while (message := source.get()) is not None:\\n        send(message)\\n        stats[\\\"sent\\\"] += 1\\n    return stats\\n\", \"new\": \"from leasev2 import StaleLease\\n\\n\\ndef drain(source, send, limit=10):\\n    stats = {\\\"sent\\\": 0, \\\"retried\\\": 0, \\\"stale\\\": 0}\\n    while batch := source.acquire(limit=limit):\\n        for lease in batch:\\n            try:\\n                send(lease.payload)\\n            except OSError:\\n                source.retry(lease, delay_seconds=5)\\n                stats[\\\"retried\\\"] += 1\\n                continue\\n            try:\\n                source.ack(lease)\\n            except StaleLease:\\n                stats[\\\"stale\\\"] += 1\\n            else:\\n                stats[\\\"sent\\\"] += 1\\n    return stats\\n\"}]"
+        }
+      ]
+    },
+    {
+      "id": "sqlite-store",
+      "category": "library_integration",
+      "repo": "fixtures/sqlite-store",
+      "task": "Replace the volatile implementation in counters.cjs with Node's bundled node:sqlite library (see SQLITE.md). Keep open(path), apply(changes), get(key), and close(). Use a real SQLite table counters(key TEXT PRIMARY KEY, value INTEGER NOT NULL), preserve counts across reopen, and return zero for missing keys. Apply each batch atomically, adding deltas to existing values. A key must be a nonempty string and a delta a safe integer. Throw TypeError for an invalid change without partially applying the batch. The test data's sums remain safe integers. Use parameters for user data and no npm dependencies.",
+      "accept": [
+        "{python}",
+        "-c",
+        "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')",
+        "{support}/sqlite_store.py",
+        "accept"
+      ],
+      "regression": [
+        "{python}",
+        "-c",
+        "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')",
+        "{support}/sqlite_store.py",
+        "regression"
+      ],
+      "replay": [
+        {
+          "text": "[{\"path\": \"counters.cjs\", \"old\": \"'use strict';\\n\\nfunction open(path) {\\n  const counts = new Map();\\n  return {\\n    apply(changes) {\\n      for (const {key, delta} of changes) {\\n        counts.set(key, (counts.get(key) ?? 0) + delta);\\n      }\\n    },\\n    get(key) {\\n      return counts.get(key) ?? 0;\\n    },\\n    close() {}\\n  };\\n}\\n\\nmodule.exports = { open };\\n\", \"new\": \"'use strict';\\n\\nconst { DatabaseSync } = require('node:sqlite');\\n\\nfunction open(path) {\\n  const db = new DatabaseSync(path);\\n  db.exec('CREATE TABLE IF NOT EXISTS counters (key TEXT PRIMARY KEY, value INTEGER NOT NULL)');\\n  const find = db.prepare('SELECT value FROM counters WHERE key = ?');\\n  const increment = db.prepare(\\n    'INSERT INTO counters VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = value + excluded.value'\\n  );\\n  return {\\n    apply(changes) {\\n      db.exec('BEGIN');\\n      try {\\n        for (const {key, delta} of changes) {\\n          if (typeof key !== 'string' || !key || !Number.isSafeInteger(delta)) {\\n            throw new TypeError('invalid counter change');\\n          }\\n          increment.run(key, delta);\\n        }\\n        db.exec('COMMIT');\\n      } catch (error) {\\n        db.exec('ROLLBACK');\\n        throw error;\\n      }\\n    },\\n    get(key) {\\n      return find.get(key)?.value ?? 0;\\n    },\\n    close() {\\n      db.close();\\n    }\\n  };\\n}\\n\\nmodule.exports = { open };\\n\"}]"
+        }
+      ]
+    },
+    {
+      "id": "release-history",
+      "category": "git_versioning",
+      "repo": "fixtures/release-history",
+      "task": "Implement assemble(repo) in assemble.py to prepare a release in the existing local repository described by HISTORY.md. Add just the change from hotfix/rounding to release/1.4 as one new commit directly atop the current release tip. Create an annotated v1.4.1 tag at the new release tip. Leave main, hotfix/rounding, and v1.4.0 at their original commits. Return with main checked out and the worktree clean. Use Git via subprocess, relying on refs rather than fixed commit IDs or file contents. Do not contact a remote.",
+      "accept": [
+        "{python}",
+        "-c",
+        "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')",
+        "{support}/release_history.py",
+        "accept"
+      ],
+      "regression": [
+        "{python}",
+        "-c",
+        "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')",
+        "{support}/release_history.py",
+        "regression"
+      ],
+      "replay": [
+        {
+          "text": "[{\"path\": \"assemble.py\", \"old\": \"def assemble(repo):\\n    raise NotImplementedError(\\\"prepare the release branch\\\")\\n\", \"new\": \"import subprocess\\n\\n\\ndef assemble(repo):\\n    def git(*args):\\n        subprocess.run([\\\"git\\\", \\\"-C\\\", str(repo), *args], check=True)\\n\\n    git(\\\"switch\\\", \\\"release/1.4\\\")\\n    git(\\\"cherry-pick\\\", \\\"hotfix/rounding\\\")\\n    git(\\\"tag\\\", \\\"-a\\\", \\\"v1.4.1\\\", \\\"-m\\\", \\\"Release 1.4.1\\\")\\n    git(\\\"switch\\\", \\\"main\\\")\\n\"}]"
+        }
+      ]
+    },
+    {
+      "id": "partial-refunds",
+      "category": "multi_module_feature",
+      "repo": "fixtures/partial-refunds",
+      "task": "Add refund support to the existing Shop and API dispatch. Action refund takes id, key and cents and returns {\"refunded\": cents}. Only shipped orders are eligible. A positive integer cents (excluding booleans) may not exceed the remaining paid balance. Record a negative ledger entry and leave inventory and order status unchanged. A repeated identical request using the same key is a no-op returning the original amount even after the entire order is refunded. Keys may not be reused for another amount, order, or ledger action. Raise ValueError on invalid requests without changing order, ledger, or stock. Do not regress existing order operations.",
+      "accept": [
+        "{python}",
+        "-c",
+        "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')",
+        "{support}/partial_refunds.py",
+        "accept"
+      ],
+      "regression": [
+        "{python}",
+        "-c",
+        "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')",
+        "{support}/partial_refunds.py",
+        "regression"
+      ],
+      "replay": [
+        {
+          "text": "[{\"path\": \"orders.py\", \"old\": \"    payments: dict = field(default_factory=dict)\", \"new\": \"    payments: dict = field(default_factory=dict)\\n    refunds: dict = field(default_factory=dict)\"}, {\"path\": \"shop.py\", \"old\": \"    def ship(self, order_id):\", \"new\": \"    def refund(self, order_id, key, cents):\\n        order = self.orders.get(order_id)\\n        if type(cents) is not int or cents < 1 or order.status != \\\"shipped\\\":\\n            raise ValueError(\\\"invalid refund\\\")\\n        if key in order.refunds:\\n            if order.refunds[key] != cents:\\n                raise ValueError(\\\"idempotency key reused\\\")\\n            return cents\\n        if key in self.ledger.by_key:\\n            raise ValueError(\\\"idempotency key reused\\\")\\n        if cents > self.ledger.balance(order_id):\\n            raise ValueError(\\\"insufficient balance\\\")\\n        self.ledger.record(key, order_id, -cents)\\n        order.refunds[key] = cents\\n        return cents\\n\\n    def ship(self, order_id):\"}, {\"path\": \"api.py\", \"old\": \"    elif action == \\\"ship\\\":\", \"new\": \"    elif action == \\\"refund\\\":\\n        return {\\\"refunded\\\": shop.refund(order_id, request[\\\"key\\\"], request[\\\"cents\\\"])}\\n    elif action == \\\"ship\\\":\"}]"
+        }
+      ],
+      "verify": [
+        "{python}",
+        "smoke.py"
+      ]
+    },
+    {
+      "id": "checkpoint-upgrade",
+      "category": "persistence_migration",
+      "repo": "fixtures/checkpoint-upgrade",
+      "task": "Upgrade checkpoint.py and cli.py using FORMAT.md. The CLI must read both formats without writing on a read-only call and still print a JSON list of completed jobs. Deduplicate legacy IDs in first-seen order. In v2, list done jobs in jobs key order. Marking a job saves canonical v2 JSON, preserves pending jobs and key order, and is logically idempotent. New keys append. Reject malformed files, invalid job names or statuses, and unknown versions with ValueError before altering the file. Persist through a same-directory temporary file and os.replace or Path.replace. If replacement fails, propagate the error, keep the old bytes, and clean up the temporary file. Keep the CLI invocation and output shape.",
+      "accept": [
+        "{python}",
+        "-c",
+        "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')",
+        "{support}/checkpoint_upgrade.py",
+        "accept"
+      ],
+      "regression": [
+        "{python}",
+        "-c",
+        "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')",
+        "{support}/checkpoint_upgrade.py",
+        "regression"
+      ],
+      "replay": [
+        {
+          "text": "[{\"path\": \"checkpoint.py\", \"old\": \"import json\\nfrom pathlib import Path\\n\\n\\ndef load(path):\\n    return json.loads(Path(path).read_text(encoding=\\\"utf-8\\\"))\\n\\n\\ndef save(path, state):\\n    Path(path).write_text(json.dumps(state), encoding=\\\"utf-8\\\")\\n\\n\\ndef mark(path, job):\\n    state = load(path)\\n    state[\\\"completed\\\"].append(job)\\n    save(path, state)\\n    return state[\\\"completed\\\"]\\n\", \"new\": \"import json\\nimport os\\nimport tempfile\\nfrom pathlib import Path\\n\\n\\ndef load(path):\\n    state = json.loads(Path(path).read_text(encoding=\\\"utf-8\\\"))\\n    if isinstance(state, dict) and state.keys() == {\\\"completed\\\"}:\\n        completed = state[\\\"completed\\\"]\\n        if not isinstance(completed, list) or any(not isinstance(job, str) or not job for job in completed):\\n            raise ValueError(\\\"invalid legacy jobs\\\")\\n        return {\\\"version\\\": 2, \\\"jobs\\\": dict.fromkeys(completed, \\\"done\\\")}\\n    if (not isinstance(state, dict) or type(state.get(\\\"version\\\")) is not int or state[\\\"version\\\"] != 2\\n            or not isinstance(state.get(\\\"jobs\\\"), dict)\\n            or any(not job or status not in (\\\"done\\\", \\\"pending\\\") for job, status in state[\\\"jobs\\\"].items())):\\n        raise ValueError(\\\"invalid checkpoint\\\")\\n    return {\\\"version\\\": 2, \\\"jobs\\\": state[\\\"jobs\\\"]}\\n\\n\\ndef save(path, state):\\n    path = Path(path)\\n    with tempfile.NamedTemporaryFile(\\\"w\\\", encoding=\\\"utf-8\\\", dir=path.parent, delete=False) as handle:\\n        temporary = Path(handle.name)\\n    try:\\n        temporary.write_text(json.dumps(state), encoding=\\\"utf-8\\\")\\n        os.replace(temporary, path)\\n    finally:\\n        temporary.unlink(missing_ok=True)\\n\\n\\ndef completed(state):\\n    return [job for job, status in state[\\\"jobs\\\"].items() if status == \\\"done\\\"]\\n\\n\\ndef mark(path, job):\\n    if not isinstance(job, str) or not job:\\n        raise ValueError(\\\"invalid job\\\")\\n    state = load(path)\\n    state[\\\"jobs\\\"][job] = \\\"done\\\"\\n    save(path, state)\\n    return completed(state)\\n\"}, {\"path\": \"cli.py\", \"old\": \"from checkpoint import load, mark\", \"new\": \"from checkpoint import completed, load, mark\"}, {\"path\": \"cli.py\", \"old\": \"    completed = load(args.path)[\\\"completed\\\"] if args.mark is None else mark(args.path, args.mark)\\n    print(json.dumps(completed))\", \"new\": \"    jobs = completed(load(args.path)) if args.mark is None else mark(args.path, args.mark)\\n    print(json.dumps(jobs))\"}]"
+        }
+      ]
+    }
+  ]
+}

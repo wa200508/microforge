@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "evidence": "cpu",
+  "strategy": "adaptive",
+  "model": "qwen35:4b",
+  "seed": 0,
+  "budget": {
+    "attempts": 3,
+    "context_chars": 8000,
+    "output_tokens": 2000,
+    "seconds": 300.0,
+    "check_seconds": 30
+  },
+  "workers": 2,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "manifest_sha256": "6cc08320f79be64ab8686a739a8078b829a5937b42b1e5cf19681c103fb84d0d",
+  "summary": {
+    "cases": 2,
+    "successes": 0,
+    "regressions": 0,
+    "regression_evaluated": 0,
+    "total_seconds": 453.62616459700075,
+    "wall_seconds": 258.5885904570023,
+    "input_tokens": 4586,
+    "output_tokens": 1307,
+    "processed_input_tokens": 3048,
+    "prompt_seconds": 124.996134,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "port-buckets",
+      "category": "language_translation",
+      "snapshot_sha256": "281ae16649e53d79c1731b5854f8f89eaebbaf178a563ceb7e6ca18194229864",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 2756,
+          "input_tokens": 715,
+          "output_tokens": 338,
+          "reserved_output_tokens": 1333,
+          "processed_input_tokens": 715,
+          "prompt_seconds": 39.479549,
+          "inference_seconds": 114.93662342899916,
+          "status": "invalid_edit"
+        },
+        {
+          "attempt": 2,
+          "seed": 1,
+          "phase": "edit",
+          "prompt_chars": 2970,
+          "input_tokens": 759,
+          "output_tokens": 190,
+          "reserved_output_tokens": 831,
+          "processed_input_tokens": 560,
+          "prompt_seconds": 18.536822,
+          "inference_seconds": 54.45646764399862,
+          "status": "invalid_edit"
+        },
+        {
+          "attempt": 3,
+          "seed": 2,
+          "phase": "edit",
+          "prompt_chars": 2974,
+          "input_tokens": 759,
+          "output_tokens": 184,
+          "reserved_output_tokens": 1472,
+          "processed_input_tokens": 516,
+          "prompt_seconds": 13.563246,
+          "inference_seconds": 89.06655483499344,
+          "status": "invalid_edit"
+        }
+      ],
+      "agent_seconds": 258.575637422,
+      "total_seconds": 258.5872392140009,
+      "failure": "exhausted",
+      "preflight": {
+        "status": "failed",
+        "seconds": 0.11516587200458162,
+        "mutations": []
+      }
+    },
+    {
+      "id": "release-history",
+      "category": "git_versioning",
+      "snapshot_sha256": "1f1ff58f070304c63dd0e6bde929db53839ad3b412479d4ca4bbc764acca95af",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 3183,
+          "input_tokens": 755,
+          "output_tokens": 181,
+          "reserved_output_tokens": 1333,
+          "processed_input_tokens": 755,
+          "prompt_seconds": 39.87548,
+          "inference_seconds": 73.45370207200176,
+          "status": "invalid_edit"
+        },
+        {
+          "attempt": 2,
+          "seed": 1,
+          "phase": "edit",
+          "prompt_chars": 3397,
+          "input_tokens": 799,
+          "output_tokens": 231,
+          "reserved_output_tokens": 909,
+          "processed_input_tokens": 498,
+          "prompt_seconds": 13.134142,
+          "inference_seconds": 73.26729203099967,
+          "status": "invalid_edit"
+        },
+        {
+          "attempt": 3,
+          "seed": 2,
+          "phase": "edit",
+          "prompt_chars": 3397,
+          "input_tokens": 799,
+          "output_tokens": 183,
+          "reserved_output_tokens": 1588,
+          "processed_input_tokens": 4,
+          "prompt_seconds": 0.406895,
+          "inference_seconds": 48.18604196199885,
+          "status": "invalid_edit"
+        }
+      ],
+      "agent_seconds": 195.02795148600126,
+      "total_seconds": 195.03892538299988,
+      "failure": "exhausted",
+      "preflight": {
+        "status": "failed",
+        "seconds": 0.12021208200167166,
+        "mutations": []
+      }
+    }
+  ],
+  "support_sha256": {
+    "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+    "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+    "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+    "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+    "support/lease_api.py": "9791f8fcc799c30583f1cf2645d7336e6f5e8cb172a06b49187d02ad65cea7be",
+    "support/sqlite_store.py": "efa50c6a74f959a39646df87e4c6074299449836447efdf4b87317c59ea6ace9",
+    "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+    "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+    "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20",
+    "support/public_checks.py": "d61521168b3632baa7584b619d16f72c0ad37b7eff41c488cfe3d530a41aed67",
+    "support/contract_checks.py": "4ef5f57684c4303b08d98f2423d2be8f720395926355851043aac5201d7597ac",
+    "support/comparison_check.py": "595e3c37cbb2a80f04f87850bb486f1fd580d5e46b6e897544853ca94af713d9"
+  }
+}

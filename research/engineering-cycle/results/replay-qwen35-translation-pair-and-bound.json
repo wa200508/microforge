@@ -1,0 +1,56 @@
+{
+  "evidence": "replay",
+  "model": "qwen35:4b",
+  "strategy": "adaptive",
+  "new_model_calls": 0,
+  "original_manifest_sha256": "575e1131a8aaca399126bb1a28aa3d51b968810110fe9c619e194b9cea471f3c",
+  "manifest_sha256": "575e1131a8aaca399126bb1a28aa3d51b968810110fe9c619e194b9cea471f3c",
+  "support_sha256": {
+    "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+    "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+    "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+    "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+    "support/lease_api.py": "9791f8fcc799c30583f1cf2645d7336e6f5e8cb172a06b49187d02ad65cea7be",
+    "support/sqlite_store.py": "efa50c6a74f959a39646df87e4c6074299449836447efdf4b87317c59ea6ace9",
+    "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+    "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+    "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20",
+    "support/public_checks.py": "d61521168b3632baa7584b619d16f72c0ad37b7eff41c488cfe3d530a41aed67",
+    "support/contract_checks.py": "4ef5f57684c4303b08d98f2423d2be8f720395926355851043aac5201d7597ac",
+    "support/comparison_check.py": "6066a37d6bc4fc363fb8509d0361bb7666ad0b4ff8e15d86765baf7e6fc88679",
+    "support/repair_checks.py": "1902fcf4c47bbf779ebc39c78b86d2158b0e1d4691aafbab66dccf608ab74b26"
+  },
+  "cases": [
+    {
+      "id": "port-buckets",
+      "snapshot_sha256": "281ae16649e53d79c1731b5854f8f89eaebbaf178a563ceb7e6ca18194229864",
+      "original_success": false,
+      "success": true,
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "edit",
+          "prompt_chars": 2756,
+          "input_tokens": 715,
+          "output_tokens": 341,
+          "reserved_output_tokens": 1866,
+          "processed_input_tokens": 715,
+          "prompt_seconds": 19.505727,
+          "inference_seconds": 1.1788000165324775e-05,
+          "array_pairs_repair": "failed",
+          "integer_bound_repair": "passed",
+          "verified_repair_chain": [
+            "array_pairs_repair",
+            "integer_bound_repair"
+          ],
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.5590274610001416
+        }
+      ]
+    }
+  ]
+}

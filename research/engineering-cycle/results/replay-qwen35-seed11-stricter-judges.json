@@ -1,0 +1,305 @@
+{
+  "evidence": "replay",
+  "model": "qwen35:4b",
+  "strategy": "adaptive",
+  "seed": 11,
+  "new_model_calls": 0,
+  "runtime_sha256": "941c15e8310107542ae12d63292f16c6bd9ae72ddbf6321122f27045b88a5e4c",
+  "original_runtime_sha256": null,
+  "original_manifest_sha256": "624ba76c42f725305e469371ee76dec932a4c3b30d4ac86443501696130ce552",
+  "manifest_sha256": "e2ff39a0306d3a381f3afa88816513ba65976da6e8894faa1ce3f86be20e7fb2",
+  "support_sha256": {
+    "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+    "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+    "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+    "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+    "support/lease_api.py": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa",
+    "support/sqlite_store.py": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2",
+    "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+    "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+    "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20",
+    "support/public_checks.py": "d61521168b3632baa7584b619d16f72c0ad37b7eff41c488cfe3d530a41aed67",
+    "support/contract_checks.py": "4ef5f57684c4303b08d98f2423d2be8f720395926355851043aac5201d7597ac",
+    "support/comparison_check.py": "6066a37d6bc4fc363fb8509d0361bb7666ad0b4ff8e15d86765baf7e6fc88679",
+    "support/repair_checks.py": "7573b068a60347371db732325ec956937e9d17d020d8b6df47ed768c57bcad03"
+  },
+  "cases": [
+    {
+      "id": "delayed-retry",
+      "snapshot_sha256": "135ee7eb2e113268651c777ce0e2dda2b8c6f003739302eb07d852e51c5c0d14",
+      "original_success": true,
+      "success": true,
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": []
+    },
+    {
+      "id": "port-buckets",
+      "snapshot_sha256": "281ae16649e53d79c1731b5854f8f89eaebbaf178a563ceb7e6ca18194229864",
+      "original_success": true,
+      "success": true,
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 11,
+          "phase": "edit",
+          "prompt_chars": 2756,
+          "input_tokens": 715,
+          "output_tokens": 476,
+          "reserved_output_tokens": 2133,
+          "processed_input_tokens": 516,
+          "prompt_seconds": 18.439578,
+          "inference_seconds": 1.3489999673765851e-05,
+          "integer_bound_repair": "passed",
+          "verified_repair_chain": [
+            "integer_bound_repair"
+          ],
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.38501944200015714
+        }
+      ]
+    },
+    {
+      "id": "earth-models",
+      "snapshot_sha256": "19ab29c1e2a6f20ab41af13dd1b9fedb391f22edb701a13b4364e7673cc9f10e",
+      "original_success": true,
+      "success": true,
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 11,
+          "phase": "edit",
+          "prompt_chars": 4011,
+          "input_tokens": 821,
+          "output_tokens": 243,
+          "reserved_output_tokens": 2133,
+          "processed_input_tokens": 821,
+          "prompt_seconds": 23.274023,
+          "inference_seconds": 1.1517000075400574e-05,
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.29701688900013323
+        }
+      ]
+    },
+    {
+      "id": "access-policy",
+      "snapshot_sha256": "d23ff8cb9a5a61a8b0b9e59545c2087b4d0f18b0c00dec11b0b7782ae6632b2f",
+      "original_success": true,
+      "success": true,
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": []
+    },
+    {
+      "id": "lease-api",
+      "snapshot_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+      "original_success": false,
+      "success": true,
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 11,
+          "phase": "edit",
+          "prompt_chars": 4550,
+          "input_tokens": 1115,
+          "output_tokens": 148,
+          "reserved_output_tokens": 2133,
+          "processed_input_tokens": 916,
+          "prompt_seconds": 23.777064,
+          "inference_seconds": 9.745000170369167e-06,
+          "automatic_imports": {
+            "worker.py": [
+              "leasev2 as sourcev2"
+            ]
+          },
+          "batch_loop_repair": "failed",
+          "isolate_handlers_repair": "passed",
+          "verified_repair_chain": [
+            "batch_loop_repair",
+            "isolate_handlers_repair"
+          ],
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.9913305740001306
+        }
+      ]
+    },
+    {
+      "id": "sqlite-store",
+      "snapshot_sha256": "732598c21fbf0b91b0a93d6a5f9eee7f37c4af78cd779a358b65b2ad70c9c55e",
+      "original_success": false,
+      "success": false,
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 11,
+          "phase": "edit",
+          "prompt_chars": 3329,
+          "input_tokens": 1061,
+          "output_tokens": 296,
+          "reserved_output_tokens": 2133,
+          "processed_input_tokens": 1061,
+          "prompt_seconds": 42.256803,
+          "inference_seconds": 1.3961000149720348e-05,
+          "status": "failed",
+          "files_changed": 1,
+          "verification_seconds": 0.5053396480002448
+        },
+        {
+          "attempt": 2,
+          "seed": 12,
+          "phase": "edit",
+          "prompt_chars": 4155,
+          "input_tokens": 1240,
+          "output_tokens": 309,
+          "reserved_output_tokens": 1452,
+          "processed_input_tokens": 1041,
+          "prompt_seconds": 33.246216999999994,
+          "inference_seconds": 1.1567000001377892e-05,
+          "status": "failed",
+          "files_changed": 1,
+          "verification_seconds": 0.4474539560001176
+        },
+        {
+          "attempt": 3,
+          "seed": 13,
+          "phase": "edit",
+          "prompt_chars": 4233,
+          "input_tokens": 1278,
+          "output_tokens": 319,
+          "reserved_output_tokens": 2595,
+          "processed_input_tokens": 1079,
+          "prompt_seconds": 29.848401000000003,
+          "inference_seconds": 9.944999874278437e-06,
+          "status": "failed",
+          "files_changed": 1,
+          "verification_seconds": 0.49093580699991435
+        }
+      ]
+    },
+    {
+      "id": "release-history",
+      "snapshot_sha256": "1f1ff58f070304c63dd0e6bde929db53839ad3b412479d4ca4bbc764acca95af",
+      "original_success": false,
+      "success": true,
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 11,
+          "phase": "edit",
+          "prompt_chars": 3202,
+          "input_tokens": 760,
+          "output_tokens": 181,
+          "reserved_output_tokens": 2133,
+          "processed_input_tokens": 760,
+          "prompt_seconds": 47.88,
+          "inference_seconds": 8.87300029717153e-06,
+          "git_backport_repair": "passed",
+          "verified_repair_chain": [
+            "git_backport_repair"
+          ],
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.9877028099999734
+        }
+      ]
+    },
+    {
+      "id": "partial-refunds",
+      "snapshot_sha256": "2bb2862002e4ce499c96741c8b843bf68f4d6bc2d972e1c108e441cdf29bb94b",
+      "original_success": false,
+      "success": false,
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 11,
+          "phase": "edit",
+          "prompt_chars": 7669,
+          "input_tokens": 1840,
+          "output_tokens": 374,
+          "reserved_output_tokens": 2133,
+          "processed_input_tokens": 1840,
+          "prompt_seconds": 49.958951,
+          "inference_seconds": 1.0185000064666383e-05,
+          "status": "failed",
+          "files_changed": 2,
+          "verification_seconds": 0.1966171890003352
+        },
+        {
+          "attempt": 2,
+          "seed": 12,
+          "phase": "edit",
+          "prompt_chars": 8663,
+          "input_tokens": 2093,
+          "output_tokens": 752,
+          "reserved_output_tokens": 1413,
+          "processed_input_tokens": 1894,
+          "prompt_seconds": 52.277656,
+          "inference_seconds": 9.634999969421187e-06,
+          "status": "failed",
+          "files_changed": 2,
+          "verification_seconds": 0.24518218200000774
+        },
+        {
+          "attempt": 3,
+          "seed": 13,
+          "phase": "edit",
+          "prompt_chars": 8560,
+          "input_tokens": null,
+          "output_tokens": null,
+          "reserved_output_tokens": 2074,
+          "status": "backend_error",
+          "inference_seconds": 1.1076000191678759e-05
+        }
+      ]
+    },
+    {
+      "id": "checkpoint-upgrade",
+      "snapshot_sha256": "7bae08f83a1fe5c9b83fe853546c640e34f173412b50cbe9a4eb8cfdb5ead288",
+      "original_success": false,
+      "success": false,
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 11,
+          "phase": "edit",
+          "prompt_chars": 4263,
+          "input_tokens": 996,
+          "output_tokens": 2133,
+          "reserved_output_tokens": 2133,
+          "processed_input_tokens": 996,
+          "prompt_seconds": 65.691618,
+          "inference_seconds": 9.704999683890492e-06,
+          "status": "invalid_edit"
+        },
+        {
+          "attempt": 2,
+          "seed": 12,
+          "phase": "edit",
+          "prompt_chars": 4452,
+          "input_tokens": null,
+          "output_tokens": null,
+          "reserved_output_tokens": 533,
+          "status": "backend_error",
+          "inference_seconds": 3.005500002473127e-05
+        }
+      ]
+    }
+  ]
+}

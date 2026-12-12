@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "evidence": "cpu",
+  "strategy": "declarative",
+  "model": "qwen35:4b",
+  "seed": 29,
+  "budget": {
+    "attempts": 3,
+    "context_chars": 8000,
+    "output_tokens": 1700,
+    "seconds": 330.0,
+    "check_seconds": 30
+  },
+  "workers": 2,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "manifest_sha256": "e2ff39a0306d3a381f3afa88816513ba65976da6e8894faa1ce3f86be20e7fb2",
+  "runtime_sha256": "941c15e8310107542ae12d63292f16c6bd9ae72ddbf6321122f27045b88a5e4c",
+  "summary": {
+    "cases": 3,
+    "successes": 2,
+    "regressions": 0,
+    "regression_evaluated": 2,
+    "total_seconds": 459.95802422099996,
+    "wall_seconds": 235.4590535479997,
+    "input_tokens": 8816,
+    "output_tokens": 957,
+    "processed_input_tokens": 5079,
+    "prompt_seconds": 202.07777000000002,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "release-history",
+      "category": "git_versioning",
+      "snapshot_sha256": "1f1ff58f070304c63dd0e6bde929db53839ad3b412479d4ca4bbc764acca95af",
+      "success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "bind_recipe",
+          "prompt_chars": 2713,
+          "input_tokens": 643,
+          "output_tokens": 98,
+          "reserved_output_tokens": 1133,
+          "processed_input_tokens": 643,
+          "prompt_seconds": 67.477546,
+          "inference_seconds": 85.79340304300013,
+          "requested_recipe": "git_workflow",
+          "compiled_git_workflow": true,
+          "status": "failed",
+          "files_changed": 1,
+          "verification_seconds": 0.4809286400000019
+        },
+        {
+          "attempt": 2,
+          "seed": 30,
+          "phase": "bind_recipe",
+          "prompt_chars": 3115,
+          "input_tokens": 809,
+          "output_tokens": 109,
+          "reserved_output_tokens": 801,
+          "processed_input_tokens": 629,
+          "prompt_seconds": 16.769067,
+          "inference_seconds": 52.75376989899996,
+          "requested_recipe": "git_workflow",
+          "compiled_git_workflow": true,
+          "status": "failed",
+          "files_changed": 1,
+          "verification_seconds": 0.49524394700029006
+        },
+        {
+          "attempt": 3,
+          "seed": 31,
+          "phase": "bind_recipe",
+          "prompt_chars": 3340,
+          "input_tokens": 896,
+          "output_tokens": 106,
+          "reserved_output_tokens": 1493,
+          "processed_input_tokens": 603,
+          "prompt_seconds": 16.275027,
+          "inference_seconds": 41.24265132100027,
+          "requested_recipe": "git_workflow",
+          "compiled_git_workflow": true,
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.49502641400022185
+        }
+      ],
+      "agent_seconds": 181.4889728070002,
+      "total_seconds": 182.40278898499992,
+      "failure": null,
+      "preflight": {
+        "status": "failed",
+        "seconds": 0.2171791089999715,
+        "mutations": []
+      }
+    },
+    {
+      "id": "partial-refunds",
+      "category": "multi_module_feature",
+      "snapshot_sha256": "2bb2862002e4ce499c96741c8b843bf68f4d6bc2d972e1c108e441cdf29bb94b",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "bind_recipe",
+          "prompt_chars": 7480,
+          "input_tokens": 1877,
+          "output_tokens": 188,
+          "reserved_output_tokens": 1133,
+          "processed_input_tokens": 1877,
+          "prompt_seconds": 63.541979,
+          "inference_seconds": 116.86557507099997,
+          "requested_recipe": "ledger_debit",
+          "status": "invalid_edit"
+        },
+        {
+          "attempt": 2,
+          "seed": 30,
+          "phase": "bind_recipe",
+          "prompt_chars": 7643,
+          "input_tokens": 1907,
+          "output_tokens": 200,
+          "reserved_output_tokens": 756,
+          "processed_input_tokens": 546,
+          "prompt_seconds": 16.098982,
+          "inference_seconds": 94.21634018999976,
+          "requested_recipe": "ledger_debit",
+          "status": "invalid_edit"
+        },
+        {
+          "attempt": 3,
+          "seed": 31,
+          "phase": "bind_recipe",
+          "prompt_chars": 7643,
+          "input_tokens": 1907,
+          "output_tokens": 155,
+          "reserved_output_tokens": 1312,
+          "processed_input_tokens": 4,
+          "prompt_seconds": 0.483126,
+          "inference_seconds": 21.776463665999927,
+          "requested_recipe": "ledger_debit",
+          "status": "invalid_edit"
+        }
+      ],
+      "agent_seconds": 235.44629797299967,
+      "total_seconds": 235.45793795500003,
+      "failure": "exhausted",
+      "preflight": {
+        "status": "failed",
+        "seconds": 0.16519360099982805,
+        "mutations": [
+          "failed",
+          "failed",
+          "failed",
+          "failed",
+          "failed",
+          "failed",
+          "failed",
+          "failed",
+          "failed",
+          "failed",
+          "failed",
+          "failed"
+        ]
+      }
+    },
+    {
+      "id": "checkpoint-upgrade",
+      "category": "persistence_migration",
+      "snapshot_sha256": "7bae08f83a1fe5c9b83fe853546c640e34f173412b50cbe9a4eb8cfdb5ead288",
+      "success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "bind_recipe",
+          "prompt_chars": 3271,
+          "input_tokens": 777,
+          "output_tokens": 101,
+          "reserved_output_tokens": 1133,
+          "processed_input_tokens": 777,
+          "prompt_seconds": 21.432043,
+          "inference_seconds": 39.86454483000034,
+          "requested_recipe": "status_migration",
+          "compiled_status_migration": true,
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.43252497499997844
+        }
+      ],
+      "agent_seconds": 41.04223161200025,
+      "total_seconds": 42.09729728100001,
+      "failure": null,
+      "preflight": {
+        "status": "failed",
+        "seconds": 0.3899629330003336,
+        "mutations": [
+          "failed"
+        ]
+      }
+    }
+  ],
+  "sampling": {
+    "temperature": 0.35
+  },
+  "support_sha256": {
+    "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+    "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+    "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+    "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+    "support/lease_api.py": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa",
+    "support/sqlite_store.py": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2",
+    "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+    "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+    "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20",
+    "support/public_checks.py": "d61521168b3632baa7584b619d16f72c0ad37b7eff41c488cfe3d530a41aed67",
+    "support/contract_checks.py": "4ef5f57684c4303b08d98f2423d2be8f720395926355851043aac5201d7597ac",
+    "support/comparison_check.py": "6066a37d6bc4fc363fb8509d0361bb7666ad0b4ff8e15d86765baf7e6fc88679",
+    "support/repair_checks.py": "7573b068a60347371db732325ec956937e9d17d020d8b6df47ed768c57bcad03"
+  }
+}

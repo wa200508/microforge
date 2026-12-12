@@ -50,8 +50,16 @@ def write_case(archive, index, files):
     return root
 
 
-def finish_bundle(archive, cases, report):
-    manifest = json_bytes({"version": 1, "cases": cases})
+def finish_bundle(archive, cases, report, support=None):
+    spec = {"version": 1, "cases": cases}
+    if support:
+        spec["support_files"] = list(support)
+        for name, data in support.items():
+            member = ZipInfo(name)
+            member.create_system = 3
+            member.external_attr = (stat.S_IFREG | 0o644) << 16
+            archive.writestr(member, data, compress_type=ZIP_DEFLATED)
+    manifest = json_bytes(spec)
     replay_report = report | {
         "original_manifest_sha256": report["manifest_sha256"],
         "manifest_sha256": sha256(manifest).hexdigest(),

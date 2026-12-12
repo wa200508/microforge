@@ -1,0 +1,31 @@
+{
+  "evidence": "fixed_patch_rescore",
+  "source": "cpu-qwen35-adaptive-contracts.json",
+  "model": "qwen35:4b",
+  "seed": 0,
+  "new_model_calls": 0,
+  "cases": [
+    {
+      "id": "lease-api",
+      "snapshot_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+      "prior_acceptance": "passed",
+      "updated_acceptance": "failed",
+      "updated_regression": "passed",
+      "cause": "caught acknowledgement I/O error as a send failure",
+      "judge_path": "support/lease_api.py",
+      "previous_judge_sha256": "9791f8fcc799c30583f1cf2645d7336e6f5e8cb172a06b49187d02ad65cea7be",
+      "updated_judge_sha256": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa"
+    },
+    {
+      "id": "sqlite-store",
+      "snapshot_sha256": "732598c21fbf0b91b0a93d6a5f9eee7f37c4af78cd779a358b65b2ad70c9c55e",
+      "prior_acceptance": "passed",
+      "updated_acceptance": "failed",
+      "updated_regression": "passed",
+      "cause": "accepted unsafe integer delta",
+      "judge_path": "support/sqlite_store.py",
+      "previous_judge_sha256": "efa50c6a74f959a39646df87e4c6074299449836447efdf4b87317c59ea6ace9",
+      "updated_judge_sha256": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2"
+    }
+  ]
+}

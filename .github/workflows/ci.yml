@@ -16,3 +16,20 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: microbench benchmarks/smoke.json --evidence mock
       - run: python research/kernel_experiment.py
+  engineering:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install .
+      - run: python benchmarks/engineering/check_suite.py
+      - run: >-
+          python research/engineering-cycle/prepare_feedback.py "$RUNNER_TEMP/engineering-profile"
+          --contracts --counterexamples --repair
+          --reference earth-models=research/engineering-cycle/references/coordinate-frames.md
+      - run: python benchmarks/engineering/check_suite.py "$RUNNER_TEMP/engineering-profile/suite.json"

@@ -1,0 +1,82 @@
+{
+  "evidence": "replay",
+  "model": "qwen35:4b",
+  "strategy": "adaptive",
+  "new_model_calls": 0,
+  "original_manifest_sha256": "624ba76c42f725305e469371ee76dec932a4c3b30d4ac86443501696130ce552",
+  "manifest_sha256": "2197e731903663a822a60005428331c3ac6f1b1b6b8cf7281b7dc82d4cf9b49c",
+  "support_sha256": {
+    "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+    "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+    "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+    "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+    "support/lease_api.py": "9791f8fcc799c30583f1cf2645d7336e6f5e8cb172a06b49187d02ad65cea7be",
+    "support/sqlite_store.py": "efa50c6a74f959a39646df87e4c6074299449836447efdf4b87317c59ea6ace9",
+    "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+    "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+    "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20",
+    "support/public_checks.py": "d61521168b3632baa7584b619d16f72c0ad37b7eff41c488cfe3d530a41aed67",
+    "support/contract_checks.py": "4ef5f57684c4303b08d98f2423d2be8f720395926355851043aac5201d7597ac",
+    "support/comparison_check.py": "237152615b5a7c46b5d7f03489a8df354e12efb4a4bfe5960165cba0e5bba59e",
+    "support/repair_checks.py": "3b8c8cebe682f238217c8315616acc168af9b076e2334bf748a3173e2e9875bc"
+  },
+  "cases": [
+    {
+      "id": "lease-api",
+      "snapshot_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+      "original_success": false,
+      "success": true,
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 11,
+          "phase": "edit",
+          "prompt_chars": 4410,
+          "input_tokens": 1115,
+          "output_tokens": 148,
+          "reserved_output_tokens": 2133,
+          "processed_input_tokens": 916,
+          "prompt_seconds": 23.777064,
+          "inference_seconds": 1.5693999955601612e-05,
+          "automatic_imports": {
+            "worker.py": [
+              "leasev2 as sourcev2"
+            ]
+          },
+          "batch_loop_repair": "passed",
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.5028843239999787
+        }
+      ]
+    },
+    {
+      "id": "release-history",
+      "snapshot_sha256": "1f1ff58f070304c63dd0e6bde929db53839ad3b412479d4ca4bbc764acca95af",
+      "original_success": false,
+      "success": true,
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 11,
+          "phase": "edit",
+          "prompt_chars": 3206,
+          "input_tokens": 760,
+          "output_tokens": 181,
+          "reserved_output_tokens": 2133,
+          "processed_input_tokens": 760,
+          "prompt_seconds": 47.88,
+          "inference_seconds": 1.346000004787129e-05,
+          "git_backport_repair": "passed",
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.8974471640000274
+        }
+      ]
+    }
+  ]
+}

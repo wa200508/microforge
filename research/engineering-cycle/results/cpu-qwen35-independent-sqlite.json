@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "evidence": "cpu",
+  "strategy": "scaffold-candidates",
+  "model": "qwen35:4b",
+  "seed": 41,
+  "budget": {
+    "attempts": 3,
+    "context_chars": 4500,
+    "output_tokens": 2100,
+    "seconds": 360.0,
+    "check_seconds": 30
+  },
+  "workers": 1,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "manifest_sha256": "575e1131a8aaca399126bb1a28aa3d51b968810110fe9c619e194b9cea471f3c",
+  "runtime_sha256": "c157f5b38f2a071c062ee9e728ab84c7c0b71cd22d8b24b5673eb1a0c9c9decd",
+  "summary": {
+    "cases": 1,
+    "successes": 0,
+    "regressions": 0,
+    "regression_evaluated": 0,
+    "total_seconds": 360.08318356799987,
+    "wall_seconds": 360.08370556299997,
+    "input_tokens": null,
+    "output_tokens": null,
+    "processed_input_tokens": null,
+    "prompt_seconds": null,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "sqlite-store",
+      "category": "library_integration",
+      "snapshot_sha256": "732598c21fbf0b91b0a93d6a5f9eee7f37c4af78cd779a358b65b2ad70c9c55e",
+      "success": false,
+      "agent_status": "backend_error",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 41,
+          "phase": "edit",
+          "prompt_chars": 3302,
+          "input_tokens": 808,
+          "output_tokens": 396,
+          "reserved_output_tokens": 700,
+          "processed_input_tokens": 609,
+          "prompt_seconds": 22.447178,
+          "inference_seconds": 145.04230117100008,
+          "status": "failed",
+          "files_changed": 1,
+          "verification_seconds": 0.21939479999991818
+        },
+        {
+          "attempt": 2,
+          "seed": 42,
+          "phase": "edit",
+          "prompt_chars": 3302,
+          "input_tokens": 808,
+          "output_tokens": 219,
+          "reserved_output_tokens": 700,
+          "processed_input_tokens": 609,
+          "prompt_seconds": 21.258979,
+          "inference_seconds": 144.51392080200003,
+          "status": "failed",
+          "files_changed": 1,
+          "verification_seconds": 0.17220390600004976
+        },
+        {
+          "attempt": 3,
+          "seed": 43,
+          "phase": "edit",
+          "prompt_chars": 3302,
+          "input_tokens": null,
+          "output_tokens": null,
+          "reserved_output_tokens": 700,
+          "status": "backend_error",
+          "inference_seconds": 69.79588461100002
+        }
+      ],
+      "agent_seconds": 360.0435636169999,
+      "total_seconds": 360.08318356799987,
+      "failure": "backend_error",
+      "preflight": {
+        "status": "failed",
+        "seconds": 0.29786749200002305
+      }
+    }
+  ],
+  "sampling": {
+    "temperature": 0.6
+  },
+  "support_sha256": {
+    "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+    "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+    "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+    "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+    "support/lease_api.py": "9791f8fcc799c30583f1cf2645d7336e6f5e8cb172a06b49187d02ad65cea7be",
+    "support/sqlite_store.py": "efa50c6a74f959a39646df87e4c6074299449836447efdf4b87317c59ea6ace9",
+    "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+    "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+    "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20",
+    "support/public_checks.py": "d61521168b3632baa7584b619d16f72c0ad37b7eff41c488cfe3d530a41aed67",
+    "support/contract_checks.py": "4ef5f57684c4303b08d98f2423d2be8f720395926355851043aac5201d7597ac",
+    "support/comparison_check.py": "237152615b5a7c46b5d7f03489a8df354e12efb4a4bfe5960165cba0e5bba59e",
+    "support/repair_checks.py": "1902fcf4c47bbf779ebc39c78b86d2158b0e1d4691aafbab66dccf608ab74b26"
+  }
+}

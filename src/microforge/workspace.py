@@ -46,7 +46,7 @@ def snapshot(root, limit=32_000_000, max_files=10_000):
     return result
 
 
-def source_context(files, task, budget, ranked):
+def source_context(files, task, budget, ranked, *, complete=None):
     hints = set(WORD.findall(task.lower()))
     candidates = []
     for name, (data, _) in files.items():
@@ -69,6 +69,8 @@ def source_context(files, task, budget, ranked):
             continue
         block = header + content[:remaining - len(header)]
         blocks.append(block)
+        if complete is not None and len(block) == len(header) + len(content):
+            complete.add(name)
         remaining -= len(block)
     return "".join(blocks)
 
@@ -103,7 +105,7 @@ def parse_edits(reply, original):
             changed[path] = (new.encode(), 0o644)
             continue
         data, mode = (changed if path in changed else original)[path]
-        if not isinstance(old, str) or not old or b"\x00" in data:
+        if not isinstance(old, str) or (not old and data) or b"\x00" in data:
             raise ValueError(f"Existing text file requires a nonempty old anchor: {path}")
         content = data.decode("utf-8")
         if content.count(old) != 1 or content.find(old) != content.rfind(old):
@@ -188,5 +190,6 @@ def verify(files, argv, timeout):
                         process.kill()
                     return Check("timeout", "Verification timed out")
             log.seek(max(0, log.tell() - 4000))
+            output = log.read(4000).decode("utf-8", errors="replace")
             return Check("passed" if process.returncode == 0 else "failed",
-                         log.read(4000).decode("utf-8", errors="replace"))
+                         output.replace(str(root), "<repo>"))

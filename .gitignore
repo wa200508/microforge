@@ -5,3 +5,5 @@ build/
 dist/
 *.gguf
 *.private.json
+*.private.jsonl
+*.private.zip
