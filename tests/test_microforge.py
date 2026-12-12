@@ -77,6 +77,26 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(index.rank("common words", 0), [])
         self.assertEqual([section.path for section in index.rank("absent", 200)], ["a.md", "y.md", "z.md"])
 
+    def test_focused_context_covers_multiple_questions_under_one_budget(self):
+        files = {
+            "account.md": (b"# Credential renewal\nRenew expired service grants.\n", 0o644),
+            "items.md": (b"# Page cursor\nReuse the continuation for pagination.\n", 0o644),
+            "background.md": (b"# Overview\n" + b"Implement the service, with examples.\n" * 25, 0o644),
+        }
+        index = retrieval.SectionIndex(files)
+        questions = ("expired credential", "continuation cursor")
+        limit = sum(len(section.render()) for section in index.sections if section.path != "background.md")
+        complete = set()
+        text = retrieval.section_context(files, "Implement the service", limit, complete=complete, focus=questions)
+        self.assertLessEqual(len(text), limit)
+        self.assertEqual(complete, {"account.md", "items.md"})
+        self.assertEqual(text.count("Renew expired"), 1)
+        self.assertEqual(text.count("continuation for"), 1)
+        self.assertEqual(
+            retrieval.section_context(files, "Implement the service", limit, focus=("xyzzy",)),
+            retrieval.section_context(files, "Implement the service", limit),
+        )
+
     def test_snapshot_excludes_secrets_and_stops_at_budget(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

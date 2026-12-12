@@ -48,12 +48,16 @@ def main():
     parser.add_argument("--trace", type=Path, help="Write private replay replies to a new file")
     parser.add_argument("--require-artifact", action="append", default=[], metavar="PATH",
                         help="Require a repository-relative output path")
+    parser.add_argument("--focus", action="append", default=[], metavar="QUESTION",
+                        help="Supply a question for the focused retrieval strategy (repeatable)")
     parser.add_argument("--verify", nargs=argparse.REMAINDER, help="Trusted verifier argv, must appear last")
     args = parser.parse_args()
     try:
+        if args.focus and args.strategy != "focused":
+            raise ValueError("--focus requires --strategy focused")
         result = run(snapshot(args.repo), args.task,
                      Replay.load(args.replay) if args.replay else local(args),
-                     args.verify, args.strategy, budget(args), args.seed, artifacts=args.require_artifact)
+                     args.verify, args.strategy, budget(args), args.seed, artifacts=args.require_artifact, focus=args.focus)
         if args.trace:
             with private_open(args.trace) as handle:
                 handle.write(json_bytes(result.replay))

@@ -400,3 +400,33 @@ probe with no model inference. These findings identify context coverage
 as a problem in the complete assignment alongside inaccurate reasoning
 about the program's observable behavior.
 [Prompt coverage](results/lendline-104k-prompt-coverage.json).
+
+## Focused retrieval
+
+The `focused` strategy selects across up to eight ranked excerpts per
+supplied question. It gives less credit to a second excerpt on a question
+that already has strong coverage and favors excerpts with smaller
+character costs. It fills unused space from the task's overall ranking.
+The editor, total context budget, and number of inference calls stay the
+same as for `indexed`.
+
+On 104,734-line Lendline, revised questions derived from the public brief
+improved round-robin selection from 2/14 to 7/14 complete source roles.
+The focused selector found 8/14 using the same revised questions and
+6,000-character budget. The probes use authored questions, and the
+selector was evaluated after inspecting this development failure.
+[Lendline coverage](results/lendline-focused-coverage.json).
+
+For Aster, the selector improved coverage from two to three of five
+complete manual sections at 2,400 characters. MF-2400 stayed at two of
+four. At 6,000 characters both manuals were fully retrieved by all tested
+strategies. These measures cover retrieved text.
+[Manual coverage](results/focused-manual-coverage.json).
+
+```sh
+python benchmarks/expanded/variants/materialize_lendline_scale.py /private/path/lendline-focused \
+  --sites 2304 --focus research/expanded/focus/lendline.json
+python research/expanded/lendline_prompt_probe.py /private/path/lendline-focused/architecture-validation.json \
+  research/expanded/lendline-retrieval.json
+python research/expanded/focused_manual_probe.py
+```

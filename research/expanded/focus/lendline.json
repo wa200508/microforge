@@ -1,0 +1,18 @@
+[
+  "command line entry parser",
+  "decoded event normalization envelope",
+  "read intake event json lines",
+  "event fingerprint duplicate canonical",
+  "batch atomic operations transaction application",
+  "SQLite write lock immediate transaction",
+  "dispatch routes an event",
+  "available copies reservation conditions",
+  "priority queue ordering rank waiting",
+  "discard expired holds",
+  "operations handler registry extension",
+  "persist notices durable outbox",
+  "notice handoff pending export",
+  "atomic projection write replace destination",
+  "report format assignment sections requested architecture",
+  "execute repeated advance failed batch scenario"
+]

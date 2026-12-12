@@ -7,7 +7,7 @@ from itertools import zip_longest
 from pathlib import Path
 
 from microforge.bench import digest, runtime_fingerprint
-from microforge.retrieval import SectionIndex
+from microforge.retrieval import SectionIndex, focused_sections
 from microforge.workspace import snapshot
 
 from retrieval_probe import expected_ranges, hit, whole_files
@@ -49,11 +49,17 @@ def compare(manifest, questions_file, budget):
         "round_robin_supplied_questions": round_robin(
             index, [entry["question"] for entry in json.loads(questions)], budget),
     }
+    focus = case.get("retrieval_focus", ())
+    if focus:
+        methods["round_robin_case_focus"] = round_robin(index, focus, budget)
+        methods["focused_case_focus"] = focused_sections(index, case["task"], focus, budget)
     rows = []
     for method, sections in methods.items():
         found = [role for role, options in ranges.items() if any(hit(span, sections) for span in options)]
         rows.append({"method": method, "complete_roles": len(found), "roles_found": found,
-                     "expected_roles": len(ranges), "section_count": len(sections)})
+                     "expected_roles": len(ranges), "section_count": len(sections),
+                     "indexed_context_chars": sum(len(section.render()) for section in sections)
+                     if method != "single_lexical_query" else None})
     return {"evidence": "deterministic_prompt_coverage", "context_budget_chars": budget,
             "runtime_sha256": runtime_fingerprint(), "snapshot_sha256": digest(files),
             "manifest_sha256": hashlib.sha256(raw).hexdigest(),

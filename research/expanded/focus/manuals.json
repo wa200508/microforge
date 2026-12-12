@@ -1,0 +1,23 @@
+[
+  {
+    "manifest": "aster-api.json",
+    "document": "API.md",
+    "focus": [
+      "public client contract transport constructor clock failure type",
+      "credentials ticket expiration authenticate unsigned grant and signed body",
+      "transient failure retry backoff and response status",
+      "iteration normalization merge revisions and continuation cursor",
+      "duplicate submission request identity and receipt"
+    ]
+  },
+  {
+    "manifest": "mf2400-integration.json",
+    "document": "MANUAL.md",
+    "focus": [
+      "collector typed interface and reads",
+      "wire field byte layout integrity checksum synchronization",
+      "operation codes retry decisions uncertainty",
+      "device firmware startup mode and calibration conversion"
+    ]
+  }
+]

@@ -1,0 +1,76 @@
+{
+  "evidence": "deterministic_prompt_coverage",
+  "context_budget_chars": 6000,
+  "runtime_sha256": "c39bfa61b6e900b5061f8909428b2aa6d39c34e7eaba951008593cb872e717ad",
+  "snapshot_sha256": "5f92faca80c338114fad95bfb5f2d4e0baceaae0665271926ab6ede432575f25",
+  "manifest_sha256": "3df800ecfc8607933b0e209e275cb396fb35d5f06fb89f06ca9ac96584c93939",
+  "supplied_questions_sha256": "33784c56a5d057319612a0b0c14f250085a4fdfbcb2d54f573a9cdefb93b0c87",
+  "probe_sha256": "a76eb1c9d06b11ec4a14eadeb255a6f044a306085ede642beddb9f1d63758cc9",
+  "role_judge_sha256": "d4bc4a470b53dffe8551b5f7ca402de1db04c089a01bc5cfd5b2e5fd9cab42bc",
+  "results": [
+    {
+      "method": "single_lexical_query",
+      "complete_roles": 1,
+      "roles_found": [
+        "notice_handoff"
+      ],
+      "expected_roles": 14,
+      "section_count": 2,
+      "indexed_context_chars": null
+    },
+    {
+      "method": "single_indexed_query",
+      "complete_roles": 1,
+      "roles_found": [
+        "intake"
+      ],
+      "expected_roles": 14,
+      "section_count": 10,
+      "indexed_context_chars": 5982
+    },
+    {
+      "method": "round_robin_supplied_questions",
+      "complete_roles": 2,
+      "roles_found": [
+        "dispatch",
+        "notice_handoff"
+      ],
+      "expected_roles": 14,
+      "section_count": 7,
+      "indexed_context_chars": 5994
+    },
+    {
+      "method": "round_robin_case_focus",
+      "complete_roles": 7,
+      "roles_found": [
+        "intake",
+        "fingerprint",
+        "batch_boundary",
+        "write_lock",
+        "availability",
+        "expiry",
+        "durable_notices"
+      ],
+      "expected_roles": 14,
+      "section_count": 10,
+      "indexed_context_chars": 5993
+    },
+    {
+      "method": "focused_case_focus",
+      "complete_roles": 8,
+      "roles_found": [
+        "intake",
+        "fingerprint",
+        "batch_boundary",
+        "write_lock",
+        "availability",
+        "expiry",
+        "durable_notices",
+        "notice_handoff"
+      ],
+      "expected_roles": 14,
+      "section_count": 13,
+      "indexed_context_chars": 5878
+    }
+  ]
+}

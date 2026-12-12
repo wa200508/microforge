@@ -112,8 +112,45 @@ class SectionIndex:
         return output
 
 
-def section_context(files, query, budget, *, complete=None):
-    sections = SectionIndex(files).rank(query, budget)
+def focused_sections(index, task, focus, budget):
+    """Choose excerpts that improve coverage across several supplied questions."""
+    candidates = defaultdict(list)
+    for topic, question in enumerate(focus):
+        if not any(word in index.postings for word in words(question)):
+            continue
+        for rank, section in enumerate(index.rank(question, budget)[:8], 1):
+            candidates[section].append((topic, 1 / rank))
+    sizes = {section: len(section.render()) for section in candidates}
+    covered = [0.0] * len(focus)
+    selected = []
+    remaining = budget
+    while candidates and remaining:
+        def gain(section):
+            return sum(max(0, credit - covered[topic]) for topic, credit in candidates[section])
+
+        fitting = (section for section in candidates if sizes[section] <= remaining)
+        best = min(fitting, key=lambda section: (-gain(section) / math.sqrt(sizes[section]),
+                                                 section.path, section.first), default=None)
+        if best is None or gain(best) == 0:
+            break
+        for topic, credit in candidates.pop(best):
+            covered[topic] = max(covered[topic], credit)
+        selected.append(best)
+        remaining -= sizes[best]
+    selected_set = set(selected)
+    for section in index.rank(task, budget):
+        size = len(section.render())
+        if section not in selected_set and size <= remaining:
+            selected.append(section)
+            remaining -= size
+        if not remaining:
+            break
+    return selected
+
+
+def section_context(files, query, budget, *, complete=None, focus=()):
+    index = SectionIndex(files)
+    sections = focused_sections(index, query, focus, budget) if focus else index.rank(query, budget)
     paths = {path: index for index, path in enumerate(dict.fromkeys(section.path for section in sections))}
     if complete is not None:
         covered = {}

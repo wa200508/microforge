@@ -144,7 +144,8 @@ def evaluate(manifest, strategy, budget, seed, make_backend, evidence, model,
         else:
             backend = make_backend()
         artifacts = case.get("artifacts", []) if check_artifacts else ()
-        result = run(files, case["task"], backend, public, strategy, budget, seed, artifacts=artifacts)
+        focus = case.get("retrieval_focus", ()) if strategy == "focused" else ()
+        result = run(files, case["task"], backend, public, strategy, budget, seed, artifacts=artifacts, focus=focus)
         candidate = files | result.changed
         judging_started = monotonic()
         acceptance = verify(candidate, accept, budget.check_seconds) if result.changed else None

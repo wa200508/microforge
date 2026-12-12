@@ -1,0 +1,192 @@
+{
+  "evidence": "deterministic_document_retrieval",
+  "runtime_sha256": "c39bfa61b6e900b5061f8909428b2aa6d39c34e7eaba951008593cb872e717ad",
+  "configuration_sha256": "dc7a278dd08fd716260b0e558381958b93b44d2d0cbe5d8a81a6105b562decac",
+  "probe_sha256": "d1674b6589bb81d7ed33e59b5c85cbacc2b6da89c1dafd330a4106cfb02dbbe9",
+  "results": [
+    {
+      "case": "aster-client",
+      "snapshot_sha256": "2cbe6c8bb1d5d87e1606e9444412d52f5acb728c91ca507fdbab6189b16ad689",
+      "manifest_sha256": "66979ec8e9a1efcfc768a028672b8522234d6cda79c071f11b18b4362c53de43",
+      "budget_chars": 2400,
+      "method": "indexed",
+      "selected_chars": 2363,
+      "complete_sections": 2,
+      "total_sections": 5,
+      "covered_headings": [
+        "Aster catalogue service",
+        "Grant and signing"
+      ]
+    },
+    {
+      "case": "aster-client",
+      "snapshot_sha256": "2cbe6c8bb1d5d87e1606e9444412d52f5acb728c91ca507fdbab6189b16ad689",
+      "manifest_sha256": "66979ec8e9a1efcfc768a028672b8522234d6cda79c071f11b18b4362c53de43",
+      "budget_chars": 2400,
+      "method": "round_robin",
+      "selected_chars": 2335,
+      "complete_sections": 2,
+      "total_sections": 5,
+      "covered_headings": [
+        "Aster catalogue service",
+        "Grant and signing"
+      ]
+    },
+    {
+      "case": "aster-client",
+      "snapshot_sha256": "2cbe6c8bb1d5d87e1606e9444412d52f5acb728c91ca507fdbab6189b16ad689",
+      "manifest_sha256": "66979ec8e9a1efcfc768a028672b8522234d6cda79c071f11b18b4362c53de43",
+      "budget_chars": 2400,
+      "method": "focused",
+      "selected_chars": 2376,
+      "complete_sections": 3,
+      "total_sections": 5,
+      "covered_headings": [
+        "Grant and signing",
+        "Retry rules",
+        "Submission"
+      ]
+    },
+    {
+      "case": "aster-client",
+      "snapshot_sha256": "2cbe6c8bb1d5d87e1606e9444412d52f5acb728c91ca507fdbab6189b16ad689",
+      "manifest_sha256": "66979ec8e9a1efcfc768a028672b8522234d6cda79c071f11b18b4362c53de43",
+      "budget_chars": 6000,
+      "method": "indexed",
+      "selected_chars": 5868,
+      "complete_sections": 5,
+      "total_sections": 5,
+      "covered_headings": [
+        "Aster catalogue service",
+        "Catalogue traversal",
+        "Grant and signing",
+        "Retry rules",
+        "Submission"
+      ]
+    },
+    {
+      "case": "aster-client",
+      "snapshot_sha256": "2cbe6c8bb1d5d87e1606e9444412d52f5acb728c91ca507fdbab6189b16ad689",
+      "manifest_sha256": "66979ec8e9a1efcfc768a028672b8522234d6cda79c071f11b18b4362c53de43",
+      "budget_chars": 6000,
+      "method": "round_robin",
+      "selected_chars": 5964,
+      "complete_sections": 5,
+      "total_sections": 5,
+      "covered_headings": [
+        "Aster catalogue service",
+        "Catalogue traversal",
+        "Grant and signing",
+        "Retry rules",
+        "Submission"
+      ]
+    },
+    {
+      "case": "aster-client",
+      "snapshot_sha256": "2cbe6c8bb1d5d87e1606e9444412d52f5acb728c91ca507fdbab6189b16ad689",
+      "manifest_sha256": "66979ec8e9a1efcfc768a028672b8522234d6cda79c071f11b18b4362c53de43",
+      "budget_chars": 6000,
+      "method": "focused",
+      "selected_chars": 5868,
+      "complete_sections": 5,
+      "total_sections": 5,
+      "covered_headings": [
+        "Aster catalogue service",
+        "Catalogue traversal",
+        "Grant and signing",
+        "Retry rules",
+        "Submission"
+      ]
+    },
+    {
+      "case": "mf2400-driver",
+      "snapshot_sha256": "a6f7784f66b8c66ea55a3edcf7dc48ae44caf244acd010e73012948a264ab066",
+      "manifest_sha256": "37e9cf61be0f0373a02be32cf3f6820eee8694354ecab2ad0d992f423f5e3db1",
+      "budget_chars": 2400,
+      "method": "indexed",
+      "selected_chars": 2390,
+      "complete_sections": 2,
+      "total_sections": 4,
+      "covered_headings": [
+        "MF-2400 bench recorder protocol",
+        "Modes and initialization"
+      ]
+    },
+    {
+      "case": "mf2400-driver",
+      "snapshot_sha256": "a6f7784f66b8c66ea55a3edcf7dc48ae44caf244acd010e73012948a264ab066",
+      "manifest_sha256": "37e9cf61be0f0373a02be32cf3f6820eee8694354ecab2ad0d992f423f5e3db1",
+      "budget_chars": 2400,
+      "method": "round_robin",
+      "selected_chars": 2382,
+      "complete_sections": 2,
+      "total_sections": 4,
+      "covered_headings": [
+        "Frames",
+        "Modes and initialization"
+      ]
+    },
+    {
+      "case": "mf2400-driver",
+      "snapshot_sha256": "a6f7784f66b8c66ea55a3edcf7dc48ae44caf244acd010e73012948a264ab066",
+      "manifest_sha256": "37e9cf61be0f0373a02be32cf3f6820eee8694354ecab2ad0d992f423f5e3db1",
+      "budget_chars": 2400,
+      "method": "focused",
+      "selected_chars": 2382,
+      "complete_sections": 2,
+      "total_sections": 4,
+      "covered_headings": [
+        "Frames",
+        "Modes and initialization"
+      ]
+    },
+    {
+      "case": "mf2400-driver",
+      "snapshot_sha256": "a6f7784f66b8c66ea55a3edcf7dc48ae44caf244acd010e73012948a264ab066",
+      "manifest_sha256": "37e9cf61be0f0373a02be32cf3f6820eee8694354ecab2ad0d992f423f5e3db1",
+      "budget_chars": 6000,
+      "method": "indexed",
+      "selected_chars": 5960,
+      "complete_sections": 4,
+      "total_sections": 4,
+      "covered_headings": [
+        "Commands",
+        "Frames",
+        "MF-2400 bench recorder protocol",
+        "Modes and initialization"
+      ]
+    },
+    {
+      "case": "mf2400-driver",
+      "snapshot_sha256": "a6f7784f66b8c66ea55a3edcf7dc48ae44caf244acd010e73012948a264ab066",
+      "manifest_sha256": "37e9cf61be0f0373a02be32cf3f6820eee8694354ecab2ad0d992f423f5e3db1",
+      "budget_chars": 6000,
+      "method": "round_robin",
+      "selected_chars": 5847,
+      "complete_sections": 4,
+      "total_sections": 4,
+      "covered_headings": [
+        "Commands",
+        "Frames",
+        "MF-2400 bench recorder protocol",
+        "Modes and initialization"
+      ]
+    },
+    {
+      "case": "mf2400-driver",
+      "snapshot_sha256": "a6f7784f66b8c66ea55a3edcf7dc48ae44caf244acd010e73012948a264ab066",
+      "manifest_sha256": "37e9cf61be0f0373a02be32cf3f6820eee8694354ecab2ad0d992f423f5e3db1",
+      "budget_chars": 6000,
+      "method": "focused",
+      "selected_chars": 5960,
+      "complete_sections": 4,
+      "total_sections": 4,
+      "covered_headings": [
+        "Commands",
+        "Frames",
+        "MF-2400 bench recorder protocol",
+        "Modes and initialization"
+      ]
+    }
+  ]
+}
