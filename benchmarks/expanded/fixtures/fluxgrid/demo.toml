@@ -1,0 +1,20 @@
+channels = ["x", "y"]
+
+[grid]
+start = -2
+stop = 4
+step = 2
+window = 3
+max_gap = 4
+
+[[stations]]
+name = "beta"
+group = "lab"
+times = [4, -2, 2]
+values = [["8", "NaN"], ["0", "4"], ["4", ""]]
+
+[[stations]]
+name = "alpha"
+group = "lab"
+times = [0, 2]
+values = [["2", "2"], ["6", "10"]]

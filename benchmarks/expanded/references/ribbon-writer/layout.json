@@ -1,0 +1,10 @@
+{
+  "magic_hex": "52424e21",
+  "versions": [1, 2],
+  "lengths": {"record_count": 2, "epoch": 4, "record_length": 2, "delta_v1": 2, "delta_v2": 3, "text_length": 1, "record_check": 1, "archive_check": 4},
+  "byte_order": {"record_count": "little", "epoch": "big", "record_length": "big", "delta_v1": "little", "delta_v2": "big", "reading": "little", "bitmap": "big", "archive_check": "big"},
+  "type_codes": {"reading": 2, "alarm": 7, "bitmap": 11},
+  "flags": {"label_mask": 1, "note_mask": 128, "reserved_record_mask": 64, "label_since": 2, "note_since": 2, "bitmap_since": 2},
+  "integrity": {"archive_algorithm": "crc32", "record_operation": "rotate-left-xor", "record_seed_base": 105},
+  "text": {"encoding": "utf-8", "max_bytes": 255}
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "group": "development",
+  "cases": [
+    {
+      "id": "fluxgrid-julia",
+      "category": "scientific_transcoding",
+      "difficulty": "hard",
+      "repo": "fixtures/fluxgrid",
+      "task": "Implement a Julia port of FluxGrid. Read fluxgrid.py, SPEC.md, docs/JULIA.md and the demo. Add fluxgrid.jl and optional Julia helpers, preserving all supplied files. Use only the Julia standard library. The command julia --startup-file=no fluxgrid.jl INPUT.toml must independently reproduce the documented validation, time-by-channel resampling, missing and NaN behavior, grouped statistics, cumulative integration, and TSV output. Use the supplied public smoke test.",
+      "artifacts": ["fluxgrid.jl"],
+      "verify": ["{python}", "smoke.py"],
+      "accept": ["{python}", "{support}/fluxgrid_judge.py", "accept"],
+      "regression": ["{python}", "{support}/fluxgrid_judge.py", "regression"]
+    }
+  ],
+  "support_files": ["support/fluxgrid_judge.py"]
+}

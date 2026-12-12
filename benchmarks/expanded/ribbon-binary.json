@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "group": "development",
+  "cases": [
+    {
+      "id": "ribbon-writer",
+      "category": "binary_format_reconstruction",
+      "difficulty": "challenging",
+      "repo": "fixtures/ribbon",
+      "task": "Derive the Ribbon archive format from ribbon.py and the samples and observations. Implement a standard-library writer.py INPUT.json OUTPUT.rbl that can emit both decoded versions with exact bytes, and add the structured format description layout.json. Follow TASK.md for input validation, error behavior, report keys and the public smoke test. Preserve all existing files.",
+      "artifacts": ["writer.py", "layout.json"],
+      "verify": ["{python}", "smoke.py"],
+      "accept": ["{python}", "{support}/ribbon_judge.py", "accept"],
+      "regression": ["{python}", "{support}/ribbon_judge.py", "regression"]
+    }
+  ],
+  "support_files": ["support/ribbon_judge.py"]
+}

@@ -33,3 +33,16 @@ jobs:
           --contracts --counterexamples --repair
           --reference earth-models=research/engineering-cycle/references/coordinate-frames.md
       - run: python benchmarks/engineering/check_suite.py "$RUNNER_TEMP/engineering-profile/suite.json"
+  expanded:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.14'
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.11.7'
+      - run: python -m pip install .
+      - run: python benchmarks/expanded/check_suite.py
+      - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/ribbon-binary.json

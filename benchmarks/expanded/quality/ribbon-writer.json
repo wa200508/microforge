@@ -1,0 +1,5 @@
+[
+  {"id": "mixed-endian-wrong-epoch", "path": "writer.py", "old": "integer(epoch, 4, \"big\", signed=True)", "new": "integer(epoch, 4, \"little\", signed=True)"},
+  {"id": "missing-version-seed", "path": "writer.py", "old": "0x69 + version + position", "new": "0x69 + position"},
+  {"id": "collapse-empty-label", "path": "writer.py", "old": "    content = bytearray", "new": "    label = label or None\n    content = bytearray"}
+]

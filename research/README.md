@@ -1,5 +1,8 @@
 # Smoke experiments
 
+The [expanded benchmark research](expanded/README.md) covers scientific
+translation and the workflow for owner-controlled held-out evaluation.
+
 These are development experiments on six bundled synthetic fixtures. Each strategy gets one attempt, a 1,200-character repository context limit, at most 512 generated tokens per task, and seed 0. Baseline orders files by path. Hybrid ranks by task terms while keeping the same edit and verification scaffold. The `parse` fixture exercises ranking under truncation. Independent acceptance, compilation, and regression commands score emitted candidates.
 
 The CPU machine was Linux x86-64 with an AMD EPYC 9V74, three visible vCPUs, a two-core cgroup quota and an 8 GiB cgroup memory limit. The inference server was llama.cpp b13146 (commit `ade310008`), using three threads, zero GPU layers, a 4,096-token context and one server slot. Runs were sequential by strategy on the same server process for each model. Backend prompt cache state was not reset between cases and server startup time is excluded. Other development commands also ran on this machine. Treat elapsed times as descriptive.

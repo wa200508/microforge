@@ -1,0 +1,5 @@
+[
+  {"id": "exclusive-gap-boundary", "path": "fluxgrid.jl", "old": "upper - lower <= job.gap", "new": "upper - lower < job.gap"},
+  {"id": "wrong-statistic-denominator", "path": "fluxgrid.jl", "old": "/ (count - 1)", "new": "/ count"},
+  {"id": "over-permissive-decimal-parser", "path": "fluxgrid.jl", "old": "    require(occursin(NUMBER, token))", "new": "    token = replace(token, \"_\" => \"\")"}
+]

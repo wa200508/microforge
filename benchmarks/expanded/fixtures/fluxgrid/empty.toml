@@ -1,0 +1,9 @@
+channels = ["x"]
+stations = []
+
+[grid]
+start = 0
+stop = 0
+step = 1
+window = 1
+max_gap = 0

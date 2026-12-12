@@ -1,2 +1,4 @@
 fixtures/** text eol=lf
 engineering/fixtures/** text eol=lf
+expanded/fixtures/** text eol=lf
+expanded/fixtures/**/*.rbl binary

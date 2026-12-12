@@ -1,0 +1,286 @@
+{
+  "policy": "cold process per invocation",
+  "rows": [
+    {
+      "case": "demo",
+      "valid": true,
+      "python": {
+        "seconds": 0.05702685800133622,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 8.73730764100037,
+        "peak_process_rss_bytes": null
+      }
+    },
+    {
+      "case": "empty",
+      "valid": true,
+      "python": {
+        "seconds": 0.042386483000882436,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 2.9292051890006405,
+        "peak_process_rss_bytes": null
+      }
+    },
+    {
+      "case": "gaps-and-shapes",
+      "valid": true,
+      "python": {
+        "seconds": 0.048923869002464926,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 4.74370076699779,
+        "peak_process_rss_bytes": null
+      }
+    },
+    {
+      "case": "large-epochs",
+      "valid": true,
+      "python": {
+        "seconds": 0.04405056799805607,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 4.400910207998095,
+        "peak_process_rss_bytes": null
+      }
+    },
+    {
+      "case": "zero-gap",
+      "valid": true,
+      "python": {
+        "seconds": 0.05658077400221373,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 4.160780071000772,
+        "peak_process_rss_bytes": null
+      }
+    },
+    {
+      "case": "seed-941",
+      "valid": true,
+      "python": {
+        "seconds": 0.05389249699874199,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 4.294384060001903,
+        "peak_process_rss_bytes": null
+      }
+    },
+    {
+      "case": "seed-119",
+      "valid": true,
+      "python": {
+        "seconds": 0.058240008998836856,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 4.642549117001181,
+        "peak_process_rss_bytes": null
+      }
+    },
+    {
+      "case": "seed-590",
+      "valid": true,
+      "python": {
+        "seconds": 0.048473505998117616,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 4.506946206998691,
+        "peak_process_rss_bytes": null
+      }
+    },
+    {
+      "case": "seed-1777",
+      "valid": true,
+      "python": {
+        "seconds": 0.05233509600293473,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 4.422446366999793,
+        "peak_process_rss_bytes": null
+      }
+    },
+    {
+      "case": "seed-2901",
+      "valid": true,
+      "python": {
+        "seconds": 0.04642490500191343,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 4.813153589999274,
+        "peak_process_rss_bytes": null
+      }
+    },
+    {
+      "case": "seed-8102",
+      "valid": true,
+      "python": {
+        "seconds": 0.05036168600054225,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 4.633552506002161,
+        "peak_process_rss_bytes": null
+      }
+    },
+    {
+      "case": "boolean-step",
+      "valid": false,
+      "python": {
+        "seconds": 0.04479401499702362,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 2.830368755003292,
+        "peak_process_rss_bytes": null
+      }
+    },
+    {
+      "case": "duplicate-time",
+      "valid": false,
+      "python": {
+        "seconds": 0.05810682000083034,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 3.244925664999755,
+        "peak_process_rss_bytes": null
+      }
+    },
+    {
+      "case": "shape",
+      "valid": false,
+      "python": {
+        "seconds": 0.09830783100187546,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 5.78098634500202,
+        "peak_process_rss_bytes": null
+      }
+    },
+    {
+      "case": "infinity",
+      "valid": false,
+      "python": {
+        "seconds": 0.0773987290012883,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 4.64993366699855,
+        "peak_process_rss_bytes": null
+      }
+    },
+    {
+      "case": "decimal-lexing",
+      "valid": false,
+      "python": {
+        "seconds": 0.04400151600202662,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 3.261037848002161,
+        "peak_process_rss_bytes": null
+      }
+    },
+    {
+      "case": "magnitude",
+      "valid": false,
+      "python": {
+        "seconds": 0.04837962799865636,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 3.421574968000641,
+        "peak_process_rss_bytes": null
+      }
+    },
+    {
+      "case": "extra-field",
+      "valid": false,
+      "python": {
+        "seconds": 0.05799362600009772,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 2.8826264169983915,
+        "peak_process_rss_bytes": null
+      }
+    },
+    {
+      "case": "invalid-grid",
+      "valid": false,
+      "python": {
+        "seconds": 0.05937383700074861,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 2.957007345998136,
+        "peak_process_rss_bytes": null
+      }
+    },
+    {
+      "case": "grid-cap",
+      "valid": false,
+      "python": {
+        "seconds": 0.0471892960013065,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 3.337695251000696,
+        "peak_process_rss_bytes": null
+      }
+    },
+    {
+      "case": "float-time",
+      "valid": false,
+      "python": {
+        "seconds": 0.06739320700216922,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 3.7912140250009543,
+        "peak_process_rss_bytes": null
+      }
+    },
+    {
+      "case": "channel-collision",
+      "valid": false,
+      "python": {
+        "seconds": 0.0607489110007009,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 3.0775388490001205,
+        "peak_process_rss_bytes": null
+      }
+    },
+    {
+      "case": "malformed",
+      "valid": false,
+      "python": {
+        "seconds": 0.040156708000722574,
+        "peak_process_rss_bytes": null
+      },
+      "julia": {
+        "seconds": 2.8537923299991235,
+        "peak_process_rss_bytes": null
+      }
+    }
+  ],
+  "evidence": "authored_reference",
+  "python_version": "3.12.14",
+  "julia_version": "1.11.7",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "measurement_note": "Cold CLI processes include language startup and compilation; other local validation may overlap."
+}
