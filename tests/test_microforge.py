@@ -6,6 +6,7 @@ import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+from unittest import mock
 
 from microforge import feedback_edits, scope_repair
 from microforge.agent import Budget, run
@@ -14,7 +15,7 @@ from microforge.bench import evaluate
 from microforge.bundle import create_bundle, unpack_bundle
 from microforge.journal import read_journal
 from microforge.kernel import Agent, Kernel
-from microforge.workspace import parse_edits, patch_for, snapshot, source_context
+from microforge.workspace import parse_edits, patch_for, snapshot, source_context, verify
 
 
 def reply(path, old, new):
@@ -22,6 +23,20 @@ def reply(path, old, new):
 
 
 class WorkspaceTests(unittest.TestCase):
+    @unittest.skipIf(sys.platform == "win32", "Directory symlinks may need elevated permissions on Windows")
+    def test_normalizes_tracebacks_when_temp_parent_is_a_symlink(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            actual = root / "actual"
+            actual.mkdir()
+            alias = root / "alias"
+            alias.symlink_to(actual, target_is_directory=True)
+            with mock.patch.object(tempfile, "tempdir", str(alias)):
+                check = verify({"module.py": (b"raise ValueError('example')\n", 0o644)},
+                               [sys.executable, "-c", "import module"], 10)
+        self.assertEqual(check.status, "failed")
+        self.assertIn('File "<repo>/module.py"', check.output)
+
     def test_edit_and_patch_reproduce_bytes(self):
         contents = b"one\r\ntwo"
         name = "café notes.txt"

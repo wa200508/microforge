@@ -191,5 +191,10 @@ def verify(files, argv, timeout):
                     return Check("timeout", "Verification timed out")
             log.seek(max(0, log.tell() - 4000))
             output = log.read(4000).decode("utf-8", errors="replace")
-            return Check("passed" if process.returncode == 0 else "failed",
-                         output.replace(str(root), "<repo>"))
+        for alias in dict.fromkeys((str(root), str(root.resolve()))):
+            if os.name == "nt":
+                pattern = r"[/\\]".join(re.escape(part) for part in alias.replace("\\", "/").split("/"))
+                output = re.sub(pattern, "<repo>", output, flags=re.IGNORECASE)
+            else:
+                output = output.replace(alias, "<repo>")
+        return Check("passed" if process.returncode == 0 else "failed", output)
