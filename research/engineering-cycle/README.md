@@ -366,3 +366,20 @@ run with the updated runtime and public profile passed **9/9** on both seeds.
 [seed 47 CPU report](results/cpu-qwen35-binding-fix-seed47.json),
 [seed 29 replay](results/replay-qwen35-binding-fix-seed29.json),
 and [seed 47 replay](results/replay-qwen35-binding-fix-seed47.json).
+
+### Repeatability result
+
+Qwen3.5 4B passed all nine development tasks on both fresh CPU runs with a
+single frozen runtime, manifest, public profile, and set of independent judges.
+The queue repair and policy refactor took zero model calls on both seeds.
+
+| Seed | Acceptance and regression passes | Generated tokens | Elapsed seconds |
+| --- | ---: | ---: | ---: |
+| 29 | 9/9 | 1,225 | 337.2 |
+| 47 | 9/9 | 1,433 | 368.9 |
+
+This meets the development repeatability target. It establishes performance
+on these nine tasks on the tested CPU configuration. Evaluation on held-out
+repositories and comparison with 30–32B models are future experiments.
+[Seed 29 report](results/cpu-qwen35-frozen-seed29.json) and
+[seed 47 report](results/cpu-qwen35-frozen-seed47.json).
