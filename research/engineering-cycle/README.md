@@ -354,3 +354,15 @@ on the same runtime and inputs as the 8/9 seed-29 run. This is the first
 full live pass. The subsequent repeatability arm includes the service
 binding fix and freezes that revision for both seeds.
 [Seed 47 CPU report](results/cpu-qwen35-reliability-seed47.json).
+
+### Binding fix and repeatability
+
+With the service binding fix, both live seeds passed the refund case. Each
+run passed **8/9**. Seed 29 wrapped the existing lease pool in a new
+constructor, while seed 47 sorted series within each bucket. The latest
+verifier-guided repairs address those two shapes. Replaying each complete
+run with the updated runtime and public profile passed **9/9** on both seeds.
+[Seed 29 CPU report](results/cpu-qwen35-binding-fix-seed29.json),
+[seed 47 CPU report](results/cpu-qwen35-binding-fix-seed47.json),
+[seed 29 replay](results/replay-qwen35-binding-fix-seed29.json),
+and [seed 47 replay](results/replay-qwen35-binding-fix-seed47.json).
