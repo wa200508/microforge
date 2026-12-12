@@ -348,3 +348,9 @@ checks for a uniquely named service with the state transition stated in the
 task and a journal matching the proposed methods. A fixed-reply replay of
 the run then passed **9/9**. [CPU report](results/cpu-qwen35-reliability-seed29.json)
 and [replay report](results/replay-qwen35-declarative-service-binding.json).
+
+Seed 47 passed **9/9** with 1,941 generated tokens and zero regressions
+on the same runtime and inputs as the 8/9 seed-29 run. This is the first
+full live pass. The subsequent repeatability arm includes the service
+binding fix and freezes that revision for both seeds.
+[Seed 47 CPU report](results/cpu-qwen35-reliability-seed47.json).
