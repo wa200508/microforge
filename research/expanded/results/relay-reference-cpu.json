@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "evidence": "cpu",
+  "strategy": "indexed-repair",
+  "model": "qwen35:4b",
+  "seed": 29,
+  "budget": {
+    "attempts": 1,
+    "context_chars": 6200,
+    "output_tokens": 1700,
+    "seconds": 300.0,
+    "check_seconds": 25.0
+  },
+  "workers": 1,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "manifest_sha256": "63a7c295b0a521f51fb867a593d9c956b3c1b4715d3228d0b0b5027a9f9a3143",
+  "runtime_sha256": "dcff2410091f9b2b7cbcfe6f3a2576992063d71e56edcb7314b0903eeb905cf7",
+  "summary": {
+    "cases": 1,
+    "successes": 0,
+    "regressions": 0,
+    "regression_evaluated": 0,
+    "total_seconds": 258.96620217099553,
+    "wall_seconds": 258.96657213800063,
+    "inference_calls": 1,
+    "judging_seconds": 0,
+    "input_tokens": 1771,
+    "output_tokens": 1700,
+    "processed_input_tokens": 1555,
+    "prompt_seconds": 43.256221,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "relay-plugins",
+      "category": "plugin_architecture",
+      "snapshot_sha256": "5f2868b882b68983a727542bbba55e0908b09fd606d11d4eb9fccd8415771c1f",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "edit",
+          "prompt_chars": 7649,
+          "input_tokens": 1771,
+          "output_tokens": 1700,
+          "reserved_output_tokens": 1700,
+          "processed_input_tokens": 1555,
+          "prompt_seconds": 43.256221,
+          "inference_seconds": 258.9239430079979,
+          "status": "invalid_edit"
+        }
+      ],
+      "agent_seconds": 258.95890780699847,
+      "total_seconds": 258.96620217099553,
+      "judging_seconds": 0,
+      "failure": "exhausted",
+      "preflight": {
+        "status": "failed",
+        "seconds": 0.03328685300220968
+      }
+    }
+  ],
+  "sampling": {
+    "temperature": 0.35
+  },
+  "check_artifacts": true,
+  "support_sha256": {
+    "support/relay_judge.py": "eea8ddda4d544ea195c7baa303a25e8be27b5a1e3c754b57bdba1338b7fcc6e5",
+    "support/relay_format.py": "9da8e6f543f7515644be18d2637fce10abca82338a28acaecf1ccc788274121b"
+  },
+  "experiment": {
+    "role": "development",
+    "evidence": "cpu",
+    "plan_sha256": "09de2f5fec7f5bffbe7cb99242927d9fe2cbadb157f54e1bc39727a499bdcf2b",
+    "runtime_sha256": "dcff2410091f9b2b7cbcfe6f3a2576992063d71e56edcb7314b0903eeb905cf7",
+    "manifest_sha256": "63a7c295b0a521f51fb867a593d9c956b3c1b4715d3228d0b0b5027a9f9a3143",
+    "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+    "quantization": "Q4_K_M",
+    "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+    "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+    "runtime_revision": "6bb032fa5879b3c6dc2a159abda66de93372f931"
+  }
+}

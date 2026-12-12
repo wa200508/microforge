@@ -306,6 +306,11 @@ checkpoint, seed, budgets, and independent judge. The note illustrates
 identifier parsing, deep option copies, and exception-safe cleanup with
 generic plugin examples.
 
+The follow-up exhausted all 1,700 output tokens during a whole-file
+replacement. The edit block never closed, so no candidate reached public
+verification or the independent judge. Both Relay arms scored 0/1.
+[Live reference arm](results/relay-reference-cpu.json).
+
 Yard supplies a discrete-event maintenance simulation. To test transfer
 of the closure correction, the probe removes a declaration from an
 authored event-queue implementation. Indexed alone exhausts its one
@@ -344,6 +349,9 @@ python benchmarks/expanded/check_suite.py \
 These are full source-reference retrieval counts. The probe measures CPU
 time for snapshot loading, indexing, and the full set of retrieval queries.
 It also executes the generated planner with a real CLI export and a
-synthetic supply-and-demand scenario. Final task success on the scaled
-repositories still requires live agent trials.
+synthetic supply-and-demand scenario. Probe CPU time increased from 0.11
+seconds to 8.82 seconds across the four scales. Final task success on the
+scaled repositories still requires live agent trials. Use the
+`lendline-scale-cpu.json` profile with the generated architecture-validation
+manifest to run the model comparison.
 [Scale report](results/lendline-scale-retrieval.json).
