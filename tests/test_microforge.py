@@ -598,7 +598,7 @@ else:
 
 
 def queue(adapter, send):
-    driver = Driver(adapter.options)
+    driver = Driver(adapter)
     try:
         send()
         driver.flush()

@@ -225,8 +225,9 @@ def reuse_dependency(report, data, owner):
         if (not isinstance(name, ast.Name) or not isinstance(constructor, ast.Call)
                 or not isinstance(constructor.func, ast.Name) or not constructor.func.id[:1].isupper()):
             continue
-        if not any(isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name)
-                   and node.value.id == parameter for node in ast.walk(constructor)):
+        if not any(isinstance(node, ast.Name) and node.id == parameter
+                   for argument in (*constructor.args, *(item.value for item in constructor.keywords))
+                   for node in ast.walk(argument)):
             continue
         if any(isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == method
                and isinstance(node.func.value, ast.Name) and node.func.value.id == name.id

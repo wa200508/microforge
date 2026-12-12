@@ -109,8 +109,8 @@ def lease_api():
 
     try:
         stats = drain(pool, send, limit=1)
-    except (AttributeError, NameError, OSError) as exc:
-        if isinstance(exc, AttributeError) and not pool.batches:
+    except (AttributeError, NameError, OSError, TypeError) as exc:
+        if isinstance(exc, (AttributeError, TypeError)) and not pool.batches:
             diagnostic("use_injected_dependency", path="worker.py", function="drain",
                        parameter="source", method="acquire")
         raise AssertionError(
