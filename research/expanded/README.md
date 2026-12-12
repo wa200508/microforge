@@ -483,6 +483,13 @@ four calls. Its repeated task and contract text is accounted for in
 processed input tokens. This is an authored decomposition experiment on
 an inspected task.
 
+The four-call run matched all eight trace fields, eight of 14 source roles,
+three of five boundary fields, and one of three purpose fields. It used
+396 generated and 2,306 processed input tokens. The single-call observed
+arm matched six trace fields with 423 generated and 1,846 processed input
+tokens. Both scored 0/1 on complete acceptance.
+[Structured report run](results/lendline-structured-report-cpu.json).
+
 ```sh
 python benchmarks/expanded/variants/materialize_lendline_scale.py /private/path/lendline-structured \
   --sites 2304 --focus research/expanded/focus/lendline.json \
