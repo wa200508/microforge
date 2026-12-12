@@ -55,6 +55,9 @@ jobs:
       - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/plate-interoperability.json
       - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/quarry-recovery.json
       - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/rill-optimization.json
+      - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/relay-plugins.json
+      - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/yard-simulation.json
+      - run: python research/expanded/yard_scope_probe.py
       - run: python benchmarks/expanded/variants/materialize_lendline.py "$RUNNER_TEMP/lendline-validation"
       - run: python benchmarks/expanded/check_suite.py "$RUNNER_TEMP/lendline-validation/architecture-validation.json"
       - run: python research/expanded/swarm_workshop.py --evidence mock --artifact-format blocks --population 3

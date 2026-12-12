@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "group": "development",
+  "cases": [
+    {
+      "id": "yard-simulation",
+      "category": "discrete_event_simulation",
+      "difficulty": "hard",
+      "repo": "fixtures/yard",
+      "task": "Complete Yard's maintenance-shop simulator. Follow REQUIREMENTS.md for event order, priority, preemption and recovery, output traces, seed reproducibility, and sparse time. Preserve the CLI and use its supplied input validation.",
+      "artifacts": ["yard.py"],
+      "reference_replacements": ["yard.py"],
+      "verify": ["{python}", "smoke.py"],
+      "accept": ["{python}", "{support}/yard_judge.py", "accept"],
+      "regression": ["{python}", "{support}/yard_judge.py", "regression"]
+    }
+  ],
+  "support_files": ["support/yard_judge.py"]
+}

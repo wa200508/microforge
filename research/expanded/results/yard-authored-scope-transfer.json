@@ -1,0 +1,51 @@
+{
+  "evidence": "authored_fault_replay",
+  "fixture_sha256": "3b932a88958f2987cb3a7ca3450a817af8f569017a7feaf8563db962929cf2a2",
+  "runtime_sha256": "dcff2410091f9b2b7cbcfe6f3a2576992063d71e56edcb7314b0903eeb905cf7",
+  "manifest_sha256": "3ac674f331e2bcdd12bae1a0ee0a1b50afafaa26457a0096a284d804e7819aee",
+  "support_sha256": {
+    "support/yard_judge.py": "b4200c5eedfb3d029b1b95402534ed73d5bca0ba796927b31a245601cab7847e"
+  },
+  "trials": [
+    {
+      "fault": "missing-declaration",
+      "strategy": "indexed",
+      "candidate_sha256": "eae8da414dd8d9fef05083121f5432fe8b14cce3309a08918e7a97fd3caf4d05",
+      "repair_verification": null,
+      "acceptance": null,
+      "regression": null,
+      "authored_replies": 1,
+      "new_inference_calls": 0
+    },
+    {
+      "fault": "missing-declaration",
+      "strategy": "indexed-repair",
+      "candidate_sha256": "eae8da414dd8d9fef05083121f5432fe8b14cce3309a08918e7a97fd3caf4d05",
+      "repair_verification": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "authored_replies": 1,
+      "new_inference_calls": 0
+    },
+    {
+      "fault": "additional-behavioral-fault",
+      "strategy": "indexed-repair",
+      "candidate_sha256": "feacd60aca71c78a22dce481a633c4d64d0b4d33f030e7accbd7fed105242f03",
+      "repair_verification": "failed",
+      "acceptance": null,
+      "regression": null,
+      "authored_replies": 1,
+      "new_inference_calls": 0
+    },
+    {
+      "fault": "binding-outside-operator-contract",
+      "strategy": "indexed-repair",
+      "candidate_sha256": "a372465eb2e9833443f3c8c9055cbb6ce4b403eecf187f4f379de7a8b57a2864",
+      "repair_verification": null,
+      "acceptance": null,
+      "regression": null,
+      "authored_replies": 1,
+      "new_inference_calls": 0
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  {"id":"arrival-order-ignores-priority","path":"yard.py","old":"(-payload[\"priority\"], now, identity, payload[\"duration\"])","new":"(0, now, identity, payload[\"duration\"])"},
+  {"id":"counts-one-tick-of-outage-as-running","path":"yard.py","old":"machine.remaining = machine.due - now","new":"machine.remaining = machine.due - now + 1"},
+  {"id":"starts-outages-before-exact-completion","path":"yard.py","old":"{\"finish\": 0, \"down\": 1, \"up\": 1, \"arrive\": 2}","new":"{\"finish\": 1, \"down\": 0, \"up\": 0, \"arrive\": 2}"}
+]

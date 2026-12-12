@@ -1,0 +1,5 @@
+[
+  {"id": "shallow-options-leak", "path": "relay.py", "old": "deepcopy(options)", "new": "options.copy()"},
+  {"id": "failure-skips-close", "path": "relay.py", "old": "        try:\n            plugin.close()\n        except Exception:\n            pass\n        raise", "new": "        raise"},
+  {"id": "registries-share-state", "path": "relay.py", "old": "        self.factories = {\n            \"table\": lambda options: Builtin(table_report),\n            \"json\": lambda options: Builtin(json_report),\n        }", "new": "        if not hasattr(Registry, \"factories\"):\n            Registry.factories = {\n                \"table\": lambda options: Builtin(table_report),\n                \"json\": lambda options: Builtin(json_report),\n            }"}
+]

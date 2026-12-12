@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "group": "development",
+  "cases": [
+    {
+      "id": "relay-plugins",
+      "category": "plugin_architecture",
+      "difficulty": "hard",
+      "repo": "fixtures/relay",
+      "task": "Refactor Relay's table and JSON reports into an extensible plugin interface. Implement the Registry, lifecycle, render options and CLI integration in REQUIREMENTS.md. Preserve existing behavior and pass smoke.py.",
+      "artifacts": ["relay.py"],
+      "reference_replacements": ["relay.py"],
+      "verify": ["{python}", "smoke.py"],
+      "accept": ["{python}", "{support}/relay_judge.py", "accept"],
+      "regression": ["{python}", "{support}/relay_judge.py", "regression"]
+    }
+  ],
+  "support_files": ["support/relay_judge.py", "support/relay_format.py"]
+}

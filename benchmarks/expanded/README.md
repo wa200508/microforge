@@ -17,6 +17,8 @@ historical results. FluxGrid is the primary translation benchmark here.
 | Plate survey interoperability | Development | Challenging | Bidirectional command-line bridge with loss reporting | [plate-interoperability.json](plate-interoperability.json) |
 | Quarry import recovery | Development | Hard | Recoverable SQLite batch import and receipt publication | [quarry-recovery.json](quarry-recovery.json) |
 | Rill network queries | Development | Moderate | Faster batch graph queries with the same observable behavior | [rill-optimization.json](rill-optimization.json) |
+| Relay output plugins | Development | Hard | Extensible CLI report formats with an independently supplied plugin | [relay-plugins.json](relay-plugins.json) |
+| Yard maintenance simulation | Development | Hard | Seeded discrete-event queue and outage simulator | [yard-simulation.json](yard-simulation.json) |
 | Lendline checkout investigation | Architecture validation | Moderate | Repair and executable regression | [Variant generator](variants/materialize_lendline.py) |
 
 Each manifest names an agent-visible repository, public verifier,
@@ -162,3 +164,19 @@ networks with changing topology, isolated stations, repeated edges, and
 unknown identifiers. It limits adjacency reads on increasing graph sizes
 and checks a relative CPU speedup on equivalent large batches. A separate
 profile records repeated CPU times and peak traced Python allocations.
+
+## Relay output plugins
+
+Relay starts with two formats coupled to the CLI. The case requires
+backward-compatible format registration, option isolation, and cleanup
+when opening or formatting fails. The independent judge imports a
+downstream plugin through the published CLI and verifies the public
+interface through separately written lifecycle probes.
+
+## Yard maintenance simulation
+
+Yard schedules prioritized jobs across machines that suspend and resume
+work during outages. The judge compares complete traces with a tick-by-tick
+oracle on small seeded workloads and checks a sparse 900-million-tick
+scenario against a fixed analytical result. Fault controls exercise queue
+priority, processing time, and simultaneous event order.
