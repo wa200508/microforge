@@ -167,3 +167,29 @@ Artifact checking is now opt-in through `--check-artifacts` or a
 paths before verification and reports missing paths to the model.
 Adaptive editing can retain a valid partial patch while adding the
 missing files. Independent judges continue to check behavior.
+
+## Cross-module repair and test authoring
+
+The checkout investigation is an architecture-validation variant of
+Lendline. With the same 4B checkpoint, seed, 1,700 output-token budget and
+320-second cap, `scaffold` and `indexed` scored 0/1. Three responses reached
+their 850-token reservation while emitting a test file, so no complete
+candidate reached a judge. The second `indexed` response timed out after
+the server logged at least 806 generated tokens. The client lacks final
+token accounting for that response. [Run summary](results/lendline-expiry-cpu.json).
+
+The follow-up introduces the generic `regression-first` strategy. It uses
+one call to write a requested regression script against the unchanged
+application. If the script fails the public check, the repair phase keeps
+the script fixed and uses indexed retrieval. Both calls share the declared
+time and token budgets. The independent judge tests the accepted candidate
+and runs the submitted regression separately against the original defect.
+This is a post-failure comparison on an inspected validation task.
+
+```sh
+python benchmarks/expanded/variants/materialize_lendline.py /private/path/lendline-validation
+python research/expanded/run_matrix.py freeze benchmarks/expanded/profiles/lendline-expiry-regression-first-cpu.json \
+  /private/path/regression-first-lock.private.json --weights /path/to/weights.gguf
+python research/expanded/run_matrix.py run /private/path/regression-first-lock.private.json \
+  /private/path/lendline-validation/architecture-validation.json /private/path/regression-first-runs
+```

@@ -1,0 +1,5 @@
+[
+  {"id": "accepts-conflicting-digest", "path": "quarry.py", "old": "elif previous[0] != digest:", "new": "elif False:"},
+  {"id": "publishes-before-commit", "path": "quarry.py", "old": "            stop(\"before-commit\")", "new": "            publish(root, conn, batch, len(items), digest)\n            stop(\"before-commit\")"},
+  {"id": "forgets-pending-batches", "path": "quarry.py", "old": "WHERE published = 0 ORDER BY batch", "new": "WHERE published = 1 ORDER BY batch"}
+]

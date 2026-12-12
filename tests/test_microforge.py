@@ -98,6 +98,33 @@ class BackendTests(unittest.TestCase):
 
 
 class AgentTests(unittest.TestCase):
+    def test_regression_first_integrates_test_and_repair_under_one_budget(self):
+        original = {"engine.py": (b"def enabled(number):\n    return number > 4\n", 0o644)}
+        test = "from engine import enabled\nassert enabled(4) and not enabled(3)"
+        fix = "<<<PYTHON engine.py:enabled>>>\ndef enabled(number):\n    return number >= 4\n<<<END>>>"
+        backend = Replay([{"text": test, "output_tokens": 23}, {"text": fix, "output_tokens": 30}])
+        result = run(original, "Fix the boundary and add a regression test", backend,
+                     [sys.executable, "test_engine.py"], "regression-first",
+                     Budget(attempts=2, output_tokens=100), 13, artifacts=["test_engine.py"])
+        self.assertEqual(result.status, "passed")
+        self.assertEqual(set(result.changed), {"engine.py", "test_engine.py"})
+        self.assertEqual([step["status"] for step in result.events], ["regression_staged", "passed"])
+        self.assertEqual([step["reserved_output_tokens"] for step in result.events], [50, 77])
+        self.assertEqual([step["seed"] for step in result.events], [13, 14])
+
+    def test_regression_first_rejects_passing_stock_test_or_test_rewrite(self):
+        argv = [sys.executable, "test_engine.py"]
+        for replies, expected in [
+            ([{"text": "assert True"}], "regression_rejected"),
+            ([{"text": "assert False"}, {"text": "<<<FILE test_engine.py>>>\nassert True\n<<<END>>>"}],
+             "regression_modified"),
+        ]:
+            with self.subTest(expected=expected):
+                result = run({}, "Demonstrate the original failure", Replay(replies), argv,
+                             "regression-first", Budget(attempts=2), artifacts=["test_engine.py"])
+                self.assertFalse(result.patch)
+                self.assertEqual(result.events[-1]["status"], expected)
+
     def test_required_artifact_retains_a_valid_partial_edit_for_repair(self):
         existing = {"core.py": (b"value = 0\n", 0o644)}
         missing_note = "<<<FILE core.py>>>\nvalue = 1\n<<<END>>>"

@@ -1,0 +1,53 @@
+{
+  "role": "architecture-validation",
+  "evidence": "cpu",
+  "plan_sha256": "1d6852840492b50afa7e1a077016e65a8226d0bba19fc2bb9c290579d8beb3af",
+  "runtime_sha256": "380e33a70730e8c6ead40f71734d9b4ede4f30ef42680172f6d3ef6e488cfd6a",
+  "manifest_sha256": "4a6ca00490cde2ac5b00fb92a26a68c719ae6cbcb77864660b024a645daad493",
+  "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+  "quantization": "Q4_K_M",
+  "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+  "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+  "arms": [
+    {
+      "strategy": "scaffold",
+      "seed": 29,
+      "cases": 1,
+      "successes": 0,
+      "regressions": 0,
+      "regression_evaluated": 0,
+      "total_seconds": 319.50097739099874,
+      "wall_seconds": 319.50200975400367,
+      "inference_calls": 2,
+      "judging_seconds": 0,
+      "input_tokens": 5875,
+      "output_tokens": 1700,
+      "processed_input_tokens": 3467,
+      "prompt_seconds": 114.34573999999999,
+      "peak_host_bytes": null,
+      "peak_gpu_bytes": null,
+      "energy_joules": null
+    },
+    {
+      "strategy": "indexed",
+      "seed": 29,
+      "cases": 1,
+      "successes": 0,
+      "regressions": 0,
+      "regression_evaluated": 0,
+      "total_seconds": 320.09260438999627,
+      "wall_seconds": 320.09394703,
+      "inference_calls": 2,
+      "judging_seconds": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "processed_input_tokens": null,
+      "prompt_seconds": null,
+      "peak_host_bytes": null,
+      "peak_gpu_bytes": null,
+      "energy_joules": null
+    }
+  ],
+  "runtime_revision": "654811a3928d8c694d1e9b4cdac3fa3ceb2260b1",
+  "observed_generated_tokens_lower_bound_before_timed_out_reply": 806
+}

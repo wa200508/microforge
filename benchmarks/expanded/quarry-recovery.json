@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "group": "development",
+  "cases": [
+    {
+      "id": "quarry-recovery",
+      "category": "crash_recovery",
+      "difficulty": "hard",
+      "repo": "fixtures/quarry",
+      "task": "Make the Quarry batch import and receipt publication recoverable. Follow REQUIREMENTS.md for committed batch identity, the legacy SQLite schema, the recover command, and the five process-interruption hooks. Preserve the existing import CLI and run the public smoke test.",
+      "artifacts": ["quarry.py"],
+      "reference_replacements": ["quarry.py"],
+      "verify": ["{python}", "smoke.py"],
+      "accept": ["{python}", "{support}/quarry_judge.py", "accept"],
+      "regression": ["{python}", "{support}/quarry_judge.py", "regression"]
+    }
+  ],
+  "support_files": ["support/quarry_judge.py"]
+}

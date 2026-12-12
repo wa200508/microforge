@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "evidence": "cpu",
+  "strategy": "scaffold",
+  "model": "qwen35:4b",
+  "seed": 29,
+  "budget": {
+    "attempts": 2,
+    "context_chars": 10500,
+    "output_tokens": 1700,
+    "seconds": 320.0,
+    "check_seconds": 25.0
+  },
+  "workers": 1,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "manifest_sha256": "4a6ca00490cde2ac5b00fb92a26a68c719ae6cbcb77864660b024a645daad493",
+  "runtime_sha256": "380e33a70730e8c6ead40f71734d9b4ede4f30ef42680172f6d3ef6e488cfd6a",
+  "summary": {
+    "cases": 1,
+    "successes": 0,
+    "regressions": 0,
+    "regression_evaluated": 0,
+    "total_seconds": 319.50097739099874,
+    "wall_seconds": 319.50200975400367,
+    "inference_calls": 2,
+    "judging_seconds": 0,
+    "input_tokens": 5875,
+    "output_tokens": 1700,
+    "processed_input_tokens": 3467,
+    "prompt_seconds": 114.34573999999999,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "lendline-expiry",
+      "category": "cross_module_debugging",
+      "snapshot_sha256": "916f5fdeb4ef5d693416acb406287e9b4dc168309e3b85a8eaa95a3e74fcdd9b",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "edit",
+          "prompt_chars": 12076,
+          "input_tokens": 2924,
+          "output_tokens": 850,
+          "reserved_output_tokens": 850,
+          "processed_input_tokens": 2924,
+          "prompt_seconds": 96.678011,
+          "inference_seconds": 199.7753950700062,
+          "status": "invalid_edit"
+        },
+        {
+          "attempt": 2,
+          "seed": 30,
+          "phase": "edit",
+          "prompt_chars": 12211,
+          "input_tokens": 2951,
+          "output_tokens": 850,
+          "reserved_output_tokens": 850,
+          "processed_input_tokens": 543,
+          "prompt_seconds": 17.667728999999998,
+          "inference_seconds": 119.69764434600074,
+          "status": "invalid_edit"
+        }
+      ],
+      "agent_seconds": 319.49183187100425,
+      "total_seconds": 319.50097739099874,
+      "judging_seconds": 0,
+      "failure": "exhausted",
+      "preflight": {
+        "status": "failed",
+        "seconds": 0.017196713997691404
+      }
+    }
+  ],
+  "sampling": {
+    "temperature": 0.35
+  },
+  "check_artifacts": true,
+  "support_sha256": {
+    "support/lendline_expiry_judge.py": "c6701067ba367c9c9bafd57ec202d630684a19c30bb43b1b15e633d2ec7299a4",
+    "support/stock/BRIEF.md": "a6977cbeaeaa3b65665f7526482d93614def64da1ed5bc250202386cb5660227",
+    "support/stock/ISSUE.md": "97e02530b749dd5f69db6e35267ebb3cde406f22189512f965f752f8405bc1a3",
+    "support/stock/advance.jsonl": "3d699d244b82662b9a156d4d62077a9cc1709ae971e72deff788a3775edb69e2",
+    "support/stock/bad.jsonl": "cf7043fc95107f199581b0dd3a7d822de08ecf22e77bf4fe11d382a9f31454d6",
+    "support/stock/example.jsonl": "5c95096dfb8c39e7f8cb9ae790cd45e6087425d41f637a1772859c7e89edfa38",
+    "support/stock/lendline/__init__.py": "90bb5c33b83705a800e63207a676c40979eb9595cdbe4fd86134db17395752a8",
+    "support/stock/lendline/allocation.py": "c9710ba6d5e73c5b65a55c855051bf5c3ce3aed3b18bd2a2e9d33df63188dd0c",
+    "support/stock/lendline/audit.py": "7bd0ec4077a013c3d008958dde5849370d2c3e0079f079d308ff829444ec86aa",
+    "support/stock/lendline/catalog.py": "3161df38a75fe603f5c8da417444ffc51d7d0368ff4883f7cc448408d90d265e",
+    "support/stock/lendline/circulation.py": "1d213bfa567378e86f4ed6ac9237311b370b8ccadb7bf8a44a0d1da03931e5ca",
+    "support/stock/lendline/cli.py": "5ec4aa6a6cefff092e44c6961c840936cd5070ed29a85ef5aed7d8345380eec9",
+    "support/stock/lendline/delivery.py": "b020dae3b35ccd7c6810fdec61b81bfb2109c8c3e3917f3a7e87e52b8621ba20",
+    "support/stock/lendline/history.py": "8e3a4f0f4e94c497461d151e3e24defc47eecd94d42ff97e8b5c531c1756fcc1",
+    "support/stock/lendline/ingest.py": "816672d2c75d81f94caa84215eab184ce36f2d87a7f3c21314964c2a774f3d9a",
+    "support/stock/lendline/output.py": "4dbd612d7c373b44c3af6bd3fbb36a814f195f8269023b53bf53d2a662b46617",
+    "support/stock/lendline/policy.py": "7e512ead42df533bd1394e40cb934cb586e206ace649883a556b64c640192ea4",
+    "support/stock/lendline/report.py": "424cb7cba3007927d7c3153c1ba9027740c81e0da3bd51b9ddef21923f170e42",
+    "support/stock/lendline/schema.py": "977dc2eaf4f2045b1eeab8f1a125ab9c03a3b124a3c9ae331392d9a170ff8f5f",
+    "support/stock/lendline/state.py": "3184330b78a4b0661c28d6401b0794f28dc89a52232483fb9393eba624680989",
+    "support/stock/lendline/types.py": "a20054f53046452bcbe30603ce9ba44f8d39affd920966af3b549b18fab8e354",
+    "support/stock/lendline/workflow.py": "0b2b2888f2c8cee7cae639f1b23f0b49a3cea5bda0ca29249f037e1565b61217",
+    "support/stock/smoke.py": "35bc28c19d3f9192dcfff7c6e0a6b587c1c11653690b7ce30ea6f89a6755bb54"
+  }
+}

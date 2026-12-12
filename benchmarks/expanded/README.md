@@ -15,6 +15,7 @@ historical results. FluxGrid is the primary translation benchmark here.
 | Crew job scheduler | Development | Hard | Persistent scheduler with a command-line interface | [crew-scheduler.json](crew-scheduler.json) |
 | Aster service integration | Development | Hard | Signed, resumable client integrated with an inventory cache | [aster-api.json](aster-api.json) |
 | Plate survey interoperability | Development | Challenging | Bidirectional command-line bridge with loss reporting | [plate-interoperability.json](plate-interoperability.json) |
+| Quarry import recovery | Development | Hard | Recoverable SQLite batch import and receipt publication | [quarry-recovery.json](quarry-recovery.json) |
 | Lendline checkout investigation | Architecture validation | Moderate | Repair and executable regression | [Variant generator](variants/materialize_lendline.py) |
 
 Each manifest names an agent-visible repository, public verifier,
@@ -139,3 +140,12 @@ units, timestamps, identifiers, enumerations, and missing-value conventions.
 The judge checks exact conversions, signed rounding and its loss report,
 dimension and input validation, and seeded round trips. Both workstation
 formats are documented in the fixture.
+
+## Quarry batch import
+
+Quarry has an existing SQLite ledger and a file-based receipt. Five process
+termination hooks exercise the intervals before and after database commit,
+receipt staging, and publication. The judge starts a fresh process for each
+operation and interrupts recovery again after publication. It checks
+idempotent re-import, conflicting inputs, recovery without source files,
+payload validation, and preservation of data written by the earlier CLI.
