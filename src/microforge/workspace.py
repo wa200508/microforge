@@ -191,7 +191,7 @@ def verify(files, argv, timeout):
                     return Check("timeout", "Verification timed out")
             log.seek(max(0, log.tell() - 4000))
             output = log.read(4000).decode("utf-8", errors="replace")
-        for alias in dict.fromkeys((str(root), str(root.resolve()))):
+        for alias in sorted({str(root), str(root.resolve())}, key=len, reverse=True):
             if os.name == "nt":
                 pattern = r"[/\\]".join(re.escape(part) for part in alias.replace("\\", "/").split("/"))
                 output = re.sub(pattern, "<repo>", output, flags=re.IGNORECASE)
