@@ -439,3 +439,30 @@ tokens, passed the public and regression checks, and failed the independent
 execution trace with one of eight trace fields correct. The final task
 score stayed 0/1. This comparison changes both the supplied questions
 and selection method. [Live focused run](results/lendline-focused-cpu.json).
+
+## Starting-state observations
+
+The `observed` arm runs eight commands from the public Lendline scenario
+before inference. These include repeated imports, the failed batch, and
+subsequent state reads. The commands obtain their values through the
+existing CLI, with no answer strings embedded in the observation plan.
+Steps share a disposable directory so the database can persist between
+commands. The independent acceptance judge stays fixed and runs later.
+
+At 6,000 total context characters, eight observations occupied 903
+characters and took 0.93 seconds. The 4B report improved from one to six
+of eight trace fields. It matched six of 14 source roles and one of three
+purpose fields, compared with eight source roles and three purpose fields
+in the focused arm. Both scored 0/1 on complete acceptance. This compares
+two uses of the same context budget.
+[Live observation arm](results/lendline-observed-cpu.json).
+
+```sh
+python benchmarks/expanded/variants/materialize_lendline_scale.py /private/path/lendline-observed \
+  --sites 2304 --focus research/expanded/focus/lendline.json \
+  --observations research/expanded/observations/lendline-trace.json
+python research/expanded/run_matrix.py freeze benchmarks/expanded/profiles/lendline-observed-cpu.json \
+  /private/path/lendline-observed-lock.private.json --weights /path/to/weights.gguf
+python research/expanded/run_matrix.py run /private/path/lendline-observed-lock.private.json \
+  /private/path/lendline-observed/architecture-validation.json /private/path/lendline-observed-runs
+```

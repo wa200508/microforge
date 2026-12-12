@@ -46,6 +46,7 @@ Use the same OpenAI-compatible adapter with a local server exposing `/v1/chat/co
 | `scaffold` | Ranked files and initial verifier output | Convert file blocks into a patch and check Python and JSON syntax before execution |
 | `indexed` | Ranked source declarations and documentation sections under the same character budget | Use the scaffold editor with line-numbered excerpts |
 | `focused` | Prioritize excerpts that serve several supplied questions within one character budget | Use the indexed scaffold editor |
+| `observed` | Share the context budget between focused retrieval and output from trusted starting-state commands | Use the indexed scaffold editor |
 | `indexed-repair` | Same prompts and retrieval as `indexed` | Propose a verified Python closure-scope correction when a generated nested counter raises an unbound local error |
 | `regression-first` | Stage one new Python regression script that fails on the starting snapshot, then repair against it | Use indexed retrieval and preserve the staged script |
 | `scaffold-candidates` | Ranked files and initial verifier output | Evaluate independently seeded file-block proposals against the same snapshot |
@@ -58,6 +59,24 @@ Set `--temperature` to vary sampling for local inference. Set `--attempts`, `--o
 `regression-first` requires at least two attempts and a single new `.py` file declared with `--require-artifact` or MicroBench's `--check-artifacts`. Supply a verifier that invokes that script directly, such as `--verify python test_case.py`. The first call writes the test. If the test fails on the original application, the remaining calls use it as the public repair check. The original snapshot and independent acceptance tests can separately establish whether the script observed the intended defect.
 
 Use repeatable `--focus "question"` flags with `--strategy focused` for a task with several evidence needs. A MicroBench case can supply the same questions in `retrieval_focus`. The selection runs without an inference call and shares `--context-chars` across the questions. With no supplied questions it uses ordinary indexed retrieval.
+
+Use `--strategy observed --observations plan.json` to supply starting-state command evidence. In MicroBench, the `observed` strategy reads the case's `public_observations` plan. Both accept the same retrieval questions as `focused`. Commands share a disposable copy of the starting repository. They use the same permissions as verification commands and are supplied by the task author.
+
+```json
+{
+  "chars": 800,
+  "seconds": 10,
+  "steps": [
+    {
+      "name": "inspect-state",
+      "argv": ["{python}", "-m", "app", "status"],
+      "select": {"queued_jobs": "/queue/count"}
+    }
+  ]
+}
+```
+
+Each step has a unique `name` and an `argv` array, with `{python}` expanding to the current interpreter. `expect` sets the expected exit code and defaults to 0. `select` optionally extracts values through JSON pointers from command output. Commands stop at an unexpected exit, invalid output, or timeout. Whole records that fit the character allowance go into the model prompt. The supplied evidence and source excerpts share `--context-chars`. Reports record time, step status, and an evidence digest. Replays check that digest against the original run.
 
 The snapshot includes regular files up to a 32 MB and 10,000-file limit, skips symlinks and selected metadata, dependency, and secret paths, and does not implement Git ignore rules. Supply a curated repository or export when it contains private or large generated files. Edits support text replacements and creation, with case and path collision checks. File deletion and renaming are outside the current edit protocol.
 

@@ -6,6 +6,7 @@ import re
 import signal
 import subprocess
 import tempfile
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path, PureWindowsPath
 
@@ -159,11 +160,12 @@ def patch_for(original, changed):
 class Check:
     status: str
     output: str
+    returncode: int | None = None
+    truncated: bool = False
 
 
-def verify(files, argv, timeout):
-    if not argv:
-        return Check("unchecked", "")
+@contextmanager
+def staged(files):
     with tempfile.TemporaryDirectory(prefix="microforge-") as tmp:
         root = Path(tmp)
         for name, (data, mode) in files.items():
@@ -171,30 +173,42 @@ def verify(files, argv, timeout):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
             path.chmod(mode)
-        with tempfile.TemporaryFile() as log:
+        yield root
+
+
+def check_command(root, argv, timeout, *, output_bytes=4000):
+    with tempfile.TemporaryFile() as log:
+        try:
+            process = subprocess.Popen(argv, cwd=root, stdout=log, stderr=subprocess.STDOUT,
+                                       stdin=subprocess.DEVNULL, start_new_session=os.name == "posix")
+        except OSError as exc:
+            return Check("error", str(exc))
+        with process:
             try:
-                process = subprocess.Popen(argv, cwd=root, stdout=log, stderr=subprocess.STDOUT,
-                                           stdin=subprocess.DEVNULL, start_new_session=os.name == "posix")
-            except OSError as exc:
-                return Check("error", str(exc))
-            with process:
-                try:
-                    process.wait(timeout=timeout)
-                except subprocess.TimeoutExpired:
-                    if os.name == "posix":
-                        try:
-                            os.killpg(process.pid, signal.SIGKILL)
-                        except ProcessLookupError:
-                            pass
-                    else:
-                        process.kill()
-                    return Check("timeout", "Verification timed out")
-            log.seek(max(0, log.tell() - 4000))
-            output = log.read(4000).decode("utf-8", errors="replace")
-        for alias in sorted({str(root), str(root.resolve())}, key=len, reverse=True):
-            if os.name == "nt":
-                pattern = r"[/\\]".join(re.escape(part) for part in alias.replace("\\", "/").split("/"))
-                output = re.sub(pattern, "<repo>", output, flags=re.IGNORECASE)
-            else:
-                output = output.replace(alias, "<repo>")
-        return Check("passed" if process.returncode == 0 else "failed", output)
+                process.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                if os.name == "posix":
+                    try:
+                        os.killpg(process.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                else:
+                    process.kill()
+                return Check("timeout", "Verification timed out")
+        truncated = log.tell() > output_bytes
+        log.seek(max(0, log.tell() - output_bytes))
+        output = log.read(output_bytes).decode("utf-8", errors="replace")
+    for alias in sorted({str(root), str(root.resolve())}, key=len, reverse=True):
+        if os.name == "nt":
+            pattern = r"[/\\]".join(re.escape(part) for part in alias.replace("\\", "/").split("/"))
+            output = re.sub(pattern, "<repo>", output, flags=re.IGNORECASE)
+        else:
+            output = output.replace(alias, "<repo>")
+    return Check("passed" if process.returncode == 0 else "failed", output, process.returncode, truncated)
+
+
+def verify(files, argv, timeout):
+    if not argv:
+        return Check("unchecked", "")
+    with staged(files) as root:
+        return check_command(root, argv, timeout)

@@ -144,8 +144,14 @@ def evaluate(manifest, strategy, budget, seed, make_backend, evidence, model,
         else:
             backend = make_backend()
         artifacts = case.get("artifacts", []) if check_artifacts else ()
-        focus = case.get("retrieval_focus", ()) if strategy == "focused" else ()
-        result = run(files, case["task"], backend, public, strategy, budget, seed, artifacts=artifacts, focus=focus)
+        focus = case.get("retrieval_focus", ()) if strategy in ("focused", "observed") else ()
+        plan = case.get("public_observations") if strategy == "observed" else None
+        result = run(files, case["task"], backend, public, strategy, budget, seed, artifacts=artifacts, focus=focus,
+                     observation_plan=plan)
+        if evidence == "replay" and result.observations is not None:
+            recorded = saved[identity].get("observations", {})
+            if recorded.get("sha256") != result.observations["sha256"]:
+                raise ValueError(f"Observation output changed since the recorded run for {identity}")
         candidate = files | result.changed
         judging_started = monotonic()
         acceptance = verify(candidate, accept, budget.check_seconds) if result.changed else None
@@ -167,6 +173,8 @@ def evaluate(manifest, strategy, budget, seed, make_backend, evidence, model,
         }
         if result.preflight is not None:
             row["preflight"] = result.preflight
+        if result.observations is not None:
+            row["observations"] = result.observations
         if trace or archive is not None:
             row["replay"] = result.replay
             row["patch"] = result.patch
@@ -219,6 +227,10 @@ def evaluate(manifest, strategy, budget, seed, make_backend, evidence, model,
     }
     if restored:
         report["resumed_cases"] = [row["id"] for row in rows if row["id"] in restored]
+    if strategy == "observed":
+        collected = [row["observations"] for row in rows]
+        report["summary"]["observation_seconds"] = sum(entry["seconds"] for entry in collected)
+        report["summary"]["observation_steps"] = sum(len(entry["steps"]) for entry in collected)
     if sampling is not None:
         report["sampling"] = sampling
     if check_artifacts:

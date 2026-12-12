@@ -49,22 +49,27 @@ def main():
     parser.add_argument("--require-artifact", action="append", default=[], metavar="PATH",
                         help="Require a repository-relative output path")
     parser.add_argument("--focus", action="append", default=[], metavar="QUESTION",
-                        help="Supply a question for the focused retrieval strategy (repeatable)")
+                        help="Supply a question for focused or observed retrieval (repeatable)")
+    parser.add_argument("--observations", type=Path, help="Trusted observation plan JSON for the observed strategy")
     parser.add_argument("--verify", nargs=argparse.REMAINDER, help="Trusted verifier argv, must appear last")
     args = parser.parse_args()
     try:
-        if args.focus and args.strategy != "focused":
-            raise ValueError("--focus requires --strategy focused")
+        if args.focus and args.strategy not in ("focused", "observed"):
+            raise ValueError("--focus requires the focused or observed strategy")
+        plan = json.loads(args.observations.read_bytes()) if args.observations else None
         result = run(snapshot(args.repo), args.task,
                      Replay.load(args.replay) if args.replay else local(args),
-                     args.verify, args.strategy, budget(args), args.seed, artifacts=args.require_artifact, focus=args.focus)
+                     args.verify, args.strategy, budget(args), args.seed, artifacts=args.require_artifact, focus=args.focus,
+                     observation_plan=plan)
         if args.trace:
             with private_open(args.trace) as handle:
                 handle.write(json_bytes(result.replay))
     except (ValueError, OSError, LookupError, TypeError) as exc:
         parser.exit(2, f"microforge: {exc}\n")
-    print(json.dumps({"status": result.status, "seconds": result.elapsed_seconds,
-                      "attempts": result.events}), file=sys.stderr)
+    report = {"status": result.status, "seconds": result.elapsed_seconds, "attempts": result.events}
+    if result.observations is not None:
+        report["observations"] = result.observations
+    print(json.dumps(report), file=sys.stderr)
     if result.patch:
         sys.stdout.buffer.write(result.patch.encode("utf-8"))
         return 0

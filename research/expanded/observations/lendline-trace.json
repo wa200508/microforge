@@ -1,0 +1,124 @@
+{
+  "chars": 1400,
+  "seconds": 16,
+  "steps": [
+    {
+      "name": "initial-import",
+      "argv": [
+        "{python}",
+        "-m",
+        "lendline.cli",
+        "--db",
+        "observation.sqlite",
+        "apply",
+        "example.jsonl"
+      ],
+      "select": {
+        "applied": "/applied"
+      }
+    },
+    {
+      "name": "initial-view",
+      "argv": [
+        "{python}",
+        "-m",
+        "lendline.cli",
+        "--db",
+        "observation.sqlite",
+        "view"
+      ],
+      "select": {
+        "first-notice-subject": "/pending_notices/0/subject"
+      }
+    },
+    {
+      "name": "repeat-import",
+      "argv": [
+        "{python}",
+        "-m",
+        "lendline.cli",
+        "--db",
+        "observation.sqlite",
+        "apply",
+        "example.jsonl"
+      ],
+      "select": {
+        "duplicates": "/duplicates"
+      }
+    },
+    {
+      "name": "clock-advance",
+      "argv": [
+        "{python}",
+        "-m",
+        "lendline.cli",
+        "--db",
+        "observation.sqlite",
+        "apply",
+        "advance.jsonl"
+      ],
+      "select": {
+        "applied": "/applied"
+      }
+    },
+    {
+      "name": "failed-batch",
+      "argv": [
+        "{python}",
+        "-m",
+        "lendline.cli",
+        "--db",
+        "observation.sqlite",
+        "apply",
+        "bad.jsonl"
+      ],
+      "expect": 2
+    },
+    {
+      "name": "post-failure-view",
+      "argv": [
+        "{python}",
+        "-m",
+        "lendline.cli",
+        "--db",
+        "observation.sqlite",
+        "view"
+      ],
+      "select": {
+        "notice-1": "/pending_notices/0/topic",
+        "notice-2": "/pending_notices/1/topic",
+        "notice-3": "/pending_notices/2/topic",
+        "last-notice-subject": "/pending_notices/2/subject",
+        "receipts": "/receipts"
+      }
+    },
+    {
+      "name": "initial-member-after-advance",
+      "argv": [
+        "{python}",
+        "-m",
+        "lendline.cli",
+        "--db",
+        "observation.sqlite",
+        "member",
+        "ari"
+      ],
+      "select": {
+        "requests": "/requests"
+      }
+    },
+    {
+      "name": "member-from-failed-batch",
+      "argv": [
+        "{python}",
+        "-m",
+        "lendline.cli",
+        "--db",
+        "observation.sqlite",
+        "member",
+        "cy"
+      ],
+      "expect": 2
+    }
+  ]
+}
