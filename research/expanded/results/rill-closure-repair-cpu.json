@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "evidence": "cpu",
+  "strategy": "indexed-repair",
+  "model": "qwen35:4b",
+  "seed": 29,
+  "budget": {
+    "attempts": 1,
+    "context_chars": 3800,
+    "output_tokens": 640,
+    "seconds": 135.0,
+    "check_seconds": 15.0
+  },
+  "workers": 1,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "manifest_sha256": "dc8ccbe2ce207bc3302610cccd66b7db48f8663fd59e9595ca9b0a6753dc2a24",
+  "runtime_sha256": "78db44efc3895a5bba0c5b2321cb18390849b33275b9877cbaac8a93b6bd3b84",
+  "summary": {
+    "cases": 1,
+    "successes": 1,
+    "regressions": 0,
+    "regression_evaluated": 1,
+    "total_seconds": 49.99785995599814,
+    "wall_seconds": 49.998164173994155,
+    "inference_calls": 1,
+    "judging_seconds": 0.9356718199996976,
+    "input_tokens": 1106,
+    "output_tokens": 296,
+    "processed_input_tokens": 4,
+    "prompt_seconds": 0.6630280000000001,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "rill-connectivity",
+      "category": "performance_optimization",
+      "snapshot_sha256": "4d126fd6be71ced8c7acc435a049c9dbbdbd3425fe9b4391e32aa657d089851b",
+      "success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "edit",
+          "prompt_chars": 5053,
+          "input_tokens": 1106,
+          "output_tokens": 296,
+          "reserved_output_tokens": 640,
+          "processed_input_tokens": 4,
+          "prompt_seconds": 0.6630280000000001,
+          "inference_seconds": 48.86300215099618,
+          "closure_scope_repair": "passed",
+          "verified_repair_chain": [
+            "closure_scope_repair"
+          ],
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.123076479001611
+        }
+      ],
+      "agent_seconds": 49.054803179999,
+      "total_seconds": 49.99785995599814,
+      "judging_seconds": 0.9356718199996976,
+      "failure": null,
+      "preflight": {
+        "status": "passed",
+        "seconds": 0.06530609499895945
+      }
+    }
+  ],
+  "sampling": {
+    "temperature": 0.35
+  },
+  "check_artifacts": true,
+  "support_sha256": {
+    "support/rill_judge.py": "394fb4f1d1a70ccb00c73ea6b307e4dc020b58d1c874a8bd5d500443c8bb4e61",
+    "support/rill_baseline.py": "1ce0f600dbc1da5a0d5a2885a585a9f8217af52ec67889b13f87b7afd8037939"
+  },
+  "experiment": {
+    "role": "development",
+    "evidence": "cpu",
+    "plan_sha256": "0ab66a11dc648d4a3e1779cb4e360be420639f70b8597811f4a179495c1471b9",
+    "runtime_sha256": "78db44efc3895a5bba0c5b2321cb18390849b33275b9877cbaac8a93b6bd3b84",
+    "manifest_sha256": "dc8ccbe2ce207bc3302610cccd66b7db48f8663fd59e9595ca9b0a6753dc2a24",
+    "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+    "quantization": "Q4_K_M",
+    "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+    "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+    "runtime_revision": "f0ffee2568c3aacb54dca4ef4292db31ee06ef00",
+    "reply_text_matches_reference_arm": true,
+    "candidate_source_sha256": "813f5917cc9e5bd64403d859405bc4ba28714a8ade5864fdbc91ff611b219772",
+    "cache_conditions": "Prompt prefix reused by llama.cpp. Use correctness and output tokens for the comparison."
+  }
+}

@@ -275,3 +275,18 @@ python research/expanded/scope_repair_probe.py /private/path/rill-reference/rill
 For a fresh inference run with the same fixture and budgets, freeze
 `benchmarks/expanded/profiles/rill-closure-repair-cpu.json` and use the same
 staged manifest with a separate output directory.
+
+The fresh run generated the same reply as the reference arm in one model
+call with 296 output tokens. With the closure repair enabled, acceptance
+and regression both passed. The server reused the prompt cache, so this
+run does not establish a cold-start latency improvement.
+[Fresh CPU run](results/rill-closure-repair-cpu.json).
+
+We rechecked the delivered patch after extending the work meter to cover
+`get`, `items`, and `values`, which also expose adjacency data. The
+original runs retain their judge hashes. The revised judge accepted the
+generated patch. On 1,200 stations and 1,800 queries, the median CPU time
+was 173.8 ms for the starter and 0.46 ms for the generated patch. The
+meter recorded 962,504 and 1,200 adjacency reads respectively. Peak
+traced allocations were 59,216 and 42,424 bytes.
+[Generated-candidate profile](results/rill-closure-repair-candidate-profile.json).

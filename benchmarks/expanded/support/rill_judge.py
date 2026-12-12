@@ -65,6 +65,18 @@ class MeteredGraph(dict):
         self.reads += 1
         return super().__getitem__(name)
 
+    def get(self, name, default=None):
+        self.reads += 1
+        return super().get(name, default)
+
+    def items(self):
+        self.reads += len(self)
+        return super().items()
+
+    def values(self):
+        self.reads += len(self)
+        return super().values()
+
 
 def workload(size):
     rng = random.Random(SEED + size)

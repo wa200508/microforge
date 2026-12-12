@@ -1,0 +1,106 @@
+{
+  "seed": 19173,
+  "profile": [
+    {
+      "stations": 160,
+      "queries": 240,
+      "measurements": {
+        "starter": {
+          "cpu_ns": [
+            2874631,
+            2878908,
+            2853480,
+            3044123,
+            2948361
+          ],
+          "median_cpu_ns": 2878908,
+          "peak_python_allocation_bytes": 13984,
+          "adjacency_reads": 16930
+        },
+        "candidate": {
+          "cpu_ns": [
+            71026,
+            57726,
+            79228,
+            50035,
+            45698
+          ],
+          "median_cpu_ns": 57726,
+          "peak_python_allocation_bytes": 5736,
+          "adjacency_reads": 160
+        }
+      }
+    },
+    {
+      "stations": 480,
+      "queries": 720,
+      "measurements": {
+        "starter": {
+          "cpu_ns": [
+            26054541,
+            26397470,
+            25474900,
+            25321672,
+            25731000
+          ],
+          "median_cpu_ns": 25731000,
+          "peak_python_allocation_bytes": 17920,
+          "adjacency_reads": 154397
+        },
+        "candidate": {
+          "cpu_ns": [
+            195730,
+            170203,
+            166818,
+            153669,
+            142101
+          ],
+          "median_cpu_ns": 166818,
+          "peak_python_allocation_bytes": 20224,
+          "adjacency_reads": 480
+        }
+      }
+    },
+    {
+      "stations": 1200,
+      "queries": 1800,
+      "measurements": {
+        "starter": {
+          "cpu_ns": [
+            179439537,
+            173795011,
+            174011852,
+            171827125,
+            166750074
+          ],
+          "median_cpu_ns": 173795011,
+          "peak_python_allocation_bytes": 59216,
+          "adjacency_reads": 962504
+        },
+        "candidate": {
+          "cpu_ns": [
+            871234,
+            430960,
+            535556,
+            455387,
+            452953
+          ],
+          "median_cpu_ns": 455387,
+          "peak_python_allocation_bytes": 42424,
+          "adjacency_reads": 1200
+        }
+      }
+    }
+  ],
+  "evidence": "fresh_cpu_generated_candidate",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "candidate_source_sha256": "813f5917cc9e5bd64403d859405bc4ba28714a8ade5864fdbc91ff611b219772",
+  "rechecked_acceptance": "passed",
+  "rechecked_regression": "passed",
+  "support_sha256": {
+    "support/rill_judge.py": "1d5b8ca705c19137dff08b41e5df638686a714702481e3d25e163db5c0dfe511",
+    "support/rill_baseline.py": "1ce0f600dbc1da5a0d5a2885a585a9f8217af52ec67889b13f87b7afd8037939"
+  },
+  "measurement": "Repeated CPU process-time samples and separate peak traced Python allocation samples. Input graphs and queries are prebuilt."
+}

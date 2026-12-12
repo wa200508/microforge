@@ -42,7 +42,7 @@ def proposal(output, changed, starting):
     """Return one verified-workspace edit candidate for a generated numeric closure counter."""
     messages = output.strip().splitlines()
     fault = FAULT.fullmatch(messages[-1]) if messages else None
-    frames = FRAME.findall(output) if fault else []
+    frames = FRAME.findall("\n".join(messages)) if fault else []
     if not frames:
         return None
     raw_path, number, name = frames[-1]

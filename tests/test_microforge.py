@@ -107,7 +107,7 @@ class AgentTests(unittest.TestCase):
                 result = run({}, "Return increasing cursor positions", Replay([reply("cursor.py", None, new)]),
                              [sys.executable, "-c", "from cursor import next_rows; assert next_rows() == [13, 16]"],
                              strategy, Budget(attempts=1))
-                self.assertEqual(result.status, expected)
+                self.assertEqual(result.status, expected, result.verification_logs)
                 self.assertEqual(len(result.events), 1)
                 if expected == "passed":
                     self.assertIn(b'"""Advance the cursor."""\n        nonlocal offset', result.changed["cursor.py"][0])
@@ -124,6 +124,8 @@ class AgentTests(unittest.TestCase):
         self.assertIsNone(scope_repair.proposal(external, original, {}))
         repaired = scope_repair.proposal(diagnostic, original, {})
         self.assertIn(b"nonlocal count", repaired[1]["work.py"][0])
+        windows = diagnostic.replace("/work.py", "\\work.py").replace("\n", "\r\n") + "\r\n"
+        self.assertEqual(scope_repair.proposal(windows, original, {}), repaired)
 
     def test_regression_first_integrates_test_and_repair_under_one_budget(self):
         original = {"engine.py": (b"def enabled(number):\n    return number > 4\n", 0o644)}
