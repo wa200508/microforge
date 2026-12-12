@@ -1,0 +1,156 @@
+{
+  "evidence": "deterministic_retrieval_profile",
+  "baseline_revision": "95ca5ca50fa68921170e883e40a51c07f1c68492",
+  "samples": 5,
+  "contention": "The pinned Lendline inference and profiler ran on the same CPU host. Samples are process CPU time.",
+  "scales": [
+    {
+      "satellite_desks": 0,
+      "matching_ranks": true,
+      "section_scan": {
+        "evidence": "deterministic_retrieval_profile",
+        "snapshot_sha256": "07c363fb34007b42bdc3079659dd5c1f3f5418eae6deebb5ba60b6fb54c7c925",
+        "runtime_sha256": "dcff2410091f9b2b7cbcfe6f3a2576992063d71e56edcb7314b0903eeb905cf7",
+        "query_sha256": "33784c56a5d057319612a0b0c14f250085a4fdfbcb2d54f573a9cdefb93b0c87",
+        "probe_sha256": "f1c9e460d1eb2462cb623d9599de6954fb4b489045b49a1ee82c1fabe97b011d",
+        "rank_sha256": "36e5aef6654df1228ee07317ba5ee48841963a6378241440274b62b5c1833dbf",
+        "python": "3.12.14",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "sections": 119,
+        "query_budgets_chars": [
+          2400,
+          6000,
+          12000
+        ],
+        "queries_per_sample": 24,
+        "build_cpu_ns": [
+          12240917,
+          10225072,
+          13164529,
+          12803282,
+          11816577
+        ],
+        "build_median_cpu_ns": 12240917,
+        "rank_cpu_ns": [
+          13809407,
+          13385667,
+          20931890,
+          19401546,
+          14510730
+        ],
+        "rank_median_cpu_ns": 14510730,
+        "peak_build_python_bytes": 636069,
+        "peak_rank_with_index_python_bytes": 393061
+      },
+      "inverted_postings": {
+        "evidence": "deterministic_retrieval_profile",
+        "snapshot_sha256": "07c363fb34007b42bdc3079659dd5c1f3f5418eae6deebb5ba60b6fb54c7c925",
+        "runtime_sha256": "622918b396b0bcef9b311172fa3e0f68de0f0f3ed64f2ce5e4dac9a7bd934ddf",
+        "query_sha256": "33784c56a5d057319612a0b0c14f250085a4fdfbcb2d54f573a9cdefb93b0c87",
+        "probe_sha256": "f1c9e460d1eb2462cb623d9599de6954fb4b489045b49a1ee82c1fabe97b011d",
+        "rank_sha256": "36e5aef6654df1228ee07317ba5ee48841963a6378241440274b62b5c1833dbf",
+        "python": "3.12.14",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "sections": 119,
+        "query_budgets_chars": [
+          2400,
+          6000,
+          12000
+        ],
+        "queries_per_sample": 24,
+        "build_cpu_ns": [
+          16231345,
+          14718218,
+          15814065,
+          14709465,
+          14560493
+        ],
+        "build_median_cpu_ns": 14718218,
+        "rank_cpu_ns": [
+          1249797,
+          1365198,
+          1403956,
+          1457095,
+          1437987
+        ],
+        "rank_median_cpu_ns": 1403956,
+        "peak_build_python_bytes": 662374,
+        "peak_rank_with_index_python_bytes": 390541
+      }
+    },
+    {
+      "satellite_desks": 2304,
+      "matching_ranks": true,
+      "section_scan": {
+        "evidence": "deterministic_retrieval_profile",
+        "snapshot_sha256": "5f92faca80c338114fad95bfb5f2d4e0baceaae0665271926ab6ede432575f25",
+        "runtime_sha256": "dcff2410091f9b2b7cbcfe6f3a2576992063d71e56edcb7314b0903eeb905cf7",
+        "query_sha256": "33784c56a5d057319612a0b0c14f250085a4fdfbcb2d54f573a9cdefb93b0c87",
+        "probe_sha256": "f1c9e460d1eb2462cb623d9599de6954fb4b489045b49a1ee82c1fabe97b011d",
+        "rank_sha256": "898223ecb98963e04a5abdf5572281da4a3e0393efbcddc89c7e6075dc2636f5",
+        "python": "3.12.14",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "sections": 25469,
+        "query_budgets_chars": [
+          2400,
+          6000,
+          12000
+        ],
+        "queries_per_sample": 24,
+        "build_cpu_ns": [
+          1035469385,
+          1067023362,
+          1034113719,
+          819916688,
+          909941209
+        ],
+        "build_median_cpu_ns": 1034113719,
+        "rank_cpu_ns": [
+          5637704600,
+          5317226119,
+          4705328737,
+          4349207992,
+          4587033788
+        ],
+        "rank_median_cpu_ns": 4705328737,
+        "peak_build_python_bytes": 55489029,
+        "peak_rank_with_index_python_bytes": 59996886
+      },
+      "inverted_postings": {
+        "evidence": "deterministic_retrieval_profile",
+        "snapshot_sha256": "5f92faca80c338114fad95bfb5f2d4e0baceaae0665271926ab6ede432575f25",
+        "runtime_sha256": "622918b396b0bcef9b311172fa3e0f68de0f0f3ed64f2ce5e4dac9a7bd934ddf",
+        "query_sha256": "33784c56a5d057319612a0b0c14f250085a4fdfbcb2d54f573a9cdefb93b0c87",
+        "probe_sha256": "f1c9e460d1eb2462cb623d9599de6954fb4b489045b49a1ee82c1fabe97b011d",
+        "rank_sha256": "898223ecb98963e04a5abdf5572281da4a3e0393efbcddc89c7e6075dc2636f5",
+        "python": "3.12.14",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "sections": 25469,
+        "query_budgets_chars": [
+          2400,
+          6000,
+          12000
+        ],
+        "queries_per_sample": 24,
+        "build_cpu_ns": [
+          987875938,
+          927553339,
+          1200958385,
+          1174312912,
+          940922065
+        ],
+        "build_median_cpu_ns": 987875938,
+        "rank_cpu_ns": [
+          252494733,
+          231585792,
+          232578475,
+          248635185,
+          245762953
+        ],
+        "rank_median_cpu_ns": 245762953,
+        "peak_build_python_bytes": 33007107,
+        "peak_rank_with_index_python_bytes": 36931532
+      }
+    }
+  ]
+}

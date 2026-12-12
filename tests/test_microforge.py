@@ -8,7 +8,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from unittest import mock
 
-from microforge import feedback_edits, scope_repair
+from microforge import feedback_edits, retrieval, scope_repair
 from microforge.agent import Budget, run
 from microforge.backend import LocalBackend, Replay
 from microforge.bench import evaluate
@@ -62,6 +62,20 @@ class WorkspaceTests(unittest.TestCase):
         files = {"a.md": (b"x" * 2000, 0o644), "target.py": (b"def repair(): pass", 0o644)}
         self.assertNotIn("target.py", source_context(files, "repair target.py", 100, False))
         self.assertIn("target.py", source_context(files, "repair target.py", 100, True))
+
+    def test_section_index_preserves_score_ties_and_budget_order(self):
+        files = {
+            "z.md": (b"# Common\nwords\n", 0o644),
+            "a.md": (b"# Unrelated\nother\n", 0o644),
+            "y.md": (b"# Common\nwords\n", 0o644),
+        }
+        index = retrieval.SectionIndex(files)
+        sections = index.rank("common words", 200)
+        self.assertEqual([section.path for section in sections], ["y.md", "z.md", "a.md"])
+        size = len(sections[0].render())
+        self.assertEqual(index.rank("common words", size), sections[:1])
+        self.assertEqual(index.rank("common words", 0), [])
+        self.assertEqual([section.path for section in index.rank("absent", 200)], ["a.md", "y.md", "z.md"])
 
     def test_snapshot_excludes_secrets_and_stops_at_budget(self):
         with tempfile.TemporaryDirectory() as temp:

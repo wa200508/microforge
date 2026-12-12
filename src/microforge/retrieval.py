@@ -3,7 +3,7 @@
 import ast
 import math
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 
 
@@ -70,9 +70,8 @@ def split_source(path, source, maximum=1450):
 class SectionIndex:
     def __init__(self, files):
         self.sections = []
-        self.counts = []
-        self.descriptors = []
-        self.document_frequency = Counter()
+        self.postings = defaultdict(list)
+        self.sizes = []
         for path, (data, _) in sorted(files.items()):
             if b"\x00" in data:
                 continue
@@ -83,27 +82,33 @@ class SectionIndex:
             for section in split_source(path, source):
                 counts = Counter(words(section.source))
                 descriptor = set(words(section.path + " " + section.label))
+                index = len(self.sections)
                 self.sections.append(section)
-                self.counts.append(counts)
-                self.descriptors.append(descriptor)
-                self.document_frequency.update(counts.keys() | descriptor)
+                self.sizes.append(len(section.render()))
+                for word in counts.keys() | descriptor:
+                    strength = min(2, counts[word]) + (2 if word in descriptor else 0)
+                    self.postings[word].append((index, strength))
 
     def rank(self, query, budget):
-        terms = set(words(query))
+        contributions = {}
         count = len(self.sections)
-        weights = {term: math.log1p(count / (1 + self.document_frequency[term])) for term in terms}
-        ranking = []
-        for section, occurrences, descriptor in zip(self.sections, self.counts, self.descriptors, strict=True):
-            relevance = sum(weights[word] * (min(2, occurrences[word]) + (2 if word in descriptor else 0))
-                            for word in sorted(terms))
-            ranking.append((-relevance, section.path, section.first, section))
+        for word in sorted(set(words(query))):
+            matches = self.postings.get(word, ())
+            weight = math.log1p(count / (1 + len(matches)))
+            for index, strength in matches:
+                contributions.setdefault(index, []).append(weight * strength)
+        scores = {index: sum(parts) for index, parts in contributions.items()}
+        # Sections are already in path and line order. Stable sorting preserves ties.
+        ranking = sorted(range(count), key=lambda index: scores.get(index, 0.0), reverse=True)
         output = []
         remaining = budget
-        for _, _, _, section in sorted(ranking, key=lambda row: row[:3]):
-            size = len(section.render())
+        for index in ranking:
+            size = self.sizes[index]
             if size <= remaining:
-                output.append(section)
+                output.append(self.sections[index])
                 remaining -= size
+            if remaining <= 0:
+                break
         return output
 
 

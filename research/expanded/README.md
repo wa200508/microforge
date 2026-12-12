@@ -355,3 +355,27 @@ scaled repositories still requires live agent trials. Use the
 `lendline-scale-cpu.json` profile with the generated architecture-validation
 manifest to run the model comparison.
 [Scale report](results/lendline-scale-retrieval.json).
+
+## Retrieval index cost
+
+The section index now stores postings from query terms to sections. It
+preserves the existing scores, tie order, and character budget. Across 24
+question and budget combinations at each scale, both implementations
+returned the same ordered spans.
+
+On the 104,734-line fixture, the median CPU time for 24 queries dropped
+from 4.71 seconds to 0.25 seconds across five samples. Median index
+construction changed from 1.03 seconds to 0.99 seconds. Peak traced Python
+allocations while querying dropped from 60.0 MB to 36.9 MB, including the
+index. On the 1,020-line fixture the median build took 14.7 ms instead of
+12.2 ms, while the query batch took 1.4 ms instead of 14.5 ms. These
+measurements cover indexing and retrieval in Python.
+[Profiles](results/lendline-index-costs.json).
+
+To reproduce, run the same probe with each revision on PYTHONPATH and the
+same generated fixture. It records rank digests, CPU time, and allocations.
+
+```sh
+python research/expanded/index_cost_probe.py \
+  /private/path/lendline-scales/sites-2304/repo research/expanded/lendline-retrieval.json
+```
