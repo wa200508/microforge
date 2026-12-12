@@ -69,6 +69,11 @@ For judge scripts outside agent-visible repos, list their relative paths under `
 
 `--evidence` identifies mock, replay, CPU, or deployment runs. For real runs the operator declares the hardware class. Add `--trace` to include raw model responses and patches, then pass the saved JSON with `--evidence replay --replay-report /path/to/report.json` and the original strategy, seed, and budgets. Trace reports can include repository content. Store them privately. Replay validates the manifest and snapshot hashes and measures the local replay, with reported token counts taken from the trace. Transport errors and wall-clock behavior can differ from the original run.
 
+Use `microbench --check-artifacts` to require the repository-relative file
+paths listed in each case's `artifacts` field. Use
+`microforge --require-artifact PATH` for a standalone task. Tests remain
+responsible for checking each file's behavior and content.
+
 For a portable replay bundle, add `--bundle /private/path/run.zip` to the original benchmark command. The ZIP contains the exact snapshotted files, a rebased manifest and private responses. Unpack into a new directory with `microbench unpack run.zip unpacked`, then replay `unpacked/manifest.json` using `unpacked/report.private.json`. Use a compatible OS and install any dependencies required by verifier commands. Local command paths and external services remain dependencies of the bundle.
 
 Use `--case ID` repeatedly to run a subset, and `--progress` for per-case updates on stderr. `--workers N` bounds how many independent cases can run at once. A compatible inference server can batch these requests against one resident model. The report includes elapsed wall time and the sum of case durations. Use `--journal PATH` to keep completed case rows if a run is interrupted. Repeat the same command with `--resume-from PATH` and a fresh journal path to evaluate only unfinished cases. MicroBench verifies the runtime, case inputs, and run settings before reusing a row. A resumed report includes the cumulative case times and the wall time of the current invocation. The journal includes private trace data when tracing or bundling is enabled.

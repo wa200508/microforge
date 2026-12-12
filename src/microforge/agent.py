@@ -9,7 +9,7 @@ from . import (
     atomic_json, feedback_edits, git_workflow, interfaces, ledger_debit, mutations, refactor, retrieval, scaffold,
     sqlite_accumulator, status_migration,
 )
-from .workspace import parse_edits, patch_for, source_context, verify
+from .workspace import Check, parse_edits, patch_for, safe_path, source_context, verify
 
 STRATEGIES = ("baseline", "hybrid", "candidates", "scaffold", "scaffold-candidates", "adaptive", "planned",
               "declarative", "indexed")
@@ -70,9 +70,12 @@ def infer(backend, result, system, prompt, limit, timeout, seed, phase):
     return reply, event
 
 
-def run(files, task, backend, argv=(), strategy="baseline", budget=Budget(), seed=0):
+def run(files, task, backend, argv=(), strategy="baseline", budget=Budget(), seed=0, *, artifacts=()):
     if strategy not in STRATEGIES:
         raise ValueError(f"Unknown strategy: {strategy}")
+    if not isinstance(artifacts, (tuple, list)):
+        raise ValueError("Expected a list of required artifact paths")
+    required = {safe_path(name) for name in artifacts}
     started = monotonic()
     deadline = started + budget.seconds
     result = Run()
@@ -156,6 +159,8 @@ def run(files, task, backend, argv=(), strategy="baseline", budget=Budget(), see
             remaining = search_deadline - monotonic()
             if remaining <= 0:
                 break
+            if required - (files.keys() | changed.keys()):
+                continue
             candidate_check = verify(files | changed, argv, remaining)
             if kind == "refactor":
                 result.preflight["refactor"] = candidate_check.status
@@ -200,6 +205,8 @@ def run(files, task, backend, argv=(), strategy="baseline", budget=Budget(), see
             result.status = "budget_exhausted"
             break
         prompt = f"Task:\n{task[:8000]}\n\nRepository snapshot:{source}{initial_evidence}"
+        if required:
+            prompt += "\nRequired repository files after editing: " + ", ".join(sorted(required))
         if notes:
             prompt += f"\nPlanner suggestions (check these against the task): {notes}"
         if compatibility:
@@ -293,7 +300,12 @@ def run(files, task, backend, argv=(), strategy="baseline", budget=Budget(), see
             event["status"] = result.status = "budget_exhausted"
             break
         check_started = monotonic()
-        check = verify(files | changed, argv, min(remaining, budget.check_seconds))
+        missing = sorted(required - candidate.keys())
+        if missing:
+            event["missing_artifacts"] = missing
+            check = Check("failed", "Missing required artifacts: " + ", ".join(missing))
+        else:
+            check = verify(candidate, argv, min(remaining, budget.check_seconds))
         if adaptive and check.status == "failed":
             repair_check = check
             repaired_files = candidate.copy()

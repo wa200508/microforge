@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "evidence": "cpu",
+  "strategy": "scaffold",
+  "model": "qwen35:4b",
+  "seed": 29,
+  "budget": {
+    "attempts": 2,
+    "context_chars": 3200,
+    "output_tokens": 1050,
+    "seconds": 155.0,
+    "check_seconds": 15.0
+  },
+  "workers": 1,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "manifest_sha256": "469455fd89bea250b8c159626b1702a8b867c6112ca0bbfbc8d84c810ee4dffb",
+  "runtime_sha256": "db2fc3af00c14e3a57c7878b5b1b172d9cd750132f00f1b36f21f0b15115c71f",
+  "summary": {
+    "cases": 1,
+    "successes": 0,
+    "regressions": 0,
+    "regression_evaluated": 1,
+    "total_seconds": 139.22334039600173,
+    "wall_seconds": 139.2238671490013,
+    "input_tokens": 2292,
+    "output_tokens": 898,
+    "processed_input_tokens": 1347,
+    "prompt_seconds": 36.732738999999995,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "spread-stability",
+      "category": "numerical_stability",
+      "snapshot_sha256": "1cfdcedfe1ee75e03808263c658ae42be388d7caf948399e5325060ebdebb59b",
+      "success": false,
+      "agent_status": "passed",
+      "acceptance": "failed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "edit",
+          "prompt_chars": 4717,
+          "input_tokens": 1103,
+          "output_tokens": 510,
+          "reserved_output_tokens": 525,
+          "processed_input_tokens": 745,
+          "prompt_seconds": 20.363082,
+          "inference_seconds": 78.25954380300027,
+          "status": "failed",
+          "files_changed": 2,
+          "verification_seconds": 0.02040693500021007
+        },
+        {
+          "attempt": 2,
+          "seed": 30,
+          "phase": "edit",
+          "prompt_chars": 5015,
+          "input_tokens": 1189,
+          "output_tokens": 388,
+          "reserved_output_tokens": 525,
+          "processed_input_tokens": 602,
+          "prompt_seconds": 16.369657,
+          "inference_seconds": 60.731248310999945,
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.03706549200069276
+        }
+      ],
+      "agent_seconds": 139.0851621719994,
+      "total_seconds": 139.22334039600173,
+      "failure": "acceptance_failed",
+      "preflight": {
+        "status": "failed",
+        "seconds": 0.0340648820019851
+      }
+    }
+  ],
+  "sampling": {
+    "temperature": 0.35
+  },
+  "support_sha256": {
+    "support/spread_judge.py": "b358041639d14bf76b20907dec337fc4248aa6b3d5147e59a01bf0b64f5127cb"
+  }
+}

@@ -46,12 +46,14 @@ def main():
     parser.add_argument("--repo", type=Path, default=Path.cwd())
     parser.add_argument("--replay", type=Path)
     parser.add_argument("--trace", type=Path, help="Write private replay replies to a new file")
+    parser.add_argument("--require-artifact", action="append", default=[], metavar="PATH",
+                        help="Require a repository-relative output path")
     parser.add_argument("--verify", nargs=argparse.REMAINDER, help="Trusted verifier argv, must appear last")
     args = parser.parse_args()
     try:
         result = run(snapshot(args.repo), args.task,
                      Replay.load(args.replay) if args.replay else local(args),
-                     args.verify, args.strategy, budget(args), args.seed)
+                     args.verify, args.strategy, budget(args), args.seed, artifacts=args.require_artifact)
         if args.trace:
             with private_open(args.trace) as handle:
                 handle.write(json_bytes(result.replay))
@@ -86,6 +88,7 @@ def bench_main():
     parser.add_argument("--resume-from", type=Path, help="Reuse completed cases from a matching benchmark journal")
     parser.add_argument("--evidence", required=True, choices=("mock", "replay", "cpu", "deployment"))
     parser.add_argument("--trace", action="store_true", help="Include private model replies and patches")
+    parser.add_argument("--check-artifacts", action="store_true", help="Enforce each case's declared artifact paths")
     parser.add_argument("--replay-report", type=Path, help="Private trace report to replay")
     parser.add_argument("--bundle", type=Path, help="Export snapshots and traces to a new private ZIP")
     args = parser.parse_args()
@@ -113,7 +116,7 @@ def bench_main():
                               if args.evidence in ("cpu", "deployment") else None,
                               resume=resume, on_start=lambda configuration: write_record(
                                   {"type": "microbench-run", "configuration": configuration}
-                              ) if journal else None)
+                              ) if journal else None, check_artifacts=args.check_artifacts)
     except (ValueError, OSError, LookupError, TypeError) as exc:
         parser.exit(2, f"microbench: {exc}\n")
     print(json.dumps(report, indent=2))

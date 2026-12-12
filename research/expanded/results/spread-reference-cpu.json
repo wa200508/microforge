@@ -1,0 +1,30 @@
+{
+  "role": "development",
+  "evidence": "cpu",
+  "plan_sha256": "19009e40392a1ca0d1d1968a3da291c7e5aee59793d717a4b15a227c06fa4277",
+  "runtime_sha256": "db2fc3af00c14e3a57c7878b5b1b172d9cd750132f00f1b36f21f0b15115c71f",
+  "manifest_sha256": "469455fd89bea250b8c159626b1702a8b867c6112ca0bbfbc8d84c810ee4dffb",
+  "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+  "quantization": "Q4_K_M",
+  "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+  "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+  "arms": [
+    {
+      "strategy": "scaffold",
+      "seed": 29,
+      "cases": 1,
+      "successes": 0,
+      "regressions": 0,
+      "regression_evaluated": 1,
+      "total_seconds": 139.22334039600173,
+      "wall_seconds": 139.2238671490013,
+      "input_tokens": 2292,
+      "output_tokens": 898,
+      "processed_input_tokens": 1347,
+      "prompt_seconds": 36.732738999999995,
+      "peak_host_bytes": null,
+      "peak_gpu_bytes": null,
+      "energy_joules": null
+    }
+  ]
+}

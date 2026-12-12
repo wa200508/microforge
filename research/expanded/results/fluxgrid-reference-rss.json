@@ -1,0 +1,286 @@
+{
+  "policy": "cold process per invocation",
+  "rows": [
+    {
+      "case": "demo",
+      "valid": true,
+      "python": {
+        "seconds": 0.06228096799895866,
+        "peak_process_rss_bytes": 12976128
+      },
+      "julia": {
+        "seconds": 9.108074386000226,
+        "peak_process_rss_bytes": 333107200
+      }
+    },
+    {
+      "case": "empty",
+      "valid": true,
+      "python": {
+        "seconds": 0.04637858200294431,
+        "peak_process_rss_bytes": 12845056
+      },
+      "julia": {
+        "seconds": 3.186413677998644,
+        "peak_process_rss_bytes": 323858432
+      }
+    },
+    {
+      "case": "gaps-and-shapes",
+      "valid": true,
+      "python": {
+        "seconds": 0.05678369999805,
+        "peak_process_rss_bytes": 12976128
+      },
+      "julia": {
+        "seconds": 5.050436195000657,
+        "peak_process_rss_bytes": 351801344
+      }
+    },
+    {
+      "case": "large-epochs",
+      "valid": true,
+      "python": {
+        "seconds": 0.05686473099922296,
+        "peak_process_rss_bytes": 12976128
+      },
+      "julia": {
+        "seconds": 4.793049315005192,
+        "peak_process_rss_bytes": 335523840
+      }
+    },
+    {
+      "case": "zero-gap",
+      "valid": true,
+      "python": {
+        "seconds": 0.06695942700025626,
+        "peak_process_rss_bytes": 12976128
+      },
+      "julia": {
+        "seconds": 4.569856576999882,
+        "peak_process_rss_bytes": 336580608
+      }
+    },
+    {
+      "case": "seed-941",
+      "valid": true,
+      "python": {
+        "seconds": 0.04648497400194174,
+        "peak_process_rss_bytes": 12976128
+      },
+      "julia": {
+        "seconds": 4.540905899004429,
+        "peak_process_rss_bytes": 335925248
+      }
+    },
+    {
+      "case": "seed-119",
+      "valid": true,
+      "python": {
+        "seconds": 0.05152626000199234,
+        "peak_process_rss_bytes": 13107200
+      },
+      "julia": {
+        "seconds": 4.5243169690002105,
+        "peak_process_rss_bytes": 335917056
+      }
+    },
+    {
+      "case": "seed-590",
+      "valid": true,
+      "python": {
+        "seconds": 0.06694427200272912,
+        "peak_process_rss_bytes": 13107200
+      },
+      "julia": {
+        "seconds": 4.529104255998391,
+        "peak_process_rss_bytes": 336437248
+      }
+    },
+    {
+      "case": "seed-1777",
+      "valid": true,
+      "python": {
+        "seconds": 0.05161858900100924,
+        "peak_process_rss_bytes": 13107200
+      },
+      "julia": {
+        "seconds": 4.6046609159966465,
+        "peak_process_rss_bytes": 337440768
+      }
+    },
+    {
+      "case": "seed-2901",
+      "valid": true,
+      "python": {
+        "seconds": 0.0516291989988531,
+        "peak_process_rss_bytes": 13107200
+      },
+      "julia": {
+        "seconds": 5.120460454003478,
+        "peak_process_rss_bytes": 338411520
+      }
+    },
+    {
+      "case": "seed-8102",
+      "valid": true,
+      "python": {
+        "seconds": 0.07183386299584527,
+        "peak_process_rss_bytes": 13107200
+      },
+      "julia": {
+        "seconds": 4.696047498997359,
+        "peak_process_rss_bytes": 336584704
+      }
+    },
+    {
+      "case": "boolean-step",
+      "valid": false,
+      "python": {
+        "seconds": 0.05144587999529904,
+        "peak_process_rss_bytes": 13107200
+      },
+      "julia": {
+        "seconds": 3.0018413409998175,
+        "peak_process_rss_bytes": 327856128
+      }
+    },
+    {
+      "case": "duplicate-time",
+      "valid": false,
+      "python": {
+        "seconds": 0.05165239800408017,
+        "peak_process_rss_bytes": 13107200
+      },
+      "julia": {
+        "seconds": 3.5299281390034594,
+        "peak_process_rss_bytes": 328765440
+      }
+    },
+    {
+      "case": "shape",
+      "valid": false,
+      "python": {
+        "seconds": 0.046413027004746255,
+        "peak_process_rss_bytes": 13107200
+      },
+      "julia": {
+        "seconds": 3.516458483005408,
+        "peak_process_rss_bytes": 337358848
+      }
+    },
+    {
+      "case": "infinity",
+      "valid": false,
+      "python": {
+        "seconds": 0.046401822997722775,
+        "peak_process_rss_bytes": 13107200
+      },
+      "julia": {
+        "seconds": 3.7826363220010535,
+        "peak_process_rss_bytes": 336945152
+      }
+    },
+    {
+      "case": "decimal-lexing",
+      "valid": false,
+      "python": {
+        "seconds": 0.05198967899923446,
+        "peak_process_rss_bytes": 13107200
+      },
+      "julia": {
+        "seconds": 3.632944655000756,
+        "peak_process_rss_bytes": 336584704
+      }
+    },
+    {
+      "case": "magnitude",
+      "valid": false,
+      "python": {
+        "seconds": 0.051619926998682786,
+        "peak_process_rss_bytes": 13107200
+      },
+      "julia": {
+        "seconds": 3.667151975998422,
+        "peak_process_rss_bytes": 337154048
+      }
+    },
+    {
+      "case": "extra-field",
+      "valid": false,
+      "python": {
+        "seconds": 0.054235306997725274,
+        "peak_process_rss_bytes": 13107200
+      },
+      "julia": {
+        "seconds": 3.2604970559987123,
+        "peak_process_rss_bytes": 325890048
+      }
+    },
+    {
+      "case": "invalid-grid",
+      "valid": false,
+      "python": {
+        "seconds": 0.04776053800014779,
+        "peak_process_rss_bytes": 13107200
+      },
+      "julia": {
+        "seconds": 3.4384082180040423,
+        "peak_process_rss_bytes": 326086656
+      }
+    },
+    {
+      "case": "grid-cap",
+      "valid": false,
+      "python": {
+        "seconds": 0.04647584099438973,
+        "peak_process_rss_bytes": 13107200
+      },
+      "julia": {
+        "seconds": 3.105650853001862,
+        "peak_process_rss_bytes": 329359360
+      }
+    },
+    {
+      "case": "float-time",
+      "valid": false,
+      "python": {
+        "seconds": 0.0567186699990998,
+        "peak_process_rss_bytes": 13107200
+      },
+      "julia": {
+        "seconds": 3.6500813140009996,
+        "peak_process_rss_bytes": 329129984
+      }
+    },
+    {
+      "case": "channel-collision",
+      "valid": false,
+      "python": {
+        "seconds": 0.05151265500171576,
+        "peak_process_rss_bytes": 13107200
+      },
+      "julia": {
+        "seconds": 3.2654057780018775,
+        "peak_process_rss_bytes": 327966720
+      }
+    },
+    {
+      "case": "malformed",
+      "valid": false,
+      "python": {
+        "seconds": 0.0571403710055165,
+        "peak_process_rss_bytes": 13107200
+      },
+      "julia": {
+        "seconds": 3.1508558349960367,
+        "peak_process_rss_bytes": 327503872
+      }
+    }
+  ],
+  "evidence": "authored_reference",
+  "python_version": "3.12.14",
+  "julia_version": "1.11.7",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "judge_sha256": "1f7aafbdea09a72fed428b20f96c18ab4f8687cd831bc86bf13434c411ddd1c0"
+}

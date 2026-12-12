@@ -64,7 +64,7 @@ def command_args(argv, root, support_files):
 
 def evaluate(manifest, strategy, budget, seed, make_backend, evidence, model,
              trace=False, replay_report=None, archive=None, case_ids=(), progress=None, workers=1, sampling=None, *,
-             resume=None, on_start=None):
+             resume=None, on_start=None, check_artifacts=False):
     raw = manifest.read_bytes()
     spec = json.loads(raw)
     if not isinstance(spec, dict) or spec.get("version") != 1 or not isinstance(spec.get("cases"), list) or not spec["cases"]:
@@ -82,6 +82,8 @@ def evaluate(manifest, strategy, budget, seed, make_backend, evidence, model,
         if (replay_report["strategy"], replay_report["budget"], replay_report["seed"]) != (
                 strategy, vars(budget), seed):
             raise ValueError("Replay requires the original strategy, budget and seed")
+        if replay_report.get("check_artifacts", False) != check_artifacts:
+            raise ValueError("Replay requires the original artifact-check setting")
         saved = {row["id"]: row for row in replay_report["cases"]}
     if workers < 1:
         raise ValueError("workers must be positive")
@@ -100,6 +102,8 @@ def evaluate(manifest, strategy, budget, seed, make_backend, evidence, model,
         "budget": vars(budget), "evidence": evidence, "model": model, "workers": workers,
         "sampling": sampling, "trace": trace or archive is not None,
     }
+    if check_artifacts:
+        configuration["check_artifacts"] = True
     restored = {}
     if resume is not None:
         previous, restored = resume
@@ -139,8 +143,10 @@ def evaluate(manifest, strategy, budget, seed, make_backend, evidence, model,
             backend = Replay(case["replay"])
         else:
             backend = make_backend()
-        result = run(files, case["task"], backend, public, strategy, budget, seed)
+        artifacts = case.get("artifacts", []) if check_artifacts else ()
+        result = run(files, case["task"], backend, public, strategy, budget, seed, artifacts=artifacts)
         candidate = files | result.changed
+        judging_started = monotonic()
         acceptance = verify(candidate, accept, budget.check_seconds) if result.changed else None
         preservation = (verify(candidate, regression, budget.check_seconds)
                         if regression and result.changed else None)
@@ -152,6 +158,7 @@ def evaluate(manifest, strategy, budget, seed, make_backend, evidence, model,
             "success": success, "agent_status": result.status, "acceptance": accepted,
             "regression": regressed, "attempts": result.events,
             "agent_seconds": result.elapsed_seconds, "total_seconds": monotonic() - started,
+            "judging_seconds": monotonic() - judging_started if result.changed else 0,
             "failure": None if success else (
                 result.status if accepted is None else
                 f"acceptance_{accepted}" if accepted != "passed" else f"regression_{regressed}"
@@ -199,6 +206,8 @@ def evaluate(manifest, strategy, budget, seed, make_backend, evidence, model,
             "regressions": regressions.count("failed"), "regression_evaluated": len(regressions),
             "total_seconds": sum(row["total_seconds"] for row in rows),
             "wall_seconds": wall_seconds,
+            "inference_calls": len(events),
+            "judging_seconds": total_known(row.get("judging_seconds") for row in rows),
             "input_tokens": total_known(event["input_tokens"] for event in events),
             "output_tokens": total_known(event["output_tokens"] for event in events),
             "processed_input_tokens": total_known(event.get("processed_input_tokens") for event in events),
@@ -211,6 +220,8 @@ def evaluate(manifest, strategy, budget, seed, make_backend, evidence, model,
         report["resumed_cases"] = [row["id"] for row in rows if row["id"] in restored]
     if sampling is not None:
         report["sampling"] = sampling
+    if check_artifacts:
+        report["check_artifacts"] = True
     if support_hashes:
         report["support_sha256"] = support_hashes
     if archive is not None:

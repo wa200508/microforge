@@ -1,0 +1,53 @@
+{
+  "evidence": "cpu",
+  "architecture": "supplied-decomposition",
+  "artifact_format": "blocks",
+  "registered_agents": 3,
+  "activated_agents": 1,
+  "backend_instances": 1,
+  "max_inference_concurrency": 1,
+  "model": "qwen35:4b",
+  "seed": 29,
+  "temperature": 0.35,
+  "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+  "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+  "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+  "quantization": "Q4_K_M",
+  "token_budget": 4200,
+  "elapsed_seconds": 144.68165604599926,
+  "model_input_tokens": 1409,
+  "model_output_tokens": 980,
+  "runtime_sha256": "db2fc3af00c14e3a57c7878b5b1b172d9cd750132f00f1b36f21f0b15115c71f",
+  "plan_sha256": "303d7182ac7c6c23971d8212c84c2febf3865b5404d512648be8195d2b3478fe",
+  "manifest_sha256": "97c5c1612f90796a76260b605c017c6b013c4f93fe68edcb05201c1fc0964213",
+  "snapshot_sha256": "f178ee89ed2274757f324b2f3ecb0bd16ba46b105d1c0ee944b83b4b791db62c",
+  "judge_sha256": {
+    "support/workshop_judge.py": "7ca7050a356720ba51725ffac16233cb684ec05700bf4820f7bfe94e91c3543b"
+  },
+  "components": {
+    "storage": {
+      "phase": "artifact_validation",
+      "inference_seconds": 144.66571389900128,
+      "input_tokens": 1409,
+      "output_tokens": 980,
+      "processed_input_tokens": 1210,
+      "prompt_seconds": 32.207286
+    }
+  },
+  "dispatch": [
+    {
+      "id": "storage",
+      "reserved_tokens": 980,
+      "dispatch_seconds": 0.0018127780022041406,
+      "input_tokens": null,
+      "output_tokens": null,
+      "inference_and_decode_seconds": 144.66582134099735,
+      "state": "failed"
+    }
+  ],
+  "integration": {
+    "accept": null,
+    "regression": null
+  },
+  "success": false
+}

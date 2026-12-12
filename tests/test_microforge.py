@@ -98,6 +98,38 @@ class BackendTests(unittest.TestCase):
 
 
 class AgentTests(unittest.TestCase):
+    def test_required_artifact_retains_a_valid_partial_edit_for_repair(self):
+        existing = {"core.py": (b"value = 0\n", 0o644)}
+        missing_note = "<<<FILE core.py>>>\nvalue = 1\n<<<END>>>"
+        note = "<<<FILE explanation.md>>>\nThe value is now 1.\n<<<END>>>"
+        result = run(existing, "Set value and describe the change.", Replay([
+            {"text": missing_note}, {"text": note},
+        ]), strategy="adaptive", budget=Budget(attempts=2), artifacts=["explanation.md"])
+        self.assertEqual(result.events[0]["missing_artifacts"], ["explanation.md"])
+        self.assertEqual(result.changed["core.py"][0], b"value = 1\n")
+        self.assertIn("explanation.md", result.changed)
+
+    def test_microbench_checks_declared_artifact_paths_when_enabled(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "repo").mkdir()
+            manifest = root / "manifest.json"
+            manifest.write_text(json.dumps({
+                "version": 1, "cases": [{
+                    "id": "example", "repo": "repo", "task": "Create a module and describe it.",
+                    "artifacts": ["explanation.md"],
+                    "accept": ["{python}", "-c", "from core import value; assert value == 1"],
+                    "replay": [reply("core.py", None, "value = 1\n")],
+                }],
+            }), encoding="utf-8")
+            budget = Budget(attempts=1)
+            ordinary = evaluate(manifest, "baseline", budget, 0, None, "mock", None)
+            enforced = evaluate(manifest, "baseline", budget, 0, None, "mock", None, check_artifacts=True)
+        self.assertEqual(ordinary["summary"]["successes"], 1)
+        self.assertEqual(enforced["summary"]["successes"], 0)
+        self.assertTrue(enforced["check_artifacts"])
+        self.assertEqual(enforced["cases"][0]["attempts"][0]["missing_artifacts"], ["explanation.md"])
+
     def test_indexed_strategy_retrieves_sections_and_preserves_unshown_code(self):
         class Capture(Replay):
             def complete(self, messages, limit, timeout, seed):

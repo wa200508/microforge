@@ -65,9 +65,11 @@ def freeze(plan_file, lock_file, weights):
     write_new(lock_file, {"schema": 1, "plan": plan, **runtime()})
 
 
-def suite_identity(manifest):
+def suite_identity(manifest, role):
     raw = manifest.read_bytes()
     specification = json.loads(raw)
+    if specification.get("group", "development") != role:
+        raise ValueError("Manifest group must match the frozen experiment role")
     root = manifest.parent
     return {
         "manifest_sha256": sha(raw),
@@ -107,6 +109,8 @@ def run_arm(manifest, plan, arm, out):
     ]
     if plan.get("private_trace", False):
         command.append("--trace")
+    if plan.get("check_artifacts", False):
+        command.append("--check-artifacts")
     for name, value in plan["budget"].items():
         command.extend(["--" + name.replace("_", "-"), str(value)])
     if previous:
@@ -125,7 +129,7 @@ def execute(lock_file, manifest, out):
     plan = frozen["plan"]
     validate(plan)
     manifest = manifest.resolve()
-    identity = {"lock_sha256": sha(lock_file.read_bytes()), **suite_identity(manifest)}
+    identity = {"lock_sha256": sha(lock_file.read_bytes()), **suite_identity(manifest, plan["role"])}
     out.mkdir(mode=0o700, parents=True, exist_ok=True)
     marker = out / "inputs.private.json"
     if marker.exists():
@@ -135,7 +139,7 @@ def execute(lock_file, manifest, out):
         write_new(marker, identity)
     rows = []
     for arm in plan["arms"]:
-        if suite_identity(manifest) != {k: v for k, v in identity.items() if k != "lock_sha256"}:
+        if suite_identity(manifest, plan["role"]) != {k: v for k, v in identity.items() if k != "lock_sha256"}:
             raise ValueError("Suite content changed during the run")
         result = run_arm(manifest, plan, arm, out)
         rows.append({"strategy": arm["strategy"], "seed": arm["seed"], **result["summary"]})

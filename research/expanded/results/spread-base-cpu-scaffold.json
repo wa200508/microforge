@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "evidence": "cpu",
+  "strategy": "scaffold",
+  "model": "qwen35:4b",
+  "seed": 29,
+  "budget": {
+    "attempts": 2,
+    "context_chars": 3200,
+    "output_tokens": 1050,
+    "seconds": 155.0,
+    "check_seconds": 15.0
+  },
+  "workers": 1,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "manifest_sha256": "564fc6931a6f103c656319487599ee76fb49f5dc61777904b8d9d86a3de826ad",
+  "runtime_sha256": "db2fc3af00c14e3a57c7878b5b1b172d9cd750132f00f1b36f21f0b15115c71f",
+  "summary": {
+    "cases": 1,
+    "successes": 0,
+    "regressions": 0,
+    "regression_evaluated": 1,
+    "total_seconds": 49.88068724099867,
+    "wall_seconds": 49.88095224099743,
+    "input_tokens": 874,
+    "output_tokens": 189,
+    "processed_input_tokens": 874,
+    "prompt_seconds": 24.661108,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "spread-stability",
+      "category": "numerical_stability",
+      "snapshot_sha256": "3a3bbdd4754735c87a3e32ecb5e48da70ff84d5a14e1d2a043a0ca581526249c",
+      "success": false,
+      "agent_status": "passed",
+      "acceptance": "failed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "edit",
+          "prompt_chars": 3551,
+          "input_tokens": 874,
+          "output_tokens": 189,
+          "reserved_output_tokens": 525,
+          "processed_input_tokens": 874,
+          "prompt_seconds": 24.661108,
+          "inference_seconds": 49.70687162700051,
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.03253215800214093
+        }
+      ],
+      "agent_seconds": 49.77670741199836,
+      "total_seconds": 49.88068724099867,
+      "failure": "acceptance_failed",
+      "preflight": {
+        "status": "failed",
+        "seconds": 0.03242209599920898
+      }
+    }
+  ],
+  "sampling": {
+    "temperature": 0.35
+  },
+  "support_sha256": {
+    "support/spread_judge.py": "b358041639d14bf76b20907dec337fc4248aa6b3d5147e59a01bf0b64f5127cb"
+  }
+}

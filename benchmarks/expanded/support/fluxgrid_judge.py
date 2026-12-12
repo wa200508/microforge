@@ -12,7 +12,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from time import perf_counter
+from time import perf_counter, sleep
 
 PYTHON_VERSION = (3, 12, 14)
 JULIA_VERSION = "julia version 1.11.7"
@@ -132,17 +132,37 @@ def copy_port(root, isolated):
         destination.write_text(source, encoding="utf-8")
 
 
-def execute(command, directory, path, env=None, timing=None):
+def monitored(invocation, directory, env):
+    with (tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr,
+          subprocess.Popen(invocation, cwd=directory, env=env, stdout=stdout, stderr=stderr) as process):
+        deadline = perf_counter() + 20
+        while True:
+            child, status, usage = os.wait4(process.pid, os.WNOHANG)
+            if child:
+                process.returncode = os.waitstatus_to_exitcode(status)
+                break
+            if perf_counter() > deadline:
+                process.kill()
+                _, status, _ = os.wait4(process.pid, 0)
+                process.returncode = os.waitstatus_to_exitcode(status)
+                raise subprocess.TimeoutExpired(invocation, 20)
+            sleep(0.005)
+        stdout.seek(0)
+        stderr.seek(0)
+        result = subprocess.CompletedProcess(invocation, process.returncode,
+                                             stdout.read().decode(), stderr.read().decode())
+        return result, usage.ru_maxrss * 1024
+
+
+def execute(command, directory, path, env=None, measure=False):
     invocation = [*command, str(path)]
-    if timing is not None and Path("/usr/bin/time").is_file() and sys.platform.startswith("linux"):
-        invocation = ["/usr/bin/time", "-q", "-f", "%M", "-o", str(timing), *invocation]
     started = perf_counter()
-    result = subprocess.run(invocation, cwd=directory, env=env, text=True, encoding="utf-8",
-                            capture_output=True, timeout=20)
-    peak = None
-    if timing and timing.exists():
-        peak = int(timing.read_text().strip()) * 1024
-        timing.unlink()
+    if measure and sys.platform.startswith("linux") and hasattr(os, "wait4"):
+        result, peak = monitored(invocation, directory, env)
+    else:
+        result = subprocess.run(invocation, cwd=directory, env=env, text=True, encoding="utf-8",
+                                capture_output=True, timeout=20)
+        peak = None
     return result, {"seconds": perf_counter() - started, "peak_process_rss_bytes": peak}
 
 
@@ -207,9 +227,8 @@ def acceptance(root, mode):
             for name, body in cases:
                 path = isolated / "input.toml"
                 path.write_text(body, encoding="utf-8")
-                monitor = isolated / "rss.txt" if mode == "profile" else None
-                expected, py = execute(python, root, path, timing=monitor)
-                actual, jl = execute(command, isolated, path, env, monitor)
+                expected, py = execute(python, root, path, measure=mode == "profile")
+                actual, jl = execute(command, isolated, path, env, mode == "profile")
                 compare(actual, expected, name, valid)
                 if mode == "profile":
                     record.append({"case": name, "valid": valid, "python": py, "julia": jl})

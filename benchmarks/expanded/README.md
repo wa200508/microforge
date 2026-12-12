@@ -49,10 +49,10 @@ and those faults are separate evidence from live model runs.
 
 Run the performance probe from a temporary copy of the fixture containing
 the desired Julia port. Pass `profile` to `support/fluxgrid_judge.py` using an
-absolute path. It measures latency per process and peak process RSS on
-Linux with GNU time available. The process measurement includes executable
-startup, Julia compilation and runtime. It leaves memory null if GNU
-time is unavailable. Profile measurements exclude agent and model use.
+absolute path. It measures latency per process and peak process RSS where
+Linux `wait4` accounting is available. The process measurement includes
+executable startup, Julia compilation and runtime. Profile measurements
+exclude agent and model use.
 
 ## Ribbon
 

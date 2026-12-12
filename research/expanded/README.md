@@ -51,6 +51,7 @@ manifest, and judge file hashes. Keep the lock and results together.
    checkout. Put each case's task, documentation and mutable source in its
    repository. Put acceptance and regression executables under the
    manifest's separate `support/` directory, declared in `support_files`.
+   Set the manifest's `group` to `held-out`, matching the frozen plan.
 2. Design independent acceptance and regression checks before evaluation.
    Record fixture revisions, judge hashes, author provenance, budgets,
    expected artifacts and task strata. Keep reference solutions outside
@@ -84,6 +85,13 @@ cold CLI latency was 4.16 seconds for Julia and 0.05 seconds for Python on
 the validation machine. The Julia figure includes compilation and startup.
 Process memory was unavailable during this measurement.
 [Authored reference profile](results/fluxgrid-reference-profile.json).
+
+A second authored run used Linux process accounting. Across the same
+23 inputs, the largest peak process RSS was 335.5 MiB for Julia and
+12.5 MiB for Python. Median cold process time was 3.67 seconds and
+0.052 seconds respectively. These measurements cover the program
+processes, including language startup, apart from model inference.
+[Memory and timing profile](results/fluxgrid-reference-rss.json).
 
 The Lendline retrieval probe scores complete source references on eight
 questions. It reuses path-order and lexical retrieval from MicroForge and
@@ -126,7 +134,36 @@ measures coordination and integration plumbing. The initial live JSON
 artifact arm stopped at storage artifact validation after one call.
 [Live JSON report](results/workshop-swarm-cpu-json.json).
 
-The next live arm uses the same task decomposition and model with file
-blocks for artifact transfer. Autonomous decomposition, concurrent
-advancement of independent tasks, and fixed-time versus fixed-token
-population sweeps remain separate experiments.
+The live file-block arm used the same task decomposition and model.
+Storage exhausted its 980-token allocation and failed artifact
+validation. Neither live arm produced an integrated patch. Autonomous
+decomposition, concurrent advancement of independent tasks, and
+fixed-time versus fixed-token population sweeps remain separate
+experiments. [Live file-block report](results/workshop-swarm-cpu-blocks.json).
+
+## Offline knowledge acquisition
+
+The instrument-summary reference experiment stages a local statistics
+note into a private copy of the fixture and uses the same acceptance and
+regression commands, scaffold strategy, seed, and limits as the original
+arm. The documentation describes standard-library semantics. It is a
+post-failure development experiment.
+
+```sh
+python research/expanded/stage_reference.py benchmarks/expanded/spread-stability.json \
+  research/expanded/references/python-statistics.md /private/path/spread-reference
+```
+
+All three live arms scored 0/1. Scaffold omitted the diagnostic note
+with and without the reference. Adaptive produced both requested files
+and failed the independent precision check. The additional reference
+gave the model usable library information. The recorded reply continued
+to use its own unstable variance calculation.
+[Base arms](results/spread-base-cpu.json) and
+[reference arm](results/spread-reference-cpu.json).
+
+Artifact checking is now opt-in through `--check-artifacts` or a
+`check_artifacts: true` matrix plan. The runtime checks manifest-declared
+paths before verification and reports missing paths to the model.
+Adaptive editing can retain a valid partial patch while adding the
+missing files. Independent judges continue to check behavior.
