@@ -49,7 +49,7 @@ PLAN_SCHEMA = schema({"assignments": {"type": "array", "minItems": 1, "maxItems"
     "role": {"type": "string", "enum": ["engineer", "analyst", "manager"]},
     "objective": TEXT,
     "supervisor": {"type": "string", "enum": ["executive", "lead"]},
-    "requires": {"type": "array", "items": {"type": "string", "enum": ["analysis"]}},
+    "requires": {"type": "array", "maxItems": 1, "items": {"type": "string", "enum": ["analysis"]}},
 })}})
 SLOT_PROPERTIES = PLAN_SCHEMA["properties"]["assignments"]["items"]["properties"]
 COMPACT_PLAN = schema({"assignments": {"type": "array", "minItems": 1, "maxItems": 3, "items": schema({
