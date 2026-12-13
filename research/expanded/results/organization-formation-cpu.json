@@ -13,6 +13,7 @@
     "seed": 29
   },
   "case": "delayed-retry",
+  "runtime_revision": "4d607621e1d41308f9a463c46b36bd2b0d4438b4",
   "snapshot_sha256": "135ee7eb2e113268651c777ce0e2dda2b8c6f003739302eb07d852e51c5c0d14",
   "manifest_sha256": "49d09b7693ebc5f1e8cb0fc08bc32e7f1220cab30143186e799144045a3c74cc",
   "runtime_sha256": "acc221be502b473f231c7aa59c9c4b266090213cb733ed04f20e40b3a860071b",

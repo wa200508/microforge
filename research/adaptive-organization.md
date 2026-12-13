@@ -116,17 +116,44 @@ acceptance in these arms. The added fixed review consumed 436 input tokens
 and 128 output tokens without an observed verification improvement.
 [Live formation comparison](expanded/results/organization-formation-cpu.json)
 
+In a follow-up, a narrower schema asked the worker for an exact single-line
+fragment and its replacement. All nine worker calls still reached
+the 192-token limit. Single and exception-only each used 2,415 logical
+input tokens and 576 output tokens. Fixed supervision used 2,851 and 704,
+respectively. No arm submitted an edit for verification.
+[Single-line edit comparison](expanded/results/organization-line-cpu.json)
+
+The compact executive schema fixed each role and objective in the runtime
+and asked the executive to select slots and connect them. Its one call
+completed a typed plan in 58 output tokens after 854 logical input tokens.
+The plan allocated the repair worker while referencing an unallocated lead
+and analyst. The runtime rejected the supervision chain and activated no
+worker. The smaller representation cleared the formatting limit in this
+trial. A valid organization also required consistent references across
+assignments. [Compact staffing diagnostic](expanded/results/organization-compact-executive-cpu.json)
+
 The existing adaptive mutation search found a passing candidate on the
 same original fixture with zero inference calls. The public test selected
 the candidate, and the independent acceptance and regression checks passed.
 This is a deterministic baseline for deciding whether the task requires
 staffing. [Deterministic control](expanded/results/organization-deterministic-control.json)
 
+The live observations cover one repair task, one model checkpoint, and
+one capped configuration. No live arm submitted a candidate for public
+verification, so the study measures expression failures and supervisory
+costs under these conditions. It provides no live comparison of repair
+quality or the value of supervision after a behavioral failure.
+
 The evidence study preceding this pilot gives another reason for keeping
 decisions scoped. A constrained model selected 11 of 13 independent
 Lendline citations. The deterministic structural catalogue's first
 choices also matched 11, with different errors. Both complete reports
 failed independent acceptance. [Lendline citation comparison](expanded/results/lendline-structural-citations-cpu.json)
+
+For exact reruns, use the runtime revision in each result file. Run the
+single-line comparison with `--line-contract --arm single --arm
+fixed-supervision --arm exception-only` and the compact staffing trial
+with `--line-contract --arm executive`, each in a fresh output directory.
 
 ```sh
 python research/expanded/organization_probe.py --output /private/path/scripted-organization

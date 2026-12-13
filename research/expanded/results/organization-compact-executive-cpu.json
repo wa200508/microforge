@@ -1,0 +1,110 @@
+{
+  "evaluation": "development_diagnostic",
+  "runtime_revision": "345d311f10b944b87f3d3e7740178e280dd02fd3",
+  "evidence": "cpu",
+  "profile": {
+    "evidence": "cpu",
+    "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+    "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+    "quantization": "Q4_K_M",
+    "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+    "model": "qwen35:4b",
+    "api": "openai",
+    "endpoint": "http://127.0.0.1:18081/v1",
+    "temperature": 0.35,
+    "seed": 29
+  },
+  "case": "delayed-retry",
+  "snapshot_sha256": "135ee7eb2e113268651c777ce0e2dda2b8c6f003739302eb07d852e51c5c0d14",
+  "manifest_sha256": "49d09b7693ebc5f1e8cb0fc08bc32e7f1220cab30143186e799144045a3c74cc",
+  "runtime_sha256": "4546b64ced79e636e5cd310bafffcdfcf286070cca0e090868b7b169b5fc0ec0",
+  "runner_sha256": "e1c6fca843882f5b4032796234c9c60a43d86009731e35aa8130b5a06046c151",
+  "judge_sha256": {
+    "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+    "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+    "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+    "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+    "support/lease_api.py": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa",
+    "support/sqlite_store.py": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2",
+    "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+    "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+    "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20"
+  },
+  "global_token_cap": 1280,
+  "seed": 29,
+  "backend_instances_per_run": 1,
+  "max_inference_concurrency": 1,
+  "edit_contract": "line_fragment",
+  "staffing_contract": "slot_references",
+  "arms": [
+    "executive"
+  ],
+  "results": [
+    {
+      "arm": "executive",
+      "success": false,
+      "verification": {
+        "success": false,
+        "public": null,
+        "acceptance": null,
+        "regression": null,
+        "failure": "Invalid supervision chain"
+      },
+      "revision": 0,
+      "assignments": {
+        "executive": {
+          "role": "executive",
+          "state": "ready",
+          "supervisor": null,
+          "requires": []
+        }
+      },
+      "registered_agents": 1,
+      "activated_agents": 1,
+      "inference_calls": 1,
+      "managerial_calls": 1,
+      "investigation_calls": 0,
+      "managerial_output_tokens": 58,
+      "managerial_input_tokens": 854,
+      "managerial_seconds": 45.60797132599873,
+      "interventions": 0,
+      "total_output_tokens": 58,
+      "total_input_tokens": 854,
+      "processed_input_tokens": 839,
+      "reserved_tokens": 256,
+      "seconds": 45.71580259400071,
+      "dispatch": [
+        {
+          "dispatch_seconds": 0.0016063279999798397,
+          "finish_reason": "stop",
+          "id": "org-1",
+          "inference_and_decode_seconds": 45.60797132599873,
+          "inference_requested": true,
+          "input_tokens": 854,
+          "output_tokens": 58,
+          "processed_input_tokens": 839,
+          "prompt_seconds": 37.427122000000004,
+          "reserved_tokens": 256,
+          "schema_requested": true,
+          "seed": 29,
+          "state": "completed",
+          "agent": "executive",
+          "role": "executive"
+        }
+      ],
+      "scripted_repeated_failure": false,
+      "unfinished_invocations": 0,
+      "proposed_staffing": {
+        "assignments": [
+          {
+            "identity": "repair",
+            "requires": [
+              "analysis"
+            ],
+            "supervisor": "lead"
+          }
+        ]
+      }
+    }
+  ]
+}
