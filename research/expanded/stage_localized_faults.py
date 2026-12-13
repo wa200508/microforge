@@ -29,6 +29,7 @@ def write_files(root, files):
 
 
 def stage(destination):
+    destination = destination.resolve()
     destination.mkdir(mode=0o700, parents=True)
     cases = []
     support = {}
@@ -56,8 +57,9 @@ def stage(destination):
         for file, body in case_support.items():
             if support.setdefault(file, body) != body:
                 raise ValueError(f"Different support files share a name: {file}")
+        write_files(destination, {file: (body, 0o644) for file, body in case_support.items()})
         for phase in ("verify", "accept", "regression"):
-            check = command_args(case[phase], ROOT, case_support)
+            check = command_args(case[phase], destination, case_support)
             if verify(result, check, 30).status != "passed":
                 raise ValueError(f"Authored repair failed {phase} on {name}")
             expected = "passed" if phase == "regression" else "failed"
@@ -68,7 +70,6 @@ def stage(destination):
         cases.append({**case, "id": fault_id, "repo": repository, "task": task, "difficulty": "localized"})
         provenance.append({"case": fault_id, "parent_manifest_sha256": sha(manifest), "fault_controls_sha256": sha(faults),
                            "starting_snapshot_sha256": digest(broken), "authored_repair_sha256": digest(result)})
-    write_files(destination, {name: (data, 0o644) for name, data in support.items()})
     manifest = destination / "localized-faults.json"
     manifest.write_text(json.dumps({"version": 1, "group": "development", "cases": cases,
                                     "support_files": sorted(support)}, indent=2) + "\n", encoding="utf-8")
