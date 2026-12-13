@@ -92,6 +92,31 @@ def entry_guard(nodes):
     return None
 
 
+def entry_call(data):
+    """Return the named local function called by a simple Python main guard."""
+    tree = ast.parse(data)
+    guard = entry_guard(tree.body)
+    if guard is None or guard.orelse or len(guard.body) != 1:
+        return None
+    statement = guard.body[0]
+    if isinstance(statement, ast.Expr):
+        call = statement.value
+    elif (isinstance(statement, ast.Raise) and statement.cause is None and isinstance(statement.exc, ast.Call)
+          and isinstance(statement.exc.func, ast.Name) and statement.exc.func.id == "SystemExit"
+          and len(statement.exc.args) == 1 and not statement.exc.keywords):
+        call = statement.exc.args[0]
+    else:
+        return None
+    if not isinstance(call, ast.Call) or not isinstance(call.func, ast.Name):
+        return None
+    name = call.func.id
+    try:
+        defined = declaration(tree.body, name)
+    except ValueError:
+        return None
+    return (name, guard.lineno) if isinstance(defined, ast.FunctionDef) else None
+
+
 def fragment_declarations(fragment, original):
     """Compile one module fragment into a series of named replacement requests."""
     source = textwrap.dedent(fragment).strip()
