@@ -142,17 +142,29 @@ the checks in the write transaction. Previewing a plan leaves state and
 budgets untouched. This experiment measures selection from four authored
 structures. Open-ended decomposition remains a separate question.
 
+The scripted staffing control selected the direct plan on immediate success
+and selected the delegated plan during repeated failure. In the latter case
+the lead commissioned an investigator after the second failure. Both that
+arm and the single engineer passed the original independent checks. The
+delegated arm used six scripted calls, including two managerial calls and
+one investigation. The single engineer used three. [Validated staffing control](expanded/results/organization-validated-scripted.json)
+
+At 192 tokens per repair attempt, the live executive selected the analyst
+and engineer in 13 output tokens with 1,004 logical input tokens. The
+analyst supplied a description of the heap and active-job map in 78 tokens.
+The engineer received that finding before attempting the repair. One edit
+violated the single-line contract, one hit its response cap, and one proposed
+no change. No edit reached verification. [Validated staffing at 192 tokens](expanded/results/organization-validated-192-cpu.json)
+
 The existing adaptive mutation search found a passing candidate on the
 same original fixture with zero inference calls. The public test selected
 the candidate, and the independent acceptance and regression checks passed.
 This is a deterministic baseline for deciding whether the task requires
 staffing. [Deterministic control](expanded/results/organization-deterministic-control.json)
 
-The live observations cover one repair task, one model checkpoint, and
-one capped configuration. No live arm submitted a candidate for public
-verification, so the study measures expression failures and supervisory
-costs under these conditions. It provides no live comparison of repair
-quality or the value of supervision after a behavioral failure.
+The initial 192-token runs cover one repair task and one model checkpoint.
+They measure expression failures and supervision costs at that cap. No
+candidate in those runs reached public verification.
 
 The evidence study preceding this pilot gives another reason for keeping
 decisions scoped. A constrained model selected 11 of 13 independent
