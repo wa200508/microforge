@@ -245,6 +245,14 @@ Use `--target-format text` to render the worker's expression catalogue as
 plain source references. The target IDs, source snapshot, replacement
 schema, and verifier are the same as in the JSON row presentation.
 
+With plain source references and the same authored rule, the worker chose
+the affected condition on all three attempts. Every replacement was invalid
+Python. The three calls used 4,942 logical input tokens and 153 output
+tokens, compared with 5,649 and 186 for the JSON rows. The presentation
+changed resource use and the failure stage. Neither authored-diagnosis run
+produced a repair that passed the public check. Both used the same model,
+task, seed, and response budget. [Authored diagnosis with plain references](expanded/results/organization-authored-diagnosis-text-cpu.json)
+
 The existing adaptive mutation search found a passing candidate on the
 same original fixture with zero inference calls. The public test selected
 the candidate, and the independent acceptance and regression checks passed.
