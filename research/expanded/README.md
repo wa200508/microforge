@@ -688,3 +688,12 @@ python research/expanded/stage_candidate_repair.py /private/path/relay-original/
 Use `relay-continuation-cpu.json` with the resulting manifest. The stage
 command checks the recorded snapshot, runtime, and judge identities and
 keeps the candidate in the private destination directory.
+
+The fresh 4B continuation hit its 1,300-token cap inside an unfinished
+edit after 191 seconds. The stronger verifier rejected the saved candidate
+at preflight. No new edit reached that verifier or either independent
+check. The saved candidate took 1,016 generated tokens to produce. The
+original run also spent 684 tokens on its failed refinement before this
+separate continuation. This outcome measures generation under the cap,
+with the effect of the stronger feedback on live repair still unresolved.
+[Live continuation](results/relay-continuation-cpu.json).
