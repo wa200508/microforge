@@ -32,6 +32,7 @@ INVESTIGATOR = 160
 REVIEW = 128
 SEED = 29
 ARMS = ("single", "executive", "fixed-supervision", "exception-only")
+REPAIR_OBJECTIVE = "Repair the delayed job queue using the task and verifier evidence"
 
 
 def schema(fields):
@@ -77,7 +78,7 @@ def proposed_staff(output, *, compact=False, worker_tokens=WORKER):
     if not isinstance(output, dict) or output.keys() != {"assignments"} or not isinstance(output["assignments"], list):
         raise ValueError("Missing the executable staffing plan")
     roles = {"repair": "engineer", "analysis": "analyst", "lead": "manager"}
-    objectives = {"repair": "Repair the delayed job queue using the task and verifier evidence",
+    objectives = {"repair": REPAIR_OBJECTIVE,
                   "analysis": "Identify what the queue's heap and scheduled mapping represent",
                   "lead": "Reassess the repair only after an escalated failure"}
     entries = output["assignments"]
@@ -183,8 +184,8 @@ def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line
                                   "constraint": "A small task can use only the repair engineer."})
             install(org, "executive", proposed_staff(raw, compact=line_contract, worker_tokens=worker_tokens))
         else:
-            install(org, "executive", [assign("repair", "engineer", "Correct the queue while preserving its public interface",
-                                              worker_tokens=worker_tokens)])
+            objective = REPAIR_OBJECTIVE if staffing_choices else "Correct the queue while preserving its public interface"
+            install(org, "executive", [assign("repair", "engineer", objective, worker_tokens=worker_tokens)])
         _, plan = org.inspect()
         if "analysis" in plan:
             investigate(org, plan["analysis"].identity)
