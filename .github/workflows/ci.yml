@@ -69,6 +69,7 @@ jobs:
       - run: python research/expanded/range_edit_probe.py
       - run: python research/expanded/swarm_lendline.py
       - run: python research/expanded/evidence_controls.py
+      - run: python research/expanded/organization_probe.py --output "$RUNNER_TEMP/organization-study"
       - run: python research/expanded/stage_localized_faults.py "$RUNNER_TEMP/localized-faults"
       - run: python research/expanded/semantic_edit_probe.py "$RUNNER_TEMP/localized-faults/localized-faults.json"
       - run: python research/expanded/lendline_scale_probe.py "$RUNNER_TEMP/lendline-scale" --sites 8 --budget 2400 > "$RUNNER_TEMP/lendline-scale.json"

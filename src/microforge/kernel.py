@@ -174,7 +174,7 @@ class Kernel:
             spec = self._claim(identity)
             if spec is None:
                 break
-            identity = spec["identity"]
+            agent_id = spec["identity"]
             limit = min(tokens, spec["max_tokens"])
             tokens -= limit
             task = {key: spec[key] for key in ("role", "objective", "inputs", "dependency_outputs")}
@@ -183,7 +183,7 @@ class Kernel:
                 {"role": "user", "content": json.dumps(task, sort_keys=True)},
             ]
             call_started = monotonic()
-            event = {"id": identity, "reserved_tokens": limit,
+            event = {"id": agent_id, "reserved_tokens": limit,
                      "dispatch_seconds": call_started - switch_started,
                      "input_tokens": None, "output_tokens": None}
             state = "failed"
@@ -230,7 +230,7 @@ class Kernel:
             with closing(self.connect()) as db, db:
                 cursor = db.execute(
                     "UPDATE agents SET state=?,output=? WHERE id=? AND state='running'",
-                    (state, json.dumps(output), identity),
+                    (state, json.dumps(output), agent_id),
                 )
                 event["state"] = state if cursor.rowcount else "cancelled"
                 if sequence is not None:

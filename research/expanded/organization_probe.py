@@ -40,6 +40,8 @@ def schema(fields):
 
 TEXT = {"type": "string"}
 PATCH_SCHEMA = schema({"old": TEXT, "new": TEXT})
+LINE = {"type": "string", "pattern": r"^[^\r\n]+$"}
+LINE_SCHEMA = schema({"old": LINE, "new": LINE})
 FINDING_SCHEMA = schema({"content": TEXT})
 DECISION_SCHEMA = schema({"action": {"type": "string", "enum": ["retain", "investigate"]}, "objective": TEXT})
 PLAN_SCHEMA = schema({"assignments": {"type": "array", "minItems": 1, "maxItems": 3, "items": schema({
@@ -106,7 +108,7 @@ def intervene(org, issue, reason):
         investigate(org, "analysis")
 
 
-def conduct(folder, arm, backend, case, files, checks, *, injected_failure):
+def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line_contract=False):
     start = monotonic()
     folder.mkdir(mode=0o700)
     kernel = Kernel(folder / "organization.sqlite", backend, journal_dispatch=True)
@@ -133,11 +135,16 @@ def conduct(folder, arm, backend, case, files, checks, *, injected_failure):
         if arm == "fixed-supervision":
             intervene(org, org.events()[-1]["sequence"], "fixed supervisor checkpoint")
         for attempt in range(3):
+            wire = ("Replace a short exact expression within one physical line. Return just its old and new text."
+                    if line_contract else "Provide a unique exact old source fragment and its replacement new.")
             reply = org.call("repair", (REQ, SOURCE, FEEDBACK), tokens=WORKER, seconds=120, seed=SEED + attempt,
-                             schema=PATCH_SCHEMA, extra={"file": "jobs.py", "format": "Provide a unique exact old source fragment and its replacement new."})
+                             schema=LINE_SCHEMA if line_contract else PATCH_SCHEMA, extra={"file": "jobs.py", "format": wire})
             try:
                 if not isinstance(reply, dict) or reply.keys() != {"old", "new"}:
                     raise ValueError("Missing edit fields")
+                if line_contract and any(not isinstance(value, str) or not value or "\n" in value or "\r" in value
+                                         for value in reply.values()):
+                    raise ValueError("Expected two nonempty fragments from a physical line")
                 edits = parse_edits(json.dumps([{"path": "jobs.py", **reply}]), files)
             except (ValueError, TypeError) as exc:
                 outcome = "recoverable"
@@ -235,6 +242,7 @@ def experiment(args):
             "runtime_sha256": runtime_fingerprint(), "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "judge_sha256": {key: hashlib.sha256(value).hexdigest() for key, value in support.items()},
             "global_token_cap": QUOTA, "seed": SEED, "backend_instances_per_run": 1, "max_inference_concurrency": 1,
+            "edit_contract": "line_fragment" if args.line_contract else "source_fragment",
             "arms": list(arms)}
     args.output.mkdir(parents=True, mode=0o700, exist_ok=True)
     marker = args.output / "inputs.private.json"
@@ -256,7 +264,7 @@ def experiment(args):
                 suffix += 1
                 folder = args.output / f"{label}-retry-{suffix}"
             result = conduct(folder, arm, backend if profile else scripted(arm, repeat), case, files, checks,
-                             injected_failure=repeat)
+                             injected_failure=repeat, line_contract=args.line_contract)
             result["unfinished_invocations"] = suffix
             write_new(result_path, result)
             rows.append(result)
@@ -269,6 +277,7 @@ if __name__ == "__main__":
     parser.add_argument("--profile", type=Path)
     parser.add_argument("--weights", type=Path)
     parser.add_argument("--arm", action="append", choices=ARMS)
+    parser.add_argument("--line-contract", action="store_true", help="Use a single-line edit schema for a diagnostic arm")
     args = parser.parse_args()
     if bool(args.profile) != bool(args.weights) or (args.arm and len(args.arm) != len(set(args.arm))):
         parser.error("Use unique arms and supply live profile and weights together")
