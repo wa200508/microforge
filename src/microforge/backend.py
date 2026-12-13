@@ -16,6 +16,7 @@ class Reply:
     output_tokens: int | None = None
     processed_input_tokens: int | None = None
     prompt_seconds: float | None = None
+    finish_reason: str | None = None
 
 
 class Backend(Protocol):
@@ -46,13 +47,25 @@ class LocalBackend:
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
 
     def complete(self, messages, limit, timeout, seed):
+        return self._complete(messages, limit, timeout, seed, None)
+
+    def complete_structured(self, messages, limit, timeout, seed, schema):
+        return self._complete(messages, limit, timeout, seed, schema)
+
+    def _complete(self, messages, limit, timeout, seed, schema):
         body = {"model": self.model, "messages": messages, "stream": False}
         if self.api == "ollama":
             path = "/api/chat"
             body["options"] = {"num_predict": limit, "seed": seed, "temperature": self.temperature}
+            if schema is not None:
+                body["format"] = schema
         else:
             path = "/chat/completions"
             body.update(max_tokens=limit, seed=seed, temperature=self.temperature)
+            if schema is not None:
+                body["response_format"] = {"type": "json_schema", "json_schema": {
+                    "name": "microforge_edit", "strict": True, "schema": schema,
+                }}
         request = urllib.request.Request(
             self.endpoint + path, json.dumps(body).encode(),
             {"Content-Type": "application/json"},
@@ -66,13 +79,16 @@ class LocalBackend:
             duration = data.get("prompt_eval_duration")
             return Reply(data["message"]["content"], data.get("prompt_eval_count"),
                          data.get("eval_count"),
-                         prompt_seconds=duration / 1e9 if duration is not None else None)
+                         prompt_seconds=duration / 1e9 if duration is not None else None,
+                         finish_reason=data.get("done_reason"))
         usage = data.get("usage") or {}
         timings = data.get("timings") or {}
         duration = timings.get("prompt_ms")
-        return Reply(data["choices"][0]["message"]["content"],
+        choice = data["choices"][0]
+        return Reply(choice["message"]["content"],
                      usage.get("prompt_tokens"), usage.get("completion_tokens"),
-                     timings.get("prompt_n"), duration / 1000 if duration is not None else None)
+                     timings.get("prompt_n"), duration / 1000 if duration is not None else None,
+                     choice.get("finish_reason"))
 
 
 class Replay:
@@ -88,3 +104,6 @@ class Replay:
             return Reply(**next(self.replies))
         except StopIteration as exc:
             raise ValueError("Replay exhausted") from exc
+
+    def complete_structured(self, messages, limit, timeout, seed, schema):
+        return self.complete(messages, limit, timeout, seed)

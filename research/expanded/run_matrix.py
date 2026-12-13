@@ -38,16 +38,21 @@ def runtime():
             "python": sys.version.split()[0]}
 
 
+def arm_budget(plan, arm):
+    return plan["budget"] | {key: arm[key] for key in ("output_tokens",) if key in arm}
+
+
 def validate(plan):
     if (plan["role"] not in ROLE or plan["evidence"] not in {"cpu", "deployment"}
             or not isinstance(plan["workers"], int) or plan["workers"] <= 0):
         raise ValueError("Expected a declared suite role, live evidence, and positive workers")
     Budget(**plan["budget"])
     LocalBackend(plan["endpoint"], plan["model"], plan["api"], plan["temperature"])
-    arms = [(arm["strategy"], arm["seed"]) for arm in plan["arms"]]
+    arms = [(arm["strategy"], arm["seed"], arm_budget(plan, arm)["output_tokens"]) for arm in plan["arms"]]
     if (not arms or len(set(arms)) != len(arms)
-            or any(strategy not in STRATEGIES or type(seed) is not int or seed < 0 for strategy, seed in arms)):
-        raise ValueError("Expected unique supported strategy and seed pairs")
+            or any(strategy not in STRATEGIES or type(seed) is not int or seed < 0
+                   or type(tokens) is not int or tokens <= 0 for strategy, seed, tokens in arms)):
+        raise ValueError("Expected unique supported strategy, seed, and output-budget combinations")
     for key in ("checkpoint", "weight_sha256", "backend_revision", "quantization"):
         if not isinstance(plan[key], str) or not plan[key]:
             raise ValueError(f"Missing model or backend metadata: {key}")
@@ -92,7 +97,8 @@ def newest_journal(directory):
 
 def run_arm(manifest, plan, arm, out):
     strategy, seed = arm["strategy"], arm["seed"]
-    folder = out / f"{strategy}-{seed}"
+    suffix = f"-{arm['output_tokens']}t" if "output_tokens" in arm else ""
+    folder = out / f"{strategy}-{seed}{suffix}"
     folder.mkdir(mode=0o700, exist_ok=True)
     report = folder / "report.private.json"
     if report.exists():
@@ -111,7 +117,7 @@ def run_arm(manifest, plan, arm, out):
         command.append("--trace")
     if plan.get("check_artifacts", False):
         command.append("--check-artifacts")
-    for name, value in plan["budget"].items():
+    for name, value in arm_budget(plan, arm).items():
         command.extend(["--" + name.replace("_", "-"), str(value)])
     if previous:
         command.extend(["--resume-from", str(previous)])
@@ -142,7 +148,8 @@ def execute(lock_file, manifest, out):
         if suite_identity(manifest, plan["role"]) != {k: v for k, v in identity.items() if k != "lock_sha256"}:
             raise ValueError("Suite content changed during the run")
         result = run_arm(manifest, plan, arm, out)
-        rows.append({"strategy": arm["strategy"], "seed": arm["seed"], **result["summary"]})
+        rows.append({"strategy": arm["strategy"], "seed": arm["seed"],
+                     "output_budget": arm_budget(plan, arm)["output_tokens"], **result["summary"]})
         print(json.dumps(rows[-1]), flush=True)
     combined = {"role": plan["role"], "evidence": plan["evidence"], "plan_sha256": identity["lock_sha256"],
                 "runtime_sha256": frozen["runtime_sha256"], "manifest_sha256": identity["manifest_sha256"],
