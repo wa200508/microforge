@@ -33,8 +33,10 @@ and localized editing tools. The selected fixtures have no public test
 command, so both arms can retry rejected edits and their accepted edits go
 to the independent judge. This comparison measures retrieval and editing as
 a bundle. Task snapshots, independent judges, budgets, and sampling are
-shared. The study compares Qwen3 4B with Phi-4-mini 3.8B across model
-families, and Qwen3 4B with Qwen3 8B within a family. All three use Q4_K_M.
+shared. All three repositories fit in the context budget. Earlier
+large-repository experiments cover retrieval at scale. The study compares
+Qwen3 4B with Phi-4-mini 3.8B across model families, and Qwen3 4B with
+Qwen3 8B within a family. All three use Q4_K_M.
 [Frozen plan](../benchmarks/expanded/profiles/engineering-transfer-cpu.json)
 
 Judge outcomes come first. Record whether failures occurred before an edit
@@ -45,6 +47,40 @@ one-seed, three-task panel is a development probe. Promote general
 mechanisms after observing that they help across tasks and checkpoints.
 The larger held-out protocol remains the basis for any comparative
 performance claim. [Held-out protocol](evaluation-protocol.md)
+
+## First matched CPU results
+
+| Model | Workflow | Reached independent judging | Passed | Output tokens | Total seconds |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Qwen3 4B | Baseline | 3/3 | 0/3 | 1,712 | 301 |
+| Qwen3 4B | Indexed repair | 1/3 | 0/3 | 1,052 | 227 |
+| Phi-4-mini 3.8B | Baseline | 0/3 | 0/3 | 2,058 | 307 |
+| Phi-4-mini 3.8B | Indexed repair | 0/3 | 0/3 | 807 | 163 |
+| Qwen3 8B | Baseline | 2/3 | 0/3 | 926 | 325 |
+| Qwen3 8B | Indexed repair | 1/3 | 0/3 | 940 | 343 |
+
+Eleven of the 18 runs stopped at edit validation. Indexed repair repeatedly
+rejected its edit-block envelope across both model families. Baseline
+rejections included missing anchors, a function name used as a filename,
+and a leading slash where the editor required a repository-relative path.
+The seven cases that reached independent acceptance all failed it. That
+locates the failures in the workflow and leaves the underlying behavioral
+causes of the rejected patches unresolved. Both kinds of failure matter
+when selecting a model and a common edit interface.
+
+Qwen3 8B completed the panel on this 8 GiB CPU environment. The server
+process peaked at 5.42 GiB RSS. The two smaller checkpoints peaked at
+3.03 and 2.97 GiB. In the baseline arm, Qwen3 8B generated fewer tokens
+than either smaller checkpoint and finished in a similar amount of time.
+The panel gives us a viable 8B deployment point. Acceptance was tied
+across all arms, so model selection needs broader testing.
+
+Calibration stopped a repacking-enabled 4B run after one response and an
+in-flight request. The result file retains its returned usage and the
+unmeasured request. All six comparison arms ran with repacking disabled.
+The timing totals exclude startup and download. Peak RSS measures the
+server process. The report includes case-level outcomes, checkpoint hashes,
+and logical and processed token counts. [CPU transfer results](expanded/results/engineering-transfer-cpu.json)
 
 ## Reproduce
 

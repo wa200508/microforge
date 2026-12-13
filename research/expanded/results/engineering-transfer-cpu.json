@@ -1,0 +1,970 @@
+{
+  "research_stage": "development",
+  "runtime_revision": "aadcd0b0e62d4394419bda356b9fb2f1c1af6789",
+  "runtime_sha256": "9486501e69c631c6265344d13b1f75c2d2dc5f1dd01b244b88dfcd05ca7f7426",
+  "runner_sha256": "d3ec3319e4437fcb33c7fca1ca4dc772eb38556515b1560940bed42c877f4071",
+  "python": "3.12.14",
+  "matched_configuration": {
+    "role": "development",
+    "evidence": "cpu",
+    "api": "openai",
+    "endpoint": "http://127.0.0.1:18082/v1",
+    "backend_revision": "llama.cpp b13146 ade310008, CPU, two threads, 4096 context, one slot, reasoning off, prompt caching and repacking off",
+    "temperature": 0.2,
+    "workers": 1,
+    "case_ids": [
+      "port-buckets",
+      "access-policy",
+      "lease-api"
+    ],
+    "budget": {
+      "attempts": 2,
+      "context_chars": 8000,
+      "output_tokens": 1024,
+      "seconds": 360,
+      "check_seconds": 20
+    },
+    "arms": [
+      {
+        "strategy": "baseline",
+        "seed": 29
+      },
+      {
+        "strategy": "indexed-repair",
+        "seed": 29
+      }
+    ]
+  },
+  "manifest_identity": {
+    "manifest_sha256": "49d09b7693ebc5f1e8cb0fc08bc32e7f1220cab30143186e799144045a3c74cc",
+    "support_sha256": {
+      "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+      "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+      "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+      "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+      "support/lease_api.py": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa",
+      "support/sqlite_store.py": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2",
+      "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+      "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+      "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20"
+    },
+    "snapshot_sha256": {
+      "port-buckets": "281ae16649e53d79c1731b5854f8f89eaebbaf178a563ceb7e6ca18194229864",
+      "access-policy": "d23ff8cb9a5a61a8b0b9e59545c2087b4d0f18b0c00dec11b0b7782ae6632b2f",
+      "lease-api": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202"
+    }
+  },
+  "models": [
+    {
+      "checkpoint": "Qwen/Qwen3-4B-GGUF@bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "model": "qwen3-4b",
+      "quantization": "Q4_K_M",
+      "weight_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "server_peak_rss_mib": 3105.6,
+      "arms": [
+        {
+          "strategy": "baseline",
+          "seed": 29,
+          "summary": {
+            "cases": 3,
+            "successes": 0,
+            "regressions": 1,
+            "regression_evaluated": 3,
+            "total_seconds": 300.70786268200027,
+            "wall_seconds": 300.7087670519977,
+            "inference_calls": 5,
+            "judging_seconds": 0.5647906870071893,
+            "input_tokens": 2543,
+            "output_tokens": 1712,
+            "processed_input_tokens": 2543,
+            "prompt_seconds": 58.591608,
+            "peak_host_bytes": null,
+            "peak_gpu_bytes": null,
+            "energy_joules": null
+          },
+          "cases": [
+            {
+              "id": "port-buckets",
+              "category": "language_translation",
+              "snapshot_sha256": "281ae16649e53d79c1731b5854f8f89eaebbaf178a563ceb7e6ca18194229864",
+              "success": false,
+              "agent_status": "unchecked",
+              "acceptance": "failed",
+              "regression": "passed",
+              "agent_seconds": 94.64631799799827,
+              "total_seconds": 94.83741290999751,
+              "judging_seconds": 0.18269950100511778,
+              "failure": "acceptance_failed",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "seed": 29,
+                  "phase": "edit",
+                  "input_tokens": 461,
+                  "output_tokens": 285,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 461,
+                  "prompt_seconds": 9.515188,
+                  "inference_seconds": 47.86104129500018,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "unresolved_file"
+                },
+                {
+                  "attempt": 2,
+                  "seed": 30,
+                  "phase": "edit",
+                  "input_tokens": 480,
+                  "output_tokens": 210,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 480,
+                  "prompt_seconds": 12.64557,
+                  "inference_seconds": 46.784959224001796,
+                  "finish_reason": "stop",
+                  "status": "unchecked",
+                  "files_changed": 1,
+                  "verification_seconds": 7.691996870562434e-06
+                }
+              ]
+            },
+            {
+              "id": "access-policy",
+              "category": "refactoring",
+              "snapshot_sha256": "d23ff8cb9a5a61a8b0b9e59545c2087b4d0f18b0c00dec11b0b7782ae6632b2f",
+              "success": false,
+              "agent_status": "unchecked",
+              "acceptance": "failed",
+              "regression": "failed",
+              "agent_seconds": 147.95380387999467,
+              "total_seconds": 148.24497478699777,
+              "judging_seconds": 0.28442247200291604,
+              "failure": "acceptance_failed",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "seed": 29,
+                  "phase": "edit",
+                  "input_tokens": 386,
+                  "output_tokens": 512,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 386,
+                  "prompt_seconds": 7.527917,
+                  "inference_seconds": 75.03043622699624,
+                  "finish_reason": "length",
+                  "status": "invalid_edit"
+                },
+                {
+                  "attempt": 2,
+                  "seed": 30,
+                  "phase": "edit",
+                  "input_tokens": 421,
+                  "output_tokens": 465,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 421,
+                  "prompt_seconds": 8.011346999999999,
+                  "inference_seconds": 72.92270431100042,
+                  "finish_reason": "stop",
+                  "status": "unchecked",
+                  "files_changed": 2,
+                  "verification_seconds": 1.2128002708777785e-05
+                }
+              ]
+            },
+            {
+              "id": "lease-api",
+              "category": "unfamiliar_api",
+              "snapshot_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+              "success": false,
+              "agent_status": "unchecked",
+              "acceptance": "failed",
+              "regression": "passed",
+              "agent_seconds": 57.51882555300108,
+              "total_seconds": 57.625474985004985,
+              "judging_seconds": 0.09766871399915544,
+              "failure": "acceptance_failed",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "seed": 29,
+                  "phase": "edit",
+                  "input_tokens": 795,
+                  "output_tokens": 240,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 795,
+                  "prompt_seconds": 20.891586,
+                  "inference_seconds": 57.51854533799633,
+                  "finish_reason": "stop",
+                  "status": "unchecked",
+                  "files_changed": 1,
+                  "verification_seconds": 7.6709984568879e-06
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "strategy": "indexed-repair",
+          "seed": 29,
+          "summary": {
+            "cases": 3,
+            "successes": 0,
+            "regressions": 0,
+            "regression_evaluated": 1,
+            "total_seconds": 226.55046518699965,
+            "wall_seconds": 226.55126660400128,
+            "inference_calls": 6,
+            "judging_seconds": 0.23571919599635294,
+            "input_tokens": 4197,
+            "output_tokens": 1052,
+            "processed_input_tokens": 4197,
+            "prompt_seconds": 81.064015,
+            "peak_host_bytes": null,
+            "peak_gpu_bytes": null,
+            "energy_joules": null
+          },
+          "cases": [
+            {
+              "id": "port-buckets",
+              "category": "language_translation",
+              "snapshot_sha256": "281ae16649e53d79c1731b5854f8f89eaebbaf178a563ceb7e6ca18194229864",
+              "success": false,
+              "agent_status": "exhausted",
+              "acceptance": null,
+              "regression": null,
+              "agent_seconds": 70.87898217100155,
+              "total_seconds": 70.90374837199488,
+              "judging_seconds": 0,
+              "failure": "exhausted",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "seed": 29,
+                  "phase": "edit",
+                  "input_tokens": 581,
+                  "output_tokens": 190,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 581,
+                  "prompt_seconds": 10.754022,
+                  "inference_seconds": 36.19790481399832,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "edit_block_framing"
+                },
+                {
+                  "attempt": 2,
+                  "seed": 30,
+                  "phase": "edit",
+                  "input_tokens": 606,
+                  "output_tokens": 180,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 606,
+                  "prompt_seconds": 11.388385,
+                  "inference_seconds": 34.680429218002246,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "edit_block_framing"
+                }
+              ]
+            },
+            {
+              "id": "access-policy",
+              "category": "refactoring",
+              "snapshot_sha256": "d23ff8cb9a5a61a8b0b9e59545c2087b4d0f18b0c00dec11b0b7782ae6632b2f",
+              "success": false,
+              "agent_status": "unchecked",
+              "acceptance": "failed",
+              "regression": "passed",
+              "agent_seconds": 70.05622654299805,
+              "total_seconds": 70.303077923003,
+              "judging_seconds": 0.23571919599635294,
+              "failure": "acceptance_failed",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "seed": 29,
+                  "phase": "edit",
+                  "input_tokens": 516,
+                  "output_tokens": 296,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 516,
+                  "prompt_seconds": 9.813545,
+                  "inference_seconds": 49.9572072459996,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "edit_block_framing"
+                },
+                {
+                  "attempt": 2,
+                  "seed": 30,
+                  "phase": "edit",
+                  "input_tokens": 541,
+                  "output_tokens": 82,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 541,
+                  "prompt_seconds": 10.28201,
+                  "inference_seconds": 20.097226131998468,
+                  "finish_reason": "stop",
+                  "status": "unchecked",
+                  "files_changed": 1,
+                  "verification_seconds": 1.4953002391848713e-05
+                }
+              ]
+            },
+            {
+              "id": "lease-api",
+              "category": "unfamiliar_api",
+              "snapshot_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+              "success": false,
+              "agent_status": "exhausted",
+              "acceptance": null,
+              "regression": null,
+              "agent_seconds": 85.3368091989978,
+              "total_seconds": 85.34363889200176,
+              "judging_seconds": 0,
+              "failure": "exhausted",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "seed": 29,
+                  "phase": "edit",
+                  "input_tokens": 964,
+                  "output_tokens": 152,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 964,
+                  "prompt_seconds": 19.509517,
+                  "inference_seconds": 42.42987816299865,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "edit_block_framing"
+                },
+                {
+                  "attempt": 2,
+                  "seed": 30,
+                  "phase": "edit",
+                  "input_tokens": 989,
+                  "output_tokens": 152,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 989,
+                  "prompt_seconds": 19.316536,
+                  "inference_seconds": 42.90588516799471,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "edit_block_framing"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "checkpoint": "bartowski/microsoft_Phi-4-mini-instruct-GGUF@7ff82c2aaa4dde30121698a973765f39be5288c0",
+      "model": "phi-4-mini",
+      "quantization": "Q4_K_M",
+      "weight_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+      "server_peak_rss_mib": 3043.3,
+      "arms": [
+        {
+          "strategy": "baseline",
+          "seed": 29,
+          "summary": {
+            "cases": 3,
+            "successes": 0,
+            "regressions": 0,
+            "regression_evaluated": 0,
+            "total_seconds": 307.40586499799247,
+            "wall_seconds": 307.4072454210036,
+            "inference_calls": 6,
+            "judging_seconds": 0,
+            "input_tokens": 3275,
+            "output_tokens": 2058,
+            "processed_input_tokens": 3275,
+            "prompt_seconds": 55.810369,
+            "peak_host_bytes": null,
+            "peak_gpu_bytes": null,
+            "energy_joules": null
+          },
+          "cases": [
+            {
+              "id": "port-buckets",
+              "category": "language_translation",
+              "snapshot_sha256": "281ae16649e53d79c1731b5854f8f89eaebbaf178a563ceb7e6ca18194229864",
+              "success": false,
+              "agent_status": "exhausted",
+              "acceptance": null,
+              "regression": null,
+              "agent_seconds": 111.64776616499876,
+              "total_seconds": 111.65524287899461,
+              "judging_seconds": 0,
+              "failure": "exhausted",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "seed": 29,
+                  "phase": "edit",
+                  "input_tokens": 452,
+                  "output_tokens": 421,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 452,
+                  "prompt_seconds": 8.906616,
+                  "inference_seconds": 60.05537653799547,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "existing_file_anchor_required"
+                },
+                {
+                  "attempt": 2,
+                  "seed": 30,
+                  "phase": "edit",
+                  "input_tokens": 476,
+                  "output_tokens": 347,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 476,
+                  "prompt_seconds": 7.076665,
+                  "inference_seconds": 51.59212977299467,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "existing_file_anchor_required"
+                }
+              ]
+            },
+            {
+              "id": "access-policy",
+              "category": "refactoring",
+              "snapshot_sha256": "d23ff8cb9a5a61a8b0b9e59545c2087b4d0f18b0c00dec11b0b7782ae6632b2f",
+              "success": false,
+              "agent_status": "exhausted",
+              "acceptance": null,
+              "regression": null,
+              "agent_seconds": 116.37690895999549,
+              "total_seconds": 116.38651731400023,
+              "judging_seconds": 0,
+              "failure": "exhausted",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "seed": 29,
+                  "phase": "edit",
+                  "input_tokens": 375,
+                  "output_tokens": 330,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 375,
+                  "prompt_seconds": 7.845342,
+                  "inference_seconds": 45.272911791005754,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "anchor_mismatch"
+                },
+                {
+                  "attempt": 2,
+                  "seed": 30,
+                  "phase": "edit",
+                  "input_tokens": 398,
+                  "output_tokens": 512,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 398,
+                  "prompt_seconds": 6.758522,
+                  "inference_seconds": 71.10369344100036,
+                  "finish_reason": "length",
+                  "status": "invalid_edit"
+                }
+              ]
+            },
+            {
+              "id": "lease-api",
+              "category": "unfamiliar_api",
+              "snapshot_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+              "success": false,
+              "agent_status": "exhausted",
+              "acceptance": null,
+              "regression": null,
+              "agent_seconds": 79.35346966799989,
+              "total_seconds": 79.36410480499762,
+              "judging_seconds": 0,
+              "failure": "exhausted",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "seed": 29,
+                  "phase": "edit",
+                  "input_tokens": 777,
+                  "output_tokens": 221,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 777,
+                  "prompt_seconds": 12.816158,
+                  "inference_seconds": 40.61179000500124,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "unresolved_file"
+                },
+                {
+                  "attempt": 2,
+                  "seed": 30,
+                  "phase": "edit",
+                  "input_tokens": 797,
+                  "output_tokens": 227,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 797,
+                  "prompt_seconds": 12.407066,
+                  "inference_seconds": 38.74106720799318,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "unresolved_file"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "strategy": "indexed-repair",
+          "seed": 29,
+          "summary": {
+            "cases": 3,
+            "successes": 0,
+            "regressions": 0,
+            "regression_evaluated": 0,
+            "total_seconds": 163.2188147909983,
+            "wall_seconds": 163.21929740499763,
+            "inference_calls": 6,
+            "judging_seconds": 0,
+            "input_tokens": 4119,
+            "output_tokens": 807,
+            "processed_input_tokens": 4119,
+            "prompt_seconds": 68.440205,
+            "peak_host_bytes": null,
+            "peak_gpu_bytes": null,
+            "energy_joules": null
+          },
+          "cases": [
+            {
+              "id": "port-buckets",
+              "category": "language_translation",
+              "snapshot_sha256": "281ae16649e53d79c1731b5854f8f89eaebbaf178a563ceb7e6ca18194229864",
+              "success": false,
+              "agent_status": "exhausted",
+              "acceptance": null,
+              "regression": null,
+              "agent_seconds": 53.04507699600072,
+              "total_seconds": 53.05352089399821,
+              "judging_seconds": 0,
+              "failure": "exhausted",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "seed": 29,
+                  "phase": "edit",
+                  "input_tokens": 573,
+                  "output_tokens": 145,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 573,
+                  "prompt_seconds": 10.028057,
+                  "inference_seconds": 26.623394588001247,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "edit_block_framing"
+                },
+                {
+                  "attempt": 2,
+                  "seed": 30,
+                  "phase": "edit",
+                  "input_tokens": 598,
+                  "output_tokens": 154,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 598,
+                  "prompt_seconds": 9.087800999999999,
+                  "inference_seconds": 26.421174686001905,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "edit_block_framing"
+                }
+              ]
+            },
+            {
+              "id": "access-policy",
+              "category": "refactoring",
+              "snapshot_sha256": "d23ff8cb9a5a61a8b0b9e59545c2087b4d0f18b0c00dec11b0b7782ae6632b2f",
+              "success": false,
+              "agent_status": "exhausted",
+              "acceptance": null,
+              "regression": null,
+              "agent_seconds": 40.12349488199834,
+              "total_seconds": 40.1317386840019,
+              "judging_seconds": 0,
+              "failure": "exhausted",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "seed": 29,
+                  "phase": "edit",
+                  "input_tokens": 506,
+                  "output_tokens": 80,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 506,
+                  "prompt_seconds": 7.867011000000001,
+                  "inference_seconds": 17.171827056998154,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "edit_block_framing"
+                },
+                {
+                  "attempt": 2,
+                  "seed": 30,
+                  "phase": "edit",
+                  "input_tokens": 531,
+                  "output_tokens": 122,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 531,
+                  "prompt_seconds": 9.523819,
+                  "inference_seconds": 22.950980326997524,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "edit_block_framing"
+                }
+              ]
+            },
+            {
+              "id": "lease-api",
+              "category": "unfamiliar_api",
+              "snapshot_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+              "success": false,
+              "agent_status": "exhausted",
+              "acceptance": null,
+              "regression": null,
+              "agent_seconds": 70.02191234900238,
+              "total_seconds": 70.03355521299818,
+              "judging_seconds": 0,
+              "failure": "exhausted",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "seed": 29,
+                  "phase": "edit",
+                  "input_tokens": 943,
+                  "output_tokens": 154,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 943,
+                  "prompt_seconds": 16.506231,
+                  "inference_seconds": 35.87482909800019,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "edit_block_framing"
+                },
+                {
+                  "attempt": 2,
+                  "seed": 30,
+                  "phase": "edit",
+                  "input_tokens": 968,
+                  "output_tokens": 152,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 968,
+                  "prompt_seconds": 15.427286,
+                  "inference_seconds": 34.14586644000519,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "edit_block_framing"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "checkpoint": "Qwen/Qwen3-8B-GGUF@7c41481f57cb95916b40956ab2f0b139b296d974",
+      "model": "qwen3-8b",
+      "quantization": "Q4_K_M",
+      "weight_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+      "server_peak_rss_mib": 5548.9,
+      "arms": [
+        {
+          "strategy": "baseline",
+          "seed": 29,
+          "summary": {
+            "cases": 3,
+            "successes": 0,
+            "regressions": 1,
+            "regression_evaluated": 2,
+            "total_seconds": 324.8103501989972,
+            "wall_seconds": 324.8114110499955,
+            "inference_calls": 4,
+            "judging_seconds": 0.33094136499857996,
+            "input_tokens": 2122,
+            "output_tokens": 926,
+            "processed_input_tokens": 2122,
+            "prompt_seconds": 83.23481000000001,
+            "peak_host_bytes": null,
+            "peak_gpu_bytes": null,
+            "energy_joules": null
+          },
+          "cases": [
+            {
+              "id": "port-buckets",
+              "category": "language_translation",
+              "snapshot_sha256": "281ae16649e53d79c1731b5854f8f89eaebbaf178a563ceb7e6ca18194229864",
+              "success": false,
+              "agent_status": "exhausted",
+              "acceptance": null,
+              "regression": null,
+              "agent_seconds": 162.79516421299923,
+              "total_seconds": 162.8032518580003,
+              "judging_seconds": 0,
+              "failure": "exhausted",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "seed": 29,
+                  "phase": "edit",
+                  "input_tokens": 461,
+                  "output_tokens": 215,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 461,
+                  "prompt_seconds": 17.272455,
+                  "inference_seconds": 78.9363798810009,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "unsafe_path_form"
+                },
+                {
+                  "attempt": 2,
+                  "seed": 30,
+                  "phase": "edit",
+                  "input_tokens": 480,
+                  "output_tokens": 215,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 480,
+                  "prompt_seconds": 22.487051,
+                  "inference_seconds": 83.85846408799989,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "unsafe_path_form"
+                }
+              ]
+            },
+            {
+              "id": "access-policy",
+              "category": "refactoring",
+              "snapshot_sha256": "d23ff8cb9a5a61a8b0b9e59545c2087b4d0f18b0c00dec11b0b7782ae6632b2f",
+              "success": false,
+              "agent_status": "unchecked",
+              "acceptance": "failed",
+              "regression": "failed",
+              "agent_seconds": 71.53870472299604,
+              "total_seconds": 71.7784747629994,
+              "judging_seconds": 0.23210412999469554,
+              "failure": "acceptance_failed",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "seed": 29,
+                  "phase": "edit",
+                  "input_tokens": 386,
+                  "output_tokens": 251,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 386,
+                  "prompt_seconds": 14.453011,
+                  "inference_seconds": 71.53705236499809,
+                  "finish_reason": "stop",
+                  "status": "unchecked",
+                  "files_changed": 1,
+                  "verification_seconds": 0.00013155500346329063
+                }
+              ]
+            },
+            {
+              "id": "lease-api",
+              "category": "unfamiliar_api",
+              "snapshot_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+              "success": false,
+              "agent_status": "unchecked",
+              "acceptance": "failed",
+              "regression": "passed",
+              "agent_seconds": 90.12090698799875,
+              "total_seconds": 90.2286235779975,
+              "judging_seconds": 0.09883723500388442,
+              "failure": "acceptance_failed",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "seed": 29,
+                  "phase": "edit",
+                  "input_tokens": 795,
+                  "output_tokens": 245,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 795,
+                  "prompt_seconds": 29.022293,
+                  "inference_seconds": 90.11944278999727,
+                  "finish_reason": "stop",
+                  "status": "unchecked",
+                  "files_changed": 1,
+                  "verification_seconds": 7.434000144712627e-05
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "strategy": "indexed-repair",
+          "seed": 29,
+          "summary": {
+            "cases": 3,
+            "successes": 0,
+            "regressions": 0,
+            "regression_evaluated": 1,
+            "total_seconds": 342.8646976670061,
+            "wall_seconds": 342.8655782900023,
+            "inference_calls": 5,
+            "judging_seconds": 0.1800266330028535,
+            "input_tokens": 3591,
+            "output_tokens": 940,
+            "processed_input_tokens": 3591,
+            "prompt_seconds": 125.691048,
+            "peak_host_bytes": null,
+            "peak_gpu_bytes": null,
+            "energy_joules": null
+          },
+          "cases": [
+            {
+              "id": "port-buckets",
+              "category": "language_translation",
+              "snapshot_sha256": "281ae16649e53d79c1731b5854f8f89eaebbaf178a563ceb7e6ca18194229864",
+              "success": false,
+              "agent_status": "unchecked",
+              "acceptance": "failed",
+              "regression": "passed",
+              "agent_seconds": 52.89733830800105,
+              "total_seconds": 53.085154796004645,
+              "judging_seconds": 0.1800266330028535,
+              "failure": "acceptance_failed",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "seed": 29,
+                  "phase": "edit",
+                  "input_tokens": 581,
+                  "output_tokens": 143,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 581,
+                  "prompt_seconds": 21.215376,
+                  "inference_seconds": 52.896362532999774,
+                  "finish_reason": "stop",
+                  "status": "unchecked",
+                  "files_changed": 1,
+                  "verification_seconds": 2.5477995222900063e-05
+                }
+              ]
+            },
+            {
+              "id": "access-policy",
+              "category": "refactoring",
+              "snapshot_sha256": "d23ff8cb9a5a61a8b0b9e59545c2087b4d0f18b0c00dec11b0b7782ae6632b2f",
+              "success": false,
+              "agent_status": "exhausted",
+              "acceptance": null,
+              "regression": null,
+              "agent_seconds": 149.23527500600176,
+              "total_seconds": 149.24220909400174,
+              "judging_seconds": 0,
+              "failure": "exhausted",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "seed": 29,
+                  "phase": "edit",
+                  "input_tokens": 516,
+                  "output_tokens": 288,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 516,
+                  "prompt_seconds": 16.122118,
+                  "inference_seconds": 82.60151117799978,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "edit_block_framing"
+                },
+                {
+                  "attempt": 2,
+                  "seed": 30,
+                  "phase": "edit",
+                  "input_tokens": 541,
+                  "output_tokens": 209,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 541,
+                  "prompt_seconds": 19.156238000000002,
+                  "inference_seconds": 66.63300295100635,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "edit_block_framing"
+                }
+              ]
+            },
+            {
+              "id": "lease-api",
+              "category": "unfamiliar_api",
+              "snapshot_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+              "success": false,
+              "agent_status": "exhausted",
+              "acceptance": null,
+              "regression": null,
+              "agent_seconds": 140.53048149000097,
+              "total_seconds": 140.53733377699973,
+              "judging_seconds": 0,
+              "failure": "exhausted",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "seed": 29,
+                  "phase": "edit",
+                  "input_tokens": 964,
+                  "output_tokens": 150,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 964,
+                  "prompt_seconds": 36.661124,
+                  "inference_seconds": 72.5239515430003,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "edit_block_framing"
+                },
+                {
+                  "attempt": 2,
+                  "seed": 30,
+                  "phase": "edit",
+                  "input_tokens": 989,
+                  "output_tokens": 150,
+                  "reserved_output_tokens": 512,
+                  "processed_input_tokens": 989,
+                  "prompt_seconds": 32.536192,
+                  "inference_seconds": 68.00547148099577,
+                  "finish_reason": "stop",
+                  "status": "invalid_edit",
+                  "validation_error": "edit_block_framing"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "platform": "Linux x86_64",
+    "cpu": "AMD EPYC 9V74",
+    "cpu_quota_cores": 2,
+    "cgroup_memory_limit_bytes": 8589934592,
+    "node": "24.22.3",
+    "weights_storage": {
+      "qwen3-4b": "workspace",
+      "phi-4-mini": "tmpfs",
+      "qwen3-8b": "tmpfs"
+    }
+  },
+  "excluded_calibration": {
+    "revision": "f45fea8a30d618f29c067fdb1bd57e17fbba199e",
+    "checkpoint": "qwen3-4b",
+    "reason": "Stopped the repacking-enabled run to use comparable memory settings across models.",
+    "completed_cases": 0,
+    "inference_requests": 2,
+    "known_output_tokens": 281,
+    "known_input_tokens": 461,
+    "known_processed_input_tokens": 461,
+    "requests_without_returned_usage": 1
+  }
+}
