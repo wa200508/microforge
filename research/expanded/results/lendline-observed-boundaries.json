@@ -7,7 +7,7 @@
   "manifest_sha256": "68580014c701a9a5f6796cec9a3b6f8f0eddee11a0fd1b0437a68db988ca0332",
   "runtime_sha256": "65e435078949a6850b3ffdb917a8b5d8197e2c5ff17a09c692c9b3e0fa764450",
   "profile": null,
-  "runner_sha256": "12940aadc53a9e46a5f465af68e64bbbce6111c3269696c89168c8c1ab13672b",
+  "runner_sha256": "cd92183dc877d0d57129a2cfe3af091c5ffd32ecd95827d73469cda948348b0f",
   "mode": "deterministic",
   "observation": {
     "equivalent_replay_duplicates": 1,
@@ -33,7 +33,7 @@
     "acceptance": "failed",
     "regression": "passed",
     "success": false,
-    "seconds": 3.6037212310000086
+    "seconds": 3.637654915999974
   },
   "catalogue_missing_roles": [],
   "lexical_catalogue_missing_roles": [
@@ -46,5 +46,25 @@
     "normalization",
     "ordering",
     "projection_write"
-  ]
+  ],
+  "first_choice_controls": {
+    "lexical": {
+      "accepted_at_rank_one": 9,
+      "roles": 13,
+      "public": "passed",
+      "acceptance": "failed",
+      "regression": "passed",
+      "success": false,
+      "seconds": 3.5325482470000225
+    },
+    "structural": {
+      "accepted_at_rank_one": 11,
+      "roles": 13,
+      "public": "passed",
+      "acceptance": "failed",
+      "regression": "passed",
+      "success": false,
+      "seconds": 3.698641137000095
+    }
+  }
 }

@@ -205,6 +205,15 @@ def experiment(previous, output, profile, *, live):
     result["lexical_catalogue_missing_roles"] = [role for role, values in lexical_options.items()
                                                   if set(values).isdisjoint(allowed[role])]
     result["source_mismatch_roles"] = [role for role, ref in patched["sources"].items() if ref not in allowed[role]]
+    result["first_choice_controls"] = {}
+    for label, catalogue in (("lexical", lexical_options), ("structural", options)):
+        first = {role: choices[0] for role, choices in catalogue.items()}
+        assembled = patched | {"sources": {"entry": patched["sources"]["entry"], **first}}
+        checks_result = verify_report(contract["path"], files, assembled, checks)
+        result["first_choice_controls"][label] = {
+            "accepted_at_rank_one": sum(value in allowed[role] for role, value in first.items()),
+            "roles": len(first), **checks_result,
+        }
     return result
 
 
