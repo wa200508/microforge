@@ -4,6 +4,8 @@ import argparse
 import hashlib
 import json
 import os
+import sqlite3
+from contextlib import closing
 from dataclasses import replace
 from pathlib import Path
 from tempfile import NamedTemporaryFile, TemporaryDirectory
@@ -29,6 +31,12 @@ SOURCE_GROUPS = (
 )
 SYNTHESIS_TOKENS = 700
 BUDGET = Budget(attempts=6, context_chars=11500, output_tokens=2200, seconds=1200, check_seconds=30)
+BOUNDARY_OPTIONS = {
+    "same_event": ("skipped", "rejected"), "changed_event": ("skipped", "rejected"),
+    "failed_batch": ("partial-write", "rolled-back", "committed"),
+    "failed_projection": ("partial-write", "rolled-back", "committed"),
+    "lease_expiry": ("before-action", "after-action"),
+}
 
 
 def sha(data):
@@ -72,7 +80,7 @@ class ConstrainedReport:
         return self.backend.complete_structured(messages, limit, timeout, seed, self.schemas[section])
 
 
-def specialist_contracts(parts):
+def specialist_contracts(parts, *, continue_boundaries=False):
     sources = parts["sources"]
     names = list(sources.fields)
     specialists = [("purpose", replace(parts["purpose"], context_chars=750, output_tokens=150))]
@@ -80,7 +88,10 @@ def specialist_contracts(parts):
         specialists.append(("sources", replace(sources, name=role, context_chars=chars, output_tokens=tokens,
                                                 fields={names[i]: sources.fields[names[i]] for i in positions},
                                                 focus=tuple(sources.focus[i] for i in positions))))
-    specialists.append(("boundaries", replace(parts["boundaries"], context_chars=1900, output_tokens=350)))
+    boundary = replace(parts["boundaries"], context_chars=1900, output_tokens=350)
+    if continue_boundaries:
+        boundary = replace(boundary, name="boundaries-enum", output_tokens=128)
+    specialists.append(("boundaries", boundary))
     if (sum(specialist.context_chars for _, specialist in specialists) + parts["trace"].context_chars > BUDGET.context_chars
             or sum(specialist.output_tokens for _, specialist in specialists) + SYNTHESIS_TOKENS > BUDGET.output_tokens):
         raise ValueError("The study exceeds its shared source or generation allowance")
@@ -113,7 +124,7 @@ def dispatch(kernel, seconds, seed):
         kernel.dispatch(tokens=BUDGET.output_tokens - committed, seconds=seconds, seed=seed + len(history))
 
 
-def swarm(state, backend, profile, files, path, parts, task, commands, source_identity):
+def swarm(state, backend, profile, files, path, parts, task, commands, source_identity, *, continue_boundaries=False):
     started = monotonic()
     deadline = started + BUDGET.seconds
     kernel = Kernel(state / "agents.sqlite", backend, max_context_chars=8000, journal_dispatch=True)
@@ -126,18 +137,21 @@ def swarm(state, backend, profile, files, path, parts, task, commands, source_id
         text, metrics = observations.collect(files, replace(plan, chars=parts["trace"].context_chars), deadline)
         write_new(plan_path, {"record": reporting.bind(parts["trace"], text), "metrics": metrics})
     trace = read(plan_path)
-    specialists = specialist_contracts(parts)
+    specialists = specialist_contracts(parts, continue_boundaries=continue_boundaries)
     selected = {}
     index = retrieval.SectionIndex(files)
     seen = kernel.results()
     for order, (_, part) in enumerate(specialists):
         selected[part.name] = retrieval.focused_sections(index, part.objective, part.focus, part.context_chars)
         if part.name not in seen:
+            schema = part_schema(part)
+            if part.name == "boundaries-enum":
+                schema = object_schema({key: {"type": "string", "enum": values} for key, values in BOUNDARY_OPTIONS.items()})
             kernel.add(Agent(part.name, "architecture specialist", part.objective,
                              {"assignment": task, "fields": list(part.fields),
                               "evidence": "".join(section.render() for section in selected[part.name])},
                              priority=-order, max_tokens=part.output_tokens, max_seconds=BUDGET.seconds,
-                             output_schema=part_schema(part)))
+                             output_schema=schema))
     if "synthesis" not in seen:
         dispatch(kernel, deadline - monotonic(), profile["seed"])
     states = kernel.results()
@@ -217,7 +231,31 @@ def swarm(state, backend, profile, files, path, parts, task, commands, source_id
             "aggregation": direct_result, "synthesis": merged, "invocation_seconds": monotonic() - started}
 
 
-def experiment(state, profile):
+def carry_forward(state, previous, identity):
+    original = read(previous / "inputs.private.json")
+    invariants = ("profile", "budget", "snapshot_sha256", "manifest_sha256", "judge_sha256", "contract_sha256",
+                  "observations_sha256")
+    if any(original.get(key) != identity[key] for key in invariants):
+        raise ValueError("The source study must share the profile, contract, snapshot, and judges")
+    if state.resolve() == previous.resolve():
+        raise ValueError("The diagnostic continuation needs a separate output directory")
+    path = previous / "agents.sqlite"
+    with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as before:
+        records = [json.loads(finished or started) for started, finished in before.execute(
+            "SELECT started, finished FROM dispatch_log ORDER BY sequence")]
+        counts = dict(before.execute("SELECT id,state FROM agents"))
+        if (len(records) != 5 or counts != {"purpose": "completed", "intake": "completed", "transactions": "completed",
+                                            "state": "completed", "boundaries": "failed"}
+                or records[-1].get("finish_reason") != "length"):
+            raise ValueError("Expected four completed findings and the original boundary length stop")
+    return {"source_inputs_sha256": sha((previous / "inputs.private.json").read_bytes()),
+            "source_dispatch_sha256": sha(json.dumps(records, sort_keys=True).encode()),
+            "source_runtime_sha256": original["runtime_sha256"], "source_runner_sha256": original["runner_sha256"],
+            "retained_specialists": 4, "source_inference_calls": len(records),
+            "source_output_tokens": total_known(record["output_tokens"] for record in records)}
+
+
+def experiment(state, profile, previous=None):
     raw = MANIFEST.read_bytes()
     manifest = json.loads(raw)
     case, = manifest["cases"]
@@ -232,12 +270,27 @@ def experiment(state, profile):
                 "judge_sha256": {path: sha(data) for path, data in support.items()}, "contract_sha256": sha(CONTRACT.read_bytes()),
                 "observations_sha256": sha(OBSERVATIONS.read_bytes()), "runtime_sha256": runtime_fingerprint(),
                 "runner_sha256": sha(Path(__file__).read_bytes())}
+    if previous is not None:
+        identity["continuation"] = carry_forward(state, previous, identity)
     state.mkdir(parents=True, exist_ok=True, mode=0o700)
     marker = state / "inputs.private.json"
     if marker.exists() and read(marker) != identity:
         raise ValueError("The swarm's snapshot, configuration, or runtime changed")
     if not marker.exists():
         write_new(marker, identity)
+    if previous is not None:
+        if not (state / "agents.sqlite").exists():
+            with closing(sqlite3.connect((previous / "agents.sqlite").resolve().as_uri() + "?mode=ro", uri=True)) as source:
+                with NamedTemporaryFile(dir=state, delete=False) as stream:
+                    database = Path(stream.name)
+                try:
+                    with closing(sqlite3.connect(database)) as target:
+                        source.backup(target)
+                    os.replace(database, state / "agents.sqlite")
+                finally:
+                    database.unlink(missing_ok=True)
+        if not (state / "trace.private.json").exists():
+            write_new(state / "trace.private.json", read(previous / "trace.private.json"))
     if profile["evidence"] == "mock":
         reference = read(ROOT / "references" / case["id"] / path)
         replies = [{name: reference[group][name] for name in part.fields} for group, part in specialist_contracts(parts)]
@@ -245,7 +298,7 @@ def experiment(state, profile):
         backend = Replay({"text": json.dumps(reply)} for reply in replies)
     else:
         backend = LocalBackend(profile["endpoint"], profile["model"], profile["api"], profile["temperature"])
-        baseline_path = state / "iterative.private.json"
+        baseline_path = (previous or state) / "iterative.private.json"
         if not baseline_path.exists():
             # Compare the same global source and token allowances with coarser single-agent retrieval.
             limits = {"purpose": (750, 150), "sources": (7750, 1700), "boundaries": (1900, 350)}
@@ -260,7 +313,8 @@ def experiment(state, profile):
                 baseline["result"] = verify_report(path, files, json.loads(result.changed[path][0]), commands)
             write_new(baseline_path, baseline)
         identity["iterative_control"] = read(baseline_path)
-    result = swarm(state, backend, profile, files, path, parts, case["task"], commands, identity["snapshot_sha256"])
+    result = swarm(state, backend, profile, files, path, parts, case["task"], commands, identity["snapshot_sha256"],
+                   continue_boundaries=previous is not None)
     return identity | result
 
 
@@ -269,8 +323,11 @@ if __name__ == "__main__":
     parser.add_argument("--profile", type=Path)
     parser.add_argument("--state", type=Path)
     parser.add_argument("--weights", type=Path)
+    parser.add_argument("--continue-boundaries", type=Path, help="Recheck the boundary role from a saved live swarm study")
     args = parser.parse_args()
     profile = read(args.profile) if args.profile else None
+    if args.continue_boundaries and not profile:
+        parser.error("A diagnostic continuation requires a live profile")
     if profile:
         if not args.state or not args.weights or profile.get("evidence") not in ("cpu", "deployment"):
             parser.error("Live profiles require a persistent state directory and pinned weights")
@@ -278,7 +335,7 @@ if __name__ == "__main__":
             if hashlib.file_digest(stream, "sha256").hexdigest() != profile["weight_sha256"]:
                 parser.error("Model weights differ from the declared digest")
     if args.state:
-        result = experiment(args.state, profile)
+        result = experiment(args.state, profile, args.continue_boundaries)
     else:
         with TemporaryDirectory() as tmp:
             result = experiment(Path(tmp), None)
