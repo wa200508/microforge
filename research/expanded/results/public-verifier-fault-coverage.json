@@ -1,0 +1,118 @@
+{
+  "evidence": "authored_fault_control",
+  "studies": [
+    {
+      "evidence": "authored_fault_control",
+      "case": "aster-client",
+      "snapshot_sha256": "2cbe6c8bb1d5d87e1606e9444412d52f5acb728c91ca507fdbab6189b16ad689",
+      "runtime_sha256": "c88086e97343cb6b075ef253eaa39a8e6fa306e60e9c615533d4273e9993658a",
+      "base_manifest_sha256": "66979ec8e9a1efcfc768a028672b8522234d6cda79c071f11b18b4362c53de43",
+      "augmented_manifest_sha256": "66979ec8e9a1efcfc768a028672b8522234d6cda79c071f11b18b4362c53de43",
+      "quality_sha256": "a7abf71cb37a2e95dca9ec5b74c031245fd98c8fa8722a516c19e1a4339f9c01",
+      "probe_sha256": "9b8db33be0dcf2f91a2c8c84c265a2eb0369eda82ee75bfd49491ff1a167046a",
+      "unchanged_support_sha256": {
+        "support/aster_judge.py": "0c2fd960f9baba6d5dad3180d6bb22b6e3b4aba5db82d46b15c89608e5422566"
+      },
+      "added_support_sha256": {},
+      "faults": [
+        {
+          "fault": "empty-cursor-treated-as-terminal",
+          "original_public": "passed"
+        },
+        {
+          "fault": "forgot-idempotency-header",
+          "original_public": "passed"
+        },
+        {
+          "fault": "wrong-millisecond-rate-limit-units",
+          "original_public": "passed"
+        }
+      ]
+    },
+    {
+      "evidence": "authored_fault_control",
+      "case": "quarry-recovery",
+      "snapshot_sha256": "a41c7c4e5b4a4c0aae56d6aad66a4923c30f8e7b671f6b5d5ca4c811b0fe0f97",
+      "runtime_sha256": "c88086e97343cb6b075ef253eaa39a8e6fa306e60e9c615533d4273e9993658a",
+      "base_manifest_sha256": "9ad3f2367b11f35688fcb2b2c1f425064fbaefaecace03c53906b49f22f71ca4",
+      "augmented_manifest_sha256": "9ad3f2367b11f35688fcb2b2c1f425064fbaefaecace03c53906b49f22f71ca4",
+      "quality_sha256": "e9eeb60823375b15b73513bed9c8dadf1e30974aafa27c0e5eacc2cb15dce406",
+      "probe_sha256": "9b8db33be0dcf2f91a2c8c84c265a2eb0369eda82ee75bfd49491ff1a167046a",
+      "unchanged_support_sha256": {
+        "support/quarry_judge.py": "1f351b1492cefc73ee592def2bc579f296b68e5f9ff312002430281963bc7d12"
+      },
+      "added_support_sha256": {},
+      "faults": [
+        {
+          "fault": "accepts-conflicting-digest",
+          "original_public": "passed"
+        },
+        {
+          "fault": "publishes-before-commit",
+          "original_public": "passed"
+        },
+        {
+          "fault": "forgets-pending-batches",
+          "original_public": "passed"
+        }
+      ]
+    },
+    {
+      "evidence": "authored_fault_control",
+      "case": "rill-connectivity",
+      "snapshot_sha256": "b7f12d4075b5ec93e429c9f6fa7e204e0fd2415b6cc8305db885e625239d2c00",
+      "runtime_sha256": "c88086e97343cb6b075ef253eaa39a8e6fa306e60e9c615533d4273e9993658a",
+      "base_manifest_sha256": "634c2affbba97e8fe9605259659c3e058aed5d45056d5c7116659968fd95f5b3",
+      "augmented_manifest_sha256": "634c2affbba97e8fe9605259659c3e058aed5d45056d5c7116659968fd95f5b3",
+      "quality_sha256": "70aeb4495b53f6dea431aafb49b5d8cbfe1ae6c819403a51e1188896bc5bccf7",
+      "probe_sha256": "9b8db33be0dcf2f91a2c8c84c265a2eb0369eda82ee75bfd49491ff1a167046a",
+      "unchanged_support_sha256": {
+        "support/rill_judge.py": "1d5b8ca705c19137dff08b41e5df638686a714702481e3d25e163db5c0dfe511",
+        "support/rill_baseline.py": "1ce0f600dbc1da5a0d5a2885a585a9f8217af52ec67889b13f87b7afd8037939"
+      },
+      "added_support_sha256": {},
+      "faults": [
+        {
+          "fault": "queries-unknown-stations",
+          "original_public": "failed"
+        },
+        {
+          "fault": "labels-isolated-stations-using-the-first-component",
+          "original_public": "failed"
+        },
+        {
+          "fault": "rebuilds-the-component-index-for-each-query",
+          "original_public": "passed"
+        }
+      ]
+    },
+    {
+      "evidence": "authored_fault_control",
+      "case": "yard-simulation",
+      "snapshot_sha256": "3b932a88958f2987cb3a7ca3450a817af8f569017a7feaf8563db962929cf2a2",
+      "runtime_sha256": "c88086e97343cb6b075ef253eaa39a8e6fa306e60e9c615533d4273e9993658a",
+      "base_manifest_sha256": "3ac674f331e2bcdd12bae1a0ee0a1b50afafaa26457a0096a284d804e7819aee",
+      "augmented_manifest_sha256": "3ac674f331e2bcdd12bae1a0ee0a1b50afafaa26457a0096a284d804e7819aee",
+      "quality_sha256": "be99ac26be72368b9dd9239965d1e560c4afb210372c3b9e949bf9169f964df5",
+      "probe_sha256": "9b8db33be0dcf2f91a2c8c84c265a2eb0369eda82ee75bfd49491ff1a167046a",
+      "unchanged_support_sha256": {
+        "support/yard_judge.py": "b4200c5eedfb3d029b1b95402534ed73d5bca0ba796927b31a245601cab7847e"
+      },
+      "added_support_sha256": {},
+      "faults": [
+        {
+          "fault": "arrival-order-ignores-priority",
+          "original_public": "passed"
+        },
+        {
+          "fault": "counts-one-tick-of-outage-as-running",
+          "original_public": "failed"
+        },
+        {
+          "fault": "starts-outages-before-exact-completion",
+          "original_public": "passed"
+        }
+      ]
+    }
+  ]
+}

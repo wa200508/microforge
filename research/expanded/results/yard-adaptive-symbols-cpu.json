@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "evidence": "cpu",
+  "strategy": "adaptive-symbols",
+  "model": "qwen35:4b",
+  "seed": 29,
+  "budget": {
+    "attempts": 2,
+    "context_chars": 6200,
+    "output_tokens": 1700,
+    "seconds": 300.0,
+    "check_seconds": 25.0
+  },
+  "workers": 1,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "manifest_sha256": "3ac674f331e2bcdd12bae1a0ee0a1b50afafaa26457a0096a284d804e7819aee",
+  "runtime_sha256": "c88086e97343cb6b075ef253eaa39a8e6fa306e60e9c615533d4273e9993658a",
+  "summary": {
+    "cases": 1,
+    "successes": 0,
+    "regressions": 0,
+    "regression_evaluated": 0,
+    "total_seconds": 246.65439571300521,
+    "wall_seconds": 246.65497880900512,
+    "inference_calls": 2,
+    "judging_seconds": 0,
+    "input_tokens": 3843,
+    "output_tokens": 1700,
+    "processed_input_tokens": 2235,
+    "prompt_seconds": 62.879434,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "yard-simulation",
+      "category": "discrete_event_simulation",
+      "snapshot_sha256": "3b932a88958f2987cb3a7ca3450a817af8f569017a7feaf8563db962929cf2a2",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "edit",
+          "prompt_chars": 7777,
+          "input_tokens": 1908,
+          "output_tokens": 1275,
+          "reserved_output_tokens": 1275,
+          "processed_input_tokens": 1692,
+          "prompt_seconds": 45.893886,
+          "inference_seconds": 182.95443483900453,
+          "refines_candidate": false,
+          "status": "invalid_edit"
+        },
+        {
+          "attempt": 2,
+          "seed": 30,
+          "phase": "edit",
+          "prompt_chars": 7912,
+          "input_tokens": 1935,
+          "output_tokens": 425,
+          "reserved_output_tokens": 425,
+          "processed_input_tokens": 543,
+          "prompt_seconds": 16.985547999999998,
+          "inference_seconds": 63.658252945999266,
+          "refines_candidate": false,
+          "status": "invalid_edit"
+        }
+      ],
+      "agent_seconds": 246.64745265699457,
+      "total_seconds": 246.65439571300521,
+      "judging_seconds": 0,
+      "failure": "exhausted",
+      "preflight": {
+        "status": "failed",
+        "seconds": 0.03257643000688404
+      }
+    }
+  ],
+  "sampling": {
+    "temperature": 0.35
+  },
+  "check_artifacts": true,
+  "support_sha256": {
+    "support/yard_judge.py": "b4200c5eedfb3d029b1b95402534ed73d5bca0ba796927b31a245601cab7847e"
+  },
+  "experiment": {
+    "role": "development",
+    "evidence": "cpu",
+    "plan_sha256": "9c3fd66b4ae7531dfb2d34d631eac35d9f4aa7a2866d9b459938ba99a5ed7dbf",
+    "runtime_sha256": "c88086e97343cb6b075ef253eaa39a8e6fa306e60e9c615533d4273e9993658a",
+    "manifest_sha256": "3ac674f331e2bcdd12bae1a0ee0a1b50afafaa26457a0096a284d804e7819aee",
+    "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+    "quantization": "Q4_K_M",
+    "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+    "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+    "runtime_revision": "e96c1674dc72d21dc92baa984e2ade887ff6bd94"
+  },
+  "authored_fragment_control": {
+    "tokenized_reply_tokens": 604,
+    "model_inference_calls": 0,
+    "first_live_reservation": 1275
+  }
+}

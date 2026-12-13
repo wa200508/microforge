@@ -649,6 +649,11 @@ call received the retained implementation and the public diagnostic. Its
 used all 1,700 output tokens, and the run scored 0/1.
 [Live Relay result](results/relay-adaptive-symbols-cpu.json).
 
+The same budget on Yard went to two incomplete edit replies of 1,275
+and 425 tokens. Neither produced a candidate to retain. The authored
+module fragment for the same solution tokenized to 604 tokens, which
+fits within the first reservation. [Live Yard result](results/yard-adaptive-symbols-cpu.json).
+
 ## Public verifier and candidate continuation
 
 The stronger Relay public verifier exercises cleanup after an exception,
@@ -659,6 +664,12 @@ controls that passed the original smoke test. It is staged outside the
 editable snapshot. Acceptance and regression commands and support files
 keep their original bytes.
 [Public verifier comparison](results/relay-public-feedback-authored.json).
+
+Four other development fixtures showed a similar gap in the selected
+fault controls. Their public checks caught zero of three for Aster and
+Quarry, two of three for Rill, and one of three for Yard. To reproduce
+the sampled baseline, pass the same manifest twice to
+`public_feedback_probe.py`. [Public check coverage](results/public-verifier-fault-coverage.json).
 
 The continuation experiment restores the first valid proposal that failed
 public verification from its private live trace. It runs a fresh edit on that
