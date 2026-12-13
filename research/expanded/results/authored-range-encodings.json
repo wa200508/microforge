@@ -1,0 +1,248 @@
+{
+  "evidence": "authored_candidate_replay",
+  "runtime_sha256": "a61b0c7b53a6f4a0033c9b7eb1b82032651127a6ca233117e72734c64667c009",
+  "probe_sha256": "b32f381d09a82d18b6f567be5d77d33d6767688b141c39e03fb3744eec099400",
+  "complete_tasks": [
+    {
+      "case": "relay-plugins",
+      "strategy": "symbols",
+      "snapshot_sha256": "d25107db8758efcdc2782ef874cc17e5d4f767f85dee4c0f2e8937ae7ed74dd5",
+      "manifest_sha256": "1bed13819c6a5a799184dbf6abb56e47b0b17eb5fdc8df598d3ca42bd44f97b6",
+      "judge_sha256": {
+        "support/relay_judge.py": "eea8ddda4d544ea195c7baa303a25e8be27b5a1e3c754b57bdba1338b7fcc6e5",
+        "support/relay_format.py": "9da8e6f543f7515644be18d2637fce10abca82338a28acaecf1ccc788274121b"
+      },
+      "exact_authored_file": false,
+      "reply_bytes": 3426,
+      "tokenized_reply_tokens": 807,
+      "prompt_chars": 6490,
+      "source_char_budget": 16000,
+      "edit_blocks": 1,
+      "acceptance": "passed",
+      "regression": "passed",
+      "new_inference_calls": 0
+    },
+    {
+      "case": "relay-plugins",
+      "strategy": "range-repair",
+      "snapshot_sha256": "d25107db8758efcdc2782ef874cc17e5d4f767f85dee4c0f2e8937ae7ed74dd5",
+      "manifest_sha256": "1bed13819c6a5a799184dbf6abb56e47b0b17eb5fdc8df598d3ca42bd44f97b6",
+      "judge_sha256": {
+        "support/relay_judge.py": "eea8ddda4d544ea195c7baa303a25e8be27b5a1e3c754b57bdba1338b7fcc6e5",
+        "support/relay_format.py": "9da8e6f543f7515644be18d2637fce10abca82338a28acaecf1ccc788274121b"
+      },
+      "exact_authored_file": true,
+      "reply_bytes": 3386,
+      "tokenized_reply_tokens": 830,
+      "prompt_chars": 6612,
+      "source_char_budget": 16000,
+      "edit_blocks": 8,
+      "acceptance": "passed",
+      "regression": "passed",
+      "new_inference_calls": 0
+    },
+    {
+      "case": "quarry-recovery",
+      "strategy": "symbols",
+      "snapshot_sha256": "a41c7c4e5b4a4c0aae56d6aad66a4923c30f8e7b671f6b5d5ca4c811b0fe0f97",
+      "manifest_sha256": "9ad3f2367b11f35688fcb2b2c1f425064fbaefaecace03c53906b49f22f71ca4",
+      "judge_sha256": {
+        "support/quarry_judge.py": "1f351b1492cefc73ee592def2bc579f296b68e5f9ff312002430281963bc7d12"
+      },
+      "exact_authored_file": false,
+      "reply_bytes": 3816,
+      "tokenized_reply_tokens": 935,
+      "prompt_chars": 6389,
+      "source_char_budget": 16000,
+      "edit_blocks": 1,
+      "acceptance": "passed",
+      "regression": "passed",
+      "new_inference_calls": 0
+    },
+    {
+      "case": "quarry-recovery",
+      "strategy": "range-repair",
+      "snapshot_sha256": "a41c7c4e5b4a4c0aae56d6aad66a4923c30f8e7b671f6b5d5ca4c811b0fe0f97",
+      "manifest_sha256": "9ad3f2367b11f35688fcb2b2c1f425064fbaefaecace03c53906b49f22f71ca4",
+      "judge_sha256": {
+        "support/quarry_judge.py": "1f351b1492cefc73ee592def2bc579f296b68e5f9ff312002430281963bc7d12"
+      },
+      "exact_authored_file": true,
+      "reply_bytes": 3786,
+      "tokenized_reply_tokens": 962,
+      "prompt_chars": 6489,
+      "source_char_budget": 16000,
+      "edit_blocks": 9,
+      "acceptance": "passed",
+      "regression": "passed",
+      "new_inference_calls": 0
+    },
+    {
+      "case": "rill-connectivity",
+      "strategy": "symbols",
+      "snapshot_sha256": "b7f12d4075b5ec93e429c9f6fa7e204e0fd2415b6cc8305db885e625239d2c00",
+      "manifest_sha256": "634c2affbba97e8fe9605259659c3e058aed5d45056d5c7116659968fd95f5b3",
+      "judge_sha256": {
+        "support/rill_judge.py": "1d5b8ca705c19137dff08b41e5df638686a714702481e3d25e163db5c0dfe511",
+        "support/rill_baseline.py": "1ce0f600dbc1da5a0d5a2885a585a9f8217af52ec67889b13f87b7afd8037939"
+      },
+      "exact_authored_file": false,
+      "reply_bytes": 551,
+      "tokenized_reply_tokens": 123,
+      "prompt_chars": 4571,
+      "source_char_budget": 16000,
+      "edit_blocks": 1,
+      "acceptance": "passed",
+      "regression": "passed",
+      "new_inference_calls": 0
+    },
+    {
+      "case": "rill-connectivity",
+      "strategy": "range-repair",
+      "snapshot_sha256": "b7f12d4075b5ec93e429c9f6fa7e204e0fd2415b6cc8305db885e625239d2c00",
+      "manifest_sha256": "634c2affbba97e8fe9605259659c3e058aed5d45056d5c7116659968fd95f5b3",
+      "judge_sha256": {
+        "support/rill_judge.py": "1d5b8ca705c19137dff08b41e5df638686a714702481e3d25e163db5c0dfe511",
+        "support/rill_baseline.py": "1ce0f600dbc1da5a0d5a2885a585a9f8217af52ec67889b13f87b7afd8037939"
+      },
+      "exact_authored_file": true,
+      "reply_bytes": 570,
+      "tokenized_reply_tokens": 164,
+      "prompt_chars": 4575,
+      "source_char_budget": 16000,
+      "edit_blocks": 4,
+      "acceptance": "passed",
+      "regression": "passed",
+      "new_inference_calls": 0
+    },
+    {
+      "case": "yard-simulation",
+      "strategy": "symbols",
+      "snapshot_sha256": "3b932a88958f2987cb3a7ca3450a817af8f569017a7feaf8563db962929cf2a2",
+      "manifest_sha256": "3ac674f331e2bcdd12bae1a0ee0a1b50afafaa26457a0096a284d804e7819aee",
+      "judge_sha256": {
+        "support/yard_judge.py": "b4200c5eedfb3d029b1b95402534ed73d5bca0ba796927b31a245601cab7847e"
+      },
+      "exact_authored_file": false,
+      "reply_bytes": 2528,
+      "tokenized_reply_tokens": 604,
+      "prompt_chars": 8790,
+      "source_char_budget": 16000,
+      "edit_blocks": 1,
+      "acceptance": "passed",
+      "regression": "passed",
+      "new_inference_calls": 0
+    },
+    {
+      "case": "yard-simulation",
+      "strategy": "range-repair",
+      "snapshot_sha256": "3b932a88958f2987cb3a7ca3450a817af8f569017a7feaf8563db962929cf2a2",
+      "manifest_sha256": "3ac674f331e2bcdd12bae1a0ee0a1b50afafaa26457a0096a284d804e7819aee",
+      "judge_sha256": {
+        "support/yard_judge.py": "b4200c5eedfb3d029b1b95402534ed73d5bca0ba796927b31a245601cab7847e"
+      },
+      "exact_authored_file": true,
+      "reply_bytes": 2572,
+      "tokenized_reply_tokens": 627,
+      "prompt_chars": 8988,
+      "source_char_budget": 16000,
+      "edit_blocks": 3,
+      "acceptance": "passed",
+      "regression": "passed",
+      "new_inference_calls": 0
+    }
+  ],
+  "localized_repairs": [
+    {
+      "case": "counts-one-tick-of-outage-as-running",
+      "strategy": "symbols",
+      "snapshot_sha256": "005f8410f7f5ab5966def42f13eb8ed495e67dfc3d4aa7f23b2004d1da56c8a4",
+      "manifest_sha256": "4e82e885537697a86aeb18111fd71eeb12148b58c37c81ba9f4abedde14f7837",
+      "judge_sha256": {
+        "support/relay_format.py": "9da8e6f543f7515644be18d2637fce10abca82338a28acaecf1ccc788274121b",
+        "support/relay_judge.py": "eea8ddda4d544ea195c7baa303a25e8be27b5a1e3c754b57bdba1338b7fcc6e5",
+        "support/relay_lifecycle_public.py": "bedb20efe85763134ea53c3b449ecabe651480827bdc36146397d7c28010402a",
+        "support/yard_judge.py": "b4200c5eedfb3d029b1b95402534ed73d5bca0ba796927b31a245601cab7847e"
+      },
+      "exact_authored_file": true,
+      "reply_bytes": 2330,
+      "tokenized_reply_tokens": 545,
+      "prompt_chars": 8504,
+      "source_char_budget": 7000,
+      "edit_blocks": 1,
+      "acceptance": "passed",
+      "regression": "passed",
+      "new_inference_calls": 0
+    },
+    {
+      "case": "counts-one-tick-of-outage-as-running",
+      "strategy": "range-repair",
+      "snapshot_sha256": "005f8410f7f5ab5966def42f13eb8ed495e67dfc3d4aa7f23b2004d1da56c8a4",
+      "manifest_sha256": "4e82e885537697a86aeb18111fd71eeb12148b58c37c81ba9f4abedde14f7837",
+      "judge_sha256": {
+        "support/relay_format.py": "9da8e6f543f7515644be18d2637fce10abca82338a28acaecf1ccc788274121b",
+        "support/relay_judge.py": "eea8ddda4d544ea195c7baa303a25e8be27b5a1e3c754b57bdba1338b7fcc6e5",
+        "support/relay_lifecycle_public.py": "bedb20efe85763134ea53c3b449ecabe651480827bdc36146397d7c28010402a",
+        "support/yard_judge.py": "b4200c5eedfb3d029b1b95402534ed73d5bca0ba796927b31a245601cab7847e"
+      },
+      "exact_authored_file": true,
+      "reply_bytes": 100,
+      "tokenized_reply_tokens": 27,
+      "prompt_chars": 8187,
+      "source_char_budget": 7000,
+      "edit_blocks": 1,
+      "acceptance": "passed",
+      "regression": "passed",
+      "new_inference_calls": 0
+    },
+    {
+      "case": "shallow-options-leak",
+      "strategy": "symbols",
+      "snapshot_sha256": "4c2a9416c384e4b20f7e091c2bb93a378b2ea3e624dada3109c2b344cc6f3a94",
+      "manifest_sha256": "4e82e885537697a86aeb18111fd71eeb12148b58c37c81ba9f4abedde14f7837",
+      "judge_sha256": {
+        "support/relay_format.py": "9da8e6f543f7515644be18d2637fce10abca82338a28acaecf1ccc788274121b",
+        "support/relay_judge.py": "eea8ddda4d544ea195c7baa303a25e8be27b5a1e3c754b57bdba1338b7fcc6e5",
+        "support/relay_lifecycle_public.py": "bedb20efe85763134ea53c3b449ecabe651480827bdc36146397d7c28010402a",
+        "support/yard_judge.py": "b4200c5eedfb3d029b1b95402534ed73d5bca0ba796927b31a245601cab7847e"
+      },
+      "exact_authored_file": true,
+      "reply_bytes": 646,
+      "tokenized_reply_tokens": 152,
+      "prompt_chars": 8797,
+      "source_char_budget": 7000,
+      "edit_blocks": 1,
+      "acceptance": "passed",
+      "regression": "passed",
+      "new_inference_calls": 0
+    },
+    {
+      "case": "shallow-options-leak",
+      "strategy": "range-repair",
+      "snapshot_sha256": "4c2a9416c384e4b20f7e091c2bb93a378b2ea3e624dada3109c2b344cc6f3a94",
+      "manifest_sha256": "4e82e885537697a86aeb18111fd71eeb12148b58c37c81ba9f4abedde14f7837",
+      "judge_sha256": {
+        "support/relay_format.py": "9da8e6f543f7515644be18d2637fce10abca82338a28acaecf1ccc788274121b",
+        "support/relay_judge.py": "eea8ddda4d544ea195c7baa303a25e8be27b5a1e3c754b57bdba1338b7fcc6e5",
+        "support/relay_lifecycle_public.py": "bedb20efe85763134ea53c3b449ecabe651480827bdc36146397d7c28010402a",
+        "support/yard_judge.py": "b4200c5eedfb3d029b1b95402534ed73d5bca0ba796927b31a245601cab7847e"
+      },
+      "exact_authored_file": true,
+      "reply_bytes": 133,
+      "tokenized_reply_tokens": 38,
+      "prompt_chars": 8491,
+      "source_char_budget": 7000,
+      "edit_blocks": 1,
+      "acceptance": "passed",
+      "regression": "passed",
+      "new_inference_calls": 0
+    }
+  ],
+  "tokenizer": {
+    "model": "qwen35:4b",
+    "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+    "quantization": "Q4_K_M",
+    "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+    "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+  }
+}

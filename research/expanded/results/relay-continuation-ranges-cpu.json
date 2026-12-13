@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "evidence": "cpu",
+  "strategy": "range-repair",
+  "model": "qwen35:4b",
+  "seed": 30,
+  "budget": {
+    "attempts": 1,
+    "context_chars": 6200,
+    "output_tokens": 1300,
+    "seconds": 230.0,
+    "check_seconds": 25.0
+  },
+  "workers": 1,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "manifest_sha256": "6fa1d4e93b05b030d345ab299d0cbaf634fbfa68fd59640358dbd57a88b96b0f",
+  "runtime_sha256": "349b8a4522b52017e6c0f51152f9ba869bb65828c6b704f4740d2e17bbe92862",
+  "summary": {
+    "cases": 1,
+    "successes": 0,
+    "regressions": 0,
+    "regression_evaluated": 0,
+    "total_seconds": 69.90806070700637,
+    "wall_seconds": 69.90824278099171,
+    "inference_calls": 1,
+    "judging_seconds": 0,
+    "input_tokens": 2242,
+    "output_tokens": 61,
+    "processed_input_tokens": 2242,
+    "prompt_seconds": 60.039331,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "relay-plugins",
+      "category": "plugin_architecture",
+      "snapshot_sha256": "5477f08d5dfe514c4ea4722ab425e576363f456f495909c14c241beebccab25a",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 30,
+          "phase": "edit",
+          "prompt_chars": 8420,
+          "input_tokens": 2242,
+          "output_tokens": 61,
+          "reserved_output_tokens": 1300,
+          "processed_input_tokens": 2242,
+          "prompt_seconds": 60.039331,
+          "inference_seconds": 69.83252596799866,
+          "refines_candidate": false,
+          "status": "invalid_edit"
+        }
+      ],
+      "agent_seconds": 69.90038035598991,
+      "total_seconds": 69.90806070700637,
+      "judging_seconds": 0,
+      "failure": "exhausted",
+      "preflight": {
+        "status": "failed",
+        "seconds": 0.064874964999035
+      }
+    }
+  ],
+  "sampling": {
+    "temperature": 0.35
+  },
+  "check_artifacts": true,
+  "support_sha256": {
+    "support/relay_judge.py": "eea8ddda4d544ea195c7baa303a25e8be27b5a1e3c754b57bdba1338b7fcc6e5",
+    "support/relay_format.py": "9da8e6f543f7515644be18d2637fce10abca82338a28acaecf1ccc788274121b",
+    "support/relay_lifecycle_public.py": "bedb20efe85763134ea53c3b449ecabe651480827bdc36146397d7c28010402a"
+  },
+  "experiment": {
+    "role": "development",
+    "evidence": "cpu",
+    "plan_sha256": "7b42e1cc5a9c7466b311a70b9c0ab9cbf5f43eae03051c4e5d2c59f34408600e",
+    "runtime_sha256": "349b8a4522b52017e6c0f51152f9ba869bb65828c6b704f4740d2e17bbe92862",
+    "manifest_sha256": "6fa1d4e93b05b030d345ab299d0cbaf634fbfa68fd59640358dbd57a88b96b0f",
+    "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+    "quantization": "Q4_K_M",
+    "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+    "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+    "runtime_revision": "26f4b3c17905f496c1d16c345e762726046ce00e"
+  },
+  "candidate_provenance": {
+    "source_manifest_sha256": "63a7c295b0a521f51fb867a593d9c956b3c1b4715d3228d0b0b5027a9f9a3143",
+    "source_snapshot_sha256": "5f2868b882b68983a727542bbba55e0908b09fd606d11d4eb9fccd8415771c1f",
+    "source_runtime_sha256": "c88086e97343cb6b075ef253eaa39a8e6fa306e60e9c615533d4273e9993658a",
+    "source_reply_sha256": "adac7dc8d78f0cbf1b3dfbcddb6f3121ba45637ed95abed6e9bc105ff661c62a",
+    "source_attempt": 1,
+    "source_output_tokens": 1016,
+    "verifier_profile_sha256": "211fbd9995990f43d1ca4ed9b462c5faa80a6b1b4c788a1edf3bbfb73137a257",
+    "candidate_snapshot_sha256": "5477f08d5dfe514c4ea4722ab425e576363f456f495909c14c241beebccab25a"
+  },
+  "retrieval_control": {
+    "traceback_locations": 4,
+    "visible_before_priority": 2,
+    "visible_with_priority": 4,
+    "source_chars": 6200
+  },
+  "outcome": "The model used an extra literal path prefix in the block header. Even with a corrected header, the addressed lines were absent from this prompt. The edit did not reach public or independent verification."
+}

@@ -701,3 +701,50 @@ original run also spent 684 tokens on its failed refinement before this
 separate continuation. This outcome measures generation under the cap,
 with the effect of the stronger feedback on live repair still unresolved.
 [Live continuation](results/relay-continuation-cpu.json).
+
+## Line-range repair
+
+`range-repair` numbers the lines in the source excerpts and compiles the
+model's selections against that snapshot. The editor rejects locations
+outside the excerpts and overlapping edits. It preserves unaffected source,
+reindexes valid candidates after failed public checks, and shares the
+generated-token limit across attempts. Number prefixes count against the
+source character budget.
+
+The initial live Relay continuation produced a 61-token reply but inserted
+an extra literal `path:` in the header. The addressed lines were also
+absent from its excerpts. This run scored 0/1 and returned no candidate to
+the independent checks. It used the same staged Relay candidate and budget
+as the earlier declaration continuation.
+[Initial line-range continuation](results/relay-continuation-ranges-cpu.json).
+
+The revised strategy prioritizes Python traceback frames from the public
+verifier within half the source budget. On the same staged Relay snapshot,
+it made all four local traceback locations visible within 6,200 characters.
+The original numbering strategy showed two. The prompt also now uses
+concrete edit-header examples.
+
+For four authored solutions from their starting fixtures, line edits
+required 23 to 41 more generated tokens than module fragments under the
+same tokenizer. For two known one-line repairs, the same editor reduced
+the required tokens from 545 to 27 on Yard and from 152 to 38 on Relay.
+All encodings passed independent acceptance and regression when replayed.
+These measurements count tokenized authored replies and used no fresh
+generation. [Authored controls](results/authored-range-encodings.json).
+
+The localized comparison stages Yard's off-by-one outage and Relay's
+shallow option copy from existing development fault controls. The generated
+repositories contain the faulty source, public requirements, and public
+smoke tests. Both faulty starts pass regression and fail public and
+acceptance checks. Each correct authored repair passes all three checks.
+The live profile gives both edit strategies one attempt and 180 generated
+tokens per case. Use a separate output path for each run.
+
+```sh
+python research/expanded/range_edit_probe.py
+python research/expanded/stage_localized_faults.py /private/path/localized
+python research/expanded/run_matrix.py freeze benchmarks/expanded/profiles/localized-repairs-cpu.json \
+  /private/path/localized.lock.private.json --weights /path/to/weights.gguf
+python research/expanded/run_matrix.py run /private/path/localized.lock.private.json \
+  /private/path/localized/localized-faults.json /private/path/localized-runs
+```
