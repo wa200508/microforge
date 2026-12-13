@@ -12,6 +12,7 @@ from microforge.kernel import Kernel
 from microforge.organization import ExceptionPolicy, Organization
 from microforge.workspace import parse_edits, snapshot, verify
 
+from semantic_edit_probe import Catalogue
 from swarm_lendline import write_new
 
 
@@ -162,7 +163,29 @@ def intervene(org, issue, reason):
         investigate(org, "analysis")
 
 
-def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line_contract, staffing_choices, worker_tokens):
+def edit_request(line_contract, catalogue):
+    if catalogue is not None:
+        return catalogue.schema(), {"targets": catalogue.text,
+                                    "format": "Replace one expression. Targets list [ID, path, line, expression]. "
+                                              "Return its ID and a Python replacement expression."}
+    wire = ("Replace a short exact expression within one physical line. Return just its old and new text."
+            if line_contract else "Provide a unique exact old source fragment and its replacement new.")
+    return LINE_SCHEMA if line_contract else PATCH_SCHEMA, {"file": "jobs.py", "format": wire}
+
+
+def repair_edits(files, reply, line_contract, catalogue):
+    if catalogue is not None:
+        return catalogue.apply(files, reply)
+    if not isinstance(reply, dict) or reply.keys() != {"old", "new"}:
+        raise ValueError("Missing edit fields")
+    if line_contract and any(not isinstance(value, str) or not value or "\n" in value or "\r" in value
+                             for value in reply.values()):
+        raise ValueError("Expected two nonempty fragments from a physical line")
+    return parse_edits(json.dumps([{"path": "jobs.py", **reply}]), files)
+
+
+def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line_contract,
+            staffing_choices, worker_tokens, catalogue):
     start = monotonic()
     folder.mkdir(mode=0o700)
     kernel = Kernel(folder / "organization.sqlite", backend, journal_dispatch=True)
@@ -174,15 +197,16 @@ def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line
     org.observe(FEEDBACK, initial.output, provenance={"phase": "starting_snapshot", "status": initial.status})
     final = {"success": False, "public": None, "acceptance": None, "regression": None}
     selected = None
+    compact = line_contract or catalogue is not None
     try:
         if arm == "executive" and staffing_choices:
             selected = select_staffing(org, worker_tokens)
         elif arm == "executive":
             raw = org.call("executive", (REQ, SOURCE, FEEDBACK), tokens=EXECUTIVE, seconds=140, seed=SEED,
-                           schema=COMPACT_PLAN if line_contract else PLAN_SCHEMA,
+                           schema=COMPACT_PLAN if compact else PLAN_SCHEMA,
                            extra={"slots": {"repair": "engineer", "analysis": "analyst", "lead": "manager"},
                                   "constraint": "A small task can use only the repair engineer."})
-            install(org, "executive", proposed_staff(raw, compact=line_contract, worker_tokens=worker_tokens))
+            install(org, "executive", proposed_staff(raw, compact=compact, worker_tokens=worker_tokens))
         else:
             objective = REPAIR_OBJECTIVE if staffing_choices else "Correct the queue while preserving its public interface"
             install(org, "executive", [assign("repair", "engineer", objective, worker_tokens=worker_tokens)])
@@ -192,19 +216,13 @@ def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line
         org.outcome("repair", "recoverable", "starting-snapshot", evidence={"public": initial.status})
         if arm == "fixed-supervision":
             intervene(org, org.events()[-1]["sequence"], "fixed supervisor checkpoint")
+        edit_schema, request = edit_request(line_contract, catalogue)
         for attempt in range(3):
-            wire = ("Replace a short exact expression within one physical line. Return just its old and new text."
-                    if line_contract else "Provide a unique exact old source fragment and its replacement new.")
             reply = org.call("repair", (REQ, SOURCE, FEEDBACK), tokens=worker_tokens, seconds=worker_deadline(worker_tokens), seed=SEED + attempt,
-                             schema=LINE_SCHEMA if line_contract else PATCH_SCHEMA, extra={"file": "jobs.py", "format": wire})
+                             schema=edit_schema, extra=request)
             try:
-                if not isinstance(reply, dict) or reply.keys() != {"old", "new"}:
-                    raise ValueError("Missing edit fields")
-                if line_contract and any(not isinstance(value, str) or not value or "\n" in value or "\r" in value
-                                         for value in reply.values()):
-                    raise ValueError("Expected two nonempty fragments from a physical line")
-                edits = parse_edits(json.dumps([{"path": "jobs.py", **reply}]), files)
-            except (ValueError, TypeError) as exc:
+                edits = repair_edits(files, reply, line_contract, catalogue)
+            except (ValueError, TypeError, SyntaxError, RecursionError) as exc:
                 outcome = "recoverable"
                 detail = f"Edit rejected: {exc}"
                 fingerprint = "invalid-source-edit"
@@ -265,14 +283,18 @@ def investigate(org, identity):
     org.outcome(identity, "verified", "finding-envelope", evidence={"verification": "typed_envelope_only"})
 
 
-def scripted(arm, repeat, *, line_contract, staffing_choices):
+def scripted(arm, repeat, *, compact, staffing_choices, catalogue):
     bad = {"old": "if job.key not in self.scheduled:", "new": "if self.scheduled.get(job.key) is None:"}
     correct = {"old": bad["old"], "new": "if self.scheduled.get(job.key) is not entry:"}
+    if catalogue is not None:
+        target, = (identity for identity, entry in catalogue.targets.items() if entry.expression == bad["old"][3:-1])
+        bad = {"target": target, "replacement": bad["new"][3:-1]}
+        correct = {"target": target, "replacement": correct["new"][3:-1]}
     plan = {"assignments": [{"identity": "repair", "role": "engineer", "supervisor": "executive",
                              "objective": "Fix the pending-entry identity check", "requires": []}]}
     if staffing_choices:
         plan = {"plan": "delegate" if repeat else "repair"}
-    elif line_contract:
+    elif compact:
         plan["assignments"] = [{"identity": "repair", "supervisor": "executive", "requires": []}]
     replies = [plan] if arm == "executive" else []
     if arm == "fixed-supervision":
@@ -295,6 +317,10 @@ def experiment(args):
     suite = json.loads(manifest)
     case = next(case for case in suite["cases"] if case["id"] == "delayed-retry")
     files = snapshot(ROOT / case["repo"])
+    catalogue = None
+    if args.expression_contract:
+        source = files["jobs.py"][0]
+        catalogue = Catalogue(files, {"jobs.py": set(range(1, len(source.splitlines()) + 1))}, case["task"])
     support = read_support(ROOT, suite["support_files"])
     checks = {key: command_args(case[key], ROOT, support) for key in ("verify", "accept", "regression")}
     profile = json.loads(args.profile.read_bytes()) if args.profile else None
@@ -311,10 +337,14 @@ def experiment(args):
             "global_token_cap": QUOTA + 3 * (args.worker_tokens - WORKER), "seed": SEED,
             "worker_token_cap": args.worker_tokens, "worker_deadline_seconds": worker_deadline(args.worker_tokens),
             "backend_instances_per_run": 1, "max_inference_concurrency": 1,
-            "edit_contract": "line_fragment" if args.line_contract else "source_fragment",
+            "edit_contract": ("expression_target" if args.expression_contract else
+                              "line_fragment" if args.line_contract else "source_fragment"),
             "staffing_contract": ("validated_options" if args.staffing_choices else
-                                  "slot_references" if args.line_contract else "objectives_and_assignments"),
+                                  "slot_references" if args.line_contract or catalogue else "objectives_and_assignments"),
             "arms": list(arms)}
+    if catalogue is not None:
+        meta["expression_catalogue"] = {"entries": len(catalogue.targets),
+                                        "sha256": hashlib.sha256(catalogue.text.encode()).hexdigest()}
     args.output.mkdir(parents=True, mode=0o700, exist_ok=True)
     marker = args.output / "inputs.private.json"
     if marker.exists() and json.loads(marker.read_bytes()) != meta:
@@ -334,11 +364,11 @@ def experiment(args):
             while folder.exists():
                 suffix += 1
                 folder = args.output / f"{label}-retry-{suffix}"
-            trial_backend = backend if profile else scripted(arm, repeat, line_contract=args.line_contract,
-                                                             staffing_choices=args.staffing_choices)
+            trial_backend = backend if profile else scripted(arm, repeat, compact=args.line_contract or catalogue is not None,
+                                                             staffing_choices=args.staffing_choices, catalogue=catalogue)
             result = conduct(folder, arm, trial_backend, case, files, checks, injected_failure=repeat,
                              line_contract=args.line_contract, staffing_choices=args.staffing_choices,
-                             worker_tokens=args.worker_tokens)
+                             worker_tokens=args.worker_tokens, catalogue=catalogue)
             result["unfinished_invocations"] = suffix
             write_new(result_path, result)
             rows.append(result)
@@ -352,7 +382,9 @@ if __name__ == "__main__":
     parser.add_argument("--profile", type=Path)
     parser.add_argument("--weights", type=Path)
     parser.add_argument("--arm", action="append", choices=ARMS)
-    parser.add_argument("--line-contract", action="store_true", help="Use a single-line edit schema for a diagnostic arm")
+    edits = parser.add_mutually_exclusive_group()
+    edits.add_argument("--line-contract", action="store_true", help="Use a single-line edit schema for a diagnostic arm")
+    edits.add_argument("--expression-contract", action="store_true", help="Use snapshot-scoped expression IDs")
     parser.add_argument("--staffing-choices", action="store_true", help="Select an independently validated staffing graph")
     parser.add_argument("--worker-tokens", type=int, default=WORKER, help="Generated token limit per repair attempt")
     parser.add_argument("--require-pass", action="store_true", help="Exit nonzero when any arm fails its independent checks")

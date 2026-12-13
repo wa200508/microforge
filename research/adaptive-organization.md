@@ -179,6 +179,10 @@ with `--line-contract --arm executive`, each in a fresh output directory.
 Add `--staffing-choices` to select a validated graph. Use `--worker-tokens`
 to vary the repair response limit while retaining three attempts. The
 runner adjusts the model deadline and shared token cap accordingly.
+Use `--expression-contract` to substitute the existing Python expression
+catalogue for `--line-contract`. The catalogue assigns IDs to visible AST
+expressions and validates the proposed replacement against the pinned
+snapshot. The judge and staffing choices stay the same.
 
 ```sh
 python research/expanded/organization_probe.py --output /private/path/scripted-organization
