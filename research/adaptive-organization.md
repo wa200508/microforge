@@ -235,6 +235,16 @@ Python edit. Use `--diagnosis-trial --arm causal-team --authored-diagnosis`
 with the live profile. This arm measures what the worker can do with a
 known diagnosis and records its distinct evidence type.
 
+The 4B worker given the authored rule selected the affected condition. It
+replaced the condition with a list copied from the catalogue. The patch
+compiled and failed the public check. Both later replies repeated the same
+patch. This diagnostic used three live worker calls and 186 output tokens.
+[Authored diagnosis with JSON rows](expanded/results/organization-authored-diagnosis-cpu.json)
+
+Use `--target-format text` to render the worker's expression catalogue as
+plain source references. The target IDs, source snapshot, replacement
+schema, and verifier are the same as in the JSON row presentation.
+
 The existing adaptive mutation search found a passing candidate on the
 same original fixture with zero inference calls. The public test selected
 the candidate, and the independent acceptance and regression checks passed.

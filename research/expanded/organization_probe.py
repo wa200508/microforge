@@ -167,11 +167,17 @@ def intervene(org, issue, reason, seed):
         investigate(org, "analysis", seed)
 
 
-def edit_request(line_contract, catalogue):
+def edit_request(line_contract, catalogue, target_format):
     if catalogue is not None:
-        return catalogue.schema(), {"targets": catalogue.text,
-                                    "format": "Replace one expression. Targets list [ID, path, line, expression]. "
-                                              "Return its ID and a Python replacement expression."}
+        targets = catalogue.text
+        instruction = ("Replace one expression. Targets list [ID, path, line, expression]. "
+                       "Return its ID and a Python replacement expression.")
+        if target_format == "text":
+            targets = "\n".join(f"{identity} {entry.path}:{entry.first} {entry.expression}"
+                                for identity, entry in catalogue.targets.items())
+            instruction = ("Replace one expression. Each target shows its ID, source location, and current expression. "
+                           "Return the target ID and one standalone Python replacement expression.")
+        return catalogue.schema(), {"targets": targets, "format": instruction}
     wire = ("Replace a short exact expression within one physical line. Return just its old and new text."
             if line_contract else "Provide a unique exact old source fragment and its replacement new.")
     return LINE_SCHEMA if line_contract else PATCH_SCHEMA, {"file": "jobs.py", "format": wire}
@@ -189,7 +195,8 @@ def repair_edits(files, reply, line_contract, catalogue):
 
 
 def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line_contract,
-            staffing_choices, worker_tokens, catalogue, diagnosis_trial, seed, authored_diagnosis=None):
+            staffing_choices, worker_tokens, catalogue, diagnosis_trial, seed, authored_diagnosis=None,
+            target_format="jsonl"):
     start = monotonic()
     folder.mkdir(mode=0o700)
     kernel = Kernel(folder / "organization.sqlite", backend, journal_dispatch=True)
@@ -242,7 +249,7 @@ def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line
         org.outcome("repair", "recoverable", "starting-snapshot", evidence={"public": initial.status})
         if arm == "fixed-supervision":
             intervene(org, org.events()[-1]["sequence"], "fixed supervisor checkpoint", seed)
-        edit_schema, request = edit_request(line_contract, catalogue)
+        edit_schema, request = edit_request(line_contract, catalogue, target_format)
         repair_evidence = evidence + (PATCH,) if diagnosis_trial else evidence
         for attempt in range(3):
             trial = {"attempt": attempt + 1, "public": None, "acceptance": None, "regression": None}
@@ -420,8 +427,10 @@ def experiment(args):
                                   "slot_references" if args.line_contract or catalogue else "objectives_and_assignments"),
             "arms": list(arms)}
     if catalogue is not None:
+        _, request = edit_request(args.line_contract, catalogue, args.target_format)
         meta["expression_catalogue"] = {"entries": len(catalogue.targets),
-                                        "sha256": hashlib.sha256(catalogue.text.encode()).hexdigest()}
+                                        "presentation": args.target_format,
+                                        "sha256": hashlib.sha256(request["targets"].encode()).hexdigest()}
     if authored is not None:
         meta["authored_diagnosis_sha256"] = hashlib.sha256(json.dumps(authored, sort_keys=True).encode()).hexdigest()
     args.output.mkdir(parents=True, mode=0o700, exist_ok=True)
@@ -448,7 +457,7 @@ def experiment(args):
             result = conduct(folder, arm, trial_backend, case, files, checks, injected_failure=repeat,
                              line_contract=args.line_contract, staffing_choices=args.staffing_choices,
                              worker_tokens=args.worker_tokens, catalogue=catalogue, diagnosis_trial=args.diagnosis_trial,
-                             seed=args.seed, authored_diagnosis=authored)
+                             seed=args.seed, authored_diagnosis=authored, target_format=args.target_format)
             result["unfinished_invocations"] = suffix
             write_new(result_path, result)
             rows.append(result)
@@ -470,6 +479,8 @@ if __name__ == "__main__":
     parser.add_argument("--worker-tokens", type=int, default=WORKER, help="Generated token limit per repair attempt")
     parser.add_argument("--seed", type=int, default=SEED, help="Base inference seed shared by all selected arms")
     parser.add_argument("--authored-diagnosis", action="store_true", help="Supply a known diagnosis to a live worker as a diagnostic")
+    parser.add_argument("--target-format", choices=("jsonl", "text"), default="jsonl",
+                        help="Presentation of expression targets in the worker prompt")
     parser.add_argument("--require-pass", action="store_true", help="Exit nonzero when any arm fails its independent checks")
     args = parser.parse_args()
     if bool(args.profile) != bool(args.weights) or (args.arm and len(args.arm) != len(set(args.arm))):
@@ -483,6 +494,8 @@ if __name__ == "__main__":
         parser.error("Use diagnosis comparison arms only in a fixed-team diagnosis trial")
     if args.authored_diagnosis and not (args.diagnosis_trial and args.profile and args.arm == ["causal-team"]):
         parser.error("An authored diagnosis requires a live causal-team diagnosis trial")
+    if args.target_format != "jsonl" and not (args.diagnosis_trial or args.expression_contract):
+        parser.error("Target format requires an expression catalogue")
     passed = experiment(args)
     if args.require_pass and not passed:
         raise SystemExit(1)
