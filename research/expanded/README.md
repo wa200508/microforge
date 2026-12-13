@@ -724,6 +724,14 @@ it made all four local traceback locations visible within 6,200 characters.
 The original numbering strategy showed two. The prompt also now uses
 concrete edit-header examples.
 
+On the original Yard implementation task, the initial line editor used
+all 1,700 generated tokens in two incomplete replies and scored 0/1. The
+Cloud interruption stopped an earlier call before a complete journal row
+existed. Its backend log had already recorded at least 1,187 generated
+tokens. The recorded campaign charge is at least 2,887 generated tokens,
+including that earlier call and the completed retry.
+[Full Yard task](results/yard-ranges-cpu.json).
+
 For four authored solutions from their starting fixtures, line edits
 required 23 to 41 more generated tokens than module fragments under the
 same tokenizer. For two known one-line repairs, the same editor reduced
