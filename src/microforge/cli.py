@@ -4,6 +4,7 @@ import json
 import sys
 from contextlib import nullcontext
 from pathlib import Path
+from threading import Lock
 from zipfile import BadZipFile
 
 from .agent import STRATEGIES, Budget, run
@@ -98,6 +99,8 @@ def bench_main():
     parser.add_argument("--workers", type=int, default=1, help="Maximum benchmark cases in flight")
     parser.add_argument("--progress", action="store_true", help="Report each completed case to stderr")
     parser.add_argument("--journal", type=Path, help="Write completed case rows to a new private JSON Lines file")
+    parser.add_argument("--inference-journal", type=Path,
+                        help="Checkpoint inference reservations and reported usage in a private JSON Lines file")
     parser.add_argument("--resume-from", type=Path, help="Reuse completed cases from a matching benchmark journal")
     parser.add_argument("--evidence", required=True, choices=("mock", "replay", "cpu", "deployment"))
     parser.add_argument("--trace", action="store_true", help="Include private model replies and patches")
@@ -106,30 +109,39 @@ def bench_main():
     parser.add_argument("--bundle", type=Path, help="Export snapshots and traces to a new private ZIP")
     args = parser.parse_args()
 
-    def write_record(record):
-        journal.write((json.dumps(record, separators=(",", ":")) + "\n").encode())
-        journal.flush()
+    lock = Lock()
+
+    def write_record(stream, record):
+        with lock:
+            stream.write((json.dumps(record, separators=(",", ":")) + "\n").encode())
+            stream.flush()
+
+    def on_start(configuration):
+        if journal is not None:
+            write_record(journal, {"type": "microbench-run", "configuration": configuration})
+        if inference_journal is not None:
+            write_record(inference_journal, {"type": "microbench-inference", "configuration": configuration})
 
     def progress(row):
         if args.progress:
             outcome = "passed" if row["success"] else row["failure"]
             print(f"{row['id']}: {outcome} ({row['total_seconds']:.1f}s)", file=sys.stderr, flush=True)
         if journal is not None:
-            write_record(row)
+            write_record(journal, row)
 
     try:
         saved = json.loads(args.replay_report.read_text(encoding="utf-8")) if args.replay_report else None
         resume = read_journal(args.resume_from) if args.resume_from else None
         with (create_bundle(args.bundle) if args.bundle else nullcontext() as archive,
-              private_open(args.journal) if args.journal else nullcontext() as journal):
+              private_open(args.journal) if args.journal else nullcontext() as journal,
+              private_open(args.inference_journal) if args.inference_journal else nullcontext() as inference_journal):
             report = evaluate(args.manifest, args.strategy, budget(args), args.seed,
                               lambda: local(args), args.evidence, args.model, args.trace,
                               saved, archive, args.case, progress if args.progress or journal else None,
                               args.workers, {"temperature": args.temperature}
                               if args.evidence in ("cpu", "deployment") else None,
-                              resume=resume, on_start=lambda configuration: write_record(
-                                  {"type": "microbench-run", "configuration": configuration}
-                              ) if journal else None, check_artifacts=args.check_artifacts)
+                              resume=resume, on_start=on_start, check_artifacts=args.check_artifacts,
+                              on_inference=(lambda event: write_record(inference_journal, event)) if inference_journal else None)
     except (ValueError, OSError, LookupError, TypeError) as exc:
         parser.exit(2, f"microbench: {exc}\n")
     print(json.dumps(report, indent=2))

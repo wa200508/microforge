@@ -87,12 +87,36 @@ def suite_identity(manifest, role):
 
 def newest_journal(directory):
     candidates = []
-    for path in sorted(directory.glob("*.private.jsonl")):
+    for path in sorted(directory.glob("run-*.private.jsonl")):
         with path.open("rb") as stream:
             if not stream.readline().endswith(b"\n"):
                 continue
         candidates.append((len(read_journal(path)[1]), path))
     return max(candidates)[1] if candidates else None
+
+
+def abandoned_attempts(folder):
+    """Account for attempts from cases that had no durable case row in that invocation."""
+    abandoned = []
+    for path in sorted(folder.glob("inference-*.private.jsonl")):
+        case_journal = path.with_name(path.name.replace("inference-", "run-", 1))
+        with case_journal.open("rb") as stream:
+            has_header = stream.readline().endswith(b"\n")
+        completed = read_journal(case_journal)[1] if has_header else {}
+        attempts = {}
+        with path.open("rb") as stream:
+            header = stream.readline()
+            if not header.endswith(b"\n"):
+                continue
+            if json.loads(header).get("type") != "microbench-inference":
+                raise ValueError("Invalid inference journal header")
+            for line in stream:
+                if not line.endswith(b"\n"):
+                    break
+                row = json.loads(line)
+                attempts[(row["case"], row["attempt"])] = row
+        abandoned.extend(row for (case, _), row in attempts.items() if case not in completed)
+    return abandoned
 
 
 def run_arm(manifest, plan, arm, out):
@@ -104,7 +128,7 @@ def run_arm(manifest, plan, arm, out):
     if report.exists():
         return load(report)
     previous = newest_journal(folder)
-    index = len(list(folder.glob("*.private.jsonl")))
+    index = len(list(folder.glob("run-*.private.jsonl")))
     journal = folder / f"run-{index:04d}.private.jsonl"
     pending = folder / f"result-{index:04d}.private.json"
     command = [
@@ -112,6 +136,7 @@ def run_arm(manifest, plan, arm, out):
         "--workers", str(plan["workers"]), "--evidence", plan["evidence"], "--model", plan["model"],
         "--api", plan["api"], "--endpoint", plan["endpoint"], "--temperature", str(plan["temperature"]),
         "--journal", str(journal), "--progress",
+        "--inference-journal", str(folder / f"inference-{index:04d}.private.jsonl"),
     ]
     if plan.get("private_trace", False):
         command.append("--trace")
@@ -124,6 +149,16 @@ def run_arm(manifest, plan, arm, out):
     with private_open(pending) as stream:
         subprocess.run(command, stdout=stream, check=True)
     data = load(pending)
+    abandoned = abandoned_attempts(folder)
+    if abandoned:
+        data["abandoned_inference"] = {
+            "requests": len(abandoned),
+            "requests_without_returned_usage": sum(row.get("output_tokens") is None for row in abandoned),
+            "known_generated_tokens": sum(row.get("output_tokens") or 0 for row in abandoned),
+            "known_processed_input_tokens": sum(row.get("processed_input_tokens") or 0 for row in abandoned),
+        }
+        with pending.open("wb") as stream:
+            stream.write(json_bytes(data))
     os.replace(pending, report)
     return data
 
@@ -150,6 +185,8 @@ def execute(lock_file, manifest, out):
         result = run_arm(manifest, plan, arm, out)
         rows.append({"strategy": arm["strategy"], "seed": arm["seed"],
                      "output_budget": arm_budget(plan, arm)["output_tokens"], **result["summary"]})
+        if "abandoned_inference" in result:
+            rows[-1]["abandoned_inference"] = result["abandoned_inference"]
         print(json.dumps(rows[-1]), flush=True)
     combined = {"role": plan["role"], "evidence": plan["evidence"], "plan_sha256": identity["lock_sha256"],
                 "runtime_sha256": frozen["runtime_sha256"], "manifest_sha256": identity["manifest_sha256"],

@@ -954,6 +954,17 @@ else:
         with self.assertRaisesRegex(ValueError, "Unknown cases"):
             evaluate(manifest, "baseline", Budget(), 0, None, "mock", None, case_ids=("missing",))
 
+    def test_benchmark_tracks_inference_before_checkpointing_a_case(self):
+        manifest = Path(__file__).resolve().parents[1] / "benchmarks" / "smoke.json"
+        events = []
+        evaluate(manifest, "baseline", Budget(), 0, None, "mock", None, case_ids=("clamp",),
+                 on_inference=events.append, progress=lambda case: events.append({"completed": case["id"]}))
+        self.assertEqual([record.get("state") for record in events], ["started", "returned", None])
+        self.assertEqual(events[0]["case"], "clamp")
+        self.assertEqual(events[0]["attempt"], events[1]["attempt"])
+        self.assertEqual(events[-1], {"completed": "clamp"})
+        self.assertNotIn("text", events[1])
+
 
 class KernelTests(unittest.TestCase):
     def test_in_flight_dispatch_survives_recovery_with_unknown_usage(self):

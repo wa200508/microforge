@@ -11,6 +11,7 @@ from time import monotonic
 from .agent import run
 from .backend import Replay
 from .bundle import finish_bundle, write_case
+from .journal import RecordedBackend
 from .workspace import safe_path, snapshot, verify
 
 
@@ -64,7 +65,7 @@ def command_args(argv, root, support_files):
 
 def evaluate(manifest, strategy, budget, seed, make_backend, evidence, model,
              trace=False, replay_report=None, archive=None, case_ids=(), progress=None, workers=1, sampling=None, *,
-             resume=None, on_start=None, check_artifacts=False):
+             resume=None, on_start=None, check_artifacts=False, on_inference=None):
     raw = manifest.read_bytes()
     spec = json.loads(raw)
     if not isinstance(spec, dict) or spec.get("version") != 1 or not isinstance(spec.get("cases"), list) or not spec["cases"]:
@@ -143,6 +144,8 @@ def evaluate(manifest, strategy, budget, seed, make_backend, evidence, model,
             backend = Replay(case["replay"])
         else:
             backend = make_backend()
+        if on_inference is not None:
+            backend = RecordedBackend(backend, identity, on_inference)
         artifacts = case.get("artifacts", []) if check_artifacts else ()
         focus = case.get("retrieval_focus", ()) if strategy in ("focused", "observed") else ()
         plan = case.get("public_observations") if strategy in ("observed", "structured-report") else None

@@ -1,5 +1,42 @@
 """Read completed benchmark cases from an interrupted JSON Lines journal."""
 import json
+from time import monotonic
+
+
+class RecordedBackend:
+    """Checkpoint request reservations and returned usage outside completed case rows."""
+
+    def __init__(self, backend, case, record):
+        self.backend = backend
+        self.case = case
+        self.record = record
+        self.attempt = 0
+
+    def complete(self, messages, limit, timeout, seed):
+        return self._record(self.backend.complete, messages, limit, timeout, seed)
+
+    def complete_structured(self, messages, limit, timeout, seed, schema):
+        complete = getattr(self.backend, "complete_structured", None)
+        if complete is None:
+            raise ValueError("This backend has no structured decoding adapter")
+        return self._record(complete, messages, limit, timeout, seed, schema)
+
+    def _record(self, complete, messages, limit, timeout, seed, *extra):
+        self.attempt += 1
+        attempt = {"case": self.case, "attempt": self.attempt, "seed": seed, "reserved_tokens": limit,
+                   "schema_requested": bool(extra)}
+        self.record(attempt | {"state": "started"})
+        started = monotonic()
+        try:
+            reply = complete(messages, limit, timeout, seed, *extra)
+        except Exception as exc:
+            self.record(attempt | {"state": "backend_error", "error": type(exc).__name__,
+                                   "seconds": monotonic() - started})
+            raise
+        fields = ("input_tokens", "output_tokens", "processed_input_tokens", "finish_reason", "prompt_seconds")
+        self.record(attempt | {key: getattr(reply, key, None) for key in fields}
+                    | {"state": "returned", "seconds": monotonic() - started})
+        return reply
 
 
 def read_journal(path):
