@@ -173,6 +173,18 @@ and executive arms passed all three checks on the immediate and repeated
 failure controls with scripted expression replacements.
 [Expression edit controls](expanded/results/organization-expression-scripted.json)
 
+With live inference at 192 output tokens per attempt, the single engineer
+returned three completed envelopes with invalid Python replacements. The
+staffed arm compiled all three patches and ran the public verifier on each.
+All three failed public verification and independent acceptance was never
+reached. The first two behavioral failures had different fingerprints, so
+the exception policy did not request a review before the final attempt.
+The staffed arm used 6,154 logical input and 242 output tokens across five
+calls. The single engineer used 3,628 input and 173 output tokens across
+three calls. The experiment shows a shift from expression failures to
+behavioral failures for the staffed arm on this task. It leaves the effect
+of the analyst on accepted repairs unresolved. [Live expression comparison](expanded/results/organization-expression-cpu.json)
+
 The existing adaptive mutation search found a passing candidate on the
 same original fixture with zero inference calls. The public test selected
 the candidate, and the independent acceptance and regression checks passed.
@@ -181,7 +193,7 @@ staffing. [Deterministic control](expanded/results/organization-deterministic-co
 
 The initial 192-token runs cover one repair task and one model checkpoint.
 They measure expression failures and supervision costs at that cap. No
-candidate in those runs reached public verification.
+candidate in the single-line runs reached public verification.
 
 The evidence study preceding this pilot gives another reason for keeping
 decisions scoped. A constrained model selected 11 of 13 independent
