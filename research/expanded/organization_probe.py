@@ -51,6 +51,10 @@ PLAN_SCHEMA = schema({"assignments": {"type": "array", "minItems": 1, "maxItems"
     "supervisor": {"type": "string", "enum": ["executive", "lead"]},
     "requires": {"type": "array", "items": {"type": "string", "enum": ["analysis"]}},
 })}})
+SLOT_PROPERTIES = PLAN_SCHEMA["properties"]["assignments"]["items"]["properties"]
+COMPACT_PLAN = schema({"assignments": {"type": "array", "minItems": 1, "maxItems": 3, "items": schema({
+    name: SLOT_PROPERTIES[name] for name in ("identity", "supervisor", "requires")
+})}})
 
 
 def assign(identity, role, objective, supervisor="executive", requires=()):
@@ -69,16 +73,23 @@ def install(org, actor, operations):
     return org.apply(actor, org.inspect()[0], operations)
 
 
-def proposed_staff(output):
+def proposed_staff(output, *, compact=False):
     if not isinstance(output, dict) or output.keys() != {"assignments"} or not isinstance(output["assignments"], list):
         raise ValueError("Missing the executable staffing plan")
     roles = {"repair": "engineer", "analysis": "analyst", "lead": "manager"}
+    objectives = {"repair": "Repair the delayed job queue using the task and verifier evidence",
+                  "analysis": "Identify what the queue's heap and scheduled mapping represent",
+                  "lead": "Reassess the repair only after an escalated failure"}
     entries = output["assignments"]
     identities = [entry.get("identity") for entry in entries if isinstance(entry, dict)]
     if len(identities) != len(entries) or identities.count("repair") != 1 or len(set(identities)) != len(entries):
         raise ValueError("The plan needs exactly one repair owner and unique assignments")
     commands = []
     for entry in entries:
+        if compact:
+            if entry.keys() != {"identity", "supervisor", "requires"} or entry["identity"] not in roles:
+                raise ValueError("Unsupported compact staffing slot")
+            entry = entry | {"role": roles[entry["identity"]], "objective": objectives[entry["identity"]]}
         if entry.get("role") != roles.get(entry.get("identity")) or entry.keys() != {
             "identity", "role", "objective", "supervisor", "requires"
         }:
@@ -123,9 +134,10 @@ def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line
     try:
         if arm == "executive":
             raw = org.call("executive", (REQ, SOURCE, FEEDBACK), tokens=EXECUTIVE, seconds=140, seed=SEED,
-                           schema=PLAN_SCHEMA, extra={"slots": {"repair": "engineer", "analysis": "analyst", "lead": "manager"},
-                                                     "constraint": "A small task can use only the repair engineer."})
-            install(org, "executive", proposed_staff(raw))
+                           schema=COMPACT_PLAN if line_contract else PLAN_SCHEMA,
+                           extra={"slots": {"repair": "engineer", "analysis": "analyst", "lead": "manager"},
+                                  "constraint": "A small task can use only the repair engineer."})
+            install(org, "executive", proposed_staff(raw, compact=line_contract))
         else:
             install(org, "executive", [assign("repair", "engineer", "Correct the queue while preserving its public interface")])
         _, plan = org.inspect()
@@ -243,6 +255,7 @@ def experiment(args):
             "judge_sha256": {key: hashlib.sha256(value).hexdigest() for key, value in support.items()},
             "global_token_cap": QUOTA, "seed": SEED, "backend_instances_per_run": 1, "max_inference_concurrency": 1,
             "edit_contract": "line_fragment" if args.line_contract else "source_fragment",
+            "staffing_contract": "slot_references" if args.line_contract else "objectives_and_assignments",
             "arms": list(arms)}
     args.output.mkdir(parents=True, mode=0o700, exist_ok=True)
     marker = args.output / "inputs.private.json"
