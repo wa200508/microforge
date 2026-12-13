@@ -210,6 +210,14 @@ task. Both receive the same target and public evidence. One also receives
 a language-neutral sparse-event outline.
 [Authored controls](expanded/results/evidence-authored-controls.json)
 
+Both live requests used their full 2,048-token caps inside an unclosed
+body string. Each began a second `simulate` declaration even though
+the runtime supplied the signature. Neither candidate reached public or
+independent judging. The authored reply establishes that the wire format
+can carry a passing implementation within the cap. The outline changed
+the generated text and yielded the same unfinished outcome.
+[Live Yard comparison](expanded/results/yard-function-body-cpu.json)
+
 ```sh
 python research/expanded/evidence_controls.py
 python research/expanded/declaration_edit_probe.py benchmarks/expanded/yard-simulation.json yard.py:simulate \

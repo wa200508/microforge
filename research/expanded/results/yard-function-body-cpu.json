@@ -1,0 +1,78 @@
+{
+  "case": "yard-simulation",
+  "target": "yard.py:simulate",
+  "snapshot_sha256": "3b932a88958f2987cb3a7ca3450a817af8f569017a7feaf8563db962929cf2a2",
+  "runtime_sha256": "cbc2a5752434a01be81e8d35c643bca92a004f121556882ea313ffdd7034bdf3",
+  "runner_sha256": "652dd83f6bd3adac877307c01c107e6abd201a9f36a149f0bdf7de115d5a52f2",
+  "manifest_sha256": "3ac674f331e2bcdd12bae1a0ee0a1b50afafaa26457a0096a284d804e7819aee",
+  "profile": {
+    "role": "development",
+    "evidence": "cpu",
+    "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+    "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+    "quantization": "Q4_K_M",
+    "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+    "model": "qwen35:4b",
+    "api": "openai",
+    "endpoint": "http://127.0.0.1:18081/v1",
+    "temperature": 0.35,
+    "budget": {
+      "attempts": 1,
+      "context_chars": 7000,
+      "output_tokens": 2048,
+      "seconds": 500,
+      "check_seconds": 25
+    },
+    "seed": 29
+  },
+  "support_sha256": {
+    "support/yard_judge.py": "b4200c5eedfb3d029b1b95402534ed73d5bca0ba796927b31a245601cab7847e"
+  },
+  "note_sha256": "908c444dd9fb0f5a3a7ec3bd8b5fb56586bcb229cf5761e3a0e51a587faa5556",
+  "runtime_revision": "e867e6bb0fae4acfff90ffe20aa33fdd60033772",
+  "evidence": "cpu",
+  "authored_body_tokenized_length": 635,
+  "arms": [
+    {
+      "arm": "target",
+      "attempt": {
+        "attempt": 1,
+        "seed": 29,
+        "phase": "function_body",
+        "prompt_chars": 7968,
+        "input_tokens": 2046,
+        "output_tokens": 2048,
+        "reserved_output_tokens": 2048,
+        "processed_input_tokens": 2046,
+        "prompt_seconds": 67.384009,
+        "inference_seconds": 375.14341093699994,
+        "finish_reason": "length"
+      },
+      "success": false,
+      "failure": "incomplete_generation",
+      "active_seconds": 375.147781038,
+      "reply_contains_nested_target_declaration": true
+    },
+    {
+      "arm": "outline",
+      "attempt": {
+        "attempt": 1,
+        "seed": 29,
+        "phase": "function_body",
+        "prompt_chars": 8921,
+        "input_tokens": 2229,
+        "output_tokens": 2048,
+        "reserved_output_tokens": 2048,
+        "processed_input_tokens": 699,
+        "prompt_seconds": 32.206589,
+        "inference_seconds": 361.770064306,
+        "finish_reason": "length"
+      },
+      "success": false,
+      "failure": "incomplete_generation",
+      "active_seconds": 361.773706749,
+      "reply_contains_nested_target_declaration": true
+    }
+  ],
+  "conclusion": "Both requests exhausted their generation caps inside a body string and included another declaration of the already supplied target."
+}
