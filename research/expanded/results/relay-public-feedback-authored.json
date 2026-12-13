@@ -1,0 +1,34 @@
+{
+  "evidence": "authored_fault_control",
+  "case": "relay-plugins",
+  "snapshot_sha256": "5f2868b882b68983a727542bbba55e0908b09fd606d11d4eb9fccd8415771c1f",
+  "runtime_sha256": "c88086e97343cb6b075ef253eaa39a8e6fa306e60e9c615533d4273e9993658a",
+  "base_manifest_sha256": "63a7c295b0a521f51fb867a593d9c956b3c1b4715d3228d0b0b5027a9f9a3143",
+  "augmented_manifest_sha256": "211fbd9995990f43d1ca4ed9b462c5faa80a6b1b4c788a1edf3bbfb73137a257",
+  "quality_sha256": "0fb908e1574a86f5f12908abe5d0f2b8dfdf53c38911f7c8dfce2f0d558ac5aa",
+  "probe_sha256": "9b8db33be0dcf2f91a2c8c84c265a2eb0369eda82ee75bfd49491ff1a167046a",
+  "unchanged_support_sha256": {
+    "support/relay_judge.py": "eea8ddda4d544ea195c7baa303a25e8be27b5a1e3c754b57bdba1338b7fcc6e5",
+    "support/relay_format.py": "9da8e6f543f7515644be18d2637fce10abca82338a28acaecf1ccc788274121b"
+  },
+  "added_support_sha256": {
+    "support/relay_lifecycle_public.py": "bedb20efe85763134ea53c3b449ecabe651480827bdc36146397d7c28010402a"
+  },
+  "faults": [
+    {
+      "fault": "shallow-options-leak",
+      "original_public": "passed",
+      "augmented_public": "failed"
+    },
+    {
+      "fault": "failure-skips-close",
+      "original_public": "passed",
+      "augmented_public": "failed"
+    },
+    {
+      "fault": "registries-share-state",
+      "original_public": "passed",
+      "augmented_public": "failed"
+    }
+  ]
+}

@@ -56,6 +56,11 @@ jobs:
       - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/quarry-recovery.json
       - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/rill-optimization.json
       - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/relay-plugins.json
+      - run: >-
+          python research/expanded/stage_reference.py benchmarks/expanded/relay-plugins.json
+          research/expanded/references/python-plugin-lifecycle.md "$RUNNER_TEMP/relay-public"
+          --public-check research/expanded/public_checks/relay_lifecycle_public.py
+      - run: python benchmarks/expanded/check_suite.py "$RUNNER_TEMP/relay-public/relay-plugins.json"
       - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/yard-simulation.json
       - run: python research/expanded/yard_scope_probe.py
       - run: python research/expanded/yard_binding_probe.py

@@ -8,7 +8,7 @@ from microforge.bench import read_support
 from microforge.workspace import safe_path
 
 
-def stage(manifest, reference, destination):
+def stage(manifest, reference, destination, public_check=None):
     raw = json.loads(manifest.read_bytes())
     if len(raw["cases"]) != 1:
         raise ValueError("Expected a single-case manifest")
@@ -19,6 +19,13 @@ def stage(manifest, reference, destination):
     root = manifest.parent
     case = raw["cases"][0]
     support = read_support(root, raw.get("support_files", []))
+    if public_check is not None:
+        check_name = safe_path(f"support/{public_check.name}")
+        if check_name in support or public_check.suffix != ".py" or not public_check.is_file():
+            raise ValueError("Expected a new Python public verifier")
+        support[check_name] = public_check.read_bytes()
+        raw["support_files"] = list(support)
+        case["verify"] = ["{python}", "{support}/" + public_check.name]
     destination.mkdir(parents=True)
     fixture = destination / "fixture"
     shutil.copytree(root / case["repo"], fixture, ignore=shutil.ignore_patterns("__pycache__"))
@@ -42,5 +49,6 @@ if __name__ == "__main__":
     parser.add_argument("manifest", type=Path)
     parser.add_argument("reference", type=Path)
     parser.add_argument("destination", type=Path)
+    parser.add_argument("--public-check", type=Path, help="Use a separately supplied public Python verifier")
     args = parser.parse_args()
-    print(stage(args.manifest, args.reference, args.destination))
+    print(stage(args.manifest, args.reference, args.destination, args.public_check))

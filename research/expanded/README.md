@@ -642,3 +642,38 @@ The fresh Relay arm uses `relay-adaptive-symbols-cpu.json` and the staged
 offline lifecycle note from the earlier runs. It gives the 4B model two
 attempts within the same 1,700-token and 300-second limits. The independent
 judge and starting snapshot stay fixed.
+
+On Relay, the first public check failed at formatter dispatch. The second
+call received the retained implementation and the public diagnostic. Its
+684 remaining tokens ended in an incomplete edit block. The two calls
+used all 1,700 output tokens, and the run scored 0/1.
+[Live Relay result](results/relay-adaptive-symbols-cpu.json).
+
+## Public verifier and candidate continuation
+
+The stronger Relay public verifier exercises cleanup after an exception,
+independent registries, nested option copies, and CLI plugin loading.
+Each is stated in the public requirements. The reference passed both
+public verifiers. The new verifier rejected all three authored fault
+controls that passed the original smoke test. It is staged outside the
+editable snapshot. Acceptance and regression commands and support files
+keep their original bytes.
+[Public verifier comparison](results/relay-public-feedback-authored.json).
+
+The continuation experiment restores the first valid proposal that failed
+public verification from its private live trace. It runs a fresh edit on that
+candidate with the stronger public verifier and a separate token limit.
+Its outcome measures repair from a recorded candidate.
+
+```sh
+python research/expanded/stage_reference.py benchmarks/expanded/relay-plugins.json \
+  research/expanded/references/python-plugin-lifecycle.md /private/path/relay-public \
+  --public-check research/expanded/public_checks/relay_lifecycle_public.py
+python research/expanded/stage_candidate_repair.py /private/path/relay-original/relay-plugins.json \
+  /private/path/relay-public/relay-plugins.json /private/path/relay-runs/adaptive-symbols-29/report.private.json \
+  /private/path/relay-repair
+```
+
+Use `relay-continuation-cpu.json` with the resulting manifest. The stage
+command checks the recorded snapshot, runtime, and judge identities and
+keeps the candidate in the private destination directory.
