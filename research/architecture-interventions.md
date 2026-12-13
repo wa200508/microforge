@@ -134,10 +134,23 @@ producing a complete report. The persisted run contains the four usable
 outputs and the failed call's resource accounting.
 [Live comprehension comparison](expanded/results/lendline-swarm-cpu.json)
 
+A diagnostic continuation copied the four completed findings and the
+execution trace into a new study. It constrained boundary values to the
+choices in the public brief. The new specialist completed with 54 output
+tokens, and synthesis completed with 320. Both the aggregated and
+synthesized reports passed public verification and regression. They failed
+independent acceptance with the same two incorrect execution boundaries
+and six unsupported source roles. The recovery used two new model calls.
+The original 619 generated tokens remain in its full resource account.
+[Boundary continuation](expanded/results/lendline-boundary-continuation-cpu.json)
+
 ```sh
 python research/expanded/swarm_lendline.py
 python research/expanded/swarm_lendline.py --profile benchmarks/expanded/profiles/lendline-swarm-cpu.json \
   --weights /path/to/weights.gguf --state /private/path/lendline-swarm
+python research/expanded/swarm_lendline.py --profile benchmarks/expanded/profiles/lendline-swarm-cpu.json \
+  --weights /path/to/weights.gguf --state /private/path/lendline-boundaries \
+  --continue-boundaries /private/path/lendline-swarm
 ```
 
 ## Semantic editing
