@@ -49,7 +49,7 @@ for the GGUFs. [Phi-4-mini](https://huggingface.co/microsoft/Phi-4-mini-instruct
 
 ```sh
 llama-server -m /path/to/model.gguf --alias qwen3-4b --port 18082 \
-  -ngl 0 -t 2 -c 4096 -np 1 --reasoning off --cache-ram 0 --no-cache-prompt
+  -ngl 0 -t 2 -c 4096 -np 1 --reasoning off --cache-ram 0 --no-cache-prompt --no-repack
 
 python research/expanded/run_matrix.py freeze \
   benchmarks/expanded/profiles/engineering-transfer-cpu.json /private/qwen3-4b.lock.json \

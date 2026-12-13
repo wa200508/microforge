@@ -3,7 +3,7 @@
   "evidence": "cpu",
   "api": "openai",
   "endpoint": "http://127.0.0.1:18082/v1",
-  "backend_revision": "llama.cpp b13146 ade310008, CPU, two threads, 4096 context, one slot, reasoning off, prompt caching off",
+  "backend_revision": "llama.cpp b13146 ade310008, CPU, two threads, 4096 context, one slot, reasoning off, prompt caching and repacking off",
   "temperature": 0.2,
   "workers": 1,
   "case_ids": ["port-buckets", "access-policy", "lease-api"],
