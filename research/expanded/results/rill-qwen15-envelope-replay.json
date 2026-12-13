@@ -1,0 +1,32 @@
+{
+  "evidence": "recorded_inference_replay",
+  "case": "rill-connectivity",
+  "model": "qwen25:1.5b",
+  "seed": 29,
+  "source_runtime_sha256": "498011dd2404b12d231d07bbddf43f4ec7415d25ed2370864db742827f401e2e",
+  "runtime_sha256": "f46ffc5c0ca2912c9edd6c9f9462b415c23035f9837473a5bfb187fb37ff4cd2",
+  "manifest_sha256": "dc8ccbe2ce207bc3302610cccd66b7db48f8663fd59e9595ca9b0a6753dc2a24",
+  "snapshot_sha256": "4d126fd6be71ced8c7acc435a049c9dbbdbd3425fe9b4391e32aa657d089851b",
+  "judge_sha256": {
+    "support/rill_judge.py": "394fb4f1d1a70ccb00c73ea6b307e4dc020b58d1c874a8bd5d500443c8bb4e61",
+    "support/rill_baseline.py": "1ce0f600dbc1da5a0d5a2885a585a9f8217af52ec67889b13f87b7afd8037939"
+  },
+  "recorded_reply_sha256": "ca5834d2b4fe97f4818e701b005a0eeda0dd120119a1b4df43741c7f6afe8093",
+  "probe_sha256": "22b7511d5dfaa7eae232dfe7ecbff5fcb11490595842f8fc002938cdddbdb77d",
+  "original": {
+    "agent_status": "exhausted",
+    "acceptance": null,
+    "regression": null
+  },
+  "replay": {
+    "agent_status": "exhausted",
+    "acceptance": null,
+    "regression": null,
+    "completed_headers": 0,
+    "event_statuses": [
+      "invalid_edit"
+    ],
+    "new_inference_calls": 0,
+    "recorded_replies": 1
+  }
+}

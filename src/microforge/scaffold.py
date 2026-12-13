@@ -57,6 +57,17 @@ def unfence(text):
     return text
 
 
+def complete_module_header(text, original):
+    """Complete one opening delimiter when the target and end marker are explicit."""
+    content = unfence(text)
+    first, newline, body = content.partition("\n")
+    name = first.removesuffix("\r").removeprefix("<<<PYTHON ")
+    if (newline and first.startswith("<<<PYTHON ") and name.endswith(".py") and name in original
+            and body.rstrip().endswith("<<<END>>>")):
+        return f"<<<PYTHON {name}>>>\n{body}"
+    return text
+
+
 def apply_named_changes(name, source, changes, targets):
     prior = targets.setdefault(name, set())
     for symbol, new in changes:
@@ -111,8 +122,8 @@ def file_edits(text, original, complete, *, atomic_allowed=False, debit_allowed=
             name = safe_path(name if colon else target)
             if not name.endswith(".py") or name not in original:
                 raise ValueError(f"Python edits require an existing module path: {name}. Use a file block for new files.")
-            changes = [(symbol, new)] if colon else fragment_declarations(new)
             source = edited[name] if name in edited else original[name][0].decode("utf-8")
+            changes = [(symbol, new)] if colon else fragment_declarations(new, source)
             new = apply_named_changes(name, source, changes, targets)
         else:
             name, colon, symbol = target.rpartition(":")

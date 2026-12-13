@@ -287,6 +287,11 @@ def run(files, task, backend, argv=(), strategy="baseline", budget=Budget(), see
                 text = sqlite_accumulator.file_block(text, files)
                 event["compiled_sqlite_accumulator"] = True
             if use_scaffold:
+                if symbol_only:
+                    normalized = scaffold.complete_module_header(text, working)
+                    if normalized != text:
+                        text = normalized
+                        event["completed_module_header"] = True
                 has_debit_recipe = debit_allowed and "<<<LEDGER_DEBIT " in text
                 text = scaffold.file_edits(text, working, complete, atomic_allowed=atomic_allowed, symbol_only=symbol_only,
                                            debit_allowed=debit_allowed)

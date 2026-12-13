@@ -88,5 +88,14 @@
     "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
     "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
     "runtime_revision": "6f187c365b5522a516b1a011b1835409eb8a7907"
+  },
+  "recheck_current_judge": {
+    "acceptance": "passed",
+    "regression": "passed",
+    "candidate_sha256": "16c5bb0217e5c8612c54c6cf253cd211974429798f5f394df5fc5f887e11838f",
+    "support_sha256": {
+      "support/rill_judge.py": "1d5b8ca705c19137dff08b41e5df638686a714702481e3d25e163db5c0dfe511",
+      "support/rill_baseline.py": "1ce0f600dbc1da5a0d5a2885a585a9f8217af52ec67889b13f87b7afd8037939"
+    }
   }
 }

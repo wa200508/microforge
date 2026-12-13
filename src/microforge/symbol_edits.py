@@ -49,11 +49,12 @@ def entry_guard(nodes):
     return None
 
 
-def fragment_declarations(fragment):
+def fragment_declarations(fragment, original):
     """Compile one module fragment into a series of named replacement requests."""
     source = textwrap.dedent(fragment).strip()
     try:
         nodes = ast.parse(source).body
+        guard = entry_guard(ast.parse(original).body)
     except (SyntaxError, RecursionError) as exc:
         raise ValueError(f"Invalid Python module fragment: {exc}") from exc
     imports, changes = [], []
@@ -64,6 +65,8 @@ def fragment_declarations(fragment):
         elif isinstance(node, DECLARATIONS):
             first = min([node.lineno, *(decorator.lineno for decorator in node.decorator_list)])
             changes.append((node.name, "".join(lines[first - 1:node.end_lineno])))
+        elif guard is not None and isinstance(node, ast.If) and ast.dump(node) == ast.dump(guard):
+            guard = None
         else:
             raise ValueError("A Python module fragment may contain imports and declarations")
     if not changes:

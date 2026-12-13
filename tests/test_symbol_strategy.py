@@ -98,6 +98,20 @@ def execute():
                 self.assertFalse(result.patch)
                 self.assertIn(expected, result.events[0]["detail"])
 
+    def test_completes_unambiguous_header_and_preserves_unchanged_entry_guard(self):
+        source = b"def go():\n    return 1\n\nif __name__ == '__main__':\n    print(go())\n"
+        response = "<<<PYTHON tool.py\ndef go():\n    return 2\nif __name__ == '__main__':\n    print(go())\n<<<END>>>"
+        result = generate(source, response)
+        self.assertEqual(result.status, "unchecked", result.events)
+        self.assertTrue(result.events[0]["completed_module_header"])
+        self.assertEqual(result.changed["tool.py"][0], source.replace(b"return 1", b"return 2"))
+        for malformed in (response.removesuffix("<<<END>>>"), response.replace("tool.py", "unknown.py"),
+                          response.replace("print(go())", "print('different startup')")):
+            with self.subTest(malformed=malformed):
+                rejected = generate(source, malformed)
+                self.assertFalse(rejected.patch)
+                self.assertEqual(rejected.events[0]["status"], "invalid_edit")
+
 
 if __name__ == "__main__":
     unittest.main()

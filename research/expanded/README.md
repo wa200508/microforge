@@ -586,3 +586,25 @@ The authored module fragments needed 807 tokens for Relay, 935 for
 Quarry, and 123 for Rill. All three passed the same judges. The authored
 probe preserves the whole-file and separate-declaration controls.
 [Module fragment controls](results/authored-module-encodings.json).
+
+The first module-fragment replies on Relay and Rill both used the real
+module name and a complete end marker. Both omitted the closing delimiter
+on the opening line. The runtime now completes that delimiter when an
+existing Python path and the end marker are explicit. It preserves a
+repeated entry guard only when its AST matches the original. The normal
+edit validation and verifiers still run.
+
+Replaying those 4B replies with the correction let Rill pass both judges
+with zero new calls. Relay reached public verification and failed when
+calling its formatter, which identifies a behavior failure beyond the
+response syntax. The fresh 1.5B Rill run returned an unsupported anchored
+edit object and received no independent verdict. The smaller checkpoint
+and the 4B checkpoint are from different model families.
+[Relay replay](results/relay-module-envelope-replay.json),
+[Rill replay](results/rill-module-envelope-replay.json), and
+[1.5B run](results/rill-symbols-qwen15-cpu.json).
+
+```sh
+python research/expanded/symbol_envelope_probe.py /private/path/staged/relay-plugins.json \
+  /private/path/relay-runs/symbols-29/report.private.json
+```

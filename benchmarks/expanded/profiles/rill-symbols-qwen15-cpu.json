@@ -1,0 +1,28 @@
+{
+  "role": "development",
+  "evidence": "cpu",
+  "checkpoint": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF@f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+  "weight_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "quantization": "Q4_K_M",
+  "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+  "model": "qwen25:1.5b",
+  "api": "openai",
+  "endpoint": "http://127.0.0.1:18081/v1",
+  "temperature": 0.35,
+  "workers": 1,
+  "budget": {
+    "attempts": 1,
+    "context_chars": 3800,
+    "output_tokens": 640,
+    "seconds": 135,
+    "check_seconds": 15
+  },
+  "private_trace": true,
+  "arms": [
+    {
+      "strategy": "symbols",
+      "seed": 29
+    }
+  ],
+  "check_artifacts": true
+}

@@ -1,0 +1,32 @@
+{
+  "evidence": "recorded_inference_replay",
+  "case": "relay-plugins",
+  "model": "qwen35:4b",
+  "seed": 29,
+  "source_runtime_sha256": "498011dd2404b12d231d07bbddf43f4ec7415d25ed2370864db742827f401e2e",
+  "runtime_sha256": "f46ffc5c0ca2912c9edd6c9f9462b415c23035f9837473a5bfb187fb37ff4cd2",
+  "manifest_sha256": "63a7c295b0a521f51fb867a593d9c956b3c1b4715d3228d0b0b5027a9f9a3143",
+  "snapshot_sha256": "5f2868b882b68983a727542bbba55e0908b09fd606d11d4eb9fccd8415771c1f",
+  "judge_sha256": {
+    "support/relay_judge.py": "eea8ddda4d544ea195c7baa303a25e8be27b5a1e3c754b57bdba1338b7fcc6e5",
+    "support/relay_format.py": "9da8e6f543f7515644be18d2637fce10abca82338a28acaecf1ccc788274121b"
+  },
+  "recorded_reply_sha256": "8cd1c60cb795377eddadc2055cb3bd53c03687b2d29755cad9e48a4cc1f971bf",
+  "probe_sha256": "22b7511d5dfaa7eae232dfe7ecbff5fcb11490595842f8fc002938cdddbdb77d",
+  "original": {
+    "agent_status": "exhausted",
+    "acceptance": null,
+    "regression": null
+  },
+  "replay": {
+    "agent_status": "exhausted",
+    "acceptance": null,
+    "regression": null,
+    "completed_headers": 1,
+    "event_statuses": [
+      "failed"
+    ],
+    "new_inference_calls": 0,
+    "recorded_replies": 1
+  }
+}
