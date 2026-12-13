@@ -2,6 +2,9 @@
 
 The [expanded benchmark research](expanded/README.md) covers scientific
 translation and the workflow for owner-controlled held-out evaluation.
+The [adaptive organization study](adaptive-organization.md) compares
+staffing, blackboard authority, and management by exception on an existing
+engineering task.
 
 These are development experiments on six bundled synthetic fixtures. Each strategy gets one attempt, a 1,200-character repository context limit, at most 512 generated tokens per task, and seed 0. Baseline orders files by path. Hybrid ranks by task terms while keeping the same edit and verification scaffold. The `parse` fixture exercises ranking under truncation. Independent acceptance, compilation, and regression commands score emitted candidates.
 

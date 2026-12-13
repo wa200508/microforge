@@ -246,6 +246,14 @@ Acceptable first choices rose from 9/13 to 11/13 with the AST patterns.
 Both deterministic first-choice reports failed independent acceptance.
 [Observed-boundary control](expanded/results/lendline-observed-boundaries.json)
 
+The follow-up 4B citation selection also returned 11 of 13 accepted source
+roles, using 200 output tokens and 3,080 logical input tokens. Its errors
+were normalization and projection writing. Structural rank one missed
+ordering and projection writing. Both yielded reports that passed public
+and regression checks and failed independent acceptance. The extra call
+changed which citations were wrong at the same source-role score.
+[Live citation selection](expanded/results/lendline-structural-citations-cpu.json)
+
 ```sh
 python research/expanded/lendline_evidence_probe.py --previous /private/path/lendline-boundaries \
   --output /private/path/lendline-observed

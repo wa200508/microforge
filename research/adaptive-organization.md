@@ -1,0 +1,113 @@
+# Adaptive organization and management cost
+
+The first milestone adds an organization controller over MicroForge's
+serial virtual kernel. A trial uses one resident model. The controller
+persists the organization, dispatch reservations, and blackboard history
+in SQLite. Each assignment names its supervisor, objective, dependencies,
+output address, role, token allotment, and scopes. The executive's authority
+comes from the operator settings. Role templates describe responsibilities
+and the namespace and kind of artifact each role may publish.
+
+## What the controller does
+
+- Apply typed assignment and lifecycle changes in one transaction. A plan
+  revision must match the saved revision. The controller rejects dependency
+  and supervision cycles, conflicting ownership, unavailable dependency
+  artifacts, widened grants, and excessive department or global budgets.
+- Build each prompt from requested blackboard records and completed
+  dependency outputs. Access checks precede retrieval, and the prompt
+  budget limits the selected records. Each record carries an author,
+  digest, status, and provenance. Managerial prompts can receive the
+  objective and a verification failure without receiving the repository.
+- Let a worker continue after routine output rejection. Escalate repeated
+  behavioral failures with the same verification fingerprint, requests for
+  evidence, or conflicting findings. A typed request cites the digest of a
+  current authorized record. A cooldown requires more observed
+  outcomes before another escalation. Verification can mark an assignment
+  complete and make its dependency output available.
+- Record a supervisor's decision, then validate any resulting change.
+  The experimental supervisor can commission a focused analyst whose
+  finding becomes a dependency of the original engineer. Suspension and
+  retirement preserve output history. Groups can be split or merged by
+  revising their assignments, dependency edges, and scoped grants together.
+
+Blackboard paths and artifact destinations are enforced by the controller.
+The repair adapter permits one existing file and executes the trusted
+benchmark checks in MicroForge's staged workspace. The single controller
+passes typed inputs to infer-only agents. Filesystem tool delegation,
+multi-controller scheduling, automated phase transitions, and learned
+staffing policies remain later integrations.
+
+## Research decisions
+
+EvoMAC uses verification feedback to update collaboration networks. Its
+software-development results are tied to rSDE-Bench and HumanEval. This
+pilot adopts feedback-triggered reconfiguration and measures the added
+model consumption with the original engineering judge. [EvoMAC](https://arxiv.org/abs/2410.16946)
+
+OrgAgent separates planning, execution, review, and final answer control.
+Its highlighted efficiency example uses GPT-OSS-120B on SQuAD 2.0. This
+pilot lets governance, repair, and independent acceptance have different
+authorities and measures the outcome on a 4B coding task. [OrgAgent](https://arxiv.org/abs/2604.01020)
+
+ClawArena-Team tests one manager over a fixed subagent pool in staged
+workflow scenarios and includes access precision in its execution-based
+score. Here read access and permission to modify the blackboard are
+separate validated channels. [ClawArena-Team](https://arxiv.org/abs/2606.31174)
+
+AgentVerse motivates recruiting a specialist when evidence is missing.
+LbMAS motivates a persistent blackboard and state-triggered scheduling. Its
+evaluation covers commonsense, reasoning, and mathematics, and the paper
+describes shared visibility. MicroForge limits visibility by role and
+delegated access. [AgentVerse](https://arxiv.org/abs/2308.10848) · [LbMAS](https://arxiv.org/abs/2507.01701)
+
+OMACS motivates representing goals, roles, capabilities, and assignments
+separately. Simon's account of nearly decomposable systems motivates
+selecting boundaries by dependencies rather than team size. The pilot
+uses the declared artifact dependencies as its initial graph and gives the
+executive bounded staffing choices. [OMACS](https://doi.org/10.1145/1082960.1082967) · [The Architecture of Complexity](https://www.jstor.org/stable/985254)
+
+Autonomic computing motivates keeping monitoring and policy analysis
+deterministic. The controller monitors verifier outcomes, evaluates the
+escalation rule, requests a constrained decision, applies it, and retains
+the evidence and result. [The Vision of Autonomic Computing](https://doi.org/10.1109/MC.2003.1160055)
+
+The Loop-Back Authority preprint reports 51.5% more tokens per hierarchical
+report and lower utility and clarity in 43 paired laptop business reports.
+Its study uses one short synthesis task, one manager prompt, a generation
+of five frontier models, and principally LLM grading. Those conditions
+motivate the fixed-supervision control and separate token accounting here.
+MicroForge evaluates code with independent acceptance and regression
+commands. [Loop-Back Authority](https://arxiv.org/abs/2609.14767)
+
+## Initial comparison
+
+The frozen experiment uses the original `delayed-retry` task and its
+original public, acceptance, and regression commands. The arms use the
+same worker attempt limit, worker token allowance, and global token cap.
+The single arm has one engineer and zero managerial calls. Executive
+staffing asks for a JSON plan constrained to the pilot's small role pool.
+Fixed supervision adds a review at the start, and exception-only activates
+supervision after recorded evidence meets the policy. The model receives
+no acceptance or regression test source.
+
+The scripted controls cover a worker that passes immediately and a worker
+that fails the same behavior twice before correcting it. All arms pass
+independent verification in both controls. Exception-only keeps one call
+on immediate success. On repeated failure it adds one manager and one
+analyst to the three worker calls. The unsupervised control also recovers
+on the third worker call. These outcomes validate dispatch, authorization,
+and testing against fixed replies. The reported scripted token counts are
+fixture values. [Scripted controls](expanded/results/organization-scripted.json)
+
+The evidence study preceding this pilot gives another reason for keeping
+decisions scoped. A constrained model selected 11 of 13 independent
+Lendline citations. The deterministic structural catalogue's first
+choices also matched 11, with different errors. Both complete reports
+failed independent acceptance. [Lendline citation comparison](expanded/results/lendline-structural-citations-cpu.json)
+
+```sh
+python research/expanded/organization_probe.py --output /private/path/scripted-organization
+python research/expanded/organization_probe.py --output /private/path/live-organization \
+  --profile benchmarks/expanded/profiles/lendline-swarm-cpu.json --weights /path/to/weights.gguf
+```

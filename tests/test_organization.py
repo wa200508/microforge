@@ -94,11 +94,26 @@ class OrganizationTests(unittest.TestCase):
             self.assertEqual(self.org.exception("repair", policy) is not None, attempt == 3)
         event = self.org.exception("repair", policy)
         self.org.record_intervention("repair", event["sequence"], {"action": "investigate"})
+        with self.assertRaisesRegex(ValueError, "already"):
+            self.org.record_intervention("repair", event["sequence"], {"action": "retain"})
         self.assertIsNone(self.org.exception("repair", policy))
         self.org.outcome("repair", "evidence_required", "source", evidence={"attempt": 4})
         self.assertIsNone(self.org.exception("repair", policy))
         self.org.outcome("repair", "conflict", "source", evidence={"attempt": 5})
         self.assertEqual(self.org.exception("repair", policy)["data"]["status"], "conflict")
+
+    def test_evidence_request_checks_the_blackboard_revision_and_scope(self):
+        self.org.apply("executive", 0, [worker("repair")])
+        key = GLOBAL + "/task"
+        old = self.org.observe(key, "Original requirement", provenance={"case": "queue"})
+        current = self.org.observe(key, "Revised requirement", provenance={"case": "queue"})
+        request = {"kind": "evidence", "detail": "Need a trace before choosing a repair", "address": key, "digest": current}
+        with self.assertRaisesRegex(ValueError, "current"):
+            self.org.request("repair", request | {"digest": old})
+        with self.assertRaisesRegex(ValueError, "scope"):
+            self.org.request("repair", request | {"address": RIGHT + "/trace"})
+        self.org.request("repair", request)
+        self.assertEqual(self.org.exception("repair")["data"]["evidence"], request)
 
     def test_dependency_context_uses_published_results_and_retirement_preserves_history(self):
         analyst = {"op": "assign", "assignment": {

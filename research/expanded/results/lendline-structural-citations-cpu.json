@@ -1,0 +1,102 @@
+{
+  "previous_report_sha256": "d62228966fa48b4b6672b85a06e096ffe4f780dc02d5327559fe802b9edcabcf",
+  "snapshot_sha256": "07c363fb34007b42bdc3079659dd5c1f3f5418eae6deebb5ba60b6fb54c7c925",
+  "judge_sha256": {
+    "support/lendline_judge.py": "d4bc4a470b53dffe8551b5f7ca402de1db04c089a01bc5cfd5b2e5fd9cab42bc"
+  },
+  "manifest_sha256": "68580014c701a9a5f6796cec9a3b6f8f0eddee11a0fd1b0437a68db988ca0332",
+  "runtime_sha256": "65e435078949a6850b3ffdb917a8b5d8197e2c5ff17a09c692c9b3e0fa764450",
+  "profile": {
+    "evidence": "cpu",
+    "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+    "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+    "quantization": "Q4_K_M",
+    "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+    "model": "qwen35:4b",
+    "api": "openai",
+    "endpoint": "http://127.0.0.1:18081/v1",
+    "temperature": 0.35,
+    "seed": 29
+  },
+  "runner_sha256": "cd92183dc877d0d57129a2cfe3af091c5ffd32ecd95827d73469cda948348b0f",
+  "mode": "cpu",
+  "observation": {
+    "equivalent_replay_duplicates": 1,
+    "changed_replay_exit": 2,
+    "failed_batch_exit": 2,
+    "failed_member_lookup_exit": 2,
+    "receipts_before_failed_batch": 7,
+    "receipts_after_failed_batch": 7,
+    "failed_projection_exit": 2,
+    "receipts_after_failed_projection": 6,
+    "expected_projection_receipts": 6,
+    "borrow_before_expiry_exit": 2,
+    "borrow_at_expiry_exit": 0,
+    "notice_topics_after_expiry_borrow": [
+      "held",
+      "released",
+      "borrowed"
+    ]
+  },
+  "entry_guard_line": 124,
+  "deterministic": {
+    "public": "passed",
+    "acceptance": "failed",
+    "regression": "passed",
+    "success": false,
+    "seconds": 1.727831994999974
+  },
+  "attempt": {
+    "attempt": 1,
+    "seed": 29,
+    "phase": "source_citations",
+    "prompt_chars": 11697,
+    "input_tokens": 3080,
+    "output_tokens": 200,
+    "reserved_output_tokens": 900,
+    "processed_input_tokens": 3080,
+    "prompt_seconds": 102.605095,
+    "inference_seconds": 130.71519810200004,
+    "finish_reason": "stop"
+  },
+  "live": {
+    "public": "passed",
+    "acceptance": "failed",
+    "regression": "passed",
+    "success": false,
+    "seconds": 1.5308309009999448
+  },
+  "catalogue_missing_roles": [],
+  "lexical_catalogue_missing_roles": [
+    "normalization",
+    "dispatch"
+  ],
+  "source_mismatch_roles": [
+    "normalization",
+    "projection_write"
+  ],
+  "first_choice_controls": {
+    "lexical": {
+      "accepted_at_rank_one": 9,
+      "roles": 13,
+      "public": "passed",
+      "acceptance": "failed",
+      "regression": "passed",
+      "success": false,
+      "seconds": 1.644420561999823
+    },
+    "structural": {
+      "accepted_at_rank_one": 11,
+      "roles": 13,
+      "public": "passed",
+      "acceptance": "failed",
+      "regression": "passed",
+      "success": false,
+      "seconds": 1.6414998469999773
+    }
+  },
+  "evidence": "cpu_saved_report_continuation",
+  "runtime_revision": "f90f5b187868437e06060771e21ed0b2d581d340",
+  "new_inference_calls": 1,
+  "independently_accepted_model_source_roles": 11
+}

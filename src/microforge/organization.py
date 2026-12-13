@@ -144,6 +144,9 @@ class Organization:
                 CREATE TABLE IF NOT EXISTS organization_dispatch (
                     id INTEGER PRIMARY KEY, agent TEXT, tokens INTEGER
                 );
+                CREATE TABLE IF NOT EXISTS organization_interventions (
+                    issue INTEGER PRIMARY KEY
+                );
             """)
             db.execute("BEGIN IMMEDIATE")
             db.execute("INSERT OR IGNORE INTO organization VALUES (1, ?, 0, ?)", (quota, encoded({root.identity: asdict(root)})))
@@ -376,6 +379,18 @@ class Organization:
                            (encoded({name: asdict(item) for name, item in plan.items()}),))
             self._event(db, "outcome", actor, dict(status=status, fingerprint=fingerprint, evidence=evidence))
 
+    def request(self, actor, proposal):
+        """Record a worker's evidence request tied to an authorized, current record."""
+        if (not isinstance(proposal, dict) or proposal.keys() != {"kind", "detail", "address", "digest"}
+                or proposal["kind"] not in ("evidence", "conflict") or not isinstance(proposal["detail"], str)
+                or not 0 < len(proposal["detail"].strip()) <= 500):
+            raise ValueError("Malformed investigation request")
+        records = self.context(actor, [proposal["address"]])
+        if not records or records[0]["digest"] != proposal["digest"]:
+            raise ValueError("Investigation request must cite a current accessible record")
+        status = "evidence_required" if proposal["kind"] == "evidence" else "conflict"
+        self.outcome(actor, status, proposal["digest"], evidence=proposal)
+
     def exception(self, actor, policy=ExceptionPolicy()):
         """Return an escalation only for actionable evidence after the observation window."""
         events = [event for event in self.events() if event["agent"] == actor]
@@ -408,4 +423,6 @@ class Organization:
                                (issue_sequence, actor)).fetchone()
             if issue is None:
                 raise ValueError("Intervention must cite a recorded outcome")
+            if not db.execute("INSERT OR IGNORE INTO organization_interventions(issue) VALUES (?)", (issue_sequence,)).rowcount:
+                raise ValueError("The outcome already has an intervention decision")
             self._event(db, "intervention", actor, {"issue_sequence": issue_sequence, "decision": decision})
