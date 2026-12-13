@@ -30,6 +30,9 @@ and the namespace and kind of artifact each role may publish.
   finding becomes a dependency of the original engineer. Suspension and
   retirement preserve output history. Groups can be split or merged by
   revising their assignments, dependency edges, and scoped grants together.
+- Keep the dispatch reservation even if a process stops before a result.
+  Accounting joins each reservation with the kernel's journal. Returned
+  token counts remain separate from usage that the backend never reported.
 
 Blackboard paths and artifact destinations are enforced by the controller.
 The repair adapter permits one existing file and executes the trusted
@@ -37,6 +40,10 @@ benchmark checks in MicroForge's staged workspace. The single controller
 passes typed inputs to infer-only agents. Filesystem tool delegation,
 multi-controller scheduling, automated phase transitions, and learned
 staffing policies remain later integrations.
+
+The operator can reopen the plan and blackboard with their original scope
+and quota. The experiment runner reuses completed arms. Its partial-arm
+database preserves the last plan and call accounting for inspection.
 
 ## Research decisions
 
