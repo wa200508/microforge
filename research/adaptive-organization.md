@@ -100,6 +100,15 @@ on the third worker call. These outcomes validate dispatch, authorization,
 and testing against fixed replies. The reported scripted token counts are
 fixture values. [Scripted controls](expanded/results/organization-scripted.json)
 
+In the first 4B comparison, all eleven calls reached their response limits
+before returning a complete JSON object. The executive exhausted 256 tokens
+before staffing the team. Single and exception-only each used 576 output
+tokens across three worker attempts. Fixed supervision made one extra
+128-token call and used 704 output tokens. No candidate reached independent
+acceptance in these arms. The added fixed review consumed 436 input tokens
+and 128 output tokens without an observed verification improvement.
+[Live formation comparison](expanded/results/organization-formation-cpu.json)
+
 The evidence study preceding this pilot gives another reason for keeping
 decisions scoped. A constrained model selected 11 of 13 independent
 Lendline citations. The deterministic structural catalogue's first
