@@ -6,6 +6,8 @@ import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 
+from .workspace import PYTHON_FRAME
+
 
 WORD = re.compile(r"[A-Za-z0-9]+")
 CAMEL = re.compile(r"(?<=[a-z0-9])(?=[A-Z])")
@@ -29,6 +31,18 @@ class Section:
 
 def words(text):
     return WORD.findall(CAMEL.sub(" ", text).lower())
+
+
+def traceback_locations(output, files):
+    """Find a few local source locations in the latest Python traceback frames."""
+    locations = {}
+    for raw_path, number, _ in reversed(PYTHON_FRAME.findall(output)):
+        path = raw_path.replace("\\", "/").removeprefix("<repo>/")
+        if path in files and len(number) <= 9 and int(number) > 0:
+            locations[(path, int(number))] = None
+        if len(locations) == 4:
+            break
+    return tuple(locations)
 
 
 def python_symbols(source):
@@ -96,7 +110,7 @@ class SectionIndex:
     def render(self, section):
         return section.render(numbered=self.numbered)
 
-    def rank(self, query, budget):
+    def rank(self, query, budget, *, locations=()):
         contributions = {}
         count = len(self.sections)
         for word in sorted(set(words(query))):
@@ -107,16 +121,26 @@ class SectionIndex:
         scores = {index: sum(parts) for index, parts in contributions.items()}
         # Sections are already in path and line order. Stable sorting preserves ties.
         ranking = sorted(range(count), key=lambda index: scores.get(index, 0.0), reverse=True)
-        output = []
+        selected = {}
         remaining = budget
+        pinned = budget // 2
+        for path, line in locations:
+            for index, section in enumerate(self.sections):
+                if section.path == path and section.first <= line <= section.last:
+                    size = self.sizes[index]
+                    if index not in selected and size <= pinned:
+                        selected[index] = section
+                        remaining -= size
+                        pinned -= size
+                    break
         for index in ranking:
             size = self.sizes[index]
-            if size <= remaining:
-                output.append(self.sections[index])
+            if index not in selected and size <= remaining:
+                selected[index] = self.sections[index]
                 remaining -= size
             if remaining <= 0:
                 break
-        return output
+        return list(selected.values())
 
 
 def focused_sections(index, task, focus, budget):
@@ -155,10 +179,10 @@ def focused_sections(index, task, focus, budget):
     return selected
 
 
-def section_context(files, query, budget, *, complete=None, focus=(), visible_lines=None):
+def section_context(files, query, budget, *, complete=None, focus=(), visible_lines=None, locations=()):
     numbered = visible_lines is not None
     index = SectionIndex(files, numbered=numbered)
-    sections = focused_sections(index, query, focus, budget) if focus else index.rank(query, budget)
+    sections = focused_sections(index, query, focus, budget) if focus else index.rank(query, budget, locations=locations)
     paths = {path: index for index, path in enumerate(dict.fromkeys(section.path for section in sections))}
     if complete is not None or numbered:
         covered = {}

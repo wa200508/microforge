@@ -676,6 +676,10 @@ public verification from its private live trace. It runs a fresh edit on that
 candidate with the stronger public verifier and a separate token limit.
 Its outcome measures repair from a recorded candidate.
 
+Run the staging commands at `fe5f522334e5e9c388a48ed0b3a38ed822e8d071` with
+that revision's package installed or `PYTHONPATH=src`. That revision has
+the same runtime source as the trace and includes the staging scripts.
+
 ```sh
 python research/expanded/stage_reference.py benchmarks/expanded/relay-plugins.json \
   research/expanded/references/python-plugin-lifecycle.md /private/path/relay-public \

@@ -53,6 +53,22 @@ class RangeStrategyTests(unittest.TestCase):
                 self.assertEqual(result.events[0]["status"], "invalid_edit", result.events)
                 self.assertEqual(result.changed, {})
 
+    def test_traceback_locations_restore_a_hidden_excerpt_within_the_budget(self):
+        files = {"calc.py": (b"def value():\n    return 1 / 0\n", 0o644),
+                 "guide.md": (b"# Local temperature units\n" + b"Celsius " * 10 + b"\n", 0o644)}
+        output = ('  File "<repo>/calc.py", line 2, in value\n'
+                  '  File "<repo>\\calc.py", line 2, in value\n'
+                  '  File "/other/calc.py", line 1, in value\n')
+        locations = retrieval.traceback_locations(output, files)
+        self.assertEqual(locations, (("calc.py", 2),))
+        visible = {}
+        retrieval.section_context(files, "Celsius temperature units", 160, visible_lines=visible)
+        self.assertNotIn("calc.py", visible)
+        rendered = retrieval.section_context(files, "Celsius temperature units", 160, visible_lines=visible,
+                                             locations=locations)
+        self.assertIn("2|    return 1 / 0", rendered)
+        self.assertLessEqual(len(rendered), 160)
+
     def test_retained_candidate_is_renumbered_after_verification(self):
         class Capture(Replay):
             prompts = []

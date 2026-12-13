@@ -51,6 +51,7 @@ Use the same OpenAI-compatible adapter with a local server exposing `/v1/chat/co
 | `indexed-repair` | Same prompts and retrieval as `indexed` | Propose a verified Python closure-scope correction when a generated nested counter raises an unbound local error |
 | `symbols` | Indexed source excerpts with edits targeted to existing Python declarations | Apply a named edit or module fragment and verify the patched workspace |
 | `adaptive-symbols` | Indexed excerpts from the latest valid candidate and its public test failure | Repair selected declarations while retaining earlier changes and sharing the total token budget across attempts |
+| `range-repair` | Indexed excerpts with absolute line numbers and prioritized Python traceback locations | Replace, remove, or insert source lines in the visible snapshot, with a shared budget for retries against the latest valid candidate |
 | `regression-first` | Stage one new Python regression script that fails on the starting snapshot, then repair against it | Use indexed retrieval and preserve the staged script |
 | `scaffold-candidates` | Ranked files and initial verifier output | Evaluate independently seeded file-block proposals against the same snapshot |
 | `adaptive` | Ranked files and verifier output | Try named predicate extraction and bounded Python guard repairs first. Refine a valid candidate against public test feedback if inference is needed |
@@ -60,6 +61,8 @@ Use the same OpenAI-compatible adapter with a local server exposing `/v1/chat/co
 Set `--temperature` to vary sampling for local inference. Set `--attempts`, `--output-tokens`, `--context-chars`, `--seconds`, and `--check-seconds` to control a run. Output token reservations are shared across attempts. Context is bounded in characters. Reported token usage comes from the server. Wall-clock limits are best-effort with a local server, whose generation may continue after the client disconnects.
 
 `regression-first` requires at least two attempts and a single new `.py` file declared with `--require-artifact` or MicroBench's `--check-artifacts`. Supply a verifier that invokes that script directly, such as `--verify python test_case.py`. The first call writes the test. If the test fails on the original application, the remaining calls use it as the public repair check. The original snapshot and independent acceptance tests can separately establish whether the script observed the intended defect.
+
+`range-repair` uses inclusive source ranges and applies all blocks against the line numbers shown in the same prompt. It accepts only visible lines in existing files and rejects overlapping or unfinished edits. Insertions can also append when the last source line is visible. New files use complete file blocks. Run with a verifier to check the assembled changes before receiving a patch.
 
 Use repeatable `--focus "question"` flags with `--strategy focused` for a task with several evidence needs. A MicroBench case can supply the same questions in `retrieval_focus`. The selection runs without an inference call and shares `--context-chars` across the questions. With no supplied questions it uses ordinary indexed retrieval.
 

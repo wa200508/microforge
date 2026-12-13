@@ -12,6 +12,7 @@ from pathlib import Path, PureWindowsPath
 
 EXCLUDED = {".git", ".venv", "node_modules", "__pycache__", ".env", ".hg", ".svn"}
 WORD = re.compile(r"[a-zA-Z_][a-zA-Z_0-9]*")
+PYTHON_FRAME = re.compile(r'^\s*File "([^"]+)", line (\d+), in ([^\r\n]+)$', re.MULTILINE)
 
 
 def safe_path(name):

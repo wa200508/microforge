@@ -158,14 +158,15 @@ def run(files, task, backend, argv=(), strategy="baseline", budget=Budget(), see
         system += "\nRepository excerpts include source ranges. Use the path without its range in edit blocks."
     complete = set() if use_scaffold else None
     visible_lines = {} if range_repair else None
+    locations = ()
     observed = ""
     if plan is not None:
         observed, result.observations = observations.collect(files, plan, deadline)
-    if indexed:
+    if indexed and not range_repair:
         questions = tuple(dict.fromkeys(question.strip() for question in focus)) if strategy in ("focused", "observed") else ()
         source = retrieval.section_context(files, task, budget.context_chars - len(observed),
                                            complete=complete, focus=questions, visible_lines=visible_lines)
-    else:
+    elif not range_repair:
         source = source_context(files, task, budget.context_chars, strategy == "hybrid" or use_scaffold,
                                 complete=complete)
     feedback = ""
@@ -181,6 +182,11 @@ def run(files, task, backend, argv=(), strategy="baseline", budget=Budget(), see
                 complete.clear()
                 source = source_context(files, task + initial_evidence, budget.context_chars, ranked=True,
                                         complete=complete)
+            if range_repair:
+                locations = retrieval.traceback_locations(check.output, files)
+    if range_repair:
+        source = retrieval.section_context(files, task, budget.context_chars, visible_lines=visible_lines,
+                                           locations=locations)
 
     if strategy in ("adaptive", "declarative") and result.preflight and result.preflight["status"] == "failed":
         # Spend only a small part of the wall clock on a model-free search.
@@ -284,6 +290,9 @@ def run(files, task, backend, argv=(), strategy="baseline", budget=Budget(), see
             event["requested_recipe"] = recipe[0]
         if retains_edits:
             event["refines_candidate"] = working is not files
+        if range_repair:
+            event.update(traceback_locations=len(locations),
+                         visible_traceback_locations=sum(line in visible_lines.get(path, ()) for path, line in locations))
         if reply is None:
             result.status = event["status"]
             break
@@ -405,8 +414,10 @@ def run(files, task, backend, argv=(), strategy="baseline", budget=Budget(), see
             query = task + feedback[-1800:]
             if retains_edits:
                 retained_failure = feedback
+                if range_repair:
+                    locations = retrieval.traceback_locations(check.output, working)
                 source = retrieval.section_context(working, query, budget.context_chars, complete=complete,
-                                                   visible_lines=visible_lines)
+                                                   visible_lines=visible_lines, locations=locations)
             else:
                 source = source_context(working, query, budget.context_chars, ranked=True, complete=complete)
             initial_evidence = ""

@@ -2,8 +2,8 @@
 import ast
 import re
 
+from .workspace import PYTHON_FRAME
 
-FRAME = re.compile(r'^\s*File "([^"]+)", line (\d+), in ([^\r\n]+)$', re.MULTILINE)
 FAULT = re.compile(r"\AUnboundLocalError: cannot access local variable '(\w+)' where it is not associated with a value\Z")
 FUNCTION = (ast.FunctionDef, ast.AsyncFunctionDef)
 
@@ -42,7 +42,7 @@ def proposal(output, changed, starting):
     """Return one verified-workspace edit candidate for a generated numeric closure counter."""
     messages = output.strip().splitlines()
     fault = FAULT.fullmatch(messages[-1]) if messages else None
-    frames = FRAME.findall("\n".join(messages)) if fault else []
+    frames = PYTHON_FRAME.findall("\n".join(messages)) if fault else []
     if not frames:
         return None
     raw_path, number, name = frames[-1]
