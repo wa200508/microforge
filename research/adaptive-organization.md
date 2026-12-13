@@ -156,6 +156,23 @@ The engineer received that finding before attempting the repair. One edit
 violated the single-line contract, one hit its response cap, and one proposed
 no change. No edit reached verification. [Validated staffing at 192 tokens](expanded/results/organization-validated-192-cpu.json)
 
+At 512 tokens per attempt, both arms used the same worker objective,
+single-line contract, and judge. Neither submitted a valid edit. The
+executive again chose the analyst before repair. Its five calls used
+4,844 logical input tokens and 815 output tokens. The single engineer's
+three calls used 2,428 logical input tokens and 1,358 output tokens. The
+staffed arm generated fewer tokens and consumed 1,873 more tokens when
+counting logical input and output together. The backend reported processing
+3,743 input tokens for the staffed arm and 1,741 for the single engineer.
+[Matched 512-token comparison](expanded/results/organization-validated-512-cpu.json)
+
+The semantic edit arm uses the same staffing workflow and substitutes the
+existing expression catalogue for copied source fragments. The catalogue
+contains 12 snapshot-scoped targets on this fixture. Both the single agent
+and executive arms passed all three checks on the immediate and repeated
+failure controls with scripted expression replacements.
+[Expression edit controls](expanded/results/organization-expression-scripted.json)
+
 The existing adaptive mutation search found a passing candidate on the
 same original fixture with zero inference calls. The public test selected
 the candidate, and the independent acceptance and regression checks passed.

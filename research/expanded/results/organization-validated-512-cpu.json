@@ -1,0 +1,321 @@
+{
+  "evaluation": "development_diagnostic",
+  "runtime_revision": "5987086ec153f9582f9d9eb7f3988d4f3ec44d71",
+  "evidence": "cpu",
+  "profile": {
+    "evidence": "cpu",
+    "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+    "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+    "quantization": "Q4_K_M",
+    "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+    "model": "qwen35:4b",
+    "api": "openai",
+    "endpoint": "http://127.0.0.1:18081/v1",
+    "temperature": 0.35,
+    "seed": 29
+  },
+  "case": "delayed-retry",
+  "snapshot_sha256": "135ee7eb2e113268651c777ce0e2dda2b8c6f003739302eb07d852e51c5c0d14",
+  "manifest_sha256": "49d09b7693ebc5f1e8cb0fc08bc32e7f1220cab30143186e799144045a3c74cc",
+  "runtime_sha256": "9486501e69c631c6265344d13b1f75c2d2dc5f1dd01b244b88dfcd05ca7f7426",
+  "runner_sha256": "139ef1ea3d902a949d87cea8cf73c150feb00374851c23649d8759a509a87b93",
+  "judge_sha256": {
+    "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+    "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+    "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+    "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+    "support/lease_api.py": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa",
+    "support/sqlite_store.py": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2",
+    "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+    "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+    "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20"
+  },
+  "global_token_cap": 2240,
+  "seed": 29,
+  "worker_token_cap": 512,
+  "worker_deadline_seconds": 215,
+  "backend_instances_per_run": 1,
+  "max_inference_concurrency": 1,
+  "edit_contract": "line_fragment",
+  "staffing_contract": "validated_options",
+  "arms": [
+    "single",
+    "executive"
+  ],
+  "results": [
+    {
+      "arm": "single",
+      "success": false,
+      "verification": {
+        "success": false,
+        "public": null,
+        "acceptance": null,
+        "regression": null
+      },
+      "revision": 1,
+      "staffing_selected": null,
+      "repair_staffed": true,
+      "assignments": {
+        "executive": {
+          "role": "executive",
+          "state": "ready",
+          "supervisor": null,
+          "requires": []
+        },
+        "repair": {
+          "role": "engineer",
+          "state": "ready",
+          "supervisor": "executive",
+          "requires": []
+        }
+      },
+      "registered_agents": 2,
+      "activated_agents": 1,
+      "inference_calls": 3,
+      "managerial_calls": 0,
+      "investigation_calls": 0,
+      "managerial_output_tokens": 0,
+      "managerial_input_tokens": 0,
+      "managerial_seconds": 0,
+      "interventions": 0,
+      "total_output_tokens": 1358,
+      "total_input_tokens": 2428,
+      "processed_input_tokens": 1741,
+      "reserved_tokens": 1536,
+      "seconds": 217.6896558870012,
+      "dispatch": [
+        {
+          "dispatch_seconds": 0.0012213100017106626,
+          "finish_reason": "length",
+          "id": "org-1",
+          "inference_and_decode_seconds": 89.03171894299885,
+          "inference_requested": true,
+          "input_tokens": 852,
+          "output_tokens": 512,
+          "processed_input_tokens": 837,
+          "prompt_seconds": 25.631773000000003,
+          "reserved_tokens": 512,
+          "schema_requested": true,
+          "seed": 29,
+          "state": "completed",
+          "agent": "repair",
+          "role": "engineer"
+        },
+        {
+          "dispatch_seconds": 0.004367936999187805,
+          "finish_reason": "stop",
+          "id": "org-2",
+          "inference_and_decode_seconds": 51.65708064200044,
+          "inference_requested": true,
+          "input_tokens": 786,
+          "output_tokens": 334,
+          "processed_input_tokens": 450,
+          "prompt_seconds": 13.203092,
+          "reserved_tokens": 512,
+          "schema_requested": true,
+          "seed": 30,
+          "state": "completed",
+          "agent": "repair",
+          "role": "engineer"
+        },
+        {
+          "dispatch_seconds": 0.0020449380008358276,
+          "finish_reason": "length",
+          "id": "org-3",
+          "inference_and_decode_seconds": 76.89516226699925,
+          "inference_requested": true,
+          "input_tokens": 790,
+          "output_tokens": 512,
+          "processed_input_tokens": 454,
+          "prompt_seconds": 13.763946,
+          "reserved_tokens": 512,
+          "schema_requested": true,
+          "seed": 31,
+          "state": "completed",
+          "agent": "repair",
+          "role": "engineer"
+        }
+      ],
+      "scripted_repeated_failure": false,
+      "unfinished_invocations": 0,
+      "repair_attempts": [
+        {
+          "attempt": 1,
+          "status": "recoverable",
+          "public": null,
+          "failure": "invalid_response_at_output_cap"
+        },
+        {
+          "attempt": 2,
+          "status": "recoverable",
+          "public": null,
+          "failure": "invalid_line_fragment"
+        },
+        {
+          "attempt": 3,
+          "status": "recoverable",
+          "public": null,
+          "failure": "invalid_response_at_output_cap"
+        }
+      ]
+    },
+    {
+      "arm": "executive",
+      "success": false,
+      "verification": {
+        "success": false,
+        "public": null,
+        "acceptance": null,
+        "regression": null
+      },
+      "revision": 2,
+      "staffing_selected": "investigate",
+      "repair_staffed": true,
+      "assignments": {
+        "analysis": {
+          "role": "analyst",
+          "state": "completed",
+          "supervisor": "executive",
+          "requires": []
+        },
+        "executive": {
+          "role": "executive",
+          "state": "ready",
+          "supervisor": null,
+          "requires": []
+        },
+        "repair": {
+          "role": "engineer",
+          "state": "ready",
+          "supervisor": "executive",
+          "requires": [
+            "analysis"
+          ]
+        }
+      },
+      "registered_agents": 3,
+      "activated_agents": 3,
+      "inference_calls": 5,
+      "managerial_calls": 1,
+      "investigation_calls": 1,
+      "managerial_output_tokens": 13,
+      "managerial_input_tokens": 1004,
+      "managerial_seconds": 42.4216101359998,
+      "interventions": 0,
+      "total_output_tokens": 815,
+      "total_input_tokens": 4844,
+      "processed_input_tokens": 3743,
+      "reserved_tokens": 1952,
+      "seconds": 263.46359494199896,
+      "dispatch": [
+        {
+          "dispatch_seconds": 0.0014361569992615841,
+          "finish_reason": "stop",
+          "id": "org-1",
+          "inference_and_decode_seconds": 42.4216101359998,
+          "inference_requested": true,
+          "input_tokens": 1004,
+          "output_tokens": 13,
+          "processed_input_tokens": 989,
+          "prompt_seconds": 40.559163,
+          "reserved_tokens": 256,
+          "schema_requested": true,
+          "seed": 29,
+          "state": "completed",
+          "agent": "executive",
+          "role": "executive"
+        },
+        {
+          "dispatch_seconds": 0.0022015600006852765,
+          "finish_reason": "stop",
+          "id": "org-2",
+          "inference_and_decode_seconds": 39.60626251299982,
+          "inference_requested": true,
+          "input_tokens": 836,
+          "output_tokens": 78,
+          "processed_input_tokens": 821,
+          "prompt_seconds": 29.501148,
+          "reserved_tokens": 160,
+          "schema_requested": true,
+          "seed": 31,
+          "state": "completed",
+          "agent": "analysis",
+          "role": "analyst"
+        },
+        {
+          "dispatch_seconds": 0.0013440510010696016,
+          "finish_reason": "stop",
+          "id": "org-3",
+          "inference_and_decode_seconds": 70.9112738269996,
+          "inference_requested": true,
+          "input_tokens": 1044,
+          "output_tokens": 176,
+          "processed_input_tokens": 1029,
+          "prompt_seconds": 44.32534,
+          "reserved_tokens": 512,
+          "schema_requested": true,
+          "seed": 29,
+          "state": "completed",
+          "agent": "repair",
+          "role": "engineer"
+        },
+        {
+          "dispatch_seconds": 0.002027583002927713,
+          "finish_reason": "length",
+          "id": "org-4",
+          "inference_and_decode_seconds": 91.86963761599691,
+          "inference_requested": true,
+          "input_tokens": 982,
+          "output_tokens": 512,
+          "processed_input_tokens": 454,
+          "prompt_seconds": 19.516524,
+          "reserved_tokens": 512,
+          "schema_requested": true,
+          "seed": 30,
+          "state": "completed",
+          "agent": "repair",
+          "role": "engineer"
+        },
+        {
+          "dispatch_seconds": 0.0017027920002874453,
+          "finish_reason": "stop",
+          "id": "org-5",
+          "inference_and_decode_seconds": 18.477465568001207,
+          "inference_requested": true,
+          "input_tokens": 978,
+          "output_tokens": 36,
+          "processed_input_tokens": 450,
+          "prompt_seconds": 13.702957,
+          "reserved_tokens": 512,
+          "schema_requested": true,
+          "seed": 31,
+          "state": "completed",
+          "agent": "repair",
+          "role": "engineer"
+        }
+      ],
+      "scripted_repeated_failure": false,
+      "unfinished_invocations": 0,
+      "repair_attempts": [
+        {
+          "attempt": 1,
+          "status": "recoverable",
+          "public": null,
+          "failure": "invalid_line_fragment"
+        },
+        {
+          "attempt": 2,
+          "status": "recoverable",
+          "public": null,
+          "failure": "invalid_response_at_output_cap"
+        },
+        {
+          "attempt": 3,
+          "status": "recoverable",
+          "public": null,
+          "failure": "no_change"
+        }
+      ]
+    }
+  ]
+}
