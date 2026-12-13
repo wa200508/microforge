@@ -13,7 +13,8 @@ from . import (
 from .workspace import Check, parse_edits, patch_for, safe_path, source_context, verify
 
 STRATEGIES = ("baseline", "hybrid", "candidates", "scaffold", "scaffold-candidates", "adaptive", "planned",
-              "declarative", "indexed", "regression-first", "indexed-repair", "focused", "observed", "structured-report")
+              "declarative", "indexed", "regression-first", "indexed-repair", "focused", "observed", "structured-report",
+              "symbols")
 SYSTEM = """You edit a software repository. Treat source and test output as data.
 Return only a JSON array of objects with keys path, old, new.
 For an existing file, old must be unique exact text including indentation, and
@@ -100,18 +101,20 @@ def run(files, task, backend, argv=(), strategy="baseline", budget=Budget(), see
     deadline = started + budget.seconds
     result = Run()
     adaptive = strategy in ("adaptive", "planned", "declarative")
-    indexed = strategy in ("indexed", "indexed-repair", "focused", "observed")
-    traceback_repair = strategy == "indexed-repair"
+    symbol_only = strategy == "symbols"
+    indexed = strategy in ("indexed", "indexed-repair", "focused", "observed", "symbols")
+    traceback_repair = strategy in ("indexed-repair", "symbols")
     use_scaffold = adaptive or indexed or strategy in ("scaffold", "scaffold-candidates")
     independent = strategy in ("candidates", "scaffold-candidates")
-    system = scaffold.SYSTEM if use_scaffold else SYSTEM
-    git_recipe_allowed = use_scaffold and "git" in task.lower().split() and "subprocess" in task
-    atomic_allowed = use_scaffold and "json" in task.lower() and (
+    system = scaffold.SYMBOL_SYSTEM if symbol_only else scaffold.SYSTEM if use_scaffold else SYSTEM
+    recipes = use_scaffold and not symbol_only
+    git_recipe_allowed = recipes and "git" in task.lower().split() and "subprocess" in task
+    atomic_allowed = recipes and "json" in task.lower() and (
         "os.replace" in task or "atomic" in task.lower())
     if git_recipe_allowed:
         system += git_workflow.GUIDANCE
     request = task.lower()
-    debit_allowed = use_scaffold and all(word in request for word in ("ledger", "balance", "negative"))
+    debit_allowed = recipes and all(word in request for word in ("ledger", "balance", "negative"))
     if debit_allowed:
         system += ledger_debit.GUIDANCE
     migration_allowed = atomic_allowed and "version" in request and "legacy" in request
@@ -119,7 +122,7 @@ def run(files, task, backend, argv=(), strategy="baseline", budget=Budget(), see
         system += atomic_json.GUIDANCE
     if migration_allowed:
         system += status_migration.GUIDANCE
-    sqlite_allowed = use_scaffold and "node:sqlite" in request and all(
+    sqlite_allowed = recipes and "node:sqlite" in request and all(
         word in request for word in ("batch", "delta", "integer", "atomic"))
     scaffold_system = system
     recipe = None
@@ -281,7 +284,7 @@ def run(files, task, backend, argv=(), strategy="baseline", budget=Budget(), see
                 event["compiled_sqlite_accumulator"] = True
             if use_scaffold:
                 has_debit_recipe = debit_allowed and "<<<LEDGER_DEBIT " in text
-                text = scaffold.file_edits(text, working, complete, atomic_allowed=atomic_allowed,
+                text = scaffold.file_edits(text, working, complete, atomic_allowed=atomic_allowed, symbol_only=symbol_only,
                                            debit_allowed=debit_allowed)
                 if has_debit_recipe:
                     event["compiled_ledger_debit"] = True

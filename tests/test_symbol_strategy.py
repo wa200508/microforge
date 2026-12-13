@@ -1,0 +1,74 @@
+"""Exercise declaration edits through the public agent pipeline."""
+
+import json
+import sys
+import unittest
+
+from microforge.agent import Budget, run
+from microforge.backend import Replay
+
+
+def generate(source, response, verify=()):
+    return run({"tool.py": (source, 0o644)}, "Update the CLI output.", Replay([{"text": response}]),
+               verify, "symbols", Budget(attempts=1))
+
+
+class SymbolStrategyTests(unittest.TestCase):
+    def test_adds_a_class_before_reversed_entry_guard_and_keeps_module_content(self):
+        source = (b'"""CLI tools."""\r\nfrom __future__ import annotations\r\n\r\n'
+                  b'def preserved():\r\n    return "unchanged"\r\n\r\n'
+                  b'def run():\r\n    return "old"\r\n\r\n'
+                  b'if "__main__" == __name__:\r\n    print(run())\r\n')
+        response = """<<<PYTHON tool.py:run>>>
+def run():
+    return Formatter().render()
+<<<END>>>
+<<<PYTHON tool.py:Formatter>>>
+import json
+class Formatter:
+    def render(self):
+        return json.dumps({"value": 7})
+<<<END>>>"""
+        verify = [sys.executable, "-c",
+                  "import json, subprocess, sys; "
+                  "assert json.loads(subprocess.check_output([sys.executable, 'tool.py'])) == {'value': 7}"]
+        result = generate(source, response, verify)
+        self.assertEqual(result.status, "passed", result.events)
+        edited = result.changed["tool.py"][0]
+        self.assertIn(b'def preserved():\r\n    return "unchanged"\r\n', edited)
+        self.assertIn(b'from __future__ import annotations\r\nimport json\r\n', edited)
+        self.assertNotIn(b"\n", edited.replace(b"\r\n", b""))
+        self.assertLess(edited.index(b"class Formatter"), edited.index(b'if "__main__" == __name__'))
+
+    def test_rejects_existing_python_whole_file_and_anchored_edits(self):
+        source = b"value = 1\n"
+        responses = (
+            "<<<FILE tool.py>>>\nvalue = 2\n<<<END>>>",
+            json.dumps([{"path": "tool.py", "old": "1", "new": "2"}]),
+        )
+        for response in responses:
+            with self.subTest(response=response):
+                result = generate(source, response)
+                self.assertFalse(result.patch)
+                self.assertEqual(result.events[0]["status"], "invalid_edit")
+
+    def test_rejects_overlapping_declarations_in_either_order(self):
+        source = b"class Box:\n    def count(self):\n        return 0\n"
+        whole = "<<<PYTHON tool.py:Box>>>\nclass Box:\n    def count(self):\n        return 1\n<<<END>>>\n"
+        method = "<<<PYTHON tool.py:Box.count>>>\ndef count(self):\n    return 2\n<<<END>>>\n"
+        for response in (whole + method, method + whole, method + method):
+            result = generate(source, response)
+            self.assertFalse(result.patch)
+            self.assertIn("Overlapping edits", result.events[0]["detail"])
+
+    def test_allows_new_files_with_existing_symbol_changes(self):
+        source = b"def count():\n    return 1\n"
+        response = ("<<<PYTHON tool.py:count>>>\ndef count():\n    return 2\n<<<END>>>\n"
+                    "<<<FILE explain.txt>>>\nThe counter now returns two.\n<<<END>>>")
+        result = generate(source, response)
+        self.assertEqual(result.status, "unchecked", result.events)
+        self.assertEqual(set(result.changed), {"tool.py", "explain.txt"})
+
+
+if __name__ == "__main__":
+    unittest.main()

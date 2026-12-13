@@ -535,3 +535,37 @@ this arm. [Fresh bound run](results/lendline-bound-cpu.json).
 | Observed | 1 | 423 | 6/14 | 6/8 | 0/1 |
 | Structured report | 4 | 396 | 8/14 | 8/8 | 0/1 |
 | Structured report with trace binding | 3 | 303 | 8/14 | 8/8 | 0/1 |
+
+## Declaration-scoped editing
+
+Relay's reference-assisted run stopped inside a complete-file block. The
+`symbols` strategy asks for one named Python declaration per edit. It
+keeps existing declarations outside the edit and places additions before
+an existing module entry guard. The runtime rejects overlapping edits and
+whole-file replacements of existing Python modules. The indexed retrieval
+and verified closure correction are shared with `indexed-repair`.
+
+The authored control encoded each reference as a whole file and as
+changed declarations. Both encodings passed the same public, acceptance,
+and regression checks in all three cases. The pinned 4B tokenizer gave
+these reply lengths. The controls used no inference calls.
+
+| Fixture | Whole-file tokens | Declaration tokens |
+| --- | ---: | ---: |
+| Relay plugins | 1,010 | 910 |
+| Quarry recovery | 1,010 | 998 |
+| Rill connectivity | 373 | 125 |
+
+[Authored controls](results/authored-symbol-encodings.json).
+
+```sh
+python research/expanded/symbol_edit_probe.py \
+  --tokenizer http://127.0.0.1:18081 \
+  --tokenizer-profile benchmarks/expanded/profiles/relay-symbols-cpu.json
+```
+
+The live arms use `relay-symbols-cpu.json` and `rill-symbols-cpu.json` with
+`run_matrix.py`. Stage the same offline plugin lifecycle and graph-query
+reference notes used by the prior Relay and Rill arms. The current Rill
+judge meters additional adjacency access methods. The recorded paired
+run uses the original staged Rill judge to keep its comparison fixed.

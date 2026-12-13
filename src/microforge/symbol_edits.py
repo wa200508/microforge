@@ -34,7 +34,22 @@ def declaration(nodes, name):
     return matches[0] if matches else None
 
 
-def replace_symbol(source, qualified_name, replacement):
+def entry_guard(nodes):
+    for node in nodes:
+        if not isinstance(node, ast.If) or not isinstance(node.test, ast.Compare):
+            continue
+        test = node.test
+        if len(test.ops) != 1 or not isinstance(test.ops[0], ast.Eq):
+            continue
+        left, right = test.left, test.comparators[0]
+        if isinstance(left, ast.Constant):
+            left, right = right, left
+        if isinstance(left, ast.Name) and left.id == "__name__" and isinstance(right, ast.Constant) and right.value == "__main__":
+            return node
+    return None
+
+
+def replace_symbol(source, qualified_name, replacement, *, before_main=False):
     names = qualified_name.split(".")
     if not 1 <= len(names) <= 2 or not all(name.isidentifier() for name in names):
         raise ValueError("Expected a Python function, class, or Class.method name")
@@ -69,8 +84,15 @@ def replace_symbol(source, qualified_name, replacement):
         indent = lines[first][:len(lines[first]) - len(lines[first].lstrip())]
         after = "".join(lines[end:])
     else:
-        end = parent.end_lineno if parent is not None else len(lines)
+        guard = entry_guard(tree.body) if before_main and parent is None else None
+        end = len(lines)
+        if parent is not None:
+            end = parent.end_lineno
+        elif guard is not None:
+            end = guard.lineno - 1
         before, after = "".join(lines[:end]), "".join(lines[end:])
+        if guard:
+            after = newline + after
         if before:
             before += newline if before.endswith("\n") else newline * 2
         if parent is not None:
