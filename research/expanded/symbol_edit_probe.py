@@ -41,6 +41,7 @@ def symbolic_response(name, starting, authored):
                and ast.dump(node) not in existing]
     lines = authored.splitlines()
     blocks = []
+    fragments = []
     for identity, declaration in desired.items():
         if identity in previous and ast.dump(previous[identity]) == ast.dump(declaration):
             continue
@@ -48,10 +49,13 @@ def symbolic_response(name, starting, authored):
         body = lines[beginning - 1:declaration.end_lineno]
         if not blocks:
             body = imports + body
-        blocks.append(f"<<<PYTHON {name}:{identity}>>>\n" + "\n".join(body) + "\n<<<END>>>\n")
+        fragment = "\n".join(body)
+        fragments.append(fragment)
+        blocks.append(f"<<<PYTHON {name}:{identity}>>>\n{fragment}\n<<<END>>>\n")
     if not blocks:
         raise ValueError("No authored declaration changes")
-    return "".join(blocks), len(blocks)
+    combined = "\n\n".join(fragments)
+    return "".join(blocks), f"<<<PYTHON {name}>>>\n{combined}\n<<<END>>>\n", len(blocks)
 
 
 def count_tokens(backend, text):
@@ -74,10 +78,12 @@ def compare(tokenizer):
         support = read_support(ROOT, suite["support_files"])
         authored = (ROOT / "references" / case["id"] / module).read_text(encoding="utf-8")
         standalone = f"<<<FILE {module}>>>\n{authored.rstrip()}\n<<<END>>>\n"
-        symbol_text, count = symbolic_response(module, files[module][0].decode("utf-8"), authored)
+        symbol_text, fragment, count = symbolic_response(module, files[module][0].decode("utf-8"), authored)
         public, accept, regression = (command_args(case[name], ROOT, support)
                                       for name in ("verify", "accept", "regression"))
-        for strategy, reply in (("indexed-repair", standalone), ("symbols", symbol_text)):
+        for encoding, strategy, reply in (("whole-file", "indexed-repair", standalone),
+                                          ("named-declarations", "symbols", symbol_text),
+                                          ("module-fragment", "symbols", fragment)):
             result = run(files, case["task"], Replay([{"text": reply}]), public, strategy,
                          Budget(attempts=1, context_chars=16000, output_tokens=4096))
             candidate = files | result.changed
@@ -86,10 +92,10 @@ def compare(tokenizer):
             if (result.status, passed, preserved) != ("passed", "passed", "passed"):
                 raise ValueError(f"Authored encoding failed on {case['id']}: {strategy} {result.status} {passed} {preserved}")
             rows.append({
-                "case": case["id"], "strategy": strategy, "snapshot_sha256": digest(files),
+                "case": case["id"], "strategy": strategy, "encoding": encoding, "snapshot_sha256": digest(files),
                 "manifest_sha256": sha(manifest), "judge_sha256": {key: sha(data) for key, data in support.items()},
                 "reply_bytes": len(reply.encode()), "tokenized_reply_tokens": count_tokens(tokenizer, reply),
-                "declaration_blocks": count if strategy == "symbols" else None, "acceptance": passed,
+                "declaration_blocks": count if encoding == "named-declarations" else 1, "acceptance": passed,
                 "regression": preserved, "new_inference_calls": 0,
             })
     return {"evidence": "authored_candidate_replay", "runtime_sha256": runtime_fingerprint(),

@@ -569,3 +569,20 @@ The live arms use `relay-symbols-cpu.json` and `rill-symbols-cpu.json` with
 reference notes used by the prior Relay and Rill arms. The current Rill
 judge meters additional adjacency access methods. The recorded paired
 run uses the original staged Rill judge to keep its comparison fixed.
+
+In the first live declaration arm, Rill passed acceptance and regression
+with 282 generated tokens. Relay stopped at 981 tokens with a complete
+reply. Its edit was rejected because the model used the example path and
+grouped several declarations inside a single named block.
+[Relay](results/relay-symbols-cpu.json) and [Rill](results/rill-symbols-cpu.json).
+
+The follow-up accepts an existing module path followed by a fragment of
+imports and top-level declarations. It compiles the fragment into the
+same named edits and rejects executable statements outside declarations,
+unrecognized module paths, and overlapping changes. In tasks with a
+declared Python artifact, the prompt shows that path in the block header.
+
+The authored module fragments needed 807 tokens for Relay, 935 for
+Quarry, and 123 for Rill. All three passed the same judges. The authored
+probe preserves the whole-file and separate-declaration controls.
+[Module fragment controls](results/authored-module-encodings.json).

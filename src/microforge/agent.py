@@ -236,6 +236,10 @@ def run(files, task, backend, argv=(), strategy="baseline", budget=Budget(), see
         prompt = f"Task:\n{task[:8000]}\n\nRepository snapshot:{source}{observed}{initial_evidence}"
         if required:
             prompt += "\nRequired repository files after editing: " + ", ".join(sorted(required))
+        if symbol_only:
+            choices = sorted(path for path in required & working.keys() if path.endswith(".py"))
+            if choices:
+                prompt += f"\nOpen a declaration block for this target with <<<PYTHON {choices[0]}>>>."
         if notes:
             prompt += f"\nPlanner suggestions (check these against the task): {notes}"
         if compatibility:

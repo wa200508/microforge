@@ -69,6 +69,35 @@ class Formatter:
         self.assertEqual(result.status, "unchecked", result.events)
         self.assertEqual(set(result.changed), {"tool.py", "explain.txt"})
 
+    def test_module_fragment_applies_multiple_definitions_as_one_candidate(self):
+        source = b"def execute():\n    return 0\n\nif __name__ == '__main__':\n    print(execute())\n"
+        response = """<<<PYTHON tool.py>>>
+from decimal import Decimal
+class Scalar:
+    def value(self):
+        return Decimal("4.25")
+
+def execute():
+    return Scalar().value()
+<<<END>>>"""
+        verify = [sys.executable, "-c", "import subprocess, sys; "
+                  "assert subprocess.check_output([sys.executable, 'tool.py']).strip() == b'4.25'"]
+        result = generate(source, response, verify)
+        self.assertEqual(result.status, "passed", result.events)
+        self.assertIn(b"if __name__ == '__main__':\n    print(execute())\n", result.changed["tool.py"][0])
+
+    def test_rejects_startup_code_and_unknown_python_module_targets(self):
+        source = b"def keep():\n    return 1\n"
+        cases = (
+            ("<<<PYTHON tool.py>>>\ndef keep():\n    return 2\nkeep()\n<<<END>>>", "imports and declarations"),
+            ("<<<PYTHON placeholder.py:keep>>>\ndef keep():\n    return 2\n<<<END>>>", "existing module path"),
+        )
+        for response, expected in cases:
+            with self.subTest(expected=expected):
+                result = generate(source, response)
+                self.assertFalse(result.patch)
+                self.assertIn(expected, result.events[0]["detail"])
+
 
 if __name__ == "__main__":
     unittest.main()

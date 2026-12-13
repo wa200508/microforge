@@ -1,0 +1,165 @@
+{
+  "evidence": "authored_candidate_replay",
+  "runtime_sha256": "498011dd2404b12d231d07bbddf43f4ec7415d25ed2370864db742827f401e2e",
+  "probe_sha256": "11ed7293d5665bc6aad38a4de075f94487138959a7b4ab3d0410e90cb3c259e9",
+  "tokenizer_used": true,
+  "cases": [
+    {
+      "case": "relay-plugins",
+      "strategy": "indexed-repair",
+      "encoding": "whole-file",
+      "snapshot_sha256": "d25107db8758efcdc2782ef874cc17e5d4f767f85dee4c0f2e8937ae7ed74dd5",
+      "manifest_sha256": "1bed13819c6a5a799184dbf6abb56e47b0b17eb5fdc8df598d3ca42bd44f97b6",
+      "judge_sha256": {
+        "support/relay_judge.py": "eea8ddda4d544ea195c7baa303a25e8be27b5a1e3c754b57bdba1338b7fcc6e5",
+        "support/relay_format.py": "9da8e6f543f7515644be18d2637fce10abca82338a28acaecf1ccc788274121b"
+      },
+      "reply_bytes": 4289,
+      "tokenized_reply_tokens": 1010,
+      "declaration_blocks": 1,
+      "acceptance": "passed",
+      "regression": "passed",
+      "new_inference_calls": 0
+    },
+    {
+      "case": "relay-plugins",
+      "strategy": "symbols",
+      "encoding": "named-declarations",
+      "snapshot_sha256": "d25107db8758efcdc2782ef874cc17e5d4f767f85dee4c0f2e8937ae7ed74dd5",
+      "manifest_sha256": "1bed13819c6a5a799184dbf6abb56e47b0b17eb5fdc8df598d3ca42bd44f97b6",
+      "judge_sha256": {
+        "support/relay_judge.py": "eea8ddda4d544ea195c7baa303a25e8be27b5a1e3c754b57bdba1338b7fcc6e5",
+        "support/relay_format.py": "9da8e6f543f7515644be18d2637fce10abca82338a28acaecf1ccc788274121b"
+      },
+      "reply_bytes": 3765,
+      "tokenized_reply_tokens": 910,
+      "declaration_blocks": 9,
+      "acceptance": "passed",
+      "regression": "passed",
+      "new_inference_calls": 0
+    },
+    {
+      "case": "relay-plugins",
+      "strategy": "symbols",
+      "encoding": "module-fragment",
+      "snapshot_sha256": "d25107db8758efcdc2782ef874cc17e5d4f767f85dee4c0f2e8937ae7ed74dd5",
+      "manifest_sha256": "1bed13819c6a5a799184dbf6abb56e47b0b17eb5fdc8df598d3ca42bd44f97b6",
+      "judge_sha256": {
+        "support/relay_judge.py": "eea8ddda4d544ea195c7baa303a25e8be27b5a1e3c754b57bdba1338b7fcc6e5",
+        "support/relay_format.py": "9da8e6f543f7515644be18d2637fce10abca82338a28acaecf1ccc788274121b"
+      },
+      "reply_bytes": 3426,
+      "tokenized_reply_tokens": 807,
+      "declaration_blocks": 1,
+      "acceptance": "passed",
+      "regression": "passed",
+      "new_inference_calls": 0
+    },
+    {
+      "case": "quarry-recovery",
+      "strategy": "indexed-repair",
+      "encoding": "whole-file",
+      "snapshot_sha256": "a41c7c4e5b4a4c0aae56d6aad66a4923c30f8e7b671f6b5d5ca4c811b0fe0f97",
+      "manifest_sha256": "9ad3f2367b11f35688fcb2b2c1f425064fbaefaecace03c53906b49f22f71ca4",
+      "judge_sha256": {
+        "support/quarry_judge.py": "1f351b1492cefc73ee592def2bc579f296b68e5f9ff312002430281963bc7d12"
+      },
+      "reply_bytes": 4124,
+      "tokenized_reply_tokens": 1010,
+      "declaration_blocks": 1,
+      "acceptance": "passed",
+      "regression": "passed",
+      "new_inference_calls": 0
+    },
+    {
+      "case": "quarry-recovery",
+      "strategy": "symbols",
+      "encoding": "named-declarations",
+      "snapshot_sha256": "a41c7c4e5b4a4c0aae56d6aad66a4923c30f8e7b671f6b5d5ca4c811b0fe0f97",
+      "manifest_sha256": "9ad3f2367b11f35688fcb2b2c1f425064fbaefaecace03c53906b49f22f71ca4",
+      "judge_sha256": {
+        "support/quarry_judge.py": "1f351b1492cefc73ee592def2bc579f296b68e5f9ff312002430281963bc7d12"
+      },
+      "reply_bytes": 4026,
+      "tokenized_reply_tokens": 998,
+      "declaration_blocks": 6,
+      "acceptance": "passed",
+      "regression": "passed",
+      "new_inference_calls": 0
+    },
+    {
+      "case": "quarry-recovery",
+      "strategy": "symbols",
+      "encoding": "module-fragment",
+      "snapshot_sha256": "a41c7c4e5b4a4c0aae56d6aad66a4923c30f8e7b671f6b5d5ca4c811b0fe0f97",
+      "manifest_sha256": "9ad3f2367b11f35688fcb2b2c1f425064fbaefaecace03c53906b49f22f71ca4",
+      "judge_sha256": {
+        "support/quarry_judge.py": "1f351b1492cefc73ee592def2bc579f296b68e5f9ff312002430281963bc7d12"
+      },
+      "reply_bytes": 3816,
+      "tokenized_reply_tokens": 935,
+      "declaration_blocks": 1,
+      "acceptance": "passed",
+      "regression": "passed",
+      "new_inference_calls": 0
+    },
+    {
+      "case": "rill-connectivity",
+      "strategy": "indexed-repair",
+      "encoding": "whole-file",
+      "snapshot_sha256": "b7f12d4075b5ec93e429c9f6fa7e204e0fd2415b6cc8305db885e625239d2c00",
+      "manifest_sha256": "634c2affbba97e8fe9605259659c3e058aed5d45056d5c7116659968fd95f5b3",
+      "judge_sha256": {
+        "support/rill_judge.py": "1d5b8ca705c19137dff08b41e5df638686a714702481e3d25e163db5c0dfe511",
+        "support/rill_baseline.py": "1ce0f600dbc1da5a0d5a2885a585a9f8217af52ec67889b13f87b7afd8037939"
+      },
+      "reply_bytes": 1610,
+      "tokenized_reply_tokens": 373,
+      "declaration_blocks": 1,
+      "acceptance": "passed",
+      "regression": "passed",
+      "new_inference_calls": 0
+    },
+    {
+      "case": "rill-connectivity",
+      "strategy": "symbols",
+      "encoding": "named-declarations",
+      "snapshot_sha256": "b7f12d4075b5ec93e429c9f6fa7e204e0fd2415b6cc8305db885e625239d2c00",
+      "manifest_sha256": "634c2affbba97e8fe9605259659c3e058aed5d45056d5c7116659968fd95f5b3",
+      "judge_sha256": {
+        "support/rill_judge.py": "1d5b8ca705c19137dff08b41e5df638686a714702481e3d25e163db5c0dfe511",
+        "support/rill_baseline.py": "1ce0f600dbc1da5a0d5a2885a585a9f8217af52ec67889b13f87b7afd8037939"
+      },
+      "reply_bytes": 563,
+      "tokenized_reply_tokens": 125,
+      "declaration_blocks": 1,
+      "acceptance": "passed",
+      "regression": "passed",
+      "new_inference_calls": 0
+    },
+    {
+      "case": "rill-connectivity",
+      "strategy": "symbols",
+      "encoding": "module-fragment",
+      "snapshot_sha256": "b7f12d4075b5ec93e429c9f6fa7e204e0fd2415b6cc8305db885e625239d2c00",
+      "manifest_sha256": "634c2affbba97e8fe9605259659c3e058aed5d45056d5c7116659968fd95f5b3",
+      "judge_sha256": {
+        "support/rill_judge.py": "1d5b8ca705c19137dff08b41e5df638686a714702481e3d25e163db5c0dfe511",
+        "support/rill_baseline.py": "1ce0f600dbc1da5a0d5a2885a585a9f8217af52ec67889b13f87b7afd8037939"
+      },
+      "reply_bytes": 551,
+      "tokenized_reply_tokens": 123,
+      "declaration_blocks": 1,
+      "acceptance": "passed",
+      "regression": "passed",
+      "new_inference_calls": 0
+    }
+  ],
+  "tokenizer": {
+    "model": "qwen35:4b",
+    "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+    "quantization": "Q4_K_M",
+    "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+    "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+  }
+}

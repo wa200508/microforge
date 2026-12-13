@@ -49,6 +49,30 @@ def entry_guard(nodes):
     return None
 
 
+def fragment_declarations(fragment):
+    """Compile one module fragment into a series of named replacement requests."""
+    source = textwrap.dedent(fragment).strip()
+    try:
+        nodes = ast.parse(source).body
+    except (SyntaxError, RecursionError) as exc:
+        raise ValueError(f"Invalid Python module fragment: {exc}") from exc
+    imports, changes = [], []
+    lines = source.splitlines(keepends=True)
+    for node in nodes:
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            imports.append(ast.unparse(node) + "\n")
+        elif isinstance(node, DECLARATIONS):
+            first = min([node.lineno, *(decorator.lineno for decorator in node.decorator_list)])
+            changes.append((node.name, "".join(lines[first - 1:node.end_lineno])))
+        else:
+            raise ValueError("A Python module fragment may contain imports and declarations")
+    if not changes:
+        raise ValueError("A Python module fragment needs a named declaration")
+    name, content = changes[0]
+    changes[0] = (name, "".join(imports) + content)
+    return changes
+
+
 def replace_symbol(source, qualified_name, replacement, *, before_main=False):
     names = qualified_name.split(".")
     if not 1 <= len(names) <= 2 or not all(name.isidentifier() for name in names):
