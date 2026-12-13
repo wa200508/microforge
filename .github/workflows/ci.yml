@@ -67,6 +67,7 @@ jobs:
       - run: python research/expanded/symbol_edit_probe.py
       - run: python research/expanded/adaptive_symbols_probe.py
       - run: python research/expanded/range_edit_probe.py
+      - run: python research/expanded/swarm_lendline.py
       - run: python research/expanded/lendline_scale_probe.py "$RUNNER_TEMP/lendline-scale" --sites 8 --budget 2400 > "$RUNNER_TEMP/lendline-scale.json"
       - run: python benchmarks/expanded/variants/materialize_lendline.py "$RUNNER_TEMP/lendline-validation"
       - run: python benchmarks/expanded/check_suite.py "$RUNNER_TEMP/lendline-validation/architecture-validation.json"

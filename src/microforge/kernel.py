@@ -27,16 +27,18 @@ class Agent:
     max_tokens: int = 256
     max_seconds: float = 30
     permissions: tuple[str, ...] = ("infer",)
+    output_schema: dict | None = None
 
 
 class Kernel:
     def __init__(self, database: Path, backend, max_context_chars=8000,
-                 max_agents=1000, max_findings=5000):
+                 max_agents=1000, max_findings=5000, *, journal_dispatch=False):
         self.database = database
         self.backend = backend
         self.max_context_chars = max_context_chars
         self.max_agents = max_agents
         self.max_findings = max_findings
+        self.journal_dispatch = journal_dispatch
         with closing(self.connect()) as db, db:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS agents (
@@ -49,6 +51,10 @@ class Kernel:
                     PRIMARY KEY (key, digest, agent)
                 );
             """)
+            if journal_dispatch:
+                db.execute("""CREATE TABLE IF NOT EXISTS dispatch_log (
+                    sequence INTEGER PRIMARY KEY, started TEXT NOT NULL, finished TEXT
+                )""")
 
     def connect(self):
         return sqlite3.connect(self.database)
@@ -59,7 +65,12 @@ class Kernel:
         if (agent.max_tokens <= 0 or agent.max_seconds <= 0
                 or not math.isfinite(agent.max_seconds) or agent.permissions != ("infer",)):
             raise ValueError("Agent must have positive limits and infer-only permissions")
-        spec = json.dumps(asdict(agent), sort_keys=True)
+        fields = asdict(agent)
+        if agent.output_schema is None:
+            del fields["output_schema"]
+        elif not isinstance(agent.output_schema, dict) or agent.output_schema.get("type") != "object":
+            raise ValueError("Agent output schemas must describe a JSON object")
+        spec = json.dumps(fields, sort_keys=True)
         if len(spec) > self.max_context_chars:
             raise ValueError("Agent specification exceeds context limit")
         with closing(self.connect()) as db, db:
@@ -120,6 +131,13 @@ class Kernel:
             for digest, agent, status, evidence in rows
         ]}
 
+    def dispatch_history(self):
+        if not self.journal_dispatch:
+            raise ValueError("Dispatch journaling was not enabled")
+        with closing(self.connect()) as db:
+            rows = db.execute("SELECT started, finished FROM dispatch_log ORDER BY sequence").fetchall()
+        return [json.loads(finished or started) for started, finished in rows]
+
     def _claim(self):
         with closing(self.connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
@@ -167,18 +185,34 @@ class Kernel:
                      "dispatch_seconds": call_started - switch_started,
                      "input_tokens": None, "output_tokens": None}
             state = "failed"
+            sequence = None
+            deadline_for_call = min(deadline, call_started + spec["max_seconds"])
             try:
                 if sum(len(message["content"]) for message in messages) > self.max_context_chars:
                     raise ValueError("Reconstructed context exceeds budget")
-                reply = self.backend.complete(messages, limit,
-                                              min(spec["max_seconds"], max(0.001, deadline - call_started)),
-                                              seed + len(events))
+                call_seed = seed + len(events)
+                schema = spec.get("output_schema")
+                if schema is not None:
+                    complete = getattr(self.backend, "complete_structured", None)
+                    if complete is None:
+                        raise ValueError("This backend has no structured decoding adapter")
+                    extra = (schema,)
+                else:
+                    complete, extra = self.backend.complete, ()
+                if self.journal_dispatch:
+                    event.update(seed=call_seed, schema_requested=schema is not None, inference_requested=True)
+                    with closing(self.connect()) as db, db:
+                        sequence = db.execute("INSERT INTO dispatch_log (started) VALUES (?)",
+                                              (json.dumps(event | {"state": "in_flight"}),)).lastrowid
+                reply = complete(messages, limit, max(0.001, deadline_for_call - monotonic()), call_seed, *extra)
                 event.update(input_tokens=reply.input_tokens, output_tokens=reply.output_tokens,
                              processed_input_tokens=reply.processed_input_tokens,
                              prompt_seconds=reply.prompt_seconds)
+                if getattr(reply, "finish_reason", None) is not None:
+                    event["finish_reason"] = reply.finish_reason
                 if reply.output_tokens is not None and reply.output_tokens > limit:
                     raise ValueError("Backend exceeded output budget")
-                if monotonic() > min(deadline, call_started + spec["max_seconds"]):
+                if monotonic() > deadline_for_call:
                     raise ValueError("Inference exceeded time budget")
                 if len(reply.text) > self.max_context_chars:
                     raise ValueError("Agent output exceeds storage limit")
@@ -197,5 +231,8 @@ class Kernel:
                     (state, json.dumps(output), identity),
                 )
                 event["state"] = state if cursor.rowcount else "cancelled"
+                if sequence is not None:
+                    db.execute("UPDATE dispatch_log SET finished=? WHERE sequence=?",
+                               (json.dumps(event), sequence))
             events.append(event)
         return events
