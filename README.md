@@ -44,7 +44,7 @@ Use the same OpenAI-compatible adapter with a local server exposing `/v1/chat/co
 | `hybrid` | Deterministic lexical ranking based on task terms and paths | Same retry and verification logic as baseline |
 | `candidates` | Files in path order | Independent seeded proposals against the same snapshot. Return the first verified candidate |
 | `scaffold` | Ranked files and initial verifier output | Convert file blocks into a patch and check Python and JSON syntax before execution |
-| `indexed` | Ranked source declarations and documentation sections under the same character budget | Use the scaffold editor with line-numbered excerpts |
+| `indexed` | Ranked source declarations and documentation sections under the same character budget | Use the scaffold editor with source ranges in excerpt headers |
 | `focused` | Prioritize excerpts that serve several supplied questions within one character budget | Use the indexed scaffold editor |
 | `observed` | Share the context budget between focused retrieval and output from trusted starting-state commands | Use the indexed scaffold editor |
 | `structured-report` | Divide the evidence and generated-token budgets across typed JSON sections | Assemble one report and verify the complete file |

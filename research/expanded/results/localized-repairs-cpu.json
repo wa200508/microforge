@@ -1,0 +1,216 @@
+{
+  "role": "development",
+  "evidence": "cpu",
+  "plan_sha256": "bb21927f4744bd58fa96e3e6584ca45ff4839c639fa03c702907b19c761927a9",
+  "runtime_sha256": "a61b0c7b53a6f4a0033c9b7eb1b82032651127a6ca233117e72734c64667c009",
+  "manifest_sha256": "4e82e885537697a86aeb18111fd71eeb12148b58c37c81ba9f4abedde14f7837",
+  "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+  "quantization": "Q4_K_M",
+  "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+  "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+  "arms": [
+    {
+      "strategy": "range-repair",
+      "seed": 29,
+      "cases": 2,
+      "successes": 0,
+      "regressions": 0,
+      "regression_evaluated": 0,
+      "total_seconds": 139.24060171599996,
+      "wall_seconds": 139.24126235,
+      "inference_calls": 2,
+      "judging_seconds": 0,
+      "input_tokens": 4735,
+      "output_tokens": 223,
+      "processed_input_tokens": 4545,
+      "prompt_seconds": 115.86339799999999,
+      "peak_host_bytes": null,
+      "peak_gpu_bytes": null,
+      "energy_joules": null,
+      "results": [
+        {
+          "id": "counts-one-tick-of-outage-as-running",
+          "category": "discrete_event_simulation",
+          "snapshot_sha256": "005f8410f7f5ab5966def42f13eb8ed495e67dfc3d4aa7f23b2004d1da56c8a4",
+          "success": false,
+          "agent_status": "exhausted",
+          "acceptance": null,
+          "regression": null,
+          "attempts": [
+            {
+              "attempt": 1,
+              "seed": 29,
+              "phase": "edit",
+              "prompt_chars": 8187,
+              "input_tokens": 2365,
+              "output_tokens": 180,
+              "reserved_output_tokens": 180,
+              "processed_input_tokens": 2365,
+              "prompt_seconds": 60.423164,
+              "inference_seconds": 79.16631637900002,
+              "refines_candidate": false,
+              "traceback_locations": 1,
+              "visible_traceback_locations": 1,
+              "status": "invalid_edit"
+            }
+          ],
+          "agent_seconds": 79.23543212000004,
+          "total_seconds": 79.24374803899997,
+          "judging_seconds": 0,
+          "failure": "exhausted",
+          "preflight": {
+            "status": "failed",
+            "seconds": 0.0651221940000255
+          },
+          "outcome": "Reached the 180-token cap inside an unfinished replacement block."
+        },
+        {
+          "id": "shallow-options-leak",
+          "category": "plugin_architecture",
+          "snapshot_sha256": "4c2a9416c384e4b20f7e091c2bb93a378b2ea3e624dada3109c2b344cc6f3a94",
+          "success": false,
+          "agent_status": "exhausted",
+          "acceptance": null,
+          "regression": null,
+          "attempts": [
+            {
+              "attempt": 1,
+              "seed": 29,
+              "phase": "edit",
+              "prompt_chars": 8575,
+              "input_tokens": 2370,
+              "output_tokens": 43,
+              "reserved_output_tokens": 180,
+              "processed_input_tokens": 2180,
+              "prompt_seconds": 55.440234,
+              "inference_seconds": 59.914454766000006,
+              "refines_candidate": false,
+              "traceback_locations": 0,
+              "visible_traceback_locations": 0,
+              "status": "invalid_edit"
+            }
+          ],
+          "agent_seconds": 59.982392825999966,
+          "total_seconds": 59.99685367699999,
+          "judging_seconds": 0,
+          "failure": "exhausted",
+          "preflight": {
+            "status": "failed",
+            "seconds": 0.06535702799999399
+          },
+          "outcome": "Addressed a two-line range and copied line numbers into the replacement and footer."
+        }
+      ]
+    },
+    {
+      "strategy": "symbols",
+      "seed": 29,
+      "cases": 2,
+      "successes": 0,
+      "regressions": 0,
+      "regression_evaluated": 0,
+      "total_seconds": 136.99821078799994,
+      "wall_seconds": 136.99862121399997,
+      "inference_calls": 2,
+      "judging_seconds": 0,
+      "input_tokens": 4150,
+      "output_tokens": 329,
+      "processed_input_tokens": 3934,
+      "prompt_seconds": 102.24666300000001,
+      "peak_host_bytes": null,
+      "peak_gpu_bytes": null,
+      "energy_joules": null,
+      "results": [
+        {
+          "id": "counts-one-tick-of-outage-as-running",
+          "category": "discrete_event_simulation",
+          "snapshot_sha256": "005f8410f7f5ab5966def42f13eb8ed495e67dfc3d4aa7f23b2004d1da56c8a4",
+          "success": false,
+          "agent_status": "exhausted",
+          "acceptance": null,
+          "regression": null,
+          "attempts": [
+            {
+              "attempt": 1,
+              "seed": 29,
+              "phase": "edit",
+              "prompt_chars": 8504,
+              "input_tokens": 2064,
+              "output_tokens": 180,
+              "reserved_output_tokens": 180,
+              "processed_input_tokens": 2064,
+              "prompt_seconds": 53.294632,
+              "inference_seconds": 71.87136875499999,
+              "status": "invalid_edit"
+            }
+          ],
+          "agent_seconds": 71.93880275400005,
+          "total_seconds": 71.94632407899996,
+          "judging_seconds": 0,
+          "failure": "exhausted",
+          "preflight": {
+            "status": "failed",
+            "seconds": 0.06496599500002276
+          },
+          "outcome": "Reached the 180-token cap inside an unfinished declaration."
+        },
+        {
+          "id": "shallow-options-leak",
+          "category": "plugin_architecture",
+          "snapshot_sha256": "4c2a9416c384e4b20f7e091c2bb93a378b2ea3e624dada3109c2b344cc6f3a94",
+          "success": false,
+          "agent_status": "exhausted",
+          "acceptance": null,
+          "regression": null,
+          "attempts": [
+            {
+              "attempt": 1,
+              "seed": 29,
+              "phase": "edit",
+              "prompt_chars": 8881,
+              "input_tokens": 2086,
+              "output_tokens": 149,
+              "reserved_output_tokens": 180,
+              "processed_input_tokens": 1870,
+              "prompt_seconds": 48.952031000000005,
+              "inference_seconds": 64.979100733,
+              "status": "invalid_edit"
+            }
+          ],
+          "agent_seconds": 65.04589609499999,
+          "total_seconds": 65.05188670899997,
+          "judging_seconds": 0,
+          "failure": "exhausted",
+          "preflight": {
+            "status": "failed",
+            "seconds": 0.06466915399994377
+          },
+          "outcome": "Used an abbreviated footer rejected by the declaration parser."
+        }
+      ]
+    }
+  ],
+  "runtime_revision": "2699c6146a18b879c730027625e9e2552b51486a",
+  "suite_provenance": [
+    {
+      "case": "counts-one-tick-of-outage-as-running",
+      "parent_manifest_sha256": "3ac674f331e2bcdd12bae1a0ee0a1b50afafaa26457a0096a284d804e7819aee",
+      "fault_controls_sha256": "be99ac26be72368b9dd9239965d1e560c4afb210372c3b9e949bf9169f964df5",
+      "starting_snapshot_sha256": "005f8410f7f5ab5966def42f13eb8ed495e67dfc3d4aa7f23b2004d1da56c8a4",
+      "authored_repair_sha256": "1e02e9bb2d778928ab42efd88acf55af13764d9ed911403ff15f409c8360072f"
+    },
+    {
+      "case": "shallow-options-leak",
+      "parent_manifest_sha256": "1bed13819c6a5a799184dbf6abb56e47b0b17eb5fdc8df598d3ca42bd44f97b6",
+      "fault_controls_sha256": "0fb908e1574a86f5f12908abe5d0f2b8dfdf53c38911f7c8dfce2f0d558ac5aa",
+      "starting_snapshot_sha256": "4c2a9416c384e4b20f7e091c2bb93a378b2ea3e624dada3109c2b344cc6f3a94",
+      "authored_repair_sha256": "87f4eca39fb64ea3a5e1a7159f28078c4a8de26616dfe36f1c22aa289e7ab2af"
+    }
+  ],
+  "support_sha256": {
+    "support/relay_format.py": "9da8e6f543f7515644be18d2637fce10abca82338a28acaecf1ccc788274121b",
+    "support/relay_judge.py": "eea8ddda4d544ea195c7baa303a25e8be27b5a1e3c754b57bdba1338b7fcc6e5",
+    "support/relay_lifecycle_public.py": "bedb20efe85763134ea53c3b449ecabe651480827bdc36146397d7c28010402a",
+    "support/yard_judge.py": "b4200c5eedfb3d029b1b95402534ed73d5bca0ba796927b31a245601cab7847e"
+  }
+}

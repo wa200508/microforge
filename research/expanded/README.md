@@ -112,7 +112,7 @@ compares an index over source declarations and documentation sections.
 
 These are deterministic retrieval results on development questions. The
 opt-in `indexed` strategy uses the same scaffold editor as `scaffold`, with
-line-numbered excerpts and the same budget. The live comparison uses both
+source ranges in excerpt headers and the same budget. The live comparison uses both
 strategies at 6,000 characters. [Retrieval report](results/lendline-retrieval.json).
 
 Both Lendline model arms scored 0/1 at the declared budget. Scaffold emitted
@@ -733,8 +733,8 @@ including that earlier call and the completed retry.
 [Full Yard task](results/yard-ranges-cpu.json).
 
 For four authored solutions from their starting fixtures, line edits
-required 23 to 41 more generated tokens than module fragments under the
-same tokenizer. For two known one-line repairs, the same editor reduced
+used 23 to 41 more output tokens than module fragments under the same
+tokenizer. For two known one-line repairs, the same editor reduced
 the required tokens from 545 to 27 on Yard and from 152 to 38 on Relay.
 All encodings passed independent acceptance and regression when replayed.
 These measurements count tokenized authored replies and used no fresh
@@ -755,4 +755,37 @@ python research/expanded/run_matrix.py freeze benchmarks/expanded/profiles/local
   /private/path/localized.lock.private.json --weights /path/to/weights.gguf
 python research/expanded/run_matrix.py run /private/path/localized.lock.private.json \
   /private/path/localized/localized-faults.json /private/path/localized-runs
+```
+
+Both live 4B strategies scored 0/2. On Yard, each reply ran out of tokens
+mid-edit at 180 tokens. On Relay, the range and declaration replies used
+43 and 149 tokens respectively. Both failed edit parsing. The line
+strategy used 223 output and 4,735 logical input tokens across both cases.
+The declaration strategy used 329 output and 4,150 logical input tokens.
+No live candidate reached independent judging.
+[Matched live comparison](results/localized-repairs-cpu.json).
+
+The live line editor returned a 43-token reply for Relay's shallow-copy
+fault. The reply proposed a deep copy and copied the line number into
+the replacement. Its header covered the changed line and the next line,
+whose number also appeared on the end marker. In a fixed-response replay,
+removing the copied numbers and honoring the inclusive header deleted
+the next line and still failed the public check. Applying only the line
+with replacement text passed public, acceptance, and regression checks.
+The two interpretations are a research control. The runtime still
+requires an unambiguous edit and the original live attempt scored zero.
+[Reply interpretation control](results/relay-localized-range-replay.json).
+
+The declaration reply proposed the same deep copy. Completing only its
+abbreviated footer let the existing opening-header normalization parse it.
+The replay passed public, acceptance, and regression checks without changing
+the code in the reply. Both controls identify an encoding problem on this
+localized task and used zero fresh model calls.
+[Declaration replay](results/relay-localized-symbol-replay.json).
+
+```sh
+python research/expanded/edit_reply_probe.py /private/path/localized/localized-faults.json \
+  /private/path/localized-runs/range-repair-29/report.private.json shallow-options-leak
+python research/expanded/edit_reply_probe.py /private/path/localized/localized-faults.json \
+  /private/path/localized-runs/symbols-29/report.private.json shallow-options-leak
 ```
