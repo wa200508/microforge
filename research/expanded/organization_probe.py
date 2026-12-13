@@ -189,7 +189,7 @@ def repair_edits(files, reply, line_contract, catalogue):
 
 
 def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line_contract,
-            staffing_choices, worker_tokens, catalogue, diagnosis_trial, seed):
+            staffing_choices, worker_tokens, catalogue, diagnosis_trial, seed, authored_diagnosis=None):
     start = monotonic()
     folder.mkdir(mode=0o700)
     kernel = Kernel(folder / "organization.sqlite", backend, journal_dispatch=True)
@@ -216,14 +216,15 @@ def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line
             worker = assign("repair", "engineer", REPAIR_OBJECTIVE, requires=("analysis",), worker_tokens=worker_tokens)
             install(org, "executive", [worker, assign("analysis", "analyst", objective)])
             try:
-                investigate(org, "analysis", seed, evidence=evidence, catalogue=catalogue, causal=arm == "causal-team")
+                investigate(org, "analysis", seed, evidence=evidence, catalogue=catalogue, causal=arm == "causal-team",
+                            authored=authored_diagnosis)
             except ValueError as exc:
                 org.outcome("analysis", "recoverable", "diagnosis-rejected", evidence={"reason": str(exc)})
                 worker["assignment"]["requires"] = ()
                 install(org, "executive", [worker, {"op": "lifecycle", "identity": "analysis", "state": "retired"}])
                 finding_status = "rejected"
             else:
-                finding_status = "hypothesis_delivered"
+                finding_status = "authored_hypothesis_delivered" if authored_diagnosis else "hypothesis_delivered"
         elif arm == "executive" and staffing_choices:
             selected = select_staffing(org, worker_tokens, seed)
         elif arm == "executive":
@@ -312,7 +313,7 @@ def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line
             "dispatch": usage, "scripted_repeated_failure": injected_failure}
 
 
-def investigate(org, identity, seed, *, evidence=(REQ, SOURCE, FEEDBACK), catalogue=None, causal=False):
+def investigate(org, identity, seed, *, evidence=(REQ, SOURCE, FEEDBACK), catalogue=None, causal=False, authored=None):
     response_schema = FINDING_SCHEMA
     request = {"requirement": "Provide a focused source-grounded diagnosis."}
     if catalogue is not None:
@@ -323,8 +324,8 @@ def investigate(org, identity, seed, *, evidence=(REQ, SOURCE, FEEDBACK), catalo
                                   "observed": bounded_text, "required": bounded_text})
         request["requirement"] = ("Pick the expression that permits the observed failure. State what it checks now and "
                                   "what it must distinguish for the public assertion to pass. One sentence per claim.")
-    finding = org.call(identity, evidence, tokens=INVESTIGATOR, seconds=95, seed=seed + 2,
-                       schema=response_schema, extra=request)
+    finding = authored if authored is not None else org.call(identity, evidence, tokens=INVESTIGATOR, seconds=95,
+                                                             seed=seed + 2, schema=response_schema, extra=request)
     if not isinstance(finding, dict) or finding.keys() != set(response_schema["required"]):
         raise ValueError("Investigation did not produce a finding")
     if any(not isinstance(value, str) or not value.strip() for value in finding.values()):
@@ -334,6 +335,8 @@ def investigate(org, identity, seed, *, evidence=(REQ, SOURCE, FEEDBACK), catalo
             raise ValueError("Diagnosis requires a current expression and bounded claims")
         provenance = {"source_ref": SOURCE, "snapshot_sha256": catalogue.revision,
                       "public_check_ref": PUBLIC_CHECK, "verification": "target_and_envelope"}
+        if authored is not None:
+            provenance["origin"] = "authored_control"
         org.submit(identity, FINDING, {"content": json.dumps(finding, sort_keys=True)}, provenance=provenance)
     else:
         org.submit(identity, FINDING, finding, provenance={"source_ref": SOURCE, "verification": "typed_envelope"})
@@ -374,6 +377,15 @@ def worker_deadline(tokens):
     return max(120, 45 + tokens // 3)
 
 
+def authored_causal_finding(case, catalogue):
+    """Provide the rule in prose for a diagnostic arm with a live engineer."""
+    edit, = json.loads(case["replay"][0]["text"])
+    expression = edit["old"].removeprefix("if ").removesuffix(":")
+    target, = (name for name, entry in catalogue.targets.items() if entry.expression == expression)
+    return {"target": target, "observed": "A stale heap entry can pass the key check because a newer pending entry uses the same key.",
+            "required": "Skip the popped entry unless it is the same entry currently stored in the map for its key."}
+
+
 def experiment(args):
     manifest = (ROOT / "suite.json").read_bytes()
     suite = json.loads(manifest)
@@ -392,7 +404,9 @@ def experiment(args):
                 raise ValueError("Wrong model weights for the selected profile")
         backend = LocalBackend(profile["endpoint"], profile["model"], profile["api"], profile["temperature"])
     arms = args.arm or (DIAGNOSIS_ARMS if args.diagnosis_trial else ARMS)
-    meta = {"evidence": "cpu" if profile else "scripted_controls", "profile": profile,
+    authored = authored_causal_finding(case, catalogue) if args.authored_diagnosis else None
+    evidence = "live_worker_with_authored_diagnosis" if authored else "cpu" if profile else "scripted_controls"
+    meta = {"evidence": evidence, "profile": profile,
             "case": case["id"], "snapshot_sha256": digest(files), "manifest_sha256": hashlib.sha256(manifest).hexdigest(),
             "runtime_sha256": runtime_fingerprint(), "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "judge_sha256": {key: hashlib.sha256(value).hexdigest() for key, value in support.items()},
@@ -408,6 +422,8 @@ def experiment(args):
     if catalogue is not None:
         meta["expression_catalogue"] = {"entries": len(catalogue.targets),
                                         "sha256": hashlib.sha256(catalogue.text.encode()).hexdigest()}
+    if authored is not None:
+        meta["authored_diagnosis_sha256"] = hashlib.sha256(json.dumps(authored, sort_keys=True).encode()).hexdigest()
     args.output.mkdir(parents=True, mode=0o700, exist_ok=True)
     marker = args.output / "inputs.private.json"
     if marker.exists() and json.loads(marker.read_bytes()) != meta:
@@ -432,7 +448,7 @@ def experiment(args):
             result = conduct(folder, arm, trial_backend, case, files, checks, injected_failure=repeat,
                              line_contract=args.line_contract, staffing_choices=args.staffing_choices,
                              worker_tokens=args.worker_tokens, catalogue=catalogue, diagnosis_trial=args.diagnosis_trial,
-                             seed=args.seed)
+                             seed=args.seed, authored_diagnosis=authored)
             result["unfinished_invocations"] = suffix
             write_new(result_path, result)
             rows.append(result)
@@ -453,6 +469,7 @@ if __name__ == "__main__":
     parser.add_argument("--staffing-choices", action="store_true", help="Select an independently validated staffing graph")
     parser.add_argument("--worker-tokens", type=int, default=WORKER, help="Generated token limit per repair attempt")
     parser.add_argument("--seed", type=int, default=SEED, help="Base inference seed shared by all selected arms")
+    parser.add_argument("--authored-diagnosis", action="store_true", help="Supply a known diagnosis to a live worker as a diagnostic")
     parser.add_argument("--require-pass", action="store_true", help="Exit nonzero when any arm fails its independent checks")
     args = parser.parse_args()
     if bool(args.profile) != bool(args.weights) or (args.arm and len(args.arm) != len(set(args.arm))):
@@ -464,6 +481,8 @@ if __name__ == "__main__":
     valid_arms = DIAGNOSIS_ARMS if args.diagnosis_trial else ARMS
     if set(args.arm or ()) - set(valid_arms) or (args.diagnosis_trial and args.staffing_choices):
         parser.error("Use diagnosis comparison arms only in a fixed-team diagnosis trial")
+    if args.authored_diagnosis and not (args.diagnosis_trial and args.profile and args.arm == ["causal-team"]):
+        parser.error("An authored diagnosis requires a live causal-team diagnosis trial")
     passed = experiment(args)
     if args.require_pass and not passed:
         raise SystemExit(1)

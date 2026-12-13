@@ -213,6 +213,12 @@ Use `--seed` with a fresh output directory to repeat the comparison with
 another shared base seed. Omit the live profile to run the authored response
 controls.
 
+The live-worker diagnostic supplies the correct rule in prose through the
+same hypothesis channel. The engineer still has to express the rule as a
+Python edit. Use `--diagnosis-trial --arm causal-team --authored-diagnosis`
+with the live profile. This arm measures what the worker can do with a
+known diagnosis and records its distinct evidence type.
+
 The existing adaptive mutation search found a passing candidate on the
 same original fixture with zero inference calls. The public test selected
 the candidate, and the independent acceptance and regression checks passed.
