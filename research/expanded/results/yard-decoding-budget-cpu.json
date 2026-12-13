@@ -1,0 +1,143 @@
+{
+  "role": "development",
+  "evidence": "cpu",
+  "plan_sha256": "04e67b83fc188f8a68dc4f6b925d20a87af79b7dade2cfabf76236a2f80244fb",
+  "runtime_sha256": "d6457e1f81b84cf620b58ff3b0d85a3bc1ef7caa322bec546b193d5783d10a2b",
+  "manifest_sha256": "3ac674f331e2bcdd12bae1a0ee0a1b50afafaa26457a0096a284d804e7819aee",
+  "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+  "quantization": "Q4_K_M",
+  "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+  "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+  "arms": [
+    {
+      "strategy": "constrained-edit",
+      "seed": 29,
+      "output_budget": 4096,
+      "cases": 1,
+      "successes": 0,
+      "regressions": 0,
+      "regression_evaluated": 0,
+      "total_seconds": 569.4387369890001,
+      "wall_seconds": 569.4392676580001,
+      "inference_calls": 1,
+      "judging_seconds": 0,
+      "input_tokens": 2642,
+      "output_tokens": 4096,
+      "processed_input_tokens": 2455,
+      "prompt_seconds": 64.970236,
+      "peak_host_bytes": null,
+      "peak_gpu_bytes": null,
+      "energy_joules": null,
+      "cases_detail": [
+        {
+          "id": "yard-simulation",
+          "category": "discrete_event_simulation",
+          "snapshot_sha256": "3b932a88958f2987cb3a7ca3450a817af8f569017a7feaf8563db962929cf2a2",
+          "success": false,
+          "agent_status": "exhausted",
+          "acceptance": null,
+          "regression": null,
+          "attempts": [
+            {
+              "attempt": 1,
+              "seed": 29,
+              "phase": "edit",
+              "prompt_chars": 8971,
+              "input_tokens": 2642,
+              "output_tokens": 4096,
+              "reserved_output_tokens": 4096,
+              "processed_input_tokens": 2455,
+              "prompt_seconds": 64.970236,
+              "inference_seconds": 569.3963205320001,
+              "finish_reason": "length",
+              "schema_requested": true,
+              "refines_candidate": false,
+              "traceback_locations": 1,
+              "visible_traceback_locations": 1,
+              "failure_stage": "incomplete_generation",
+              "validation_seconds": 9.603400030755438e-05,
+              "status": "invalid_edit"
+            }
+          ],
+          "agent_seconds": 569.4314512400001,
+          "total_seconds": 569.4387369890001,
+          "judging_seconds": 0,
+          "failure": "exhausted",
+          "preflight": {
+            "status": "failed",
+            "seconds": 0.032782702000076824
+          },
+          "diagnosis": "The JSON text field remained open at the output limit. The opening operation requested creation of the existing Yard module."
+        }
+      ]
+    },
+    {
+      "strategy": "constrained-edit",
+      "seed": 29,
+      "output_budget": 1024,
+      "cases": 1,
+      "successes": 0,
+      "regressions": 0,
+      "regression_evaluated": 0,
+      "total_seconds": 113.1331868340003,
+      "wall_seconds": 113.13336820599989,
+      "inference_calls": 1,
+      "judging_seconds": 0,
+      "input_tokens": 2642,
+      "output_tokens": 1024,
+      "processed_input_tokens": 4,
+      "prompt_seconds": 0.394163,
+      "peak_host_bytes": null,
+      "peak_gpu_bytes": null,
+      "energy_joules": null,
+      "cases_detail": [
+        {
+          "id": "yard-simulation",
+          "category": "discrete_event_simulation",
+          "snapshot_sha256": "3b932a88958f2987cb3a7ca3450a817af8f569017a7feaf8563db962929cf2a2",
+          "success": false,
+          "agent_status": "exhausted",
+          "acceptance": null,
+          "regression": null,
+          "attempts": [
+            {
+              "attempt": 1,
+              "seed": 29,
+              "phase": "edit",
+              "prompt_chars": 8971,
+              "input_tokens": 2642,
+              "output_tokens": 1024,
+              "reserved_output_tokens": 1024,
+              "processed_input_tokens": 4,
+              "prompt_seconds": 0.394163,
+              "inference_seconds": 113.09013129300001,
+              "finish_reason": "length",
+              "schema_requested": true,
+              "refines_candidate": false,
+              "traceback_locations": 1,
+              "visible_traceback_locations": 1,
+              "failure_stage": "incomplete_generation",
+              "validation_seconds": 4.961500007993891e-05,
+              "status": "invalid_edit"
+            }
+          ],
+          "agent_seconds": 113.12552227300012,
+          "total_seconds": 113.1331868340003,
+          "judging_seconds": 0,
+          "failure": "exhausted",
+          "preflight": {
+            "status": "failed",
+            "seconds": 0.03297470500001509
+          },
+          "diagnosis": "The JSON text field remained open at the output limit. The opening operation requested creation of the existing Yard module."
+        }
+      ]
+    }
+  ],
+  "runtime_revision": "2f62cf46b2411dbb3a003de9f6b205b87a0f1b97",
+  "support_sha256": {
+    "support/yard_judge.py": "b4200c5eedfb3d029b1b95402534ed73d5bca0ba796927b31a245601cab7847e"
+  },
+  "short_reply_is_exact_prefix": true,
+  "cache_note": "Both requests used the same 2642 logical prompt tokens. The shorter arm ran second and retained prompt state, so latency includes different prompt-cache reuse."
+}

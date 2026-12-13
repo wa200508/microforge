@@ -74,6 +74,14 @@ journals for each budget. A one-seed sweep identifies an observed success
 or failure at those caps. Estimating a minimum reliable budget requires
 repeated seeds and successful runs.
 
+The original Yard task hit both the 1,024 and 4,096 token limits. The
+shorter response was an exact prefix of the longer. Each began by
+requesting creation of the already existing Yard module. Neither response
+closed its JSON text field or reached independent verification. The larger
+budget extended the same unsuccessful proposal. The later request reused
+prompt state, so elapsed times include different prompt-cache costs.
+[Yard budget sweep](expanded/results/yard-decoding-budget-cpu.json)
+
 ```sh
 python research/expanded/stage_localized_faults.py /private/path/localized
 python research/expanded/run_matrix.py freeze benchmarks/expanded/profiles/edit-decoding-cpu.json \
