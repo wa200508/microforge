@@ -1,0 +1,50 @@
+{
+  "previous_report_sha256": "d62228966fa48b4b6672b85a06e096ffe4f780dc02d5327559fe802b9edcabcf",
+  "snapshot_sha256": "07c363fb34007b42bdc3079659dd5c1f3f5418eae6deebb5ba60b6fb54c7c925",
+  "judge_sha256": {
+    "support/lendline_judge.py": "d4bc4a470b53dffe8551b5f7ca402de1db04c089a01bc5cfd5b2e5fd9cab42bc"
+  },
+  "manifest_sha256": "68580014c701a9a5f6796cec9a3b6f8f0eddee11a0fd1b0437a68db988ca0332",
+  "runtime_sha256": "65e435078949a6850b3ffdb917a8b5d8197e2c5ff17a09c692c9b3e0fa764450",
+  "profile": null,
+  "runner_sha256": "12940aadc53a9e46a5f465af68e64bbbce6111c3269696c89168c8c1ab13672b",
+  "mode": "deterministic",
+  "observation": {
+    "equivalent_replay_duplicates": 1,
+    "changed_replay_exit": 2,
+    "failed_batch_exit": 2,
+    "failed_member_lookup_exit": 2,
+    "receipts_before_failed_batch": 7,
+    "receipts_after_failed_batch": 7,
+    "failed_projection_exit": 2,
+    "receipts_after_failed_projection": 6,
+    "expected_projection_receipts": 6,
+    "borrow_before_expiry_exit": 2,
+    "borrow_at_expiry_exit": 0,
+    "notice_topics_after_expiry_borrow": [
+      "held",
+      "released",
+      "borrowed"
+    ]
+  },
+  "entry_guard_line": 124,
+  "deterministic": {
+    "public": "passed",
+    "acceptance": "failed",
+    "regression": "passed",
+    "success": false,
+    "seconds": 3.6037212310000086
+  },
+  "catalogue_missing_roles": [],
+  "lexical_catalogue_missing_roles": [
+    "normalization",
+    "dispatch"
+  ],
+  "source_mismatch_roles": [
+    "durable_notices",
+    "event_extension",
+    "normalization",
+    "ordering",
+    "projection_write"
+  ]
+}

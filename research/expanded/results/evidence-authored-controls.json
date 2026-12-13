@@ -1,0 +1,62 @@
+{
+  "evidence": "authored_controls",
+  "inference_calls": 0,
+  "runtime_sha256": "65e435078949a6850b3ffdb917a8b5d8197e2c5ff17a09c692c9b3e0fa764450",
+  "cases": [
+    {
+      "case": "yard-simulation",
+      "snapshot_sha256": "3b932a88958f2987cb3a7ca3450a817af8f569017a7feaf8563db962929cf2a2",
+      "target": "yard.py:simulate",
+      "checks": {
+        "verify": "passed",
+        "accept": "passed",
+        "regression": "passed"
+      }
+    },
+    {
+      "case": "rill-connectivity",
+      "snapshot_sha256": "b7f12d4075b5ec93e429c9f6fa7e204e0fd2415b6cc8305db885e625239d2c00",
+      "target": "rill.py:connections",
+      "checks": {
+        "verify": "passed",
+        "accept": "passed",
+        "regression": "passed"
+      }
+    },
+    {
+      "case": "lendline-architecture",
+      "snapshot_sha256": "07c363fb34007b42bdc3079659dd5c1f3f5418eae6deebb5ba60b6fb54c7c925",
+      "checks": {
+        "verify": "passed",
+        "accept": "passed",
+        "regression": "passed"
+      },
+      "independently_checked_observation_fields": [
+        "changed_event",
+        "failed_batch",
+        "failed_projection",
+        "lease_expiry",
+        "same_event"
+      ],
+      "main_guard_line": 124,
+      "evidence": {
+        "equivalent_replay_duplicates": 1,
+        "changed_replay_exit": 2,
+        "failed_batch_exit": 2,
+        "failed_member_lookup_exit": 2,
+        "receipts_before_failed_batch": 7,
+        "receipts_after_failed_batch": 7,
+        "failed_projection_exit": 2,
+        "receipts_after_failed_projection": 6,
+        "expected_projection_receipts": 6,
+        "borrow_before_expiry_exit": 2,
+        "borrow_at_expiry_exit": 0,
+        "notice_topics_after_expiry_borrow": [
+          "held",
+          "released",
+          "borrowed"
+        ]
+      }
+    }
+  ]
+}

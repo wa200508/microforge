@@ -196,3 +196,48 @@ python research/expanded/semantic_edit_probe.py /private/path/localized/localize
 - MoonBit exposes JSON compiler diagnostics and test failures. The useful
   pattern is to preserve typed failure information before building the
   next prompt. [MoonBit CLI](https://github.com/moonbitlang/moonbit-docs/blob/aee08a4f94b97430b89aa09afc393db79e1954e9/next/toolchain/moon/commands.md)
+
+## Supplied function bodies
+
+The body-edit pilot supplies one existing `path:function` target and asks
+for a JSON body string. The runtime checks the starting snapshot, keeps
+the original signature and surrounding source, and compiles the result.
+Yard and Rill both passed the independent checks with authored bodies.
+The live Yard experiment uses two 2,048-token requests on the original
+task. Both receive the same target and public evidence. One also receives
+a language-neutral sparse-event outline.
+[Authored controls](expanded/results/evidence-authored-controls.json)
+
+```sh
+python research/expanded/evidence_controls.py
+python research/expanded/declaration_edit_probe.py benchmarks/expanded/yard-simulation.json yard.py:simulate \
+  --profile benchmarks/expanded/profiles/declaration-body-cpu.json --weights /path/to/weights.gguf \
+  --outline research/expanded/references/discrete-event-simulation.md --output /private/path/yard-bodies
+```
+
+## Evidence for Lendline citations
+
+Isolated public CLI probes distinguish equivalent and changed replays,
+batch rollback, persistence after a failed projection, and the order of
+hold release and borrowing. The declared CLI module also has a simple
+Python main guard that identifies the local entry function. These checks
+replaced five boundaries and the entry citation in the saved synthesis.
+The resulting report passed the public check and regression. Five source
+citations still failed independent acceptance.
+
+For the remaining 13 citation roles, an eight-choice lexical catalogue
+omitted accepted references for normalization and dispatch. Adding two
+local AST patterns put at least one accepted candidate in every list. The
+patterns describe a direct return of a locally declared class and a call
+made through the local result of a lookup. Role correctness remains a
+separate judgment. The two patterns were tested after inspecting the
+lexical misses in this development task.
+[Observed-boundary control](expanded/results/lendline-observed-boundaries.json)
+
+```sh
+python research/expanded/lendline_evidence_probe.py --previous /private/path/lendline-boundaries \
+  --output /private/path/lendline-observed
+python research/expanded/lendline_evidence_probe.py --previous /private/path/lendline-boundaries \
+  --output /private/path/lendline-citations --profile benchmarks/expanded/profiles/lendline-swarm-cpu.json \
+  --weights /path/to/weights.gguf
+```
