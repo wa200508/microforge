@@ -1,0 +1,490 @@
+{
+  "runtime_revision": "236c2c18cf304c5ed24fdc1b1b3e3f093047aafc",
+  "evaluation": "development_diagnostic",
+  "evidence": "cpu",
+  "profile": {
+    "evidence": "cpu",
+    "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+    "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+    "quantization": "Q4_K_M",
+    "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+    "model": "qwen35:4b",
+    "api": "openai",
+    "endpoint": "http://127.0.0.1:18081/v1",
+    "temperature": 0.35,
+    "seed": 29
+  },
+  "case": "delayed-retry",
+  "snapshot_sha256": "135ee7eb2e113268651c777ce0e2dda2b8c6f003739302eb07d852e51c5c0d14",
+  "manifest_sha256": "49d09b7693ebc5f1e8cb0fc08bc32e7f1220cab30143186e799144045a3c74cc",
+  "runtime_sha256": "9486501e69c631c6265344d13b1f75c2d2dc5f1dd01b244b88dfcd05ca7f7426",
+  "runner_sha256": "3d3d34f0d990f37ff618276c5363eca3a0f088fa809d4e2a03c83167897b8831",
+  "judge_sha256": {
+    "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+    "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+    "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+    "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+    "support/lease_api.py": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa",
+    "support/sqlite_store.py": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2",
+    "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+    "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+    "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20"
+  },
+  "global_token_cap": 1280,
+  "seed": 29,
+  "worker_token_cap": 192,
+  "worker_deadline_seconds": 120,
+  "backend_instances_per_run": 1,
+  "max_inference_concurrency": 1,
+  "edit_contract": "expression_target",
+  "staffing_contract": "fixed_diagnosis_teams",
+  "arms": [
+    "single",
+    "descriptive-team",
+    "causal-team"
+  ],
+  "expression_catalogue": {
+    "entries": 12,
+    "sha256": "b2244876899be703658ccb19fa78dd11e2adbce0bcf82fac5be4a97c08f75205"
+  },
+  "results": [
+    {
+      "arm": "single",
+      "success": false,
+      "verification": {
+        "public": "failed",
+        "acceptance": null,
+        "regression": null,
+        "success": false
+      },
+      "revision": 1,
+      "finding_status": null,
+      "repair_attempts": [
+        {
+          "attempt": 1,
+          "public": "failed",
+          "acceptance": null,
+          "regression": null,
+          "candidate_sha256": "557b7434897760a8c348475fa304edc85c818368bba2c80bfcf8903489ed4741",
+          "success": false,
+          "status": "behavior_failure",
+          "fingerprint": "b1be6ecd33550ab31d9530c4bcaa41dd6824684c7cfd048f359522770c87ff6f"
+        },
+        {
+          "attempt": 2,
+          "public": null,
+          "acceptance": null,
+          "regression": null,
+          "candidate_sha256": "557b7434897760a8c348475fa304edc85c818368bba2c80bfcf8903489ed4741",
+          "status": "recoverable",
+          "fingerprint": "duplicate-candidate"
+        },
+        {
+          "attempt": 3,
+          "public": null,
+          "acceptance": null,
+          "regression": null,
+          "candidate_sha256": "557b7434897760a8c348475fa304edc85c818368bba2c80bfcf8903489ed4741",
+          "status": "recoverable",
+          "fingerprint": "duplicate-candidate"
+        }
+      ],
+      "staffing_selected": null,
+      "repair_staffed": true,
+      "assignments": {
+        "executive": {
+          "role": "executive",
+          "state": "ready",
+          "supervisor": null,
+          "requires": []
+        },
+        "repair": {
+          "role": "engineer",
+          "state": "ready",
+          "supervisor": "executive",
+          "requires": []
+        }
+      },
+      "registered_agents": 2,
+      "activated_agents": 1,
+      "inference_calls": 3,
+      "managerial_calls": 0,
+      "investigation_calls": 0,
+      "managerial_output_tokens": 0,
+      "managerial_input_tokens": 0,
+      "managerial_seconds": 0,
+      "interventions": 0,
+      "total_output_tokens": 181,
+      "total_input_tokens": 4812,
+      "processed_input_tokens": 2803,
+      "reserved_tokens": 576,
+      "seconds": 115.43998491800085,
+      "dispatch": [
+        {
+          "dispatch_seconds": 0.0016509250017406885,
+          "finish_reason": "stop",
+          "id": "org-1",
+          "inference_and_decode_seconds": 57.179710875996534,
+          "inference_requested": true,
+          "input_tokens": 1513,
+          "output_tokens": 57,
+          "processed_input_tokens": 1498,
+          "prompt_seconds": 49.840438,
+          "reserved_tokens": 192,
+          "schema_requested": true,
+          "seed": 29,
+          "state": "completed",
+          "agent": "repair",
+          "role": "engineer"
+        },
+        {
+          "dispatch_seconds": 0.0016277399990940467,
+          "finish_reason": "stop",
+          "id": "org-2",
+          "inference_and_decode_seconds": 29.6240442039998,
+          "inference_requested": true,
+          "input_tokens": 1678,
+          "output_tokens": 62,
+          "processed_input_tokens": 681,
+          "prompt_seconds": 22.303901999999997,
+          "reserved_tokens": 192,
+          "schema_requested": true,
+          "seed": 30,
+          "state": "completed",
+          "agent": "repair",
+          "role": "engineer"
+        },
+        {
+          "dispatch_seconds": 0.001555542999994941,
+          "finish_reason": "stop",
+          "id": "org-3",
+          "inference_and_decode_seconds": 28.415669644000445,
+          "inference_requested": true,
+          "input_tokens": 1621,
+          "output_tokens": 62,
+          "processed_input_tokens": 624,
+          "prompt_seconds": 20.309480999999998,
+          "reserved_tokens": 192,
+          "schema_requested": true,
+          "seed": 31,
+          "state": "completed",
+          "agent": "repair",
+          "role": "engineer"
+        }
+      ],
+      "scripted_repeated_failure": false,
+      "unfinished_invocations": 0
+    },
+    {
+      "arm": "descriptive-team",
+      "success": false,
+      "verification": {
+        "public": "failed",
+        "acceptance": null,
+        "regression": null,
+        "success": false
+      },
+      "revision": 2,
+      "finding_status": "rejected",
+      "repair_attempts": [
+        {
+          "attempt": 1,
+          "public": "failed",
+          "acceptance": null,
+          "regression": null,
+          "candidate_sha256": "557b7434897760a8c348475fa304edc85c818368bba2c80bfcf8903489ed4741",
+          "success": false,
+          "status": "behavior_failure",
+          "fingerprint": "b1be6ecd33550ab31d9530c4bcaa41dd6824684c7cfd048f359522770c87ff6f"
+        },
+        {
+          "attempt": 2,
+          "public": null,
+          "acceptance": null,
+          "regression": null,
+          "candidate_sha256": "557b7434897760a8c348475fa304edc85c818368bba2c80bfcf8903489ed4741",
+          "status": "recoverable",
+          "fingerprint": "duplicate-candidate"
+        },
+        {
+          "attempt": 3,
+          "public": null,
+          "acceptance": null,
+          "regression": null,
+          "candidate_sha256": "557b7434897760a8c348475fa304edc85c818368bba2c80bfcf8903489ed4741",
+          "status": "recoverable",
+          "fingerprint": "duplicate-candidate"
+        }
+      ],
+      "staffing_selected": null,
+      "repair_staffed": true,
+      "assignments": {
+        "analysis": {
+          "role": "analyst",
+          "state": "retired",
+          "supervisor": "executive",
+          "requires": []
+        },
+        "executive": {
+          "role": "executive",
+          "state": "ready",
+          "supervisor": null,
+          "requires": []
+        },
+        "repair": {
+          "role": "engineer",
+          "state": "ready",
+          "supervisor": "executive",
+          "requires": []
+        }
+      },
+      "registered_agents": 3,
+      "activated_agents": 2,
+      "inference_calls": 4,
+      "managerial_calls": 0,
+      "investigation_calls": 1,
+      "managerial_output_tokens": 0,
+      "managerial_input_tokens": 0,
+      "managerial_seconds": 0,
+      "interventions": 0,
+      "total_output_tokens": 341,
+      "total_input_tokens": 6310,
+      "processed_input_tokens": 4286,
+      "reserved_tokens": 736,
+      "seconds": 186.71711980500186,
+      "dispatch": [
+        {
+          "dispatch_seconds": 0.0019274830010544974,
+          "finish_reason": "length",
+          "id": "org-1",
+          "inference_and_decode_seconds": 67.81819025599907,
+          "inference_requested": true,
+          "input_tokens": 1498,
+          "output_tokens": 160,
+          "processed_input_tokens": 1483,
+          "prompt_seconds": 47.096946,
+          "reserved_tokens": 160,
+          "schema_requested": true,
+          "seed": 31,
+          "state": "failed",
+          "agent": "analysis",
+          "role": "analyst"
+        },
+        {
+          "dispatch_seconds": 0.0015520880006079096,
+          "finish_reason": "stop",
+          "id": "org-2",
+          "inference_and_decode_seconds": 58.946926561999135,
+          "inference_requested": true,
+          "input_tokens": 1513,
+          "output_tokens": 57,
+          "processed_input_tokens": 1498,
+          "prompt_seconds": 50.32829,
+          "reserved_tokens": 192,
+          "schema_requested": true,
+          "seed": 29,
+          "state": "completed",
+          "agent": "repair",
+          "role": "engineer"
+        },
+        {
+          "dispatch_seconds": 0.0019067079992964864,
+          "finish_reason": "stop",
+          "id": "org-3",
+          "inference_and_decode_seconds": 33.353431954998086,
+          "inference_requested": true,
+          "input_tokens": 1678,
+          "output_tokens": 62,
+          "processed_input_tokens": 681,
+          "prompt_seconds": 25.895721,
+          "reserved_tokens": 192,
+          "schema_requested": true,
+          "seed": 30,
+          "state": "completed",
+          "agent": "repair",
+          "role": "engineer"
+        },
+        {
+          "dispatch_seconds": 0.0017059559977496974,
+          "finish_reason": "stop",
+          "id": "org-4",
+          "inference_and_decode_seconds": 26.369297868001013,
+          "inference_requested": true,
+          "input_tokens": 1621,
+          "output_tokens": 62,
+          "processed_input_tokens": 624,
+          "prompt_seconds": 18.89799,
+          "reserved_tokens": 192,
+          "schema_requested": true,
+          "seed": 31,
+          "state": "completed",
+          "agent": "repair",
+          "role": "engineer"
+        }
+      ],
+      "scripted_repeated_failure": false,
+      "unfinished_invocations": 0
+    },
+    {
+      "arm": "causal-team",
+      "success": false,
+      "verification": {
+        "public": "failed",
+        "acceptance": null,
+        "regression": null,
+        "success": false
+      },
+      "revision": 2,
+      "finding_status": "hypothesis_delivered",
+      "repair_attempts": [
+        {
+          "attempt": 1,
+          "public": "failed",
+          "acceptance": null,
+          "regression": null,
+          "candidate_sha256": "b2eb21f4a62059890bbe003d135a8cefca3385939610ce8978c2d92b17bb27d9",
+          "success": false,
+          "status": "behavior_failure",
+          "fingerprint": "43da36b617d409a2e706d676410ad84f3876af8736c3ec1e66323904d96135ec"
+        },
+        {
+          "attempt": 2,
+          "public": null,
+          "acceptance": null,
+          "regression": null,
+          "candidate_sha256": "b2eb21f4a62059890bbe003d135a8cefca3385939610ce8978c2d92b17bb27d9",
+          "status": "recoverable",
+          "fingerprint": "duplicate-candidate"
+        },
+        {
+          "attempt": 3,
+          "public": null,
+          "acceptance": null,
+          "regression": null,
+          "candidate_sha256": "b2eb21f4a62059890bbe003d135a8cefca3385939610ce8978c2d92b17bb27d9",
+          "status": "recoverable",
+          "fingerprint": "duplicate-candidate"
+        }
+      ],
+      "staffing_selected": null,
+      "repair_staffed": true,
+      "assignments": {
+        "analysis": {
+          "role": "analyst",
+          "state": "completed",
+          "supervisor": "executive",
+          "requires": []
+        },
+        "executive": {
+          "role": "executive",
+          "state": "ready",
+          "supervisor": null,
+          "requires": []
+        },
+        "repair": {
+          "role": "engineer",
+          "state": "ready",
+          "supervisor": "executive",
+          "requires": [
+            "analysis"
+          ]
+        }
+      },
+      "registered_agents": 3,
+      "activated_agents": 2,
+      "inference_calls": 4,
+      "managerial_calls": 0,
+      "investigation_calls": 1,
+      "managerial_output_tokens": 0,
+      "managerial_input_tokens": 0,
+      "managerial_seconds": 0,
+      "interventions": 0,
+      "total_output_tokens": 314,
+      "total_input_tokens": 7261,
+      "processed_input_tokens": 4625,
+      "reserved_tokens": 736,
+      "seconds": 174.67344386699915,
+      "dispatch": [
+        {
+          "dispatch_seconds": 0.001566718998219585,
+          "finish_reason": "stop",
+          "id": "org-1",
+          "inference_and_decode_seconds": 58.376463363001676,
+          "inference_requested": true,
+          "input_tokens": 1525,
+          "output_tokens": 106,
+          "processed_input_tokens": 1510,
+          "prompt_seconds": 45.867837,
+          "reserved_tokens": 160,
+          "schema_requested": true,
+          "seed": 31,
+          "state": "completed",
+          "agent": "analysis",
+          "role": "analyst"
+        },
+        {
+          "dispatch_seconds": 0.0012404660010361113,
+          "finish_reason": "stop",
+          "id": "org-2",
+          "inference_and_decode_seconds": 61.218965094998566,
+          "inference_requested": true,
+          "input_tokens": 1819,
+          "output_tokens": 70,
+          "processed_input_tokens": 1804,
+          "prompt_seconds": 51.735705,
+          "reserved_tokens": 192,
+          "schema_requested": true,
+          "seed": 29,
+          "state": "completed",
+          "agent": "repair",
+          "role": "engineer"
+        },
+        {
+          "dispatch_seconds": 0.00492169599965564,
+          "finish_reason": "stop",
+          "id": "org-3",
+          "inference_and_decode_seconds": 28.81438201799756,
+          "inference_requested": true,
+          "input_tokens": 1989,
+          "output_tokens": 69,
+          "processed_input_tokens": 686,
+          "prompt_seconds": 20.752659,
+          "reserved_tokens": 192,
+          "schema_requested": true,
+          "seed": 30,
+          "state": "completed",
+          "agent": "repair",
+          "role": "engineer"
+        },
+        {
+          "dispatch_seconds": 0.0010718379999161698,
+          "finish_reason": "stop",
+          "id": "org-4",
+          "inference_and_decode_seconds": 26.07031442099833,
+          "inference_requested": true,
+          "input_tokens": 1928,
+          "output_tokens": 69,
+          "processed_input_tokens": 625,
+          "prompt_seconds": 18.236753,
+          "reserved_tokens": 192,
+          "schema_requested": true,
+          "seed": 31,
+          "state": "completed",
+          "agent": "repair",
+          "role": "engineer"
+        }
+      ],
+      "scripted_repeated_failure": false,
+      "unfinished_invocations": 0
+    }
+  ],
+  "posthoc_public_trace": {
+    "method": "python line tracing until the first failing smoke assertion",
+    "catalogue_targets_on_executed_lines": 10,
+    "catalogue_targets_total": 12,
+    "causal_target": "bb807ed0a399",
+    "causal_target_path": "jobs.py",
+    "causal_target_line": 24,
+    "causal_target_line_executed": false
+  }
+}

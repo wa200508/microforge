@@ -208,6 +208,22 @@ scripted check rejected an out-of-catalogue diagnosis and verified the
 engineer's subsequent repair after removing the dependency.
 [Scripted diagnosis comparison](expanded/results/organization-diagnosis-scripted.json)
 
+The live 4B trial used one seed. Each arm sent one distinct patch to the
+public verifier and repeated it on both retries. All three patches failed
+public verification. The descriptive analyst reached its response cap and
+the engineer resumed without a finding. The causal analyst produced a
+well-formed hypothesis and described the symptom. Its required rule
+restated the existing key check and its target pointed to cancellation.
+Line tracing the original public smoke test showed that the selected line
+was never reached before the first failed assertion. The trace was a
+post-run diagnostic. [Live diagnosis comparison](expanded/results/organization-diagnosis-cpu.json)
+
+| Arm | Logical input tokens | Output tokens | Duplicate checks skipped |
+| --- | ---: | ---: | ---: |
+| Single engineer | 4,812 | 181 | 2 |
+| Descriptive analyst and engineer | 6,310 | 341 | 2 |
+| Causal analyst and engineer | 7,261 | 314 | 2 |
+
 Run the paired experiment with `--diagnosis-trial` and the live profile.
 Use `--seed` with a fresh output directory to repeat the comparison with
 another shared base seed. Omit the live profile to run the authored response
