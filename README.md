@@ -50,6 +50,7 @@ Use the same OpenAI-compatible adapter with a local server exposing `/v1/chat/co
 | `structured-report` | Divide the evidence and generated-token budgets across typed JSON sections | Assemble one report and verify the complete file |
 | `indexed-repair` | Same prompts and retrieval as `indexed` | Propose a verified Python closure-scope correction when a generated nested counter raises an unbound local error |
 | `symbols` | Indexed source excerpts with edits targeted to existing Python declarations | Apply a named edit or module fragment and verify the patched workspace |
+| `adaptive-symbols` | Indexed excerpts from the latest valid candidate and its public test failure | Repair selected declarations while retaining earlier changes and sharing the total token budget across attempts |
 | `regression-first` | Stage one new Python regression script that fails on the starting snapshot, then repair against it | Use indexed retrieval and preserve the staged script |
 | `scaffold-candidates` | Ranked files and initial verifier output | Evaluate independently seeded file-block proposals against the same snapshot |
 | `adaptive` | Ranked files and verifier output | Try named predicate extraction and bounded Python guard repairs first. Refine a valid candidate against public test feedback if inference is needed |

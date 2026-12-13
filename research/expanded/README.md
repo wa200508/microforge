@@ -616,3 +616,29 @@ both checks under the current, stricter judge. The earlier passing
 `indexed-repair` run used 296 generated tokens. This comparison uses one
 development task, one checkpoint, and one seed.
 [Fresh Rill run](results/rill-module-normalized-cpu.json).
+
+## Candidate retention for declaration repairs
+
+`adaptive-symbols` starts with the same retrieval and editor as `symbols`.
+After a syntactically valid candidate fails public verification, it indexes
+that candidate and includes the diagnostic in the next prompt. Earlier
+edits stay staged while the next call changes individual declarations.
+The two calls share one generated-token budget. A rejected edit retains
+the earlier candidate and diagnostic, and a failed run yields no patch.
+
+The authored controls used identical first proposals and corrections for
+both strategies. The first proposals failed a public check for a faulty
+Yard outage duration and a faulty Quarry receipt digest. The retained
+candidates passed both independent judges after the declaration repair.
+The restart control for Quarry passed the public receipt test and failed
+acceptance. Both controls used zero fresh model calls.
+[Authored comparisons](results/adaptive-symbols-authored.json).
+
+```sh
+python research/expanded/adaptive_symbols_probe.py
+```
+
+The fresh Relay arm uses `relay-adaptive-symbols-cpu.json` and the staged
+offline lifecycle note from the earlier runs. It gives the 4B model two
+attempts within the same 1,700-token and 300-second limits. The independent
+judge and starting snapshot stay fixed.

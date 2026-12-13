@@ -13,7 +13,52 @@ def generate(source, response, verify=()):
                verify, "symbols", Budget(attempts=1))
 
 
+class Capture(Replay):
+    def __init__(self, replies):
+        super().__init__(replies)
+        self.calls = []
+
+    def complete(self, messages, limit, timeout, seed):
+        self.calls.append((messages[-1]["content"], limit))
+        return super().complete(messages, limit, timeout, seed)
+
+
 class SymbolStrategyTests(unittest.TestCase):
+    def test_adaptive_symbols_repairs_the_candidate_and_preserves_other_changes(self):
+        original = {"tool.py": (b"def run():\n    return 1\n", 0o644)}
+        backend = Capture([
+            {"text": "<<<PYTHON tool.py:run>>>\nfrom helper import value\ndef run():\n    return value() * 2\n<<<END>>>\n"
+             "<<<FILE helper.py>>>\ndef value():\n    return 3\n<<<END>>>", "output_tokens": 42},
+            {"text": "<<<PYTHON helper.py:value>>>\ndef value():\n    return 4\n<<<END>>>", "output_tokens": 12},
+        ])
+        verify = [sys.executable, "-c", "from tool import run; assert run() == 8, 'expected eight units'"]
+        result = run(original, "Calculate eight units with a helper module.", backend, verify,
+                     "adaptive-symbols", Budget(attempts=2, output_tokens=100))
+        self.assertEqual(result.status, "passed", result.events)
+        self.assertEqual([value for _, value in backend.calls], [75, 58])
+        self.assertEqual([step["refines_candidate"] for step in result.events], [False, True])
+        self.assertIn("expected eight units", backend.calls[1][0])
+        self.assertIn("return value() * 2", backend.calls[1][0])
+        self.assertEqual(set(result.changed), {"tool.py", "helper.py"})
+        self.assertEqual(original, {"tool.py": (b"def run():\n    return 1\n", 0o644)})
+
+    def test_invalid_retry_retains_diagnostic_and_never_returns_a_partial_patch(self):
+        original = {"tool.py": (b"def run():\n    return 1\n", 0o644)}
+        backend = Capture([
+            {"text": "<<<PYTHON tool.py:run>>>\ndef run():\n    return 2\n<<<END>>>"},
+            {"text": "<<<FILE tool.py>>>\ninvalid\n<<<END>>>"},
+            {"text": "<<<PYTHON tool.py:run>>>\ndef run():\n    return 3\n<<<END>>>"},
+        ])
+        verify = [sys.executable, "-c", "from tool import run; assert run() == 8, 'still need eight units'"]
+        result = run(original, "Calculate eight units.", backend, verify,
+                     "adaptive-symbols", Budget(attempts=3, output_tokens=220))
+        self.assertFalse(result.patch)
+        self.assertEqual(result.changed, {})
+        self.assertEqual([step["status"] for step in result.events], ["failed", "invalid_edit", "failed"])
+        self.assertIn("still need eight units", backend.calls[2][0])
+        self.assertIn("Rejected edit", backend.calls[2][0])
+        self.assertIn("return 2", backend.calls[2][0])
+
     def test_adds_a_class_before_reversed_entry_guard_and_keeps_module_content(self):
         source = (b'"""CLI tools."""\r\nfrom __future__ import annotations\r\n\r\n'
                   b'def preserved():\r\n    return "unchanged"\r\n\r\n'

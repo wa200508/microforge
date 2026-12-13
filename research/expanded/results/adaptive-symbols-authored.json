@@ -1,0 +1,83 @@
+{
+  "evidence": "authored_fault_replay",
+  "runtime_sha256": "c88086e97343cb6b075ef253eaa39a8e6fa306e60e9c615533d4273e9993658a",
+  "probe_sha256": "17c25e5f7f8360adf606d53e4b0382121b4772b4ec55a8a8e1aa068ba9860678",
+  "arms": [
+    {
+      "case": "yard-simulation",
+      "strategy": "symbols",
+      "case_sha256": "3b932a88958f2987cb3a7ca3450a817af8f569017a7feaf8563db962929cf2a2",
+      "manifest_sha256": "3ac674f331e2bcdd12bae1a0ee0a1b50afafaa26457a0096a284d804e7819aee",
+      "reply_sha256": "ddd3fadcc80f3a31169e4a6734a419777e9133524d71258c98c32da8380c34d9",
+      "judge_sha256": {
+        "support/yard_judge.py": "b4200c5eedfb3d029b1b95402534ed73d5bca0ba796927b31a245601cab7847e"
+      },
+      "public_statuses": [
+        "failed",
+        "failed"
+      ],
+      "acceptance": null,
+      "regression": null,
+      "success": false,
+      "authored_replies": 2,
+      "new_inference_calls": 0
+    },
+    {
+      "case": "yard-simulation",
+      "strategy": "adaptive-symbols",
+      "case_sha256": "3b932a88958f2987cb3a7ca3450a817af8f569017a7feaf8563db962929cf2a2",
+      "manifest_sha256": "3ac674f331e2bcdd12bae1a0ee0a1b50afafaa26457a0096a284d804e7819aee",
+      "reply_sha256": "ddd3fadcc80f3a31169e4a6734a419777e9133524d71258c98c32da8380c34d9",
+      "judge_sha256": {
+        "support/yard_judge.py": "b4200c5eedfb3d029b1b95402534ed73d5bca0ba796927b31a245601cab7847e"
+      },
+      "public_statuses": [
+        "failed",
+        "passed"
+      ],
+      "acceptance": "passed",
+      "regression": "passed",
+      "success": true,
+      "authored_replies": 2,
+      "new_inference_calls": 0
+    },
+    {
+      "case": "quarry-recovery",
+      "strategy": "symbols",
+      "case_sha256": "a41c7c4e5b4a4c0aae56d6aad66a4923c30f8e7b671f6b5d5ca4c811b0fe0f97",
+      "manifest_sha256": "9ad3f2367b11f35688fcb2b2c1f425064fbaefaecace03c53906b49f22f71ca4",
+      "reply_sha256": "3d7d1b8572c28f5329160969934a5fbcae344ca2a6a73bf8a1c107e961943968",
+      "judge_sha256": {
+        "support/quarry_judge.py": "1f351b1492cefc73ee592def2bc579f296b68e5f9ff312002430281963bc7d12"
+      },
+      "public_statuses": [
+        "failed",
+        "passed"
+      ],
+      "acceptance": "failed",
+      "regression": "passed",
+      "success": false,
+      "authored_replies": 2,
+      "new_inference_calls": 0
+    },
+    {
+      "case": "quarry-recovery",
+      "strategy": "adaptive-symbols",
+      "case_sha256": "a41c7c4e5b4a4c0aae56d6aad66a4923c30f8e7b671f6b5d5ca4c811b0fe0f97",
+      "manifest_sha256": "9ad3f2367b11f35688fcb2b2c1f425064fbaefaecace03c53906b49f22f71ca4",
+      "reply_sha256": "3d7d1b8572c28f5329160969934a5fbcae344ca2a6a73bf8a1c107e961943968",
+      "judge_sha256": {
+        "support/quarry_judge.py": "1f351b1492cefc73ee592def2bc579f296b68e5f9ff312002430281963bc7d12"
+      },
+      "public_statuses": [
+        "failed",
+        "passed"
+      ],
+      "acceptance": "passed",
+      "regression": "passed",
+      "success": true,
+      "authored_replies": 2,
+      "new_inference_calls": 0
+    }
+  ]
+}
