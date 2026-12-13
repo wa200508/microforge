@@ -39,6 +39,33 @@ decoding and sampling, so this run cannot isolate the cost of the grammar.
 Memory and energy were unmeasured.
 [Matched CPU comparison](expanded/results/edit-decoding-cpu.json)
 
+## Failure classification
+
+Keep the observed stage of failure separate from its proposed cause.
+Several causes can produce the same verifier failure. A diagnostic
+intervention contributes evidence for a cause and has its own run record.
+
+| Classification | Evidence to record |
+| --- | --- |
+| Insufficient relevant context | Required source or specification was absent from the excerpts. Repeat with independently selected evidence to test the effect. |
+| Incorrect requirements interpretation | The candidate implements a contradictory reading of a supplied requirement. Supply a clarified contract in a diagnostic arm. |
+| Incorrect algorithm selection | The expressed algorithm conflicts with an invariant or complexity requirement. Compare a control supplied with the algorithm and no implementation. |
+| Incorrect architectural decomposition | The assigned dependency graph or component contracts leave an integration requirement unowned or contradictory. Compare with supplied decomposition. |
+| Missing technical knowledge | A documented API or language fact is missing or misapplied. Compare against the same task with the relevant reference surfaced. |
+| Invalid response syntax | An otherwise finished reply fails JSON parsing. A replay with corrected framing tests whether the enclosed operation was sufficient. |
+| Invalid edit target | A complete operation names an absent, hidden, conflicting, or stale location. A well-formed address may also be behaviorally wrong, as in Yard. |
+| Incomplete generation | The emitted representation ends before it closes. A server length stop establishes token-limit exhaustion. |
+| Time-limit exhaustion | The runtime deadline or backend request timeout expires. Record returned usage if available. |
+| Incorrect implementation | A candidate violates a concrete behavior or syntax requirement. Attach the reproducing check and identify the changed code. |
+| Public verification failure | The staged candidate fails its public command. Preserve the diagnostic used for a retry. |
+| Independent acceptance failure | The final candidate fails the independent acceptance judge. |
+| Regression failure | The final candidate breaks a behavior covered by the independent regression judge. |
+| Integration failure | Individually staged components fail to compose into a valid artifact. Record the binding, conflict, or integration check that failed. |
+| Agent communication failure | A dependent agent receives a malformed, missing, contradictory, or stale finding. Record its producer and snapshot revision. |
+| Infrastructure interruption | A process or environment restarts without a durable completion record. Record the last returned counts, lower bounds, and unknown usage separately. |
+
+## Reproduction and recovery
+
 Use the pinned runtime and profiles with the existing staged fixtures.
 The same single-request Yard profile runs the original task at 4,096 and
 1,024 tokens with identical prompt input and a generous wall limit. The
