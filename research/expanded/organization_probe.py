@@ -129,12 +129,12 @@ def staffing_options(org, revision, worker_tokens):
     return choices, descriptions
 
 
-def select_staffing(org, worker_tokens):
+def select_staffing(org, worker_tokens, seed):
     revision, _ = org.inspect()
     choices, descriptions = staffing_options(org, revision, worker_tokens)
     if not choices:
         raise ValueError("No staffing option fits the current organization")
-    reply = org.call("executive", (REQ, SOURCE, FEEDBACK), tokens=EXECUTIVE, seconds=140, seed=SEED,
+    reply = org.call("executive", (REQ, SOURCE, FEEDBACK), tokens=EXECUTIVE, seconds=140, seed=seed,
                      schema=schema({"plan": {"type": "string", "enum": list(choices)}}),
                      extra={"plans": descriptions,
                             "decision": "Choose the least costly plan that supplies the roles needed for this task."})
@@ -146,25 +146,25 @@ def select_staffing(org, worker_tokens):
     return selected
 
 
-def review(org, actor, extra):
-    return org.call(actor, (REQ, FEEDBACK), tokens=REVIEW, seconds=95, seed=SEED + 1,
+def review(org, actor, extra, seed):
+    return org.call(actor, (REQ, FEEDBACK), tokens=REVIEW, seconds=95, seed=seed + 1,
                     schema=DECISION_SCHEMA, extra={"decision": "retain or commission one investigation", **extra})
 
 
-def intervene(org, issue, reason):
+def intervene(org, issue, reason, seed):
     _, plan = org.inspect()
     coordinator = plan["repair"].supervisor
     if org.available_tokens(coordinator) < REVIEW:
         org.record_intervention("repair", issue, {"action": "retain", "reason": "supervisor_budget"})
         return
-    decision = review(org, coordinator, {"reason": reason, "issue": issue})
+    decision = review(org, coordinator, {"reason": reason, "issue": issue}, seed)
     org.record_intervention("repair", issue, decision or {"action": "invalid"})
     if (isinstance(decision, dict) and decision.get("action") == "investigate" and "analysis" not in plan
             and isinstance(decision.get("objective"), str) and decision["objective"].strip()):
         changed = {**vars(plan["repair"]), "requires": ("analysis",)}
         install(org, coordinator, [assign("analysis", "analyst", decision["objective"], coordinator),
                                    {"op": "assign", "assignment": changed}])
-        investigate(org, "analysis")
+        investigate(org, "analysis", seed)
 
 
 def edit_request(line_contract, catalogue):
@@ -189,7 +189,7 @@ def repair_edits(files, reply, line_contract, catalogue):
 
 
 def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line_contract,
-            staffing_choices, worker_tokens, catalogue, diagnosis_trial):
+            staffing_choices, worker_tokens, catalogue, diagnosis_trial, seed):
     start = monotonic()
     folder.mkdir(mode=0o700)
     kernel = Kernel(folder / "organization.sqlite", backend, journal_dispatch=True)
@@ -216,7 +216,7 @@ def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line
             worker = assign("repair", "engineer", REPAIR_OBJECTIVE, requires=("analysis",), worker_tokens=worker_tokens)
             install(org, "executive", [worker, assign("analysis", "analyst", objective)])
             try:
-                investigate(org, "analysis", evidence=evidence, catalogue=catalogue, causal=arm == "causal-team")
+                investigate(org, "analysis", seed, evidence=evidence, catalogue=catalogue, causal=arm == "causal-team")
             except ValueError as exc:
                 org.outcome("analysis", "recoverable", "diagnosis-rejected", evidence={"reason": str(exc)})
                 worker["assignment"]["requires"] = ()
@@ -225,9 +225,9 @@ def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line
             else:
                 finding_status = "hypothesis_delivered"
         elif arm == "executive" and staffing_choices:
-            selected = select_staffing(org, worker_tokens)
+            selected = select_staffing(org, worker_tokens, seed)
         elif arm == "executive":
-            raw = org.call("executive", (REQ, SOURCE, FEEDBACK), tokens=EXECUTIVE, seconds=140, seed=SEED,
+            raw = org.call("executive", (REQ, SOURCE, FEEDBACK), tokens=EXECUTIVE, seconds=140, seed=seed,
                            schema=COMPACT_PLAN if compact else PLAN_SCHEMA,
                            extra={"slots": {"repair": "engineer", "analysis": "analyst", "lead": "manager"},
                                   "constraint": "A small task can use only the repair engineer."})
@@ -237,15 +237,15 @@ def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line
             install(org, "executive", [assign("repair", "engineer", objective, worker_tokens=worker_tokens)])
         _, plan = org.inspect()
         if "analysis" in plan and not diagnosis_trial:
-            investigate(org, plan["analysis"].identity)
+            investigate(org, plan["analysis"].identity, seed)
         org.outcome("repair", "recoverable", "starting-snapshot", evidence={"public": initial.status})
         if arm == "fixed-supervision":
-            intervene(org, org.events()[-1]["sequence"], "fixed supervisor checkpoint")
+            intervene(org, org.events()[-1]["sequence"], "fixed supervisor checkpoint", seed)
         edit_schema, request = edit_request(line_contract, catalogue)
         repair_evidence = evidence + (PATCH,) if diagnosis_trial else evidence
         for attempt in range(3):
             trial = {"attempt": attempt + 1, "public": None, "acceptance": None, "regression": None}
-            reply = org.call("repair", repair_evidence, tokens=worker_tokens, seconds=worker_deadline(worker_tokens), seed=SEED + attempt,
+            reply = org.call("repair", repair_evidence, tokens=worker_tokens, seconds=worker_deadline(worker_tokens), seed=seed + attempt,
                              schema=edit_schema, extra=request)
             try:
                 edits = repair_edits(files, reply, line_contract, catalogue)
@@ -281,7 +281,7 @@ def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line
                 break
             issue = org.exception("repair", ExceptionPolicy(failures=2, cooldown=2))
             if arm in ("exception-only", "executive") and issue is not None and attempt < 2:
-                intervene(org, issue["sequence"], issue["data"]["status"])
+                intervene(org, issue["sequence"], issue["data"]["status"], seed)
     except (ValueError, KeyError, TypeError) as exc:
         final["failure"] = str(exc)[:240]
     revision, plan = org.inspect()
@@ -312,7 +312,7 @@ def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line
             "dispatch": usage, "scripted_repeated_failure": injected_failure}
 
 
-def investigate(org, identity, *, evidence=(REQ, SOURCE, FEEDBACK), catalogue=None, causal=False):
+def investigate(org, identity, seed, *, evidence=(REQ, SOURCE, FEEDBACK), catalogue=None, causal=False):
     response_schema = FINDING_SCHEMA
     request = {"requirement": "Provide a focused source-grounded diagnosis."}
     if catalogue is not None:
@@ -323,7 +323,7 @@ def investigate(org, identity, *, evidence=(REQ, SOURCE, FEEDBACK), catalogue=No
                                   "observed": bounded_text, "required": bounded_text})
         request["requirement"] = ("Pick the expression that permits the observed failure. State what it checks now and "
                                   "what it must distinguish for the public assertion to pass. One sentence per claim.")
-    finding = org.call(identity, evidence, tokens=INVESTIGATOR, seconds=95, seed=SEED + 2,
+    finding = org.call(identity, evidence, tokens=INVESTIGATOR, seconds=95, seed=seed + 2,
                        schema=response_schema, extra=request)
     if not isinstance(finding, dict) or finding.keys() != set(response_schema["required"]):
         raise ValueError("Investigation did not produce a finding")
@@ -396,7 +396,7 @@ def experiment(args):
             "case": case["id"], "snapshot_sha256": digest(files), "manifest_sha256": hashlib.sha256(manifest).hexdigest(),
             "runtime_sha256": runtime_fingerprint(), "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "judge_sha256": {key: hashlib.sha256(value).hexdigest() for key, value in support.items()},
-            "global_token_cap": QUOTA + 3 * (args.worker_tokens - WORKER), "seed": SEED,
+            "global_token_cap": QUOTA + 3 * (args.worker_tokens - WORKER), "seed": args.seed,
             "worker_token_cap": args.worker_tokens, "worker_deadline_seconds": worker_deadline(args.worker_tokens),
             "backend_instances_per_run": 1, "max_inference_concurrency": 1,
             "edit_contract": ("expression_target" if catalogue is not None else
@@ -431,7 +431,8 @@ def experiment(args):
                                                              staffing_choices=args.staffing_choices, catalogue=catalogue)
             result = conduct(folder, arm, trial_backend, case, files, checks, injected_failure=repeat,
                              line_contract=args.line_contract, staffing_choices=args.staffing_choices,
-                             worker_tokens=args.worker_tokens, catalogue=catalogue, diagnosis_trial=args.diagnosis_trial)
+                             worker_tokens=args.worker_tokens, catalogue=catalogue, diagnosis_trial=args.diagnosis_trial,
+                             seed=args.seed)
             result["unfinished_invocations"] = suffix
             write_new(result_path, result)
             rows.append(result)
@@ -451,12 +452,15 @@ if __name__ == "__main__":
     edits.add_argument("--diagnosis-trial", action="store_true", help="Compare descriptive and causal investigation handoffs")
     parser.add_argument("--staffing-choices", action="store_true", help="Select an independently validated staffing graph")
     parser.add_argument("--worker-tokens", type=int, default=WORKER, help="Generated token limit per repair attempt")
+    parser.add_argument("--seed", type=int, default=SEED, help="Base inference seed shared by all selected arms")
     parser.add_argument("--require-pass", action="store_true", help="Exit nonzero when any arm fails its independent checks")
     args = parser.parse_args()
     if bool(args.profile) != bool(args.weights) or (args.arm and len(args.arm) != len(set(args.arm))):
         parser.error("Use unique arms and supply live profile and weights together")
     if not 1 <= args.worker_tokens <= 4096:
         parser.error("Worker token limit must be between 1 and 4096")
+    if not 0 <= args.seed <= 2**31 - 3:
+        parser.error("Seed must permit two subsequent signed 32-bit seed offsets")
     valid_arms = DIAGNOSIS_ARMS if args.diagnosis_trial else ARMS
     if set(args.arm or ()) - set(valid_arms) or (args.diagnosis_trial and args.staffing_choices):
         parser.error("Use diagnosis comparison arms only in a fixed-team diagnosis trial")

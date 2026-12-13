@@ -202,8 +202,16 @@ receive their last applied proposal and the latest feedback. The previous
 expression run submitted the same failing patch twice. This trial records
 candidate hashes and skips redundant verification within each arm.
 
+All six scripted trials passed. In the repeated-failure controls the second
+proposal reproduced the first candidate and was skipped. A separate
+scripted check rejected an out-of-catalogue diagnosis and verified the
+engineer's subsequent repair after removing the dependency.
+[Scripted diagnosis comparison](expanded/results/organization-diagnosis-scripted.json)
+
 Run the paired experiment with `--diagnosis-trial` and the live profile.
-The same flag without a profile runs the authored response controls.
+Use `--seed` with a fresh output directory to repeat the comparison with
+another shared base seed. Omit the live profile to run the authored response
+controls.
 
 The existing adaptive mutation search found a passing candidate on the
 same original fixture with zero inference calls. The public test selected
