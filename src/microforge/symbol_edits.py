@@ -5,6 +5,49 @@ import textwrap
 DECLARATIONS = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
 
 
+def function_body_span(data, name):
+    """Return the editable physical lines of one top-level Python function."""
+    tree = ast.parse(data.decode("utf-8"))
+    function = declaration(tree.body, name)
+    if not isinstance(function, (ast.FunctionDef, ast.AsyncFunctionDef)):
+        raise ValueError(f"Expected an existing top-level function: {name}")
+    first = function.body[0]
+    start = min([first.lineno, *(decorator.lineno for decorator in getattr(first, "decorator_list", ()))]) - 1
+    lines = data.replace(b"\r\n", b"\n").split(b"\n")
+    indent = lines[start][:first.col_offset]
+    if (b"\r" in data.replace(b"\r\n", b"") or not indent or indent.strip(b" \t")
+            or start <= function.lineno - 1):
+        raise ValueError("Expected a function with a separately indented body and LF or CRLF line endings")
+    return start, function.end_lineno, indent
+
+
+def replace_function_body(data, name, body):
+    """Replace a top-level function body while preserving its signature and other bytes."""
+    start, stop, indent = function_body_span(data, name)
+    lines = data.splitlines(keepends=True)
+    body = textwrap.dedent(body.replace("\r\n", "\n").strip("\n")).rstrip()
+    if not body or "\x00" in body or "\r" in body:
+        raise ValueError("Expected nonempty Python body text with LF or CRLF line endings")
+    replacement = textwrap.indent(body + "\n", indent.decode()).encode("utf-8")
+    if lines[start].endswith(b"\r\n"):
+        replacement = replacement.replace(b"\n", b"\r\n")
+    if not lines[stop - 1].endswith(b"\n"):
+        replacement = replacement.rstrip(b"\r\n")
+    candidate = b"".join([*lines[:start], replacement, *lines[stop:]])
+    compile(candidate, "<body edit>", "exec")
+    updated = ast.parse(candidate.decode("utf-8"))
+    original = ast.parse(data.decode("utf-8"))
+    old = declaration(original.body, name)
+    new = declaration(updated.body, name)
+    if not isinstance(new, type(old)) or not new.body:
+        raise ValueError("The body edit must retain the target function")
+    # Reject a dedented statement that changes module structure, including tabs interpreted differently by Python.
+    new.body = old.body
+    if ast.dump(updated) != ast.dump(original):
+        raise ValueError("The body edit changes source outside the target function")
+    return candidate
+
+
 def insert_imports(data, tree, statements):
     lines = data.splitlines(keepends=True)
     start = next((index for index, line in enumerate(lines)
