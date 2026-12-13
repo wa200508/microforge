@@ -724,6 +724,15 @@ it made all four local traceback locations visible within 6,200 characters.
 The original numbering strategy showed two. The prompt also now uses
 concrete edit-header examples.
 
+A fresh continuation with these changes saw all four locations and
+produced 761 tokens against the 1,300-token cap. Its reply copied source
+line numbers, included symbol names in the edit headers, and omitted the
+first block's terminator. It scored 0/1 without a candidate for independent
+judging. This run tested traceback selection together with the revised
+prompt. It demonstrates better source coverage on this snapshot while
+leaving live repair unresolved.
+[Traceback-aware continuation](results/relay-continuation-traceback-cpu.json).
+
 On the original Yard implementation task, the initial line editor used
 all 1,700 generated tokens in two incomplete replies and scored 0/1. The
 Cloud interruption stopped an earlier call before a complete journal row

@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "evidence": "cpu",
+  "strategy": "range-repair",
+  "model": "qwen35:4b",
+  "seed": 30,
+  "budget": {
+    "attempts": 1,
+    "context_chars": 6200,
+    "output_tokens": 1300,
+    "seconds": 230.0,
+    "check_seconds": 25.0
+  },
+  "workers": 1,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "manifest_sha256": "6fa1d4e93b05b030d345ab299d0cbaf634fbfa68fd59640358dbd57a88b96b0f",
+  "runtime_sha256": "a61b0c7b53a6f4a0033c9b7eb1b82032651127a6ca233117e72734c64667c009",
+  "summary": {
+    "cases": 1,
+    "successes": 0,
+    "regressions": 0,
+    "regression_evaluated": 0,
+    "total_seconds": 142.41003436799997,
+    "wall_seconds": 142.41029169500007,
+    "inference_calls": 1,
+    "judging_seconds": 0,
+    "input_tokens": 2301,
+    "output_tokens": 761,
+    "processed_input_tokens": 2301,
+    "prompt_seconds": 59.563587,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "relay-plugins",
+      "category": "plugin_architecture",
+      "snapshot_sha256": "5477f08d5dfe514c4ea4722ab425e576363f456f495909c14c241beebccab25a",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 30,
+          "phase": "edit",
+          "prompt_chars": 8469,
+          "input_tokens": 2301,
+          "output_tokens": 761,
+          "reserved_output_tokens": 1300,
+          "processed_input_tokens": 2301,
+          "prompt_seconds": 59.563587,
+          "inference_seconds": 142.334431452,
+          "refines_candidate": false,
+          "traceback_locations": 4,
+          "visible_traceback_locations": 4,
+          "status": "invalid_edit"
+        }
+      ],
+      "agent_seconds": 142.40201469400006,
+      "total_seconds": 142.41003436799997,
+      "judging_seconds": 0,
+      "failure": "exhausted",
+      "preflight": {
+        "status": "failed",
+        "seconds": 0.06480522300000757
+      }
+    }
+  ],
+  "sampling": {
+    "temperature": 0.35
+  },
+  "check_artifacts": true,
+  "support_sha256": {
+    "support/relay_judge.py": "eea8ddda4d544ea195c7baa303a25e8be27b5a1e3c754b57bdba1338b7fcc6e5",
+    "support/relay_format.py": "9da8e6f543f7515644be18d2637fce10abca82338a28acaecf1ccc788274121b",
+    "support/relay_lifecycle_public.py": "bedb20efe85763134ea53c3b449ecabe651480827bdc36146397d7c28010402a"
+  },
+  "experiment": {
+    "role": "development",
+    "evidence": "cpu",
+    "plan_sha256": "a67dbf2f7cd10722586916dc58bb85feea7bd5cbac0be2b784544cd79d93f78d",
+    "runtime_sha256": "a61b0c7b53a6f4a0033c9b7eb1b82032651127a6ca233117e72734c64667c009",
+    "manifest_sha256": "6fa1d4e93b05b030d345ab299d0cbaf634fbfa68fd59640358dbd57a88b96b0f",
+    "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+    "quantization": "Q4_K_M",
+    "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+    "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+    "runtime_revision": "2699c6146a18b879c730027625e9e2552b51486a"
+  },
+  "candidate_provenance": {
+    "source_manifest_sha256": "63a7c295b0a521f51fb867a593d9c956b3c1b4715d3228d0b0b5027a9f9a3143",
+    "source_snapshot_sha256": "5f2868b882b68983a727542bbba55e0908b09fd606d11d4eb9fccd8415771c1f",
+    "source_runtime_sha256": "c88086e97343cb6b075ef253eaa39a8e6fa306e60e9c615533d4273e9993658a",
+    "source_reply_sha256": "adac7dc8d78f0cbf1b3dfbcddb6f3121ba45637ed95abed6e9bc105ff661c62a",
+    "source_attempt": 1,
+    "source_output_tokens": 1016,
+    "verifier_profile_sha256": "211fbd9995990f43d1ca4ed9b462c5faa80a6b1b4c788a1edf3bbfb73137a257",
+    "candidate_snapshot_sha256": "5477f08d5dfe514c4ea4722ab425e576363f456f495909c14c241beebccab25a"
+  },
+  "outcome": "All four recorded local traceback locations were visible. The reply copied source line numbers into the edits, added labels to the headers, and omitted the first block terminator. No edited candidate reached public verification or the independent judge."
+}
