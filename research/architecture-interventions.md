@@ -203,6 +203,8 @@ The body-edit pilot supplies one existing `path:function` target and asks
 for a JSON body string. The runtime checks the starting snapshot, keeps
 the original signature and surrounding source, and compiles the result.
 Yard and Rill both passed the independent checks with authored bodies.
+The pinned tokenizer counted 635 tokens for Yard's authored JSON reply and
+108 for Rill's. These counts require no model generation.
 The live Yard experiment uses two 2,048-token requests on the original
 task. Both receive the same target and public evidence. One also receives
 a language-neutral sparse-event outline.
@@ -232,6 +234,8 @@ patterns describe a direct return of a locally declared class and a call
 made through the local result of a lookup. Role correctness remains a
 separate judgment. The two patterns were tested after inspecting the
 lexical misses in this development task.
+Acceptable first choices rose from 9/13 to 11/13 with the AST patterns.
+Both deterministic first-choice reports failed independent acceptance.
 [Observed-boundary control](expanded/results/lendline-observed-boundaries.json)
 
 ```sh

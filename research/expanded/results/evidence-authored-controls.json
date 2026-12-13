@@ -1,7 +1,7 @@
 {
   "evidence": "authored_controls",
   "inference_calls": 0,
-  "runtime_sha256": "65e435078949a6850b3ffdb917a8b5d8197e2c5ff17a09c692c9b3e0fa764450",
+  "runtime_sha256": "06ea8ca6fd82ce771419d6865e1e15d70a1cef7d5d87bac6d4b94b5abea8a2e0",
   "cases": [
     {
       "case": "yard-simulation",
@@ -11,7 +11,8 @@
         "verify": "passed",
         "accept": "passed",
         "regression": "passed"
-      }
+      },
+      "authored_reply_tokens": 635
     },
     {
       "case": "rill-connectivity",
@@ -21,7 +22,8 @@
         "verify": "passed",
         "accept": "passed",
         "regression": "passed"
-      }
+      },
+      "authored_reply_tokens": 108
     },
     {
       "case": "lendline-architecture",
@@ -58,5 +60,11 @@
         ]
       }
     }
-  ]
+  ],
+  "tokenizer": {
+    "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+    "quantization": "Q4_K_M",
+    "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+    "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off"
+  }
 }
