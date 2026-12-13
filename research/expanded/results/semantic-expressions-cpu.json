@@ -1,0 +1,85 @@
+{
+  "evidence": "cpu",
+  "profile": {
+    "evidence": "cpu",
+    "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+    "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+    "quantization": "Q4_K_M",
+    "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+    "model": "qwen35:4b",
+    "api": "openai",
+    "endpoint": "http://127.0.0.1:18081/v1",
+    "temperature": 0.35,
+    "seed": 29
+  },
+  "runtime_sha256": "14f24027064e8c443a045aa379f7b8c2dbda120fa9579a96a959646b8dacd797",
+  "runner_sha256": "997f6a7cdc804354694bfddbfbb85b4765d70a5f2cf01e756cd603f90624e884",
+  "manifest_sha256": "4e82e885537697a86aeb18111fd71eeb12148b58c37c81ba9f4abedde14f7837",
+  "output_budget": 512,
+  "judge_sha256": {
+    "support/relay_format.py": "9da8e6f543f7515644be18d2637fce10abca82338a28acaecf1ccc788274121b",
+    "support/relay_judge.py": "eea8ddda4d544ea195c7baa303a25e8be27b5a1e3c754b57bdba1338b7fcc6e5",
+    "support/relay_lifecycle_public.py": "bedb20efe85763134ea53c3b449ecabe651480827bdc36146397d7c28010402a",
+    "support/yard_judge.py": "b4200c5eedfb3d029b1b95402534ed73d5bca0ba796927b31a245601cab7847e"
+  },
+  "summary": {
+    "inference_calls": 2,
+    "input_tokens": 6317,
+    "output_tokens": 70,
+    "processed_input_tokens": 6268,
+    "seconds": 181.17763715799992,
+    "successes": 1
+  },
+  "cases": [
+    {
+      "case": "counts-one-tick-of-outage-as-running",
+      "snapshot_sha256": "005f8410f7f5ab5966def42f13eb8ed495e67dfc3d4aa7f23b2004d1da56c8a4",
+      "catalogue_entries": 31,
+      "source_chars": 6965,
+      "catalogue_chars": 2077,
+      "inference_calls": 1,
+      "inference_seconds": 91.272002101,
+      "validation_seconds": 0.0009364520001327037,
+      "input_tokens": 3207,
+      "output_tokens": 30,
+      "processed_input_tokens": 3207,
+      "prompt_seconds": 85.932581,
+      "finish_reason": "stop",
+      "public": "failed",
+      "acceptance": null,
+      "regression": null,
+      "success": false,
+      "seconds": 91.40732196499994,
+      "diagnosis": "The replacement targeted the predicate for a machine coming online and failed public outage verification."
+    },
+    {
+      "case": "shallow-options-leak",
+      "snapshot_sha256": "4c2a9416c384e4b20f7e091c2bb93a378b2ea3e624dada3109c2b344cc6f3a94",
+      "catalogue_entries": 25,
+      "source_chars": 6986,
+      "catalogue_chars": 2093,
+      "inference_calls": 1,
+      "inference_seconds": 88.79758162000007,
+      "validation_seconds": 0.0032561349999014055,
+      "input_tokens": 3110,
+      "output_tokens": 40,
+      "processed_input_tokens": 3061,
+      "prompt_seconds": 84.519816,
+      "finish_reason": "stop",
+      "public": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "success": true,
+      "seconds": 89.77031519299999,
+      "diagnosis": "A catalogued call expression received a deep-copy replacement and passed all three checks."
+    }
+  ],
+  "runtime_revision": "cc4e062d6d43a5b627ec2445beede1e1b41de06d",
+  "memory_observation": {
+    "scope": "single llama.cpp server across the two cases",
+    "source": "Linux procfs VmRSS",
+    "sample_interval_seconds": 1,
+    "samples": 183,
+    "peak_sampled_resident_bytes": 3848712192
+  }
+}

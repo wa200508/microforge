@@ -155,8 +155,20 @@ regression checks. Both controls rejected applying a catalogue against a
 changed snapshot. The author chooses the target in this control, which
 uses zero model calls. [Authored expression controls](expanded/results/semantic-expressions-authored.json)
 
+The 4B expression pilot also passed Relay live in 40 output tokens. On
+Yard it selected a different catalogued expression and failed the public
+check. The two cases used 70 generated and 6,317 logical input tokens,
+compared with 129 generated and 4,727 logical input tokens for constrained
+line splices. Both strategies passed the same one of two cases. The
+expression catalogue changed the prompt and target permissions, so this
+is a comparison of complete pilot configurations. The compact replies
+reduced output usage and increased total token usage on this pair.
+[Live expression pilot](expanded/results/semantic-expressions-cpu.json)
+
 ```sh
 python research/expanded/semantic_edit_probe.py /private/path/localized/localized-faults.json
+python research/expanded/semantic_edit_probe.py /private/path/localized/localized-faults.json \
+  --profile benchmarks/expanded/profiles/lendline-swarm-cpu.json --weights /path/to/weights.gguf
 ```
 
 - Zero's checked graph patches use node IDs and graph hashes. The
