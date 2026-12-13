@@ -109,6 +109,12 @@ acceptance in these arms. The added fixed review consumed 436 input tokens
 and 128 output tokens without an observed verification improvement.
 [Live formation comparison](expanded/results/organization-formation-cpu.json)
 
+The existing adaptive mutation search found a passing candidate on the
+same original fixture with zero inference calls. The public test selected
+the candidate, and the independent acceptance and regression checks passed.
+This is a deterministic baseline for deciding whether the task requires
+staffing. [Deterministic control](expanded/results/organization-deterministic-control.json)
+
 The evidence study preceding this pilot gives another reason for keeping
 decisions scoped. A constrained model selected 11 of 13 independent
 Lendline citations. The deterministic structural catalogue's first
@@ -119,4 +125,6 @@ failed independent acceptance. [Lendline citation comparison](expanded/results/l
 python research/expanded/organization_probe.py --output /private/path/scripted-organization
 python research/expanded/organization_probe.py --output /private/path/live-organization \
   --profile benchmarks/expanded/profiles/lendline-swarm-cpu.json --weights /path/to/weights.gguf
+microbench benchmarks/engineering/suite.json --case delayed-retry --evidence mock \
+  --strategy adaptive --attempts 1 --output-tokens 192 --seconds 60 --check-seconds 15
 ```

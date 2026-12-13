@@ -252,6 +252,7 @@ class Organization:
             if manager is None or manager.state != "ready" or not ROLES[manager.role].manages:
                 raise ValueError("Only an active supervisor may revise assignments")
             new = original.copy()
+            touched = set()
             for action in operations:
                 if not isinstance(action, dict):
                     raise ValueError("Plan operations must be objects")
@@ -271,6 +272,9 @@ class Organization:
                     raise ValueError("Unknown or malformed organization operation")
                 if name in ("executive", actor):
                     raise ValueError("Supervisor authority is fixed for the acting agent")
+                if name in touched:
+                    raise ValueError("A plan batch may modify an assignment only once")
+                touched.add(name)
                 prior = original.get(name)
                 if prior is not None:
                     if actor not in {parent.identity for parent in ancestors(original, name)}:

@@ -58,6 +58,7 @@ class OrganizationTests(unittest.TestCase):
     def test_invalid_batches_roll_back_and_stale_revisions_are_refused(self):
         for operations in (
             [worker("first"), worker("second", output=LEFT + "/patch/nested")],
+            [worker("first"), worker("first", output=LEFT + "/different")],
             [worker("first", reads=(LEFT, RIGHT), requires=("second",)),
              worker("second", output=RIGHT + "/patch", reads=(LEFT, RIGHT), requires=("first",))],
             [worker("first", tokens=101)],
