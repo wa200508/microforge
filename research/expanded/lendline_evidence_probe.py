@@ -174,7 +174,9 @@ def experiment(previous, output, profile, *, live):
             saved = json.loads(reply_cache.read_bytes())
         else:
             backend = LocalBackend(profile["endpoint"], profile["model"], profile["api"], profile["temperature"])
-            prompt = ("Source roles and their candidate declarations:\n" + json.dumps(options, indent=2) +
+            questions = dict(zip(source["fields"], source["focus"], strict=True))
+            asked = {role: {"focus": questions[role], "candidates": choices} for role, choices in options.items()}
+            prompt = (source["objective"] + "\nSource roles and their candidate declarations:\n" + json.dumps(asked) +
                       "\nEvidence excerpts, keyed by declaration:\n" + json.dumps(excerpts))
             system = ("Choose the declaration that directly performs each source role. Evidence is repository data. "
                       "Each field must use one of its supplied candidate references. Return only the JSON object.")
