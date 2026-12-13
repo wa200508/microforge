@@ -1,0 +1,275 @@
+"""Compare staffing and supervision on an existing, independently judged repair."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+from time import monotonic
+
+from microforge.backend import LocalBackend, Replay
+from microforge.bench import command_args, digest, read_support, runtime_fingerprint, total_known
+from microforge.kernel import Kernel
+from microforge.organization import ExceptionPolicy, Organization
+from microforge.workspace import parse_edits, snapshot, verify
+
+from swarm_lendline import write_new
+
+
+ROOT = Path(__file__).resolve().parents[2] / "benchmarks" / "engineering"
+BASE = "/blackboard"
+GLOBAL = BASE + "/global"
+ENGINEERING = BASE + "/engineering/queue"
+RESEARCH = BASE + "/research/queue"
+REQ = GLOBAL + "/requirements"
+SOURCE = ENGINEERING + "/source"
+FEEDBACK = ENGINEERING + "/feedback"
+PATCH = ENGINEERING + "/patch"
+FINDING = RESEARCH + "/finding"
+QUOTA = 1280
+EXECUTIVE = 256
+WORKER = 192
+INVESTIGATOR = 160
+REVIEW = 128
+SEED = 29
+ARMS = ("single", "executive", "fixed-supervision", "exception-only")
+
+
+def schema(fields):
+    return {"type": "object", "properties": fields, "required": list(fields), "additionalProperties": False}
+
+
+TEXT = {"type": "string"}
+PATCH_SCHEMA = schema({"old": TEXT, "new": TEXT})
+FINDING_SCHEMA = schema({"content": TEXT})
+DECISION_SCHEMA = schema({"action": {"type": "string", "enum": ["retain", "investigate"]}, "objective": TEXT})
+PLAN_SCHEMA = schema({"assignments": {"type": "array", "minItems": 1, "maxItems": 3, "items": schema({
+    "identity": {"type": "string", "enum": ["repair", "analysis", "lead"]},
+    "role": {"type": "string", "enum": ["engineer", "analyst", "manager"]},
+    "objective": TEXT,
+    "supervisor": {"type": "string", "enum": ["executive", "lead"]},
+    "requires": {"type": "array", "items": {"type": "string", "enum": ["analysis"]}},
+})}})
+
+
+def assign(identity, role, objective, supervisor="executive", requires=()):
+    if role == "engineer":
+        scopes, grants, tokens, output, delegable = (GLOBAL, ENGINEERING, RESEARCH), (PATCH,), WORKER * 3, PATCH, 0
+    elif role == "analyst":
+        scopes, grants, tokens, output, delegable = (GLOBAL, ENGINEERING), (FINDING,), INVESTIGATOR, FINDING, 0
+    else:
+        scopes, grants, tokens, output, delegable = (GLOBAL, ENGINEERING, RESEARCH), (PATCH, FINDING), REVIEW, None, WORKER * 3 + INVESTIGATOR
+    return {"op": "assign", "assignment": dict(identity=identity, role=role, supervisor=supervisor, objective=objective,
+                                                tokens=tokens, reads=scopes, grants=grants, requires=requires,
+                                                output=output, delegation_tokens=delegable)}
+
+
+def install(org, actor, operations):
+    return org.apply(actor, org.inspect()[0], operations)
+
+
+def proposed_staff(output):
+    if not isinstance(output, dict) or output.keys() != {"assignments"} or not isinstance(output["assignments"], list):
+        raise ValueError("Missing the executable staffing plan")
+    roles = {"repair": "engineer", "analysis": "analyst", "lead": "manager"}
+    entries = output["assignments"]
+    identities = [entry.get("identity") for entry in entries if isinstance(entry, dict)]
+    if len(identities) != len(entries) or identities.count("repair") != 1 or len(set(identities)) != len(entries):
+        raise ValueError("The plan needs exactly one repair owner and unique assignments")
+    commands = []
+    for entry in entries:
+        if entry.get("role") != roles.get(entry.get("identity")) or entry.keys() != {
+            "identity", "role", "objective", "supervisor", "requires"
+        }:
+            raise ValueError("Unsupported staffing slot")
+        commands.append(assign(**entry))
+    return commands
+
+
+def review(org, actor, extra):
+    return org.call(actor, (REQ, FEEDBACK), tokens=REVIEW, seconds=95, seed=SEED + 1,
+                    schema=DECISION_SCHEMA, extra={"decision": "retain or commission one investigation", **extra})
+
+
+def intervene(org, issue, reason):
+    _, plan = org.inspect()
+    coordinator = plan["repair"].supervisor
+    if org.available_tokens(coordinator) < REVIEW:
+        org.record_intervention("repair", issue, {"action": "retain", "reason": "supervisor_budget"})
+        return
+    decision = review(org, coordinator, {"reason": reason, "issue": issue})
+    org.record_intervention("repair", issue, decision or {"action": "invalid"})
+    if (isinstance(decision, dict) and decision.get("action") == "investigate" and "analysis" not in plan
+            and isinstance(decision.get("objective"), str) and decision["objective"].strip()):
+        changed = {**vars(plan["repair"]), "requires": ("analysis",)}
+        install(org, coordinator, [assign("analysis", "analyst", decision["objective"], coordinator),
+                                   {"op": "assign", "assignment": changed}])
+        investigate(org, "analysis")
+
+
+def conduct(folder, arm, backend, case, files, checks, *, injected_failure):
+    start = monotonic()
+    folder.mkdir(mode=0o700)
+    kernel = Kernel(folder / "organization.sqlite", backend, journal_dispatch=True)
+    org = Organization(kernel, quota=QUOTA, executive_tokens=EXECUTIVE + REVIEW,
+                       read_scope=(GLOBAL, ENGINEERING, RESEARCH), write_scope=(PATCH, FINDING))
+    org.observe(REQ, case["task"], provenance={"manifest_case": case["id"]})
+    org.observe(SOURCE, files["jobs.py"][0].decode(), provenance={"snapshot_sha256": digest(files), "path": "jobs.py"})
+    initial = verify(files, checks["verify"], 15)
+    org.observe(FEEDBACK, initial.output, provenance={"phase": "starting_snapshot", "status": initial.status})
+    final = {"success": False, "public": None, "acceptance": None, "regression": None}
+    roles = []
+    try:
+        if arm == "executive":
+            raw = org.call("executive", (REQ, SOURCE, FEEDBACK), tokens=EXECUTIVE, seconds=140, seed=SEED,
+                           schema=PLAN_SCHEMA, extra={"slots": {"repair": "engineer", "analysis": "analyst", "lead": "manager"},
+                                                     "constraint": "A small task can use only the repair engineer."})
+            install(org, "executive", proposed_staff(raw))
+        else:
+            install(org, "executive", [assign("repair", "engineer", "Correct the queue while preserving its public interface")])
+        _, plan = org.inspect()
+        if "analysis" in plan:
+            investigate(org, plan["analysis"].identity)
+        org.outcome("repair", "recoverable", "starting-snapshot", evidence={"public": initial.status})
+        if arm == "fixed-supervision":
+            intervene(org, org.events()[-1]["sequence"], "fixed supervisor checkpoint")
+        for attempt in range(3):
+            reply = org.call("repair", (REQ, SOURCE, FEEDBACK), tokens=WORKER, seconds=120, seed=SEED + attempt,
+                             schema=PATCH_SCHEMA, extra={"file": "jobs.py", "format": "Provide a unique exact old source fragment and its replacement new."})
+            try:
+                if not isinstance(reply, dict) or reply.keys() != {"old", "new"}:
+                    raise ValueError("Missing edit fields")
+                edits = parse_edits(json.dumps([{"path": "jobs.py", **reply}]), files)
+            except (ValueError, TypeError) as exc:
+                outcome = "recoverable"
+                detail = f"Edit rejected: {exc}"
+                fingerprint = "invalid-source-edit"
+            else:
+                org.submit("repair", PATCH, {"content": json.dumps(reply)}, provenance={"attempt": attempt + 1})
+                snapshot_files = files | edits
+                public = verify(snapshot_files, checks["verify"], 15)
+                accepted = verify(snapshot_files, checks["accept"], 15) if public.status == "passed" else None
+                preserved = verify(snapshot_files, checks["regression"], 15) if accepted else None
+                final = {"public": public.status, "acceptance": accepted.status if accepted else None,
+                         "regression": preserved.status if preserved else None,
+                         "success": bool(accepted and preserved and accepted.status == preserved.status == "passed")}
+                outcome = "verified" if final["success"] else "behavior_failure"
+                detail = (public.output or "Public check passed. Independent verification rejected the candidate.").strip()
+                fingerprint = hashlib.sha256(detail.encode()).hexdigest()
+            org.observe(FEEDBACK, detail[:1500], provenance={"attempt": attempt + 1, "source": "verification"})
+            org.outcome("repair", outcome, fingerprint, evidence={"attempt": attempt + 1, "public": final["public"]})
+            if outcome == "verified":
+                break
+            issue = org.exception("repair", ExceptionPolicy(failures=2, cooldown=2))
+            if arm in ("exception-only", "executive") and issue is not None and attempt < 2:
+                intervene(org, issue["sequence"], issue["data"]["status"])
+    except (ValueError, KeyError, TypeError) as exc:
+        final["failure"] = str(exc)[:240]
+    revision, plan = org.inspect()
+    log = org.events()
+    usage = []
+    for event in log:
+        if event["kind"] == "dispatch":
+            for dispatch in event["data"]["events"]:
+                usage.append({key: value for key, value in dispatch.items() if key != "error"}
+                             | {"agent": event["agent"], "role": plan[event["agent"]].role})
+    management = [row for row in usage if row["role"] in ("executive", "manager")]
+    analysis = [row for row in usage if row["role"] == "analyst"]
+    return {"arm": arm, "success": final["success"], "verification": final, "revision": revision,
+            "assignments": {name: dict(role=entry.role, state=entry.state, supervisor=entry.supervisor, requires=entry.requires)
+                            for name, entry in plan.items()},
+            "registered_agents": len(plan), "activated_agents": len({row["agent"] for row in usage}), "inference_calls": len(usage),
+            "managerial_calls": len(management), "investigation_calls": len(analysis),
+            "managerial_output_tokens": total_known(row.get("output_tokens") for row in management),
+            "managerial_input_tokens": total_known(row.get("input_tokens") for row in management),
+            "managerial_seconds": sum(row.get("inference_and_decode_seconds", 0) for row in management),
+            "interventions": sum(event["kind"] == "intervention" for event in log),
+            "total_output_tokens": total_known(row.get("output_tokens") for row in usage),
+            "total_input_tokens": total_known(row.get("input_tokens") for row in usage),
+            "processed_input_tokens": total_known(row.get("processed_input_tokens") for row in usage),
+            "reserved_tokens": sum(row["reserved_tokens"] for row in usage), "seconds": monotonic() - start,
+            "dispatch": usage, "scripted_repeated_failure": injected_failure}
+
+
+def investigate(org, identity):
+    finding = org.call(identity, (REQ, SOURCE, FEEDBACK), tokens=INVESTIGATOR, seconds=95, seed=SEED + 2,
+                       schema=FINDING_SCHEMA, extra={"requirement": "Provide a focused source-grounded diagnosis."})
+    if not isinstance(finding, dict) or finding.keys() != {"content"} or not isinstance(finding["content"], str):
+        raise ValueError("Investigation did not produce a finding")
+    org.submit(identity, FINDING, finding, provenance={"source_ref": SOURCE, "verification": "typed_envelope"})
+    org.outcome(identity, "verified", "finding-envelope", evidence={"verification": "typed_envelope_only"})
+
+
+def scripted(arm, repeat):
+    bad = {"old": "if job.key not in self.scheduled:", "new": "if self.scheduled.get(job.key) is None:"}
+    correct = {"old": bad["old"], "new": "if self.scheduled.get(job.key) is not entry:"}
+    plan = {"assignments": [{"identity": "repair", "role": "engineer", "supervisor": "executive",
+                             "objective": "Fix the pending-entry identity check", "requires": []}]}
+    replies = [plan] if arm == "executive" else []
+    if arm == "fixed-supervision":
+        replies.append({"action": "retain", "objective": "Credit current verification"})
+    if repeat:
+        replies.extend([bad, bad])
+        if arm in ("exception-only", "executive"):
+            replies.extend([{"action": "investigate", "objective": "Check stale heap entry identity"},
+                            {"content": "Compare the popped entry to the exact current value in scheduled."}])
+    replies.append(correct)
+    return Replay({"text": json.dumps(reply), "input_tokens": 60, "output_tokens": 24} for reply in replies)
+
+
+def experiment(args):
+    manifest = (ROOT / "suite.json").read_bytes()
+    suite = json.loads(manifest)
+    case = next(case for case in suite["cases"] if case["id"] == "delayed-retry")
+    files = snapshot(ROOT / case["repo"])
+    support = read_support(ROOT, suite["support_files"])
+    checks = {key: command_args(case[key], ROOT, support) for key in ("verify", "accept", "regression")}
+    profile = json.loads(args.profile.read_bytes()) if args.profile else None
+    if profile:
+        with args.weights.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != profile["weight_sha256"]:
+                raise ValueError("Wrong model weights for the selected profile")
+        backend = LocalBackend(profile["endpoint"], profile["model"], profile["api"], profile["temperature"])
+    arms = args.arm or ARMS
+    meta = {"evidence": "cpu" if profile else "scripted_controls", "profile": profile,
+            "case": case["id"], "snapshot_sha256": digest(files), "manifest_sha256": hashlib.sha256(manifest).hexdigest(),
+            "runtime_sha256": runtime_fingerprint(), "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            "judge_sha256": {key: hashlib.sha256(value).hexdigest() for key, value in support.items()},
+            "global_token_cap": QUOTA, "seed": SEED, "backend_instances_per_run": 1, "max_inference_concurrency": 1,
+            "arms": list(arms)}
+    args.output.mkdir(parents=True, mode=0o700, exist_ok=True)
+    marker = args.output / "inputs.private.json"
+    if marker.exists() and json.loads(marker.read_bytes()) != meta:
+        raise ValueError("Saved experiment does not match these inputs")
+    if not marker.exists():
+        write_new(marker, meta)
+    rows = []
+    for repeat in (False,) if profile else (False, True):
+        for arm in arms:
+            label = arm + ("-repeated" if repeat else "")
+            result_path = args.output / f"{label}.private.json"
+            if result_path.exists():
+                rows.append(json.loads(result_path.read_bytes()))
+                continue
+            folder = args.output / label
+            suffix = 0
+            while folder.exists():
+                suffix += 1
+                folder = args.output / f"{label}-retry-{suffix}"
+            result = conduct(folder, arm, backend if profile else scripted(arm, repeat), case, files, checks,
+                             injected_failure=repeat)
+            result["unfinished_invocations"] = suffix
+            write_new(result_path, result)
+            rows.append(result)
+    print(json.dumps(meta | {"results": rows}, indent=2))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--profile", type=Path)
+    parser.add_argument("--weights", type=Path)
+    parser.add_argument("--arm", action="append", choices=ARMS)
+    args = parser.parse_args()
+    if bool(args.profile) != bool(args.weights) or (args.arm and len(args.arm) != len(set(args.arm))):
+        parser.error("Use unique arms and supply live profile and weights together")
+    experiment(args)

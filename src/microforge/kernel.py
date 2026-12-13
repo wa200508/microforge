@@ -138,7 +138,7 @@ class Kernel:
             rows = db.execute("SELECT started, finished FROM dispatch_log ORDER BY sequence").fetchall()
         return [json.loads(finished or started) for started, finished in rows]
 
-    def _claim(self):
+    def _claim(self, requested=None):
         with closing(self.connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
             states = dict(db.execute("SELECT id,state FROM agents"))
@@ -147,6 +147,8 @@ class Kernel:
             for identity, raw in db.execute(
                 "SELECT id,spec FROM agents WHERE state='pending' ORDER BY priority DESC,id"
             ).fetchall():
+                if requested is not None and identity != requested:
+                    continue
                 spec = json.loads(raw)
                 dependencies = [states[dep] for dep in spec["dependencies"]]
                 if any(state in TERMINAL - {"completed"} for state in dependencies):
@@ -161,7 +163,7 @@ class Kernel:
                     return spec
         return None
 
-    def dispatch(self, *, tokens, seconds, seed=0):
+    def dispatch(self, *, tokens, seconds, seed=0, identity=None):
         """Spend one aggregate budget. Return reservations and actual reported usage."""
         if tokens < 0 or seconds <= 0 or not math.isfinite(seconds):
             raise ValueError("Dispatch requires nonnegative tokens and positive finite seconds")
@@ -169,7 +171,7 @@ class Kernel:
         events = []
         while tokens > 0 and monotonic() < deadline:
             switch_started = monotonic()
-            spec = self._claim()
+            spec = self._claim(identity)
             if spec is None:
                 break
             identity = spec["identity"]
