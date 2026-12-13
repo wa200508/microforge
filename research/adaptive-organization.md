@@ -185,6 +185,26 @@ three calls. The experiment shows a shift from expression failures to
 behavioral failures for the staffed arm on this task. It leaves the effect
 of the analyst on accepted repairs unresolved. [Live expression comparison](expanded/results/organization-expression-cpu.json)
 
+## Causal investigation control
+
+The follow-up compares a single engineer with two fixed analyst–engineer
+teams. The descriptive analyst explains the components. The causal analyst
+cites a snapshot-scoped expression and states what it checks and what the
+failing scenario requires. Both teams use the same resident checkpoint,
+analyst allocation, worker objective, repair budget, expression catalogue,
+and judge. All arms can inspect the public smoke source. Independent
+acceptance and regression sources stay outside the prompt.
+
+The runtime checks that a causal finding refers to a current expression and
+keeps its claims as a hypothesis. An invalid finding retires the analyst,
+removes the dependency, and lets the engineer continue. Engineer retries
+receive their last applied proposal and the latest feedback. The previous
+expression run submitted the same failing patch twice. This trial records
+candidate hashes and skips redundant verification within each arm.
+
+Run the paired experiment with `--diagnosis-trial` and the live profile.
+The same flag without a profile runs the authored response controls.
+
 The existing adaptive mutation search found a passing candidate on the
 same original fixture with zero inference calls. The public test selected
 the candidate, and the independent acceptance and regression checks passed.

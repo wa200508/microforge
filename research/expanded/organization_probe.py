@@ -24,6 +24,7 @@ RESEARCH = BASE + "/research/queue"
 REQ = GLOBAL + "/requirements"
 SOURCE = ENGINEERING + "/source"
 FEEDBACK = ENGINEERING + "/feedback"
+PUBLIC_CHECK = ENGINEERING + "/public-check"
 PATCH = ENGINEERING + "/patch"
 FINDING = RESEARCH + "/finding"
 QUOTA = 1280
@@ -33,7 +34,10 @@ INVESTIGATOR = 160
 REVIEW = 128
 SEED = 29
 ARMS = ("single", "executive", "fixed-supervision", "exception-only")
+DIAGNOSIS_ARMS = ("single", "descriptive-team", "causal-team")
 REPAIR_OBJECTIVE = "Repair the delayed job queue using the task and verifier evidence"
+DESCRIPTION_OBJECTIVE = "Identify what the queue's heap and scheduled mapping represent"
+CAUSAL_OBJECTIVE = "Explain the first failing public assertion by tracing the decision that produced the result"
 
 
 def schema(fields):
@@ -80,7 +84,7 @@ def proposed_staff(output, *, compact=False, worker_tokens=WORKER):
         raise ValueError("Missing the executable staffing plan")
     roles = {"repair": "engineer", "analysis": "analyst", "lead": "manager"}
     objectives = {"repair": REPAIR_OBJECTIVE,
-                  "analysis": "Identify what the queue's heap and scheduled mapping represent",
+                  "analysis": DESCRIPTION_OBJECTIVE,
                   "lead": "Reassess the repair only after an escalated failure"}
     entries = output["assignments"]
     identities = [entry.get("identity") for entry in entries if isinstance(entry, dict)]
@@ -185,7 +189,7 @@ def repair_edits(files, reply, line_contract, catalogue):
 
 
 def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line_contract,
-            staffing_choices, worker_tokens, catalogue):
+            staffing_choices, worker_tokens, catalogue, diagnosis_trial):
     start = monotonic()
     folder.mkdir(mode=0o700)
     kernel = Kernel(folder / "organization.sqlite", backend, journal_dispatch=True)
@@ -195,11 +199,32 @@ def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line
     org.observe(SOURCE, files["jobs.py"][0].decode(), provenance={"snapshot_sha256": digest(files), "path": "jobs.py"})
     initial = verify(files, checks["verify"], 15)
     org.observe(FEEDBACK, initial.output, provenance={"phase": "starting_snapshot", "status": initial.status})
+    evidence = (REQ, SOURCE, FEEDBACK)
+    if diagnosis_trial:
+        org.observe(PUBLIC_CHECK, files["smoke.py"][0].decode(),
+                    provenance={"path": "smoke.py", "snapshot_sha256": digest(files)})
+        evidence += (PUBLIC_CHECK,)
     final = {"success": False, "public": None, "acceptance": None, "regression": None}
     selected = None
+    finding_status = None
+    attempts = []
+    seen = set()
     compact = line_contract or catalogue is not None
     try:
-        if arm == "executive" and staffing_choices:
+        if arm in DIAGNOSIS_ARMS[1:]:
+            objective = CAUSAL_OBJECTIVE if arm == "causal-team" else DESCRIPTION_OBJECTIVE
+            worker = assign("repair", "engineer", REPAIR_OBJECTIVE, requires=("analysis",), worker_tokens=worker_tokens)
+            install(org, "executive", [worker, assign("analysis", "analyst", objective)])
+            try:
+                investigate(org, "analysis", evidence=evidence, catalogue=catalogue, causal=arm == "causal-team")
+            except ValueError as exc:
+                org.outcome("analysis", "recoverable", "diagnosis-rejected", evidence={"reason": str(exc)})
+                worker["assignment"]["requires"] = ()
+                install(org, "executive", [worker, {"op": "lifecycle", "identity": "analysis", "state": "retired"}])
+                finding_status = "rejected"
+            else:
+                finding_status = "hypothesis_delivered"
+        elif arm == "executive" and staffing_choices:
             selected = select_staffing(org, worker_tokens)
         elif arm == "executive":
             raw = org.call("executive", (REQ, SOURCE, FEEDBACK), tokens=EXECUTIVE, seconds=140, seed=SEED,
@@ -208,17 +233,19 @@ def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line
                                   "constraint": "A small task can use only the repair engineer."})
             install(org, "executive", proposed_staff(raw, compact=compact, worker_tokens=worker_tokens))
         else:
-            objective = REPAIR_OBJECTIVE if staffing_choices else "Correct the queue while preserving its public interface"
+            objective = REPAIR_OBJECTIVE if staffing_choices or diagnosis_trial else "Correct the queue while preserving its public interface"
             install(org, "executive", [assign("repair", "engineer", objective, worker_tokens=worker_tokens)])
         _, plan = org.inspect()
-        if "analysis" in plan:
+        if "analysis" in plan and not diagnosis_trial:
             investigate(org, plan["analysis"].identity)
         org.outcome("repair", "recoverable", "starting-snapshot", evidence={"public": initial.status})
         if arm == "fixed-supervision":
             intervene(org, org.events()[-1]["sequence"], "fixed supervisor checkpoint")
         edit_schema, request = edit_request(line_contract, catalogue)
+        repair_evidence = evidence + (PATCH,) if diagnosis_trial else evidence
         for attempt in range(3):
-            reply = org.call("repair", (REQ, SOURCE, FEEDBACK), tokens=worker_tokens, seconds=worker_deadline(worker_tokens), seed=SEED + attempt,
+            trial = {"attempt": attempt + 1, "public": None, "acceptance": None, "regression": None}
+            reply = org.call("repair", repair_evidence, tokens=worker_tokens, seconds=worker_deadline(worker_tokens), seed=SEED + attempt,
                              schema=edit_schema, extra=request)
             try:
                 edits = repair_edits(files, reply, line_contract, catalogue)
@@ -227,19 +254,29 @@ def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line
                 detail = f"Edit rejected: {exc}"
                 fingerprint = "invalid-source-edit"
             else:
-                org.submit("repair", PATCH, {"content": json.dumps(reply)}, provenance={"attempt": attempt + 1})
                 snapshot_files = files | edits
-                public = verify(snapshot_files, checks["verify"], 15)
-                accepted = verify(snapshot_files, checks["accept"], 15) if public.status == "passed" else None
-                preserved = verify(snapshot_files, checks["regression"], 15) if accepted else None
-                final = {"public": public.status, "acceptance": accepted.status if accepted else None,
-                         "regression": preserved.status if preserved else None,
-                         "success": bool(accepted and preserved and accepted.status == preserved.status == "passed")}
-                outcome = "verified" if final["success"] else "behavior_failure"
-                detail = (public.output or "Public check passed. Independent verification rejected the candidate.").strip()
-                fingerprint = hashlib.sha256(detail.encode()).hexdigest()
+                candidate = digest(snapshot_files)
+                trial["candidate_sha256"] = candidate
+                if diagnosis_trial and candidate in seen:
+                    outcome, fingerprint = "recoverable", "duplicate-candidate"
+                    detail = "Candidate repeats an earlier failed patch. Propose a different change."
+                else:
+                    seen.add(candidate)
+                    org.submit("repair", PATCH, {"content": json.dumps(reply)}, provenance={"attempt": attempt + 1})
+                    public = verify(snapshot_files, checks["verify"], 15)
+                    accepted = verify(snapshot_files, checks["accept"], 15) if public.status == "passed" else None
+                    preserved = verify(snapshot_files, checks["regression"], 15) if accepted else None
+                    final = {"public": public.status, "acceptance": accepted.status if accepted else None,
+                             "regression": preserved.status if preserved else None,
+                             "success": bool(accepted and preserved and accepted.status == preserved.status == "passed")}
+                    trial.update(final)
+                    outcome = "verified" if final["success"] else "behavior_failure"
+                    detail = (public.output or "Public check passed. Independent verification rejected the candidate.").strip()
+                    fingerprint = hashlib.sha256(detail.encode()).hexdigest()
+            trial.update(status=outcome, fingerprint=fingerprint)
+            attempts.append(trial)
             org.observe(FEEDBACK, detail[:1500], provenance={"attempt": attempt + 1, "source": "verification"})
-            org.outcome("repair", outcome, fingerprint, evidence={"attempt": attempt + 1, "public": final["public"]})
+            org.outcome("repair", outcome, fingerprint, evidence={"attempt": attempt + 1, "public": trial["public"]})
             if outcome == "verified":
                 break
             issue = org.exception("repair", ExceptionPolicy(failures=2, cooldown=2))
@@ -258,6 +295,7 @@ def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line
     management = [row for row in usage if row["role"] in ("executive", "manager")]
     analysis = [row for row in usage if row["role"] == "analyst"]
     return {"arm": arm, "success": final["success"], "verification": final, "revision": revision,
+            "finding_status": finding_status, "repair_attempts": attempts,
             "staffing_selected": selected, "repair_staffed": "repair" in plan,
             "assignments": {name: dict(role=entry.role, state=entry.state, supervisor=entry.supervisor, requires=entry.requires)
                             for name, entry in plan.items()},
@@ -274,12 +312,31 @@ def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line
             "dispatch": usage, "scripted_repeated_failure": injected_failure}
 
 
-def investigate(org, identity):
-    finding = org.call(identity, (REQ, SOURCE, FEEDBACK), tokens=INVESTIGATOR, seconds=95, seed=SEED + 2,
-                       schema=FINDING_SCHEMA, extra={"requirement": "Provide a focused source-grounded diagnosis."})
-    if not isinstance(finding, dict) or finding.keys() != {"content"} or not isinstance(finding["content"], str):
+def investigate(org, identity, *, evidence=(REQ, SOURCE, FEEDBACK), catalogue=None, causal=False):
+    response_schema = FINDING_SCHEMA
+    request = {"requirement": "Provide a focused source-grounded diagnosis."}
+    if catalogue is not None:
+        request["targets"] = catalogue.text
+    if causal:
+        bounded_text = {"type": "string", "minLength": 1, "maxLength": 160}
+        response_schema = schema({"target": catalogue.schema()["properties"]["target"],
+                                  "observed": bounded_text, "required": bounded_text})
+        request["requirement"] = ("Pick the expression that permits the observed failure. State what it checks now and "
+                                  "what it must distinguish for the public assertion to pass. One sentence per claim.")
+    finding = org.call(identity, evidence, tokens=INVESTIGATOR, seconds=95, seed=SEED + 2,
+                       schema=response_schema, extra=request)
+    if not isinstance(finding, dict) or finding.keys() != set(response_schema["required"]):
         raise ValueError("Investigation did not produce a finding")
-    org.submit(identity, FINDING, finding, provenance={"source_ref": SOURCE, "verification": "typed_envelope"})
+    if any(not isinstance(value, str) or not value.strip() for value in finding.values()):
+        raise ValueError("Investigation produced an empty or non-text claim")
+    if causal:
+        if finding["target"] not in catalogue.targets or any(len(finding[key]) > 160 for key in ("observed", "required")):
+            raise ValueError("Diagnosis requires a current expression and bounded claims")
+        provenance = {"source_ref": SOURCE, "snapshot_sha256": catalogue.revision,
+                      "public_check_ref": PUBLIC_CHECK, "verification": "target_and_envelope"}
+        org.submit(identity, FINDING, {"content": json.dumps(finding, sort_keys=True)}, provenance=provenance)
+    else:
+        org.submit(identity, FINDING, finding, provenance={"source_ref": SOURCE, "verification": "typed_envelope"})
     org.outcome(identity, "verified", "finding-envelope", evidence={"verification": "typed_envelope_only"})
 
 
@@ -297,6 +354,11 @@ def scripted(arm, repeat, *, compact, staffing_choices, catalogue):
     elif compact:
         plan["assignments"] = [{"identity": "repair", "supervisor": "executive", "requires": []}]
     replies = [plan] if arm == "executive" else []
+    if arm == "descriptive-team":
+        replies.append({"content": "The heap contains due entries and the key map tracks the active entry."})
+    elif arm == "causal-team":
+        replies.append({"target": target, "observed": "The key check also accepts a stale entry.",
+                        "required": "Check whether the popped entry is the current entry under that key."})
     if arm == "fixed-supervision":
         replies.append({"action": "retain", "objective": "Credit current verification"})
     if repeat:
@@ -318,7 +380,7 @@ def experiment(args):
     case = next(case for case in suite["cases"] if case["id"] == "delayed-retry")
     files = snapshot(ROOT / case["repo"])
     catalogue = None
-    if args.expression_contract:
+    if args.expression_contract or args.diagnosis_trial:
         source = files["jobs.py"][0]
         catalogue = Catalogue(files, {"jobs.py": set(range(1, len(source.splitlines()) + 1))}, case["task"])
     support = read_support(ROOT, suite["support_files"])
@@ -329,7 +391,7 @@ def experiment(args):
             if hashlib.file_digest(stream, "sha256").hexdigest() != profile["weight_sha256"]:
                 raise ValueError("Wrong model weights for the selected profile")
         backend = LocalBackend(profile["endpoint"], profile["model"], profile["api"], profile["temperature"])
-    arms = args.arm or ARMS
+    arms = args.arm or (DIAGNOSIS_ARMS if args.diagnosis_trial else ARMS)
     meta = {"evidence": "cpu" if profile else "scripted_controls", "profile": profile,
             "case": case["id"], "snapshot_sha256": digest(files), "manifest_sha256": hashlib.sha256(manifest).hexdigest(),
             "runtime_sha256": runtime_fingerprint(), "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -337,9 +399,10 @@ def experiment(args):
             "global_token_cap": QUOTA + 3 * (args.worker_tokens - WORKER), "seed": SEED,
             "worker_token_cap": args.worker_tokens, "worker_deadline_seconds": worker_deadline(args.worker_tokens),
             "backend_instances_per_run": 1, "max_inference_concurrency": 1,
-            "edit_contract": ("expression_target" if args.expression_contract else
+            "edit_contract": ("expression_target" if catalogue is not None else
                               "line_fragment" if args.line_contract else "source_fragment"),
-            "staffing_contract": ("validated_options" if args.staffing_choices else
+            "staffing_contract": ("fixed_diagnosis_teams" if args.diagnosis_trial else
+                                  "validated_options" if args.staffing_choices else
                                   "slot_references" if args.line_contract or catalogue else "objectives_and_assignments"),
             "arms": list(arms)}
     if catalogue is not None:
@@ -368,7 +431,7 @@ def experiment(args):
                                                              staffing_choices=args.staffing_choices, catalogue=catalogue)
             result = conduct(folder, arm, trial_backend, case, files, checks, injected_failure=repeat,
                              line_contract=args.line_contract, staffing_choices=args.staffing_choices,
-                             worker_tokens=args.worker_tokens, catalogue=catalogue)
+                             worker_tokens=args.worker_tokens, catalogue=catalogue, diagnosis_trial=args.diagnosis_trial)
             result["unfinished_invocations"] = suffix
             write_new(result_path, result)
             rows.append(result)
@@ -381,10 +444,11 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--profile", type=Path)
     parser.add_argument("--weights", type=Path)
-    parser.add_argument("--arm", action="append", choices=ARMS)
+    parser.add_argument("--arm", action="append", choices=ARMS + DIAGNOSIS_ARMS[1:])
     edits = parser.add_mutually_exclusive_group()
     edits.add_argument("--line-contract", action="store_true", help="Use a single-line edit schema for a diagnostic arm")
     edits.add_argument("--expression-contract", action="store_true", help="Use snapshot-scoped expression IDs")
+    edits.add_argument("--diagnosis-trial", action="store_true", help="Compare descriptive and causal investigation handoffs")
     parser.add_argument("--staffing-choices", action="store_true", help="Select an independently validated staffing graph")
     parser.add_argument("--worker-tokens", type=int, default=WORKER, help="Generated token limit per repair attempt")
     parser.add_argument("--require-pass", action="store_true", help="Exit nonzero when any arm fails its independent checks")
@@ -393,6 +457,9 @@ if __name__ == "__main__":
         parser.error("Use unique arms and supply live profile and weights together")
     if not 1 <= args.worker_tokens <= 4096:
         parser.error("Worker token limit must be between 1 and 4096")
+    valid_arms = DIAGNOSIS_ARMS if args.diagnosis_trial else ARMS
+    if set(args.arm or ()) - set(valid_arms) or (args.diagnosis_trial and args.staffing_choices):
+        parser.error("Use diagnosis comparison arms only in a fixed-team diagnosis trial")
     passed = experiment(args)
     if args.require_pass and not passed:
         raise SystemExit(1)
