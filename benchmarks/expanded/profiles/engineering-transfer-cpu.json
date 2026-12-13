@@ -1,0 +1,35 @@
+{
+  "role": "development",
+  "evidence": "cpu",
+  "api": "openai",
+  "endpoint": "http://127.0.0.1:18082/v1",
+  "backend_revision": "llama.cpp b13146 ade310008, CPU, two threads, 4096 context, one slot, reasoning off, prompt caching off",
+  "temperature": 0.2,
+  "workers": 1,
+  "case_ids": ["port-buckets", "access-policy", "lease-api"],
+  "budget": {"attempts": 2, "context_chars": 8000, "output_tokens": 1024, "seconds": 360, "check_seconds": 20},
+  "arms": [
+    {"strategy": "baseline", "seed": 29},
+    {"strategy": "indexed-repair", "seed": 29}
+  ],
+  "profiles": {
+    "qwen3-4b": {
+      "checkpoint": "Qwen/Qwen3-4B-GGUF@bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "model": "qwen3-4b",
+      "quantization": "Q4_K_M",
+      "weight_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"
+    },
+    "phi-4-mini": {
+      "checkpoint": "bartowski/microsoft_Phi-4-mini-instruct-GGUF@7ff82c2aaa4dde30121698a973765f39be5288c0",
+      "model": "phi-4-mini",
+      "quantization": "Q4_K_M",
+      "weight_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2"
+    },
+    "qwen3-8b": {
+      "checkpoint": "Qwen/Qwen3-8B-GGUF@7c41481f57cb95916b40956ab2f0b139b296d974",
+      "model": "qwen3-8b",
+      "quantization": "Q4_K_M",
+      "weight_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785"
+    }
+  }
+}

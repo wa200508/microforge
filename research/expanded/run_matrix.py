@@ -17,6 +17,7 @@ from microforge.backend import LocalBackend
 
 ENTRY = "from microforge.cli import bench_main; raise SystemExit(bench_main())"
 ROLE = {"development", "architecture-validation", "held-out"}
+CHECKPOINT_FIELDS = {"checkpoint", "weight_sha256", "quantization", "model"}
 
 
 def sha(data):
@@ -47,6 +48,10 @@ def validate(plan):
             or not isinstance(plan["workers"], int) or plan["workers"] <= 0):
         raise ValueError("Expected a declared suite role, live evidence, and positive workers")
     Budget(**plan["budget"])
+    case_ids = plan.get("case_ids", [])
+    if (not isinstance(case_ids, list) or any(not isinstance(case, str) or not case for case in case_ids)
+            or len(set(case_ids)) != len(case_ids)):
+        raise ValueError("Case selection must be a list of unique IDs")
     LocalBackend(plan["endpoint"], plan["model"], plan["api"], plan["temperature"])
     arms = [(arm["strategy"], arm["seed"], arm_budget(plan, arm)["output_tokens"]) for arm in plan["arms"]]
     if (not arms or len(set(arms)) != len(arms)
@@ -60,8 +65,18 @@ def validate(plan):
         raise ValueError("Expected a SHA-256 model digest")
 
 
-def freeze(plan_file, lock_file, weights):
+def freeze(plan_file, lock_file, weights, profile=None):
     plan = load(plan_file)
+    profiles = plan.pop("profiles", None)
+    if profiles is not None:
+        if not isinstance(profiles, dict) or profile not in profiles:
+            raise ValueError("Pick a named checkpoint profile from this study")
+        selected = profiles[profile]
+        if not isinstance(selected, dict) or selected.keys() != CHECKPOINT_FIELDS:
+            raise ValueError("Checkpoint profiles may only specify model and weight metadata")
+        plan.update(selected)
+    elif profile is not None:
+        raise ValueError("This plan has no named checkpoint profiles")
     validate(plan)
     with weights.open("rb") as stream:
         actual = hashlib.file_digest(stream, "sha256").hexdigest()
@@ -70,18 +85,21 @@ def freeze(plan_file, lock_file, weights):
     write_new(lock_file, {"schema": 1, "plan": plan, **runtime()})
 
 
-def suite_identity(manifest, role):
+def suite_identity(manifest, role, case_ids=()):
     raw = manifest.read_bytes()
     specification = json.loads(raw)
     if specification.get("group", "development") != role:
         raise ValueError("Manifest group must match the frozen experiment role")
     root = manifest.parent
+    cases = {case["id"]: case for case in specification["cases"]}
+    if len(cases) != len(specification["cases"]) or not set(case_ids) <= cases.keys():
+        raise ValueError("Expected unique manifest IDs and a known case selection")
     return {
         "manifest_sha256": sha(raw),
         "support_sha256": {name: sha(data) for name, data in
                            read_support(root, specification.get("support_files", [])).items()},
         "snapshot_sha256": {case["id"]: digest(snapshot((root / case["repo"]).resolve()))
-                            for case in specification["cases"]},
+                            for case_id, case in cases.items() if not case_ids or case_id in case_ids},
     }
 
 
@@ -144,6 +162,8 @@ def run_arm(manifest, plan, arm, out):
         command.append("--check-artifacts")
     for name, value in arm_budget(plan, arm).items():
         command.extend(["--" + name.replace("_", "-"), str(value)])
+    for case_id in plan.get("case_ids", []):
+        command.extend(["--case", case_id])
     if previous:
         command.extend(["--resume-from", str(previous)])
     with private_open(pending) as stream:
@@ -170,7 +190,9 @@ def execute(lock_file, manifest, out):
     plan = frozen["plan"]
     validate(plan)
     manifest = manifest.resolve()
-    identity = {"lock_sha256": sha(lock_file.read_bytes()), **suite_identity(manifest, plan["role"])}
+    case_ids = plan.get("case_ids", [])
+    suite = suite_identity(manifest, plan["role"], case_ids)
+    identity = {"lock_sha256": sha(lock_file.read_bytes()), **suite}
     out.mkdir(mode=0o700, parents=True, exist_ok=True)
     marker = out / "inputs.private.json"
     if marker.exists():
@@ -180,7 +202,7 @@ def execute(lock_file, manifest, out):
         write_new(marker, identity)
     rows = []
     for arm in plan["arms"]:
-        if suite_identity(manifest, plan["role"]) != {k: v for k, v in identity.items() if k != "lock_sha256"}:
+        if suite_identity(manifest, plan["role"], case_ids) != suite:
             raise ValueError("Suite content changed during the run")
         result = run_arm(manifest, plan, arm, out)
         rows.append({"strategy": arm["strategy"], "seed": arm["seed"],
@@ -204,6 +226,7 @@ def main():
     fixed.add_argument("plan", type=Path)
     fixed.add_argument("lock", type=Path)
     fixed.add_argument("--weights", required=True, type=Path)
+    fixed.add_argument("--profile", help="Select a named checkpoint profile from a shared plan")
     run = actions.add_parser("run")
     run.add_argument("lock", type=Path)
     run.add_argument("manifest", type=Path)
@@ -211,7 +234,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.action == "freeze":
-            freeze(args.plan, args.lock, args.weights)
+            freeze(args.plan, args.lock, args.weights, args.profile)
         else:
             execute(args.lock, args.manifest, args.output)
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
