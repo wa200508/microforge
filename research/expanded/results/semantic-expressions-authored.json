@@ -1,0 +1,54 @@
+{
+  "evidence": "authored_expression_control",
+  "profile": null,
+  "runtime_sha256": "e8d9f62128da632a4722ac1c4bd630f4a5df2d674f58938e32555ddd0ed394cb",
+  "runner_sha256": "555dbc444fccd6c9148ab972b200af32143bb53afad6c2a9e6c5c809da14c115",
+  "manifest_sha256": "4e82e885537697a86aeb18111fd71eeb12148b58c37c81ba9f4abedde14f7837",
+  "output_budget": 512,
+  "judge_sha256": {
+    "support/relay_format.py": "9da8e6f543f7515644be18d2637fce10abca82338a28acaecf1ccc788274121b",
+    "support/relay_judge.py": "eea8ddda4d544ea195c7baa303a25e8be27b5a1e3c754b57bdba1338b7fcc6e5",
+    "support/relay_lifecycle_public.py": "bedb20efe85763134ea53c3b449ecabe651480827bdc36146397d7c28010402a",
+    "support/yard_judge.py": "b4200c5eedfb3d029b1b95402534ed73d5bca0ba796927b31a245601cab7847e"
+  },
+  "cases": [
+    {
+      "case": "counts-one-tick-of-outage-as-running",
+      "snapshot_sha256": "005f8410f7f5ab5966def42f13eb8ed495e67dfc3d4aa7f23b2004d1da56c8a4",
+      "catalogue_entries": 31,
+      "source_chars": 6965,
+      "catalogue_chars": 2077,
+      "inference_calls": 0,
+      "stale_snapshot_rejected": true,
+      "input_tokens": null,
+      "output_tokens": null,
+      "processed_input_tokens": null,
+      "prompt_seconds": null,
+      "finish_reason": null,
+      "public": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "success": true,
+      "seconds": 2.6874597379996885
+    },
+    {
+      "case": "shallow-options-leak",
+      "snapshot_sha256": "4c2a9416c384e4b20f7e091c2bb93a378b2ea3e624dada3109c2b344cc6f3a94",
+      "catalogue_entries": 25,
+      "source_chars": 6986,
+      "catalogue_chars": 2093,
+      "inference_calls": 0,
+      "stale_snapshot_rejected": true,
+      "input_tokens": null,
+      "output_tokens": null,
+      "processed_input_tokens": null,
+      "prompt_seconds": null,
+      "finish_reason": null,
+      "public": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "success": true,
+      "seconds": 2.2519251869998698
+    }
+  ]
+}

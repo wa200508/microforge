@@ -1,0 +1,189 @@
+{
+  "profile": {
+    "evidence": "mock",
+    "seed": 29
+  },
+  "budget": {
+    "attempts": 6,
+    "context_chars": 11500,
+    "output_tokens": 2200,
+    "seconds": 1200,
+    "check_seconds": 30
+  },
+  "snapshot_sha256": "07c363fb34007b42bdc3079659dd5c1f3f5418eae6deebb5ba60b6fb54c7c925",
+  "manifest_sha256": "68580014c701a9a5f6796cec9a3b6f8f0eddee11a0fd1b0437a68db988ca0332",
+  "judge_sha256": {
+    "support/lendline_judge.py": "d4bc4a470b53dffe8551b5f7ca402de1db04c089a01bc5cfd5b2e5fd9cab42bc"
+  },
+  "contract_sha256": "fc2276d73e5ef7006f0ea5edf2af4653d3211a64fddefa8aae5b49efadb8e2df",
+  "observations_sha256": "6d7c8112e73487fdae70f19d2654cfa326f8af81853591840ebbb3056eff10e1",
+  "runtime_sha256": "e8d9f62128da632a4722ac1c4bd630f4a5df2d674f58938e32555ddd0ed394cb",
+  "runner_sha256": "603197dc40f0846b01c71fdb1de21ddc8977bd8a357236ad58baba5906267413",
+  "registered_agents": 6,
+  "activated_agents": 6,
+  "backend_instances": 1,
+  "simultaneous_inference_limit": 1,
+  "dispatch": [
+    {
+      "id": "purpose",
+      "reserved_tokens": 150,
+      "dispatch_seconds": 0.0034741370000119787,
+      "input_tokens": null,
+      "output_tokens": null,
+      "seed": 29,
+      "schema_requested": true,
+      "inference_requested": true,
+      "processed_input_tokens": null,
+      "prompt_seconds": null,
+      "inference_and_decode_seconds": 0.0034651630003281753,
+      "state": "completed"
+    },
+    {
+      "id": "intake",
+      "reserved_tokens": 275,
+      "dispatch_seconds": 0.0014833220002401504,
+      "input_tokens": null,
+      "output_tokens": null,
+      "seed": 30,
+      "schema_requested": true,
+      "inference_requested": true,
+      "processed_input_tokens": null,
+      "prompt_seconds": null,
+      "inference_and_decode_seconds": 0.0011195639999641571,
+      "state": "completed"
+    },
+    {
+      "id": "transactions",
+      "reserved_tokens": 275,
+      "dispatch_seconds": 0.001155218000349123,
+      "input_tokens": null,
+      "output_tokens": null,
+      "seed": 31,
+      "schema_requested": true,
+      "inference_requested": true,
+      "processed_input_tokens": null,
+      "prompt_seconds": null,
+      "inference_and_decode_seconds": 0.0010140760000467708,
+      "state": "completed"
+    },
+    {
+      "id": "state",
+      "reserved_tokens": 450,
+      "dispatch_seconds": 0.0010316729999431118,
+      "input_tokens": null,
+      "output_tokens": null,
+      "seed": 32,
+      "schema_requested": true,
+      "inference_requested": true,
+      "processed_input_tokens": null,
+      "prompt_seconds": null,
+      "inference_and_decode_seconds": 0.0017298880002272199,
+      "state": "completed"
+    },
+    {
+      "id": "boundaries",
+      "reserved_tokens": 350,
+      "dispatch_seconds": 0.0010797949998959666,
+      "input_tokens": null,
+      "output_tokens": null,
+      "seed": 33,
+      "schema_requested": true,
+      "inference_requested": true,
+      "processed_input_tokens": null,
+      "prompt_seconds": null,
+      "inference_and_decode_seconds": 0.0014087389999986044,
+      "state": "completed"
+    },
+    {
+      "id": "synthesis",
+      "reserved_tokens": 700,
+      "dispatch_seconds": 0.0029864240000279096,
+      "input_tokens": null,
+      "output_tokens": null,
+      "seed": 34,
+      "schema_requested": true,
+      "inference_requested": true,
+      "processed_input_tokens": null,
+      "prompt_seconds": null,
+      "inference_and_decode_seconds": 0.0037448539997058106,
+      "state": "completed"
+    }
+  ],
+  "input_tokens": null,
+  "output_tokens": null,
+  "processed_input_tokens": null,
+  "observations": {
+    "steps": [
+      {
+        "name": "initial-import",
+        "status": "observed",
+        "exit": 0,
+        "included": true
+      },
+      {
+        "name": "initial-view",
+        "status": "observed",
+        "exit": 0,
+        "included": true
+      },
+      {
+        "name": "repeat-import",
+        "status": "observed",
+        "exit": 0,
+        "included": true
+      },
+      {
+        "name": "clock-advance",
+        "status": "observed",
+        "exit": 0,
+        "included": true
+      },
+      {
+        "name": "failed-batch",
+        "status": "observed",
+        "exit": 2,
+        "included": true
+      },
+      {
+        "name": "post-failure-view",
+        "status": "observed",
+        "exit": 0,
+        "included": true
+      },
+      {
+        "name": "initial-member-after-advance",
+        "status": "observed",
+        "exit": 0,
+        "included": true
+      },
+      {
+        "name": "member-from-failed-batch",
+        "status": "observed",
+        "exit": 2,
+        "included": true
+      }
+    ],
+    "chars": 903,
+    "sha256": "ffe651fdb87add376003ea42da26be5d626e1ec4c3e7544affd828be7f2aad49",
+    "seconds": 0.844128950999675
+  },
+  "specialist_failures": {},
+  "verified_findings": 23,
+  "hypotheses": 0,
+  "conflicting_fields": [],
+  "aggregation": {
+    "public": "passed",
+    "acceptance": "passed",
+    "regression": "passed",
+    "success": true,
+    "seconds": 2.250774941000145
+  },
+  "synthesis": {
+    "public": "passed",
+    "acceptance": "passed",
+    "regression": "passed",
+    "success": true,
+    "seconds": 2.336349667000377
+  },
+  "invocation_seconds": 5.584023914000227
+}

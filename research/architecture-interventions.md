@@ -1,0 +1,129 @@
+# Architecture interventions
+
+MicroForge separates selecting a change, expressing it, and executing it.
+The model chooses relevant requirements, source, and an implementation.
+The decoding backend and runtime can share responsibility for expressing
+that choice. The deterministic editor applies a validated operation to a
+snapshot and the verifier measures behavior.
+
+## Constrained decoding
+
+`structured-edit` and `constrained-edit` use the same prompt, source
+retrieval, snapshot checks, and edit compiler. The second arm also sends
+the edit schema to the backend. The initial operation set is a line
+splice and a complete new file. The envelope, visible target, source
+syntax, public verification, and independent judging are distinct checks.
+The attempt trace records `finish_reason`, validation duration, and the
+stage of a rejected edit. A complete valid edit may select the wrong
+target or fail a behavioral check. Generation can stop at a token limit
+before the envelope closes.
+
+The pinned llama.cpp build `b13146-ade310008` used the native
+`response_format.json_schema` request. In a live probe, a prompt asked for
+the bare word `forbidden`. Ordinary decoding returned that word and
+schema decoding returned the sole allowed value in a closed JSON object.
+The Ollama adapter sends the same schema through the native chat `format`
+field. Request serialization is tested for both adapters. Ollama v0.13.5
+was checked against its source, with live Ollama performance unmeasured.
+[Ollama API types](https://github.com/ollama/ollama/blob/v0.13.5/api/types.go)
+
+On two localized 4B CPU repairs at 512 generated tokens per case,
+constrained editing passed one of two and unconstrained structured editing
+passed zero of two. Relay was the live success. Yard used a valid splice
+on the wrong line and failed its public behavior check. Each arm consumed
+4,727 logical input tokens. The backend reported 4,353 versus 4,540
+actually processed input tokens and 129 versus 598 generated tokens, in
+constrained and unconstrained order. These results come from one seed on
+a development fixture pair. The backend's elapsed generation time includes
+decoding and sampling, so this run cannot isolate the cost of the grammar.
+Memory and energy were unmeasured.
+[Matched CPU comparison](expanded/results/edit-decoding-cpu.json)
+
+Use the pinned runtime and profiles with the existing staged fixtures.
+The same single-request Yard profile runs the original task at 4,096 and
+1,024 tokens with identical prompt input and a generous wall limit. The
+runner accepts per-arm `output_tokens` overrides and keeps distinct
+journals for each budget. A one-seed sweep identifies an observed success
+or failure at those caps. Estimating a minimum reliable budget requires
+repeated seeds and successful runs.
+
+```sh
+python research/expanded/stage_localized_faults.py /private/path/localized
+python research/expanded/run_matrix.py freeze benchmarks/expanded/profiles/edit-decoding-cpu.json \
+  /private/path/decoding.lock.private.json --weights /path/to/weights.gguf
+python research/expanded/run_matrix.py run /private/path/decoding.lock.private.json \
+  /private/path/localized/localized-faults.json /private/path/decoding
+```
+
+The benchmark can also write an inference ledger with `--inference-journal`.
+The ledger records a reservation before each request and returned usage
+before the case finishes. A reservation with no returned usage establishes
+that an inference request was attempted. Its token usage remains unknown.
+When a case is retried, the matrix runner reports abandoned requests and
+their known token usage separately from the restored case results. In the
+virtual kernel, opt-in SQLite dispatch journaling commits returned usage
+with the agent's terminal state. Reopening the database retains completed
+outputs and reservations from interrupted calls.
+
+## Distributed comprehension
+
+The Lendline experiment evaluates five specialists and a synthesis agent.
+Each specialist sees a focused source slice and produces typed claims.
+Intake, transactions, and state divide the source roles. The transaction
+and state roles both investigate dispatch, allowing disagreement to be
+observed. The other specialists describe application purpose and
+transaction boundaries. The synthesis agent receives typed findings
+without the source slices. The execution scenario is bound directly from
+commands. The same independent judge evaluates deterministic aggregation,
+the synthesis output, and a single-agent structured-report control.
+
+The control and swarm use the same total generated-token allowance,
+structured output mechanism, and independent checks. They differ in
+source partitioning, prompt organization, scheduling, and the synthesis
+step. The comparison measures those systems together. The experiment
+records whether cited definitions exist and appeared in the agent's
+excerpts. SQLite stores those records and the exact snapshot digest with
+the claim. A claim remains a hypothesis until an independent judge
+validates a report containing that claim.
+
+All six logical agents ran in the authored mock. Deterministic aggregation
+and synthesis passed both independent checks. The run used one backend
+with serial dispatch. [Authored swarm control](expanded/results/lendline-swarm-mock.json)
+
+```sh
+python research/expanded/swarm_lendline.py
+python research/expanded/swarm_lendline.py --profile benchmarks/expanded/profiles/lendline-swarm-cpu.json \
+  --weights /path/to/weights.gguf --state /private/path/lendline-swarm
+```
+
+## Semantic editing
+
+The expression pilot exposes Python call, arithmetic, and comparison
+nodes from visible source. Each identifier is bound to an exact snapshot
+and source span. The decoder can choose only IDs in the catalogue. The
+runtime compiles the proposed expression and preserves bytes outside the
+target span. The pilot supports one expression replacement per call.
+Existing line-splice and full-file strategies cover wider changes. The
+catalogue consumes extra input, so measure both input and output costs.
+
+The authored Yard and Relay repairs passed public, acceptance, and
+regression checks. Both controls rejected applying a catalogue against a
+changed snapshot. The author chooses the target in this control, which
+uses zero model calls. [Authored expression controls](expanded/results/semantic-expressions-authored.json)
+
+```sh
+python research/expanded/semantic_edit_probe.py /private/path/localized/localized-faults.json
+```
+
+- Zero's checked graph patches use node IDs and graph hashes. The
+  experiment applies the snapshot-identity principle to existing Python
+  source. [Zero](https://github.com/vercel-labs/zerolang/blob/7e1a64d27cc37671df31c6370890bce86f5135e1/README.md)
+- ilo treats source generation and diagnostic feedback as separate token
+  costs. MicroForge measures both prompt and output usage across candidate
+  failures. [ilo](https://github.com/ilo-lang/ilo/blob/d3562422114a5824f96ccd474f64391b79ff4674/README.md)
+- Edict uses a typed JSON AST and structured contract errors. MicroForge
+  starts with a small typed edit interface over existing file formats.
+  [Edict](https://github.com/Sowiedu/Edict/blob/f6b6864cb44077a2549038f3737d2520e7ad2bc9/README.md)
+- MoonBit exposes JSON compiler diagnostics and test failures. The useful
+  pattern is to preserve typed failure information before building the
+  next prompt. [MoonBit CLI](https://github.com/moonbitlang/moonbit-docs/blob/aee08a4f94b97430b89aa09afc393db79e1954e9/next/toolchain/moon/commands.md)

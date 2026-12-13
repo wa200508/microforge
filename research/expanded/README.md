@@ -1,5 +1,9 @@
 # Generalization research
 
+The [architecture interventions](../architecture-interventions.md) record the
+constrained decoder, budget sweep, distributed comprehension, and expression
+editing experiments on these existing fixtures.
+
 The expanded public fixtures are development evidence because the runtime
 developers can inspect them. Keep three distinct groups in individual
 MicroBench manifests.

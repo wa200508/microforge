@@ -1,0 +1,253 @@
+{
+  "role": "development",
+  "evidence": "cpu",
+  "plan_sha256": "1634cd6604fbe9a2cb380f586597ea3078326b6cf00b1f26ff706f318fae1590",
+  "runtime_sha256": "d6457e1f81b84cf620b58ff3b0d85a3bc1ef7caa322bec546b193d5783d10a2b",
+  "manifest_sha256": "4e82e885537697a86aeb18111fd71eeb12148b58c37c81ba9f4abedde14f7837",
+  "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+  "quantization": "Q4_K_M",
+  "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+  "backend_revision": "llama.cpp b13146 ade310008, two CPU threads, 12288 context, one slot, reasoning off",
+  "arms": [
+    {
+      "strategy": "structured-edit",
+      "seed": 29,
+      "output_budget": 512,
+      "cases": 2,
+      "successes": 0,
+      "regressions": 0,
+      "regression_evaluated": 0,
+      "total_seconds": 184.2524830780003,
+      "wall_seconds": 184.25357391800026,
+      "inference_calls": 2,
+      "judging_seconds": 0,
+      "input_tokens": 4727,
+      "output_tokens": 598,
+      "processed_input_tokens": 4540,
+      "prompt_seconds": 118.395434,
+      "peak_host_bytes": null,
+      "peak_gpu_bytes": null,
+      "energy_joules": null,
+      "validation_seconds": 0.000424298000325507,
+      "verification_seconds": 0,
+      "cases_detail": [
+        {
+          "id": "counts-one-tick-of-outage-as-running",
+          "category": "discrete_event_simulation",
+          "snapshot_sha256": "005f8410f7f5ab5966def42f13eb8ed495e67dfc3d4aa7f23b2004d1da56c8a4",
+          "success": false,
+          "agent_status": "exhausted",
+          "acceptance": null,
+          "regression": null,
+          "attempts": [
+            {
+              "attempt": 1,
+              "seed": 29,
+              "phase": "edit",
+              "prompt_chars": 8170,
+              "input_tokens": 2362,
+              "output_tokens": 512,
+              "reserved_output_tokens": 512,
+              "processed_input_tokens": 2362,
+              "prompt_seconds": 61.022543,
+              "inference_seconds": 117.60278766700003,
+              "finish_reason": "length",
+              "schema_requested": false,
+              "refines_candidate": false,
+              "traceback_locations": 1,
+              "visible_traceback_locations": 1,
+              "failure_stage": "incomplete_generation",
+              "validation_seconds": 0.00037742800031992374,
+              "status": "invalid_edit"
+            }
+          ],
+          "agent_seconds": 117.671202902,
+          "total_seconds": 117.67858092300003,
+          "judging_seconds": 0,
+          "failure": "exhausted",
+          "preflight": {
+            "status": "failed",
+            "seconds": 0.06497438800033706
+          },
+          "diagnosis": "The reply ran out of tokens inside its edit."
+        },
+        {
+          "id": "shallow-options-leak",
+          "category": "plugin_architecture",
+          "snapshot_sha256": "4c2a9416c384e4b20f7e091c2bb93a378b2ea3e624dada3109c2b344cc6f3a94",
+          "success": false,
+          "agent_status": "exhausted",
+          "acceptance": null,
+          "regression": null,
+          "attempts": [
+            {
+              "attempt": 1,
+              "seed": 29,
+              "phase": "edit",
+              "prompt_chars": 8544,
+              "input_tokens": 2365,
+              "output_tokens": 86,
+              "reserved_output_tokens": 512,
+              "processed_input_tokens": 2178,
+              "prompt_seconds": 57.372891,
+              "inference_seconds": 66.48736148700027,
+              "finish_reason": "stop",
+              "schema_requested": false,
+              "refines_candidate": false,
+              "traceback_locations": 0,
+              "visible_traceback_locations": 0,
+              "failure_stage": "invalid_response_syntax",
+              "validation_seconds": 4.687000000558328e-05,
+              "status": "invalid_edit"
+            }
+          ],
+          "agent_seconds": 66.55962025600002,
+          "total_seconds": 66.57390215500027,
+          "judging_seconds": 0,
+          "failure": "exhausted",
+          "preflight": {
+            "status": "failed",
+            "seconds": 0.06658751600025425
+          },
+          "diagnosis": "The server reported a natural stop, but the edit was invalid JSON."
+        }
+      ]
+    },
+    {
+      "strategy": "constrained-edit",
+      "seed": 29,
+      "output_budget": 512,
+      "cases": 2,
+      "successes": 1,
+      "regressions": 0,
+      "regression_evaluated": 1,
+      "total_seconds": 136.95312337699943,
+      "wall_seconds": 136.95386067599975,
+      "inference_calls": 2,
+      "judging_seconds": 0.8391574659999606,
+      "input_tokens": 4727,
+      "output_tokens": 129,
+      "processed_input_tokens": 4353,
+      "prompt_seconds": 122.135392,
+      "peak_host_bytes": null,
+      "peak_gpu_bytes": null,
+      "energy_joules": null,
+      "validation_seconds": 0.003097393999723863,
+      "verification_seconds": 0.18650384499960637,
+      "cases_detail": [
+        {
+          "id": "counts-one-tick-of-outage-as-running",
+          "category": "discrete_event_simulation",
+          "snapshot_sha256": "005f8410f7f5ab5966def42f13eb8ed495e67dfc3d4aa7f23b2004d1da56c8a4",
+          "success": false,
+          "agent_status": "exhausted",
+          "acceptance": null,
+          "regression": null,
+          "attempts": [
+            {
+              "attempt": 1,
+              "seed": 29,
+              "phase": "edit",
+              "prompt_chars": 8170,
+              "input_tokens": 2362,
+              "output_tokens": 40,
+              "reserved_output_tokens": 512,
+              "processed_input_tokens": 2175,
+              "prompt_seconds": 60.414267,
+              "inference_seconds": 64.4739755290002,
+              "finish_reason": "stop",
+              "schema_requested": true,
+              "refines_candidate": false,
+              "traceback_locations": 1,
+              "visible_traceback_locations": 1,
+              "line_edit_blocks": 1,
+              "response_parsed": true,
+              "edit_applied": true,
+              "validation_seconds": 0.0012053029995513498,
+              "status": "failed",
+              "files_changed": 1,
+              "verification_seconds": 0.06908890799968503,
+              "failure_stage": "public_verifier_failed"
+            }
+          ],
+          "agent_seconds": 64.61692440399975,
+          "total_seconds": 64.62429890899966,
+          "judging_seconds": 0,
+          "failure": "exhausted",
+          "preflight": {
+            "status": "failed",
+            "seconds": 0.06535931799999162
+          },
+          "diagnosis": "The edit targeted the wrong line, left the one-tick bug intact, and raised AttributeError in the public smoke test."
+        },
+        {
+          "id": "shallow-options-leak",
+          "category": "plugin_architecture",
+          "snapshot_sha256": "4c2a9416c384e4b20f7e091c2bb93a378b2ea3e624dada3109c2b344cc6f3a94",
+          "success": true,
+          "agent_status": "passed",
+          "acceptance": "passed",
+          "regression": "passed",
+          "attempts": [
+            {
+              "attempt": 1,
+              "seed": 29,
+              "phase": "edit",
+              "prompt_chars": 8544,
+              "input_tokens": 2365,
+              "output_tokens": 89,
+              "reserved_output_tokens": 512,
+              "processed_input_tokens": 2178,
+              "prompt_seconds": 61.721125,
+              "inference_seconds": 71.29708714300023,
+              "finish_reason": "stop",
+              "schema_requested": true,
+              "refines_candidate": false,
+              "traceback_locations": 0,
+              "visible_traceback_locations": 0,
+              "line_edit_blocks": 2,
+              "response_parsed": true,
+              "edit_applied": true,
+              "validation_seconds": 0.0018920910001725133,
+              "status": "passed",
+              "files_changed": 1,
+              "verification_seconds": 0.11741493699992134
+            }
+          ],
+          "agent_seconds": 71.48351744999991,
+          "total_seconds": 72.32882446799977,
+          "judging_seconds": 0.8391574659999606,
+          "failure": null,
+          "preflight": {
+            "status": "failed",
+            "seconds": 0.06468773599999622
+          },
+          "diagnosis": "Deep-copy edits passed public, independent acceptance, and regression checks."
+        }
+      ]
+    }
+  ],
+  "runtime_revision": "2f62cf46b2411dbb3a003de9f6b205b87a0f1b97",
+  "suite_provenance": [
+    {
+      "case": "counts-one-tick-of-outage-as-running",
+      "parent_manifest_sha256": "3ac674f331e2bcdd12bae1a0ee0a1b50afafaa26457a0096a284d804e7819aee",
+      "fault_controls_sha256": "be99ac26be72368b9dd9239965d1e560c4afb210372c3b9e949bf9169f964df5",
+      "starting_snapshot_sha256": "005f8410f7f5ab5966def42f13eb8ed495e67dfc3d4aa7f23b2004d1da56c8a4",
+      "authored_repair_sha256": "1e02e9bb2d778928ab42efd88acf55af13764d9ed911403ff15f409c8360072f"
+    },
+    {
+      "case": "shallow-options-leak",
+      "parent_manifest_sha256": "1bed13819c6a5a799184dbf6abb56e47b0b17eb5fdc8df598d3ca42bd44f97b6",
+      "fault_controls_sha256": "0fb908e1574a86f5f12908abe5d0f2b8dfdf53c38911f7c8dfce2f0d558ac5aa",
+      "starting_snapshot_sha256": "4c2a9416c384e4b20f7e091c2bb93a378b2ea3e624dada3109c2b344cc6f3a94",
+      "authored_repair_sha256": "87f4eca39fb64ea3a5e1a7159f28078c4a8de26616dfe36f1c22aa289e7ab2af"
+    }
+  ],
+  "support_sha256": {
+    "support/relay_format.py": "9da8e6f543f7515644be18d2637fce10abca82338a28acaecf1ccc788274121b",
+    "support/relay_judge.py": "eea8ddda4d544ea195c7baa303a25e8be27b5a1e3c754b57bdba1338b7fcc6e5",
+    "support/relay_lifecycle_public.py": "bedb20efe85763134ea53c3b449ecabe651480827bdc36146397d7c28010402a",
+    "support/yard_judge.py": "b4200c5eedfb3d029b1b95402534ed73d5bca0ba796927b31a245601cab7847e"
+  }
+}
