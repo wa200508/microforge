@@ -85,6 +85,22 @@ class OrganizationTests(unittest.TestCase):
         reopened.outcome("repair", "verified", "acceptance", evidence={"accepted": True})
         self.assertEqual(reopened.inspect()[1]["repair"].state, "completed")
 
+    def test_interrupted_requests_keep_reservations_and_unknown_usage(self):
+        class Interrupted:
+            def complete_structured(self, *_):
+                raise KeyboardInterrupt
+
+        self.kernel.backend = Interrupted()
+        self.org.apply("executive", 0, [worker("repair", tokens=8)])
+        with self.assertRaises(KeyboardInterrupt):
+            self.org.call("repair", (), tokens=6, seconds=5, seed=0, schema={"type": "object"})
+        reopened = self.open(Kernel(self.path, self.backend, journal_dispatch=True))
+        reservation, = reopened.dispatch_accounting()
+        self.assertEqual(reservation["reserved_tokens"], 6)
+        self.assertEqual(reservation["attempts"][0]["state"], "in_flight")
+        self.assertIsNone(reservation["attempts"][0]["output_tokens"])
+        self.assertEqual(reopened.available_tokens("repair"), 2)
+
     def test_exception_policy_needs_observations_and_respects_cooldown(self):
         self.org.apply("executive", 0, [worker("repair")])
         policy = ExceptionPolicy(failures=2, cooldown=2)

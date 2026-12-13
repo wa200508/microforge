@@ -179,6 +179,17 @@ class Organization:
             spent = self._budget(db)
             return max(0, min(plan[actor].tokens - spent.get(actor, 0), self.quota - sum(spent.values())))
 
+    def dispatch_accounting(self):
+        """Join reservations to the kernel journal, including unfinished dispatches."""
+        history = {}
+        if self.kernel.journal_dispatch:
+            for event in self.kernel.dispatch_history():
+                history.setdefault(event["id"], []).append(event)
+        with closing(self.kernel.connect()) as db:
+            rows = db.execute("SELECT id,agent,tokens FROM organization_dispatch ORDER BY id").fetchall()
+        return [{"job": f"org-{identity}", "agent": agent, "reserved_tokens": tokens,
+                 "attempts": history.get(f"org-{identity}", [])} for identity, agent, tokens in rows]
+
     def _validate(self, plan, spent):
         if len(plan) > MAX_ASSIGNMENTS:
             raise ValueError("Too many assignments")
