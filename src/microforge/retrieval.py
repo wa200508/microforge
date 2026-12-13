@@ -20,8 +20,11 @@ class Section:
     last: int
     source: str
 
-    def render(self):
-        return f"\n--- {self.path}:{self.first}-{self.last} {self.label} ---\n{self.source}"
+    def render(self, *, numbered=False):
+        source = self.source
+        if numbered:
+            source = "".join(f"{number}|{line}" for number, line in enumerate(source.splitlines(keepends=True), self.first))
+        return f"\n--- {self.path}:{self.first}-{self.last} {self.label} ---\n{source}"
 
 
 def words(text):
@@ -68,10 +71,11 @@ def split_source(path, source, maximum=1450):
 
 
 class SectionIndex:
-    def __init__(self, files):
+    def __init__(self, files, *, numbered=False):
         self.sections = []
         self.postings = defaultdict(list)
         self.sizes = []
+        self.numbered = numbered
         for path, (data, _) in sorted(files.items()):
             if b"\x00" in data:
                 continue
@@ -84,10 +88,13 @@ class SectionIndex:
                 descriptor = set(words(section.path + " " + section.label))
                 index = len(self.sections)
                 self.sections.append(section)
-                self.sizes.append(len(section.render()))
+                self.sizes.append(len(self.render(section)))
                 for word in counts.keys() | descriptor:
                     strength = min(2, counts[word]) + (2 if word in descriptor else 0)
                     self.postings[word].append((index, strength))
+
+    def render(self, section):
+        return section.render(numbered=self.numbered)
 
     def rank(self, query, budget):
         contributions = {}
@@ -120,7 +127,7 @@ def focused_sections(index, task, focus, budget):
             continue
         for rank, section in enumerate(index.rank(question, budget)[:8], 1):
             candidates[section].append((topic, 1 / rank))
-    sizes = {section: len(section.render()) for section in candidates}
+    sizes = {section: len(index.render(section)) for section in candidates}
     covered = [0.0] * len(focus)
     selected = []
     remaining = budget
@@ -139,7 +146,7 @@ def focused_sections(index, task, focus, budget):
         remaining -= sizes[best]
     selected_set = set(selected)
     for section in index.rank(task, budget):
-        size = len(section.render())
+        size = len(index.render(section))
         if section not in selected_set and size <= remaining:
             selected.append(section)
             remaining -= size
@@ -148,15 +155,20 @@ def focused_sections(index, task, focus, budget):
     return selected
 
 
-def section_context(files, query, budget, *, complete=None, focus=()):
-    index = SectionIndex(files)
+def section_context(files, query, budget, *, complete=None, focus=(), visible_lines=None):
+    numbered = visible_lines is not None
+    index = SectionIndex(files, numbered=numbered)
     sections = focused_sections(index, query, focus, budget) if focus else index.rank(query, budget)
     paths = {path: index for index, path in enumerate(dict.fromkeys(section.path for section in sections))}
-    if complete is not None:
+    if complete is not None or numbered:
         covered = {}
         for section in sections:
             covered.setdefault(section.path, set()).update(range(section.first, section.last + 1))
-        for path, lines in covered.items():
-            if len(lines) == len(files[path][0].decode("utf-8").splitlines()):
-                complete.add(path)
-    return "".join(section.render() for section in sorted(sections, key=lambda part: (paths[part.path], part.first)))
+        if complete is not None:
+            for path, lines in covered.items():
+                if len(lines) == len(files[path][0].decode("utf-8").splitlines()):
+                    complete.add(path)
+        if numbered:
+            visible_lines.clear()
+            visible_lines.update(covered)
+    return "".join(map(index.render, sorted(sections, key=lambda part: (paths[part.path], part.first))))
