@@ -608,3 +608,11 @@ and the 4B checkpoint are from different model families.
 python research/expanded/symbol_envelope_probe.py /private/path/staged/relay-plugins.json \
   /private/path/relay-runs/symbols-29/report.private.json
 ```
+
+A fresh 4B Rill run on the corrected runtime returned the same fragment
+text as the failed framing arm. It passed acceptance and regression in a
+single call with 218 generated tokens. The resulting patch also passed
+both checks under the current, stricter judge. The earlier passing
+`indexed-repair` run used 296 generated tokens. This comparison uses one
+development task, one checkpoint, and one seed.
+[Fresh Rill run](results/rill-module-normalized-cpu.json).
