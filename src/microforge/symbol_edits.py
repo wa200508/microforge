@@ -98,6 +98,8 @@ def entry_call(data):
     guard = entry_guard(tree.body)
     if guard is None or guard.orelse or len(guard.body) != 1:
         return None
+    if entry_guard(tree.body[tree.body.index(guard) + 1:]) is not None:
+        return None
     statement = guard.body[0]
     if isinstance(statement, ast.Expr):
         call = statement.value
@@ -114,7 +116,7 @@ def entry_call(data):
         defined = declaration(tree.body, name)
     except ValueError:
         return None
-    return (name, guard.lineno) if isinstance(defined, ast.FunctionDef) else None
+    return (name, guard.lineno) if isinstance(defined, ast.FunctionDef) and defined.lineno < guard.lineno else None
 
 
 def fragment_declarations(fragment, original):

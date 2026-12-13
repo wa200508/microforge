@@ -5,7 +5,10 @@ import ast
 
 def observable_patterns(data):
     """Describe local syntax for constructor returns and calls following a lookup."""
-    tree = ast.parse(data)
+    try:
+        tree = ast.parse(data)
+    except (SyntaxError, ValueError, RecursionError):
+        return {}
     classes = {node.name for node in tree.body if isinstance(node, ast.ClassDef)}
     patterns = {}
     for function in tree.body:

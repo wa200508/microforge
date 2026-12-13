@@ -10,6 +10,7 @@ class SourceFactsTests(unittest.TestCase):
         self.assertEqual(entry_call(source), ("launch", 3))
         self.assertIsNone(entry_call(source.replace(b"SystemExit(launch())", b"SystemExit(outer(launch()))")))
         self.assertIsNone(entry_call(source + b"def launch():\n    pass\n"))
+        self.assertIsNone(entry_call(source + b"if __name__ == '__main__':\n    launch()\n"))
 
     def test_source_patterns_report_local_syntax_and_invalidate_rebinding(self):
         source = b"""class Result:
@@ -31,6 +32,7 @@ def unrelated(registry, key):
             "convert": ["returns constructed Result at line 5"],
             "invoke": ["dispatches by calling action from a lookup on line 8"],
         })
+        self.assertEqual(observable_patterns(b"def incomplete("), {})
 
     def test_body_edit_preserves_crlf_signature_decorator_and_trailing_function(self):
         original = (b"@decorate\r\ndef target(\r\n    value: int = 3,\r\n):\r\n"
