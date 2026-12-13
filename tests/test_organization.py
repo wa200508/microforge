@@ -65,10 +65,28 @@ class OrganizationTests(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 self.org.apply("executive", 0, operations)
+            with self.assertRaises(ValueError):
+                self.org.preview("executive", 0, operations)
             self.assertEqual(set(self.org.inspect()[1]), {"executive"})
         self.org.apply("executive", 0, [worker("first")])
         with self.assertRaisesRegex(ValueError, "Stale"):
             self.org.apply("executive", 0, [])
+
+    def test_preview_does_not_reserve_budget_or_bind_stale_staffing(self):
+        options = (
+            [worker("first", tokens=100)],
+            [worker("second", tokens=100, output=RIGHT + "/patch")],
+        )
+        for operations, expected in zip(options, ("first", "second")):
+            projected = self.org.preview("executive", 0, operations)
+            self.assertEqual(set(projected), {"executive", expected})
+        self.assertEqual(set(self.org.inspect()[1]), {"executive"})
+        self.assertEqual(self.org.events(), [])
+        self.assertEqual(self.org.dispatch_accounting(), [])
+        self.org.apply("executive", 0, options[0])
+        with self.assertRaisesRegex(ValueError, "Stale"):
+            self.org.apply("executive", 0, options[1])
+        self.assertEqual(set(self.org.inspect()[1]), {"executive", "first"})
 
     def test_selective_dispatch_and_reservations_are_persistent(self):
         self.org.apply("executive", 0, [worker("repair", tokens=8)])

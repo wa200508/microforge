@@ -132,6 +132,16 @@ worker. The smaller representation cleared the formatting limit in this
 trial. A valid organization also required consistent references across
 assignments. [Compact staffing diagnostic](expanded/results/organization-compact-executive-cpu.json)
 
+The validated-options arm asks the model to select a complete graph. The
+experiment adapter proposes four plans from the available roles. It can add
+an analyst as a prerequisite or delegate exception review to a lead. The
+controller checks every option against the current permissions, dependencies,
+output ownership, and token budget. It exposes only feasible options in the
+response schema. Selecting a plan applies it to the same revision and repeats
+the checks in the write transaction. Previewing a plan leaves state and
+budgets untouched. This experiment measures selection from four authored
+structures. Open-ended decomposition remains a separate question.
+
 The existing adaptive mutation search found a passing candidate on the
 same original fixture with zero inference calls. The public test selected
 the candidate, and the independent acceptance and regression checks passed.
@@ -154,6 +164,9 @@ For exact reruns, use the runtime revision in each result file. Run the
 single-line comparison with `--line-contract --arm single --arm
 fixed-supervision --arm exception-only` and the compact staffing trial
 with `--line-contract --arm executive`, each in a fresh output directory.
+Add `--staffing-choices` to select a validated graph. Use `--worker-tokens`
+to vary the repair response limit while retaining three attempts. The
+runner adjusts the model deadline and shared token cap accordingly.
 
 ```sh
 python research/expanded/organization_probe.py --output /private/path/scripted-organization

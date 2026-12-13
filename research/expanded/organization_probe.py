@@ -57,13 +57,13 @@ COMPACT_PLAN = schema({"assignments": {"type": "array", "minItems": 1, "maxItems
 })}})
 
 
-def assign(identity, role, objective, supervisor="executive", requires=()):
+def assign(identity, role, objective, supervisor="executive", requires=(), *, worker_tokens=WORKER):
     if role == "engineer":
-        scopes, grants, tokens, output, delegable = (GLOBAL, ENGINEERING, RESEARCH), (PATCH,), WORKER * 3, PATCH, 0
+        scopes, grants, tokens, output, delegable = (GLOBAL, ENGINEERING, RESEARCH), (PATCH,), worker_tokens * 3, PATCH, 0
     elif role == "analyst":
         scopes, grants, tokens, output, delegable = (GLOBAL, ENGINEERING), (FINDING,), INVESTIGATOR, FINDING, 0
     else:
-        scopes, grants, tokens, output, delegable = (GLOBAL, ENGINEERING, RESEARCH), (PATCH, FINDING), REVIEW, None, WORKER * 3 + INVESTIGATOR
+        scopes, grants, tokens, output, delegable = (GLOBAL, ENGINEERING, RESEARCH), (PATCH, FINDING), REVIEW, None, worker_tokens * 3 + INVESTIGATOR
     return {"op": "assign", "assignment": dict(identity=identity, role=role, supervisor=supervisor, objective=objective,
                                                 tokens=tokens, reads=scopes, grants=grants, requires=requires,
                                                 output=output, delegation_tokens=delegable)}
@@ -73,7 +73,7 @@ def install(org, actor, operations):
     return org.apply(actor, org.inspect()[0], operations)
 
 
-def proposed_staff(output, *, compact=False):
+def proposed_staff(output, *, compact=False, worker_tokens=WORKER):
     if not isinstance(output, dict) or output.keys() != {"assignments"} or not isinstance(output["assignments"], list):
         raise ValueError("Missing the executable staffing plan")
     roles = {"repair": "engineer", "analysis": "analyst", "lead": "manager"}
@@ -94,8 +94,50 @@ def proposed_staff(output, *, compact=False):
             "identity", "role", "objective", "supervisor", "requires"
         }:
             raise ValueError("Unsupported staffing slot")
-        commands.append(assign(**entry))
+        commands.append(assign(**entry, worker_tokens=worker_tokens))
     return commands
+
+
+def staffing_options(org, revision, worker_tokens):
+    candidates = {
+        "repair": (False, False),
+        "investigate": (True, False),
+        "delegate": (False, True),
+        "delegate_and_investigate": (True, True),
+    }
+    choices, descriptions = {}, {}
+    for name, (analyst, manager) in candidates.items():
+        supervisor = "lead" if manager else "executive"
+        entries = [dict(identity="repair", supervisor=supervisor, requires=["analysis"] if analyst else [])]
+        if manager:
+            entries.append(dict(identity="lead", supervisor="executive", requires=[]))
+        if analyst:
+            entries.append(dict(identity="analysis", supervisor=supervisor, requires=[]))
+        operations = proposed_staff({"assignments": entries}, compact=True, worker_tokens=worker_tokens)
+        try:
+            org.preview("executive", revision, operations)
+        except ValueError:
+            continue
+        choices[name] = operations
+        descriptions[name] = entries
+    return choices, descriptions
+
+
+def select_staffing(org, worker_tokens):
+    revision, _ = org.inspect()
+    choices, descriptions = staffing_options(org, revision, worker_tokens)
+    if not choices:
+        raise ValueError("No staffing option fits the current organization")
+    reply = org.call("executive", (REQ, SOURCE, FEEDBACK), tokens=EXECUTIVE, seconds=140, seed=SEED,
+                     schema=schema({"plan": {"type": "string", "enum": list(choices)}}),
+                     extra={"plans": descriptions,
+                            "decision": "Choose the least costly plan that supplies the roles needed for this task."})
+    if (not isinstance(reply, dict) or reply.keys() != {"plan"}
+            or not isinstance(reply["plan"], str) or reply["plan"] not in choices):
+        raise ValueError("Missing a valid staffing option")
+    selected = reply["plan"]
+    org.apply("executive", revision, choices[selected])
+    return selected
 
 
 def review(org, actor, extra):
@@ -119,27 +161,30 @@ def intervene(org, issue, reason):
         investigate(org, "analysis")
 
 
-def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line_contract=False):
+def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line_contract, staffing_choices, worker_tokens):
     start = monotonic()
     folder.mkdir(mode=0o700)
     kernel = Kernel(folder / "organization.sqlite", backend, journal_dispatch=True)
-    org = Organization(kernel, quota=QUOTA, executive_tokens=EXECUTIVE + REVIEW,
+    org = Organization(kernel, quota=QUOTA + 3 * (worker_tokens - WORKER), executive_tokens=EXECUTIVE + REVIEW,
                        read_scope=(GLOBAL, ENGINEERING, RESEARCH), write_scope=(PATCH, FINDING))
     org.observe(REQ, case["task"], provenance={"manifest_case": case["id"]})
     org.observe(SOURCE, files["jobs.py"][0].decode(), provenance={"snapshot_sha256": digest(files), "path": "jobs.py"})
     initial = verify(files, checks["verify"], 15)
     org.observe(FEEDBACK, initial.output, provenance={"phase": "starting_snapshot", "status": initial.status})
     final = {"success": False, "public": None, "acceptance": None, "regression": None}
-    roles = []
+    selected = None
     try:
-        if arm == "executive":
+        if arm == "executive" and staffing_choices:
+            selected = select_staffing(org, worker_tokens)
+        elif arm == "executive":
             raw = org.call("executive", (REQ, SOURCE, FEEDBACK), tokens=EXECUTIVE, seconds=140, seed=SEED,
                            schema=COMPACT_PLAN if line_contract else PLAN_SCHEMA,
                            extra={"slots": {"repair": "engineer", "analysis": "analyst", "lead": "manager"},
                                   "constraint": "A small task can use only the repair engineer."})
-            install(org, "executive", proposed_staff(raw, compact=line_contract))
+            install(org, "executive", proposed_staff(raw, compact=line_contract, worker_tokens=worker_tokens))
         else:
-            install(org, "executive", [assign("repair", "engineer", "Correct the queue while preserving its public interface")])
+            install(org, "executive", [assign("repair", "engineer", "Correct the queue while preserving its public interface",
+                                              worker_tokens=worker_tokens)])
         _, plan = org.inspect()
         if "analysis" in plan:
             investigate(org, plan["analysis"].identity)
@@ -149,7 +194,7 @@ def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line
         for attempt in range(3):
             wire = ("Replace a short exact expression within one physical line. Return just its old and new text."
                     if line_contract else "Provide a unique exact old source fragment and its replacement new.")
-            reply = org.call("repair", (REQ, SOURCE, FEEDBACK), tokens=WORKER, seconds=120, seed=SEED + attempt,
+            reply = org.call("repair", (REQ, SOURCE, FEEDBACK), tokens=worker_tokens, seconds=worker_deadline(worker_tokens), seed=SEED + attempt,
                              schema=LINE_SCHEMA if line_contract else PATCH_SCHEMA, extra={"file": "jobs.py", "format": wire})
             try:
                 if not isinstance(reply, dict) or reply.keys() != {"old", "new"}:
@@ -194,6 +239,7 @@ def conduct(folder, arm, backend, case, files, checks, *, injected_failure, line
     management = [row for row in usage if row["role"] in ("executive", "manager")]
     analysis = [row for row in usage if row["role"] == "analyst"]
     return {"arm": arm, "success": final["success"], "verification": final, "revision": revision,
+            "staffing_selected": selected, "repair_staffed": "repair" in plan,
             "assignments": {name: dict(role=entry.role, state=entry.state, supervisor=entry.supervisor, requires=entry.requires)
                             for name, entry in plan.items()},
             "registered_agents": len(plan), "activated_agents": len({row["agent"] for row in usage}), "inference_calls": len(usage),
@@ -218,11 +264,15 @@ def investigate(org, identity):
     org.outcome(identity, "verified", "finding-envelope", evidence={"verification": "typed_envelope_only"})
 
 
-def scripted(arm, repeat):
+def scripted(arm, repeat, *, line_contract, staffing_choices):
     bad = {"old": "if job.key not in self.scheduled:", "new": "if self.scheduled.get(job.key) is None:"}
     correct = {"old": bad["old"], "new": "if self.scheduled.get(job.key) is not entry:"}
     plan = {"assignments": [{"identity": "repair", "role": "engineer", "supervisor": "executive",
                              "objective": "Fix the pending-entry identity check", "requires": []}]}
+    if staffing_choices:
+        plan = {"plan": "delegate" if repeat else "repair"}
+    elif line_contract:
+        plan["assignments"] = [{"identity": "repair", "supervisor": "executive", "requires": []}]
     replies = [plan] if arm == "executive" else []
     if arm == "fixed-supervision":
         replies.append({"action": "retain", "objective": "Credit current verification"})
@@ -233,6 +283,10 @@ def scripted(arm, repeat):
                             {"content": "Compare the popped entry to the exact current value in scheduled."}])
     replies.append(correct)
     return Replay({"text": json.dumps(reply), "input_tokens": 60, "output_tokens": 24} for reply in replies)
+
+
+def worker_deadline(tokens):
+    return max(120, 45 + tokens // 3)
 
 
 def experiment(args):
@@ -253,9 +307,12 @@ def experiment(args):
             "case": case["id"], "snapshot_sha256": digest(files), "manifest_sha256": hashlib.sha256(manifest).hexdigest(),
             "runtime_sha256": runtime_fingerprint(), "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "judge_sha256": {key: hashlib.sha256(value).hexdigest() for key, value in support.items()},
-            "global_token_cap": QUOTA, "seed": SEED, "backend_instances_per_run": 1, "max_inference_concurrency": 1,
+            "global_token_cap": QUOTA + 3 * (args.worker_tokens - WORKER), "seed": SEED,
+            "worker_token_cap": args.worker_tokens, "worker_deadline_seconds": worker_deadline(args.worker_tokens),
+            "backend_instances_per_run": 1, "max_inference_concurrency": 1,
             "edit_contract": "line_fragment" if args.line_contract else "source_fragment",
-            "staffing_contract": "slot_references" if args.line_contract else "objectives_and_assignments",
+            "staffing_contract": ("validated_options" if args.staffing_choices else
+                                  "slot_references" if args.line_contract else "objectives_and_assignments"),
             "arms": list(arms)}
     args.output.mkdir(parents=True, mode=0o700, exist_ok=True)
     marker = args.output / "inputs.private.json"
@@ -276,12 +333,16 @@ def experiment(args):
             while folder.exists():
                 suffix += 1
                 folder = args.output / f"{label}-retry-{suffix}"
-            result = conduct(folder, arm, backend if profile else scripted(arm, repeat), case, files, checks,
-                             injected_failure=repeat, line_contract=args.line_contract)
+            trial_backend = backend if profile else scripted(arm, repeat, line_contract=args.line_contract,
+                                                             staffing_choices=args.staffing_choices)
+            result = conduct(folder, arm, trial_backend, case, files, checks, injected_failure=repeat,
+                             line_contract=args.line_contract, staffing_choices=args.staffing_choices,
+                             worker_tokens=args.worker_tokens)
             result["unfinished_invocations"] = suffix
             write_new(result_path, result)
             rows.append(result)
     print(json.dumps(meta | {"results": rows}, indent=2))
+    return all(row["success"] for row in rows)
 
 
 if __name__ == "__main__":
@@ -291,7 +352,14 @@ if __name__ == "__main__":
     parser.add_argument("--weights", type=Path)
     parser.add_argument("--arm", action="append", choices=ARMS)
     parser.add_argument("--line-contract", action="store_true", help="Use a single-line edit schema for a diagnostic arm")
+    parser.add_argument("--staffing-choices", action="store_true", help="Select an independently validated staffing graph")
+    parser.add_argument("--worker-tokens", type=int, default=WORKER, help="Generated token limit per repair attempt")
+    parser.add_argument("--require-pass", action="store_true", help="Exit nonzero when any arm fails its independent checks")
     args = parser.parse_args()
     if bool(args.profile) != bool(args.weights) or (args.arm and len(args.arm) != len(set(args.arm))):
         parser.error("Use unique arms and supply live profile and weights together")
-    experiment(args)
+    if not 1 <= args.worker_tokens <= 4096:
+        parser.error("Worker token limit must be between 1 and 4096")
+    passed = experiment(args)
+    if args.require_pass and not passed:
+        raise SystemExit(1)

@@ -239,61 +239,71 @@ class Organization:
             ready.update(new)
             pending.difference_update(new)
 
-    def apply(self, actor, revision, operations):
-        """Apply a typed batch atomically. Empty batches record a decision to retain the plan."""
+    def _proposed_plan(self, db, actor, revision, operations):
         if not isinstance(operations, list) or len(operations) > MAX_ASSIGNMENTS:
             raise ValueError("Expected a bounded list of plan operations")
+        current, original = self._plan(db)
+        manager = original.get(actor)
+        if current != revision:
+            raise ValueError("Stale organization revision")
+        if manager is None or manager.state != "ready" or not ROLES[manager.role].manages:
+            raise ValueError("Only an active supervisor may revise assignments")
+        new = original.copy()
+        touched = set()
+        for action in operations:
+            if not isinstance(action, dict):
+                raise ValueError("Plan operations must be objects")
+            operation = action.get("op")
+            if operation == "assign" and action.keys() == {"op", "assignment"}:
+                entry = Assignment.parse(action["assignment"])
+                if entry.state != "ready":
+                    raise ValueError("Assign requires a ready assignment")
+                name = entry.identity
+            elif operation == "lifecycle" and action.keys() == {"op", "identity", "state"}:
+                name = action["identity"]
+                prior = new.get(name) if isinstance(name, str) else None
+                if prior is None or action["state"] not in ("ready", "suspended", "retired"):
+                    raise ValueError("Invalid lifecycle action")
+                entry = replace(prior, state=action["state"])
+            else:
+                raise ValueError("Unknown or malformed organization operation")
+            if name in ("executive", actor):
+                raise ValueError("Supervisor authority is fixed for the acting agent")
+            if name in touched:
+                raise ValueError("A plan batch may modify an assignment only once")
+            touched.add(name)
+            prior = original.get(name)
+            if prior is not None:
+                if actor not in {parent.identity for parent in ancestors(original, name)}:
+                    raise ValueError("Assignment belongs to another department")
+                if prior.state in ("completed", "retired") and entry.state != "retired":
+                    raise ValueError("Completed and retired work is immutable")
+            new[name] = entry
+        self._validate(new, self._budget(db))
+        for entry in new.values():
+            if entry == original.get(entry.identity):
+                continue
+            if (actor not in {parent.identity for parent in ancestors(new, entry.identity)}
+                    or not all(covers(manager.reads, path) for path in entry.reads)
+                    or not all(covers(manager.grants, path) for path in entry.grants)):
+                raise ValueError("Supervisor lacks authority over the requested assignment")
+        return new
+
+    def preview(self, actor, revision, operations):
+        """Validate a proposed batch without changing the plan or reserving resources."""
+        with closing(self.kernel.connect()) as db, db:
+            db.execute("BEGIN")
+            return self._proposed_plan(db, actor, revision, operations)
+
+    def apply(self, actor, revision, operations):
+        """Apply a typed batch atomically. Empty batches record a decision to retain the plan."""
         with closing(self.kernel.connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
-            current, original = self._plan(db)
-            manager = original.get(actor)
-            if current != revision:
-                raise ValueError("Stale organization revision")
-            if manager is None or manager.state != "ready" or not ROLES[manager.role].manages:
-                raise ValueError("Only an active supervisor may revise assignments")
-            new = original.copy()
-            touched = set()
-            for action in operations:
-                if not isinstance(action, dict):
-                    raise ValueError("Plan operations must be objects")
-                operation = action.get("op")
-                if operation == "assign" and action.keys() == {"op", "assignment"}:
-                    entry = Assignment.parse(action["assignment"])
-                    if entry.state != "ready":
-                        raise ValueError("Assign requires a ready assignment")
-                    name = entry.identity
-                elif operation == "lifecycle" and action.keys() == {"op", "identity", "state"}:
-                    name = action["identity"]
-                    prior = new.get(name) if isinstance(name, str) else None
-                    if prior is None or action["state"] not in ("ready", "suspended", "retired"):
-                        raise ValueError("Invalid lifecycle action")
-                    entry = replace(prior, state=action["state"])
-                else:
-                    raise ValueError("Unknown or malformed organization operation")
-                if name in ("executive", actor):
-                    raise ValueError("Supervisor authority is fixed for the acting agent")
-                if name in touched:
-                    raise ValueError("A plan batch may modify an assignment only once")
-                touched.add(name)
-                prior = original.get(name)
-                if prior is not None:
-                    if actor not in {parent.identity for parent in ancestors(original, name)}:
-                        raise ValueError("Assignment belongs to another department")
-                    if prior.state in ("completed", "retired") and entry.state != "retired":
-                        raise ValueError("Completed and retired work is immutable")
-                new[name] = entry
-            self._validate(new, self._budget(db))
-            for entry in new.values():
-                if entry == original.get(entry.identity):
-                    continue
-                if (actor not in {parent.identity for parent in ancestors(new, entry.identity)}
-                        or not all(covers(manager.reads, path) for path in entry.reads)
-                        or not all(covers(manager.grants, path) for path in entry.grants)):
-                    raise ValueError("Supervisor lacks authority over the requested assignment")
+            new = self._proposed_plan(db, actor, revision, operations)
             db.execute("UPDATE organization SET revision=?,plan=? WHERE id=1",
-                       (current + 1, encoded({key: asdict(entry) for key, entry in new.items()})))
-            self._event(db, "plan", actor, {"revision": current + 1, "operations": operations})
-            return current + 1
+                       (revision + 1, encoded({key: asdict(entry) for key, entry in new.items()})))
+            self._event(db, "plan", actor, {"revision": revision + 1, "operations": operations})
+            return revision + 1
 
     def _write(self, db, path, author, value, status, provenance):
         content = encoded(value)
