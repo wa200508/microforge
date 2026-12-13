@@ -125,6 +125,15 @@ All six logical agents ran in the authored mock. Deterministic aggregation
 and synthesis passed both independent checks. The run used one backend
 with serial dispatch. [Authored swarm control](expanded/results/lendline-swarm-mock.json)
 
+In the first live comparison the single-agent report passed its public
+shape check and failed independent acceptance. Four of five specialists
+completed their responses. Two gave different answers for the dispatch
+role. The boundary specialist reached its 350-token limit inside a JSON
+string. Its missing section prevented aggregation and synthesis from
+producing a complete report. The persisted run contains the four usable
+outputs and the failed call's resource accounting.
+[Live comprehension comparison](expanded/results/lendline-swarm-cpu.json)
+
 ```sh
 python research/expanded/swarm_lendline.py
 python research/expanded/swarm_lendline.py --profile benchmarks/expanded/profiles/lendline-swarm-cpu.json \
