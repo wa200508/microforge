@@ -134,31 +134,45 @@ python research/expanded/swarm_citations.py --mode live --state /private/fresh-i
 Repeat with the `qwen3-8b` alias and matching profile for the larger
 checkpoint. Use a separate state directory for each configuration.
 
-### Fresh Qwen3 4B results
+### Fresh CPU results
 
 | Proposal source | Raw roles correct | Gated roles correct | Gated independent acceptance | Calls | Input tokens | Generated tokens | Proposal time |
 | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: |
 | Deterministic floor | 11/13 | — | Failed | 0 | 0 | 0 | Shared setup |
-| Single reviewer | 10/13 | 13/13 | Passed | 1 | 3,490 | 803 | 287 s |
-| Three specialists | 11/13 | 13/13 | Passed | 3 | 4,859 | 2,008 | 451 s |
+| Qwen3 4B single reviewer | 10/13 | 13/13 | Passed | 1 | 3,490 | 803 | 287 s |
+| Qwen3 4B three specialists | 11/13 | 13/13 | Passed | 3 | 4,859 | 2,008 | 451 s |
+| Qwen3 8B single reviewer | 8/13 | 12/13 | Failed | 1 | 3,490 | 862 | 432 s |
+| Qwen3 8B three specialists with adjudication | 9/13 | 12/13 | Failed | 4 | 5,048 | 3,002 | 932 s |
 
-Both live arms proposed the correct ordering and projection-write
-references and also displaced correct floor references. The frozen gate
-retained both corrections and kept every correct floor role. The
-independent judge accepted both resulting reports, along with their
-public and regression checks. Shared setup took 1.73 seconds. Fresh
-trace collection and both gate applications took 1.02 seconds. The gate
-called no models. The gated scores include the original proposal costs.
-Logical and actually processed input tokens matched for the live arms
-with prompt caching disabled.
+All four live arms proposed the correct ordering and projection-write
+references and displaced correct floor references. On the 4B runs, the
+gate retained both corrections and every correct floor role.
+On the 8B runs, the gate retained both corrections and admitted a wrong
+replacement in each arm. The single reviewer cited the invoked
+`catalog.new_item` handler as the event extension point. The extension
+point is the handler registry `workflow.OPERATIONS`. The swarm cited
+`cli.apply` for the batch boundary. This function owns the projection
+publication path recorded by the trace. The batch boundary is
+`workflow.apply_batch`. Every raw and gated report passed public and
+regression checks. Independent acceptance detected the role errors.
 
-This satisfies milestone B on the development fixture. The swarm and
-single reviewer reached the same accepted output score, with higher input,
-generation, and elapsed costs for the swarm. Milestone C remains open.
-The raw proposals show correlated errors in normalization and batch
-boundary attribution. These results isolate useful evidence filtering on
-one benchmark and seed. Establishing causal responsibility requires
-investigations that distinguish competing observable predictions.
+Both 8B arms finished within the limits. Its adjudicator resolved the
+`dispatch` disagreement in 124 seconds with 579 generated tokens.
+The swarm's raw score stayed at 9/13 after adjudication. In both model
+runs, logical and processed input totals matched with prompt caching
+disabled. Shared setup took about two seconds and the fresh trace and
+gate took about one second on each checkpoint. The table accounts for
+original proposal costs. Observed llama.cpp process high-water RSS
+was 4.73 GiB for 4B and 7.13 GiB for 8B.
+
+The 4B configuration satisfies milestone B on this development fixture.
+For each checkpoint, the gated swarm and single reviewer received the
+same score. The swarm used more inference and time in both cases.
+Milestone C remains open. Both checkpoints were evaluated on the same
+fixture at base seed 29. The fresh 8B result differs from the earlier
+successful review of archived 8B proposals. The old inference settings
+and the new ones differ, so this comparison cannot isolate an effect
+of additional reasoning or generation budget.
 [Fresh gate measurements](expanded/results/capability-screen-fresh-gate-cpu.json)
 
 ### Follow-up diagnostics on fixed proposals
@@ -170,7 +184,17 @@ an invoked declaration raised both to 13/13. Both arms had cited the
 `Envelope` class for normalization. Its class body ran during module
 loading, so an execution-only rule admitted the citation. The invocation
 rule retained `document`, which transforms the event data.
+The two 8B arms each improved from 11/13 with distinct execution to 12/13
+with the invocation rule. This test separates the trace signal from the
+model's proposal quality by holding candidate selections fixed.
 [Gate ablation](expanded/results/capability-screen-gate-diagnostics.json)
+
+To reproduce the diagnostic, pass the saved run directory to
+`swarm_evidence_review.py --previous` and use a fresh `--state` directory.
+For the single-reviewer arm, copy its saved report as `swarm.private.json`
+alongside a copy of the inputs and floor reports in a separate directory.
+Copy the recorded `invocation.private.json` to `trace.private.json` in the
+new state directory to reuse the exact observations.
 
 Two authored interventions tested the corrected claims on the stock
 fixture. Changing the ordering key supplied by `policy.queue_order`

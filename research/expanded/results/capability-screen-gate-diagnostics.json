@@ -361,6 +361,395 @@
           }
         }
       }
+    },
+    {
+      "proposal_arm": "single",
+      "snapshot_sha256": "07c363fb34007b42bdc3079659dd5c1f3f5418eae6deebb5ba60b6fb54c7c925",
+      "judge_sha256": {
+        "support/lendline_judge.py": "d4bc4a470b53dffe8551b5f7ca402de1db04c089a01bc5cfd5b2e5fd9cab42bc"
+      },
+      "evidence": "zero_inference_observation_control",
+      "prior_profile": {
+        "evidence": "cpu",
+        "checkpoint": "Qwen/Qwen3-8B-GGUF@7c41481f57cb95916b40956ab2f0b139b296d974",
+        "weight_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+        "quantization": "Q4_K_M",
+        "backend_revision": "llama.cpp b13146 ade310008, CPU, two threads, 16384 context, one slot, reasoning on with 768 tokens per call, prompt caching and repacking off",
+        "model": "qwen3-8b",
+        "api": "openai",
+        "endpoint": "http://127.0.0.1:18082/v1",
+        "temperature": 0.6,
+        "seed": 29
+      },
+      "reviewer_profile": null,
+      "review_output_cap": 384,
+      "manifest_sha256": "68580014c701a9a5f6796cec9a3b6f8f0eddee11a0fd1b0437a68db988ca0332",
+      "workload_sha256": "31a93bc4c654a284784775448bd0ba179ce891a79dc6a194253353a2344c8c4f",
+      "source_sha256": {
+        "swarm_evidence_review.py": "c1cbcdfdc25d5c5eebb2a8c6db0aab53686368b5fa00714c3c21dbdd8987353b",
+        "public_python_trace.py": "43d60e26b8f3264a92a7cd662d4fb3b6123388adbc76717a16d547eddea4f71a",
+        "lendline-bound.json": "fc2276d73e5ef7006f0ea5edf2af4653d3211a64fddefa8aae5b49efadb8e2df",
+        "lendline-trace.json": "6d7c8112e73487fdae70f19d2654cfa326f8af81853591840ebbb3056eff10e1"
+      },
+      "archived_reports_sha256": {
+        "inputs.private.json": "56899d97511ee88b1d16aa1552111a87534201e09c23cc5cccd36fca2dbe95a1",
+        "floor.private.json": "8e6bfe510587bc25ebe8a7463560edd4f12705da4af57eac64498c6eac5b97b5",
+        "swarm.private.json": "8af1c43ec1cf4f8274e143ef1e8119922044e9db262bb6eef6f6a232019038cc"
+      },
+      "trace_sha256": "63ae5cbdeed234aceb3b26d844520951712b235e31dc13aceb11c310068a4f6b",
+      "trace_steps": [
+        "initial-import",
+        "initial-view",
+        "repeat-import",
+        "clock-advance",
+        "failed-batch",
+        "post-failure-view",
+        "initial-member-after-advance",
+        "member-from-failed-batch",
+        "queue-dashboard",
+        "notice-handoff",
+        "publish-projection"
+      ],
+      "challenged_roles": [
+        "batch_boundary",
+        "dispatch",
+        "event_extension",
+        "normalization",
+        "notice_handoff",
+        "ordering",
+        "projection_write"
+      ],
+      "executed_proposal_roles": [
+        "batch_boundary",
+        "dispatch",
+        "event_extension",
+        "normalization",
+        "notice_handoff",
+        "ordering",
+        "projection_write"
+      ],
+      "distinguished_proposal_roles": [
+        "event_extension",
+        "normalization",
+        "ordering",
+        "projection_write"
+      ],
+      "invocation_distinguished_proposal_roles": [
+        "event_extension",
+        "ordering",
+        "projection_write"
+      ],
+      "variants": {
+        "floor": {
+          "accepted_roles": 11,
+          "overrides": [],
+          "corrected_floor_roles": [],
+          "lost_floor_roles": [],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.731206762000511
+          }
+        },
+        "observed_proposals_only": {
+          "accepted_roles": 8,
+          "overrides": [
+            "batch_boundary",
+            "dispatch",
+            "event_extension",
+            "normalization",
+            "notice_handoff",
+            "ordering",
+            "projection_write"
+          ],
+          "corrected_floor_roles": [
+            "ordering",
+            "projection_write"
+          ],
+          "lost_floor_roles": [
+            "batch_boundary",
+            "dispatch",
+            "event_extension",
+            "normalization",
+            "notice_handoff"
+          ],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.6221062800032087
+          }
+        },
+        "distinguished_proposals_only": {
+          "accepted_roles": 11,
+          "overrides": [
+            "event_extension",
+            "normalization",
+            "ordering",
+            "projection_write"
+          ],
+          "corrected_floor_roles": [
+            "ordering",
+            "projection_write"
+          ],
+          "lost_floor_roles": [
+            "event_extension",
+            "normalization"
+          ],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.5835106910017203
+          }
+        },
+        "invocation_distinguished_proposals_only": {
+          "accepted_roles": 12,
+          "overrides": [
+            "event_extension",
+            "ordering",
+            "projection_write"
+          ],
+          "corrected_floor_roles": [
+            "ordering",
+            "projection_write"
+          ],
+          "lost_floor_roles": [
+            "event_extension"
+          ],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.6676296639998327
+          }
+        },
+        "raw": {
+          "accepted_roles": 8,
+          "overrides": [
+            "batch_boundary",
+            "dispatch",
+            "event_extension",
+            "normalization",
+            "notice_handoff",
+            "ordering",
+            "projection_write"
+          ],
+          "corrected_floor_roles": [
+            "ordering",
+            "projection_write"
+          ],
+          "lost_floor_roles": [
+            "batch_boundary",
+            "dispatch",
+            "event_extension",
+            "normalization",
+            "notice_handoff"
+          ],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.5882195919984952
+          }
+        }
+      }
+    },
+    {
+      "proposal_arm": "swarm",
+      "snapshot_sha256": "07c363fb34007b42bdc3079659dd5c1f3f5418eae6deebb5ba60b6fb54c7c925",
+      "judge_sha256": {
+        "support/lendline_judge.py": "d4bc4a470b53dffe8551b5f7ca402de1db04c089a01bc5cfd5b2e5fd9cab42bc"
+      },
+      "evidence": "zero_inference_observation_control",
+      "prior_profile": {
+        "evidence": "cpu",
+        "checkpoint": "Qwen/Qwen3-8B-GGUF@7c41481f57cb95916b40956ab2f0b139b296d974",
+        "weight_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+        "quantization": "Q4_K_M",
+        "backend_revision": "llama.cpp b13146 ade310008, CPU, two threads, 16384 context, one slot, reasoning on with 768 tokens per call, prompt caching and repacking off",
+        "model": "qwen3-8b",
+        "api": "openai",
+        "endpoint": "http://127.0.0.1:18082/v1",
+        "temperature": 0.6,
+        "seed": 29
+      },
+      "reviewer_profile": null,
+      "review_output_cap": 384,
+      "manifest_sha256": "68580014c701a9a5f6796cec9a3b6f8f0eddee11a0fd1b0437a68db988ca0332",
+      "workload_sha256": "31a93bc4c654a284784775448bd0ba179ce891a79dc6a194253353a2344c8c4f",
+      "source_sha256": {
+        "swarm_evidence_review.py": "c1cbcdfdc25d5c5eebb2a8c6db0aab53686368b5fa00714c3c21dbdd8987353b",
+        "public_python_trace.py": "43d60e26b8f3264a92a7cd662d4fb3b6123388adbc76717a16d547eddea4f71a",
+        "lendline-bound.json": "fc2276d73e5ef7006f0ea5edf2af4653d3211a64fddefa8aae5b49efadb8e2df",
+        "lendline-trace.json": "6d7c8112e73487fdae70f19d2654cfa326f8af81853591840ebbb3056eff10e1"
+      },
+      "archived_reports_sha256": {
+        "inputs.private.json": "56899d97511ee88b1d16aa1552111a87534201e09c23cc5cccd36fca2dbe95a1",
+        "floor.private.json": "8e6bfe510587bc25ebe8a7463560edd4f12705da4af57eac64498c6eac5b97b5",
+        "swarm.private.json": "4697295c900de4a8a17536a32c5b78e2dcdd39bad7b69a672f2f39763125046c"
+      },
+      "trace_sha256": "63ae5cbdeed234aceb3b26d844520951712b235e31dc13aceb11c310068a4f6b",
+      "trace_steps": [
+        "initial-import",
+        "initial-view",
+        "repeat-import",
+        "clock-advance",
+        "failed-batch",
+        "post-failure-view",
+        "initial-member-after-advance",
+        "member-from-failed-batch",
+        "queue-dashboard",
+        "notice-handoff",
+        "publish-projection"
+      ],
+      "challenged_roles": [
+        "availability",
+        "batch_boundary",
+        "normalization",
+        "notice_handoff",
+        "ordering",
+        "projection_write"
+      ],
+      "executed_proposal_roles": [
+        "batch_boundary",
+        "normalization",
+        "notice_handoff",
+        "ordering",
+        "projection_write"
+      ],
+      "distinguished_proposal_roles": [
+        "batch_boundary",
+        "normalization",
+        "ordering",
+        "projection_write"
+      ],
+      "invocation_distinguished_proposal_roles": [
+        "batch_boundary",
+        "ordering",
+        "projection_write"
+      ],
+      "variants": {
+        "floor": {
+          "accepted_roles": 11,
+          "overrides": [],
+          "corrected_floor_roles": [],
+          "lost_floor_roles": [],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.47137075199862
+          }
+        },
+        "observed_proposals_only": {
+          "accepted_roles": 10,
+          "overrides": [
+            "batch_boundary",
+            "normalization",
+            "notice_handoff",
+            "ordering",
+            "projection_write"
+          ],
+          "corrected_floor_roles": [
+            "ordering",
+            "projection_write"
+          ],
+          "lost_floor_roles": [
+            "batch_boundary",
+            "normalization",
+            "notice_handoff"
+          ],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.527948158000072
+          }
+        },
+        "distinguished_proposals_only": {
+          "accepted_roles": 11,
+          "overrides": [
+            "batch_boundary",
+            "normalization",
+            "ordering",
+            "projection_write"
+          ],
+          "corrected_floor_roles": [
+            "ordering",
+            "projection_write"
+          ],
+          "lost_floor_roles": [
+            "batch_boundary",
+            "normalization"
+          ],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.4746943720019772
+          }
+        },
+        "invocation_distinguished_proposals_only": {
+          "accepted_roles": 12,
+          "overrides": [
+            "batch_boundary",
+            "ordering",
+            "projection_write"
+          ],
+          "corrected_floor_roles": [
+            "ordering",
+            "projection_write"
+          ],
+          "lost_floor_roles": [
+            "batch_boundary"
+          ],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.5268938509980217
+          }
+        },
+        "raw": {
+          "accepted_roles": 9,
+          "overrides": [
+            "availability",
+            "batch_boundary",
+            "normalization",
+            "notice_handoff",
+            "ordering",
+            "projection_write"
+          ],
+          "corrected_floor_roles": [
+            "ordering",
+            "projection_write"
+          ],
+          "lost_floor_roles": [
+            "availability",
+            "batch_boundary",
+            "normalization",
+            "notice_handoff"
+          ],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.4709848709971993
+          }
+        }
+      }
     }
   ]
 }
