@@ -1,0 +1,80 @@
+# Capability before efficiency
+
+The first campaign screens established local models with ordinary coding
+tools. It also tests the existing invocation gate with fresh model proposals.
+Tune resource use after identifying configurations that pass independent
+checks. Preserve failed, interrupted, scripted, and deterministic outcomes
+with their own evidence categories.
+
+## Screen and stopping points
+
+| Milestone | Evidence needed to advance |
+| --- | --- |
+| A. Individual competence | One permissive local configuration passes two distinct engineering assignments with clean regressions on two seeds. Use the initial first-seed screen to identify candidates for repetition. |
+| B. Verified neural contribution | A fresh candidate passes a full independent judge where the deterministic control fails. For a partial contribution, record the exact verified facts gained and any lost. |
+| C. Collaborative advantage | The swarm improves full-task outcomes over a live single model under the same evidence gate and aggregate budget, and repeats that advantage on a second repository. |
+| D. Corrective intelligence | A recorded investigation distinguishes competing predictions and causes an initially wrong finding to be revised to a verified one. Include a control without the investigation. |
+| E. Adaptive organization | A predeclared reassignment or restructuring improves independently judged completion or resource use over a fixed organization on the same task. |
+| F. Generalization | Freeze the candidate system and reproduce improvements on independently selected or owner-held tasks. |
+| G. Economic viability | Retain the measured correctness improvement while meeting a declared deployment memory and latency envelope. Meter energy where the hardware exposes it. |
+
+The first-seed screen uses Lease v2 for API integration, the existing
+Lendline expiry fault for executable debugging, and Lendline architecture
+for the matched citation controls. The expiry task has previously been
+used during development. These runs provide development evidence. The
+screen ends after one scheduled outcome per arm. Repeat promising
+configurations before generalization. Defer active collaboration and
+population scaling until the capability screen yields a useful live
+contribution. Preserve current organization infrastructure for subsequent
+tests. Negative outcomes can narrow the hypotheses that justify further work.
+
+## Permissive reference
+
+Pi v1.10.0 provides repository reading, ordinary file edits, and shell
+execution. The runner uses a disposable checkout within bubblewrap, a
+fresh environment, and a private network namespace shared with the local
+model server. Independent checks run in separate disposable workspaces
+with the judge assets mounted after the agent exits. Pi's JSON event log
+records tool use and backend usage. The model receives its normal Pi
+system prompt and an ordinary task description. Its output uses conventional
+tools and natural-language messages.
+
+The local CPU screen uses 16,384 context tokens, up to 4,096 tokens per
+completion, and 900 seconds of interactive work per case. It includes
+Qwen3 4B with native reasoning enabled and Qwen2.5-Coder 7B Instruct with
+its ordinary instruct configuration. This is a capability screen of useful
+configurations. An ablation that isolates reasoning mode would keep the
+checkpoint and test budgets fixed and change only that setting.
+
+```sh
+python research/expanded/permissive_reference.py --manifest benchmarks/engineering/suite.json \
+  --case lease-api --state /private/coder7-lease \
+  --profile benchmarks/expanded/profiles/pi-reference-qwen25-coder-7b.json \
+  --pi /path/to/pi/pi --server /path/to/llama-server --weights /path/to/model.gguf
+```
+
+Use the Pi Linux archive from its pinned release. Its SHA-256 is
+`9d3ab63c88f9974b74526b206592f50b2ef6e5858a5016d174a0234b28a6bd82`.
+The profile pins the inference checkpoint and the runner records the
+observed harness and server executable hashes. [Pi v1.10.0](https://github.com/earendil-works/pi/releases/tag/v1.10.0)
+
+## Fresh invocation-gate comparison
+
+The invocation gate and declared public workload are frozen at the code
+used in the retrospective audit. The live comparison gives a single
+reviewer and a three-specialist swarm a fresh generation budget of 4,096
+tokens each. It enables native reasoning and allows up to 960 seconds
+per arm. Both receive the same public evidence. Each proposal set is judged
+as emitted and again after the same invocation gate. The report retains
+the full original proposal costs and shared observation cost. The
+deterministic report uses the same scaffold and independent judge. Pi
+provides the more permissive whole-assignment comparison.
+
+```sh
+llama-server -m /path/to/model.gguf --alias qwen3-4b --port 18082 \
+  -ngl 0 -t 2 -c 16384 -np 1 --no-repack --cache-ram 0 --no-cache-prompt \
+  --reasoning on --reasoning-format deepseek --reasoning-budget 768
+python research/expanded/swarm_citations.py --mode live --state /private/fresh-invocation \
+  --profile benchmarks/expanded/profiles/swarm-capability-qwen3-4b.json \
+  --weights /path/to/model.gguf --output-tokens 4096 --seconds 960 --invocation-gate
+```
