@@ -1,0 +1,61 @@
+{
+  "evidence": "authored_controlled_interventions",
+  "snapshot_sha256": "07c363fb34007b42bdc3079659dd5c1f3f5418eae6deebb5ba60b6fb54c7c925",
+  "probe_sha256": "714c31fbca8b265dbbceb48514544159623aae3f7c9ec61bc4c9bfb50fc56c4a",
+  "new_inference_calls": 0,
+  "predictions": {
+    "stock": {
+      "holder": "ari-req",
+      "projection": true,
+      "summary": true
+    },
+    "newest_first": {
+      "holder": "bo-req",
+      "projection": true,
+      "summary": true
+    },
+    "no_queue_view": {
+      "holder": "ari-req",
+      "projection": true,
+      "summary": true
+    },
+    "no_write": {
+      "holder": "ari-req",
+      "projection": false,
+      "summary": true
+    },
+    "no_show": {
+      "holder": "ari-req",
+      "projection": true,
+      "summary": false
+    }
+  },
+  "observations": {
+    "stock": {
+      "holder": "ari-req",
+      "projection": true,
+      "summary": true
+    },
+    "newest_first": {
+      "holder": "bo-req",
+      "projection": true,
+      "summary": true
+    },
+    "no_queue_view": {
+      "holder": "ari-req",
+      "projection": true,
+      "summary": true
+    },
+    "no_write": {
+      "holder": "ari-req",
+      "projection": false,
+      "summary": true
+    },
+    "no_show": {
+      "holder": "ari-req",
+      "projection": true,
+      "summary": false
+    }
+  },
+  "seconds": 0.13791437500185566
+}

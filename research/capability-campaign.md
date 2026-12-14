@@ -160,3 +160,29 @@ boundary attribution. These results isolate useful evidence filtering on
 one benchmark and seed. Establishing causal responsibility requires
 investigations that distinguish competing observable predictions.
 [Fresh gate measurements](expanded/results/capability-screen-fresh-gate-cpu.json)
+
+### Follow-up diagnostics on fixed proposals
+
+Holding the fresh 4B proposals fixed, a gate that admitted any proposal
+seen in the trace scored 11/13 for both arms. Requiring distinct execution
+raised both to 12/13. Requiring a distinct invocation or effect path from
+an invoked declaration raised both to 13/13. Both arms had cited the
+`Envelope` class for normalization. Its class body ran during module
+loading, so an execution-only rule admitted the citation. The invocation
+rule retained `document`, which transforms the event data.
+[Gate ablation](expanded/results/capability-screen-gate-diagnostics.json)
+
+Two authored interventions tested the corrected claims on the stock
+fixture. Changing the ordering key supplied by `policy.queue_order`
+changed the request assigned to the only copy. Removing
+`report.queue_view` left that assignment intact. Disabling
+`output.write` suppressed projection publication while preserving the
+import and its summary. Disabling `cli.show` suppressed the summary
+and preserved publication. These controls test the observable effects
+of the cited functions in the public scenario. Milestone D still needs
+a model-driven investigation that uses new evidence to revise a wrong
+claim. [Causal control results](expanded/results/lendline-causal-control.json)
+
+```sh
+python research/expanded/lendline_causal_control.py
+```
