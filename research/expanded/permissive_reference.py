@@ -16,6 +16,8 @@ from swarm_lendline import write_new
 PI_RELEASE = "v1.10.0"
 PI_ARCHIVE_SHA256 = "9d3ab63c88f9974b74526b206592f50b2ef6e5858a5016d174a0234b28a6bd82"
 PYTHON = "/usr/bin/python3"
+TASK_PREFIX = ("Work on the repository in the current directory. Inspect its source and public documentation, "
+               "implement the requested change in the working tree, and run relevant checks.\n\n")
 BOOT = r'''set -euo pipefail
 seconds=$1
 alias=$2
@@ -62,6 +64,8 @@ def summarize(log):
     incomplete = None
     tools = {}
     errors = []
+    tool_errors = []
+    stop_reasons = []
     for raw in log.read_bytes().splitlines():
         try:
             event = json.loads(raw)
@@ -75,12 +79,16 @@ def summarize(log):
             if message.get("role") == "assistant":
                 finished.append(message.get("usage") or {})
                 incomplete = None
+                stop_reasons.append(message.get("stopReason"))
                 if message.get("stopReason") == "error":
                     errors.append(message.get("errorMessage", "provider error")[:220])
         elif kind == "tool_execution_start":
             tool = event.get("toolName", "unknown")
             tools[tool] = tools.get(tool, 0) + 1
+        elif kind == "tool_execution_end" and event.get("isError"):
+            tool_errors.append(event.get("toolName", "unknown"))
     return {"assistant_turns": len(finished), "tools": tools, "provider_errors": errors,
+            "tool_errors": tool_errors, "stop_reasons": stop_reasons,
             "reported_usage": {key: sum(row.get(key, 0) for row in finished)
                                for key in ("input", "output", "cacheRead", "cacheWrite", "totalTokens")},
             "turns_without_usage": sum(not row for row in finished), "partial_turn_usage": incomplete}
@@ -121,12 +129,13 @@ def experiment(args):
     root = args.manifest.resolve().parent
     original = snapshot(root / case["repo"])
     support = read_support(root, suite.get("support_files", []))
+    prompt = TASK_PREFIX + case["task"]
     identity = {"evidence": "fresh_live_conventional_reference", "case": case["id"], "group": suite.get("group", "development"),
                 "profile": profile, "snapshot_sha256": digest(original), "manifest_sha256": hashlib.sha256(manifest).hexdigest(),
                 "judge_sha256": {name: hashlib.sha256(data).hexdigest() for name, data in support.items()},
                 "seconds_limit": args.seconds, "pi_release": PI_RELEASE, "pi_archive_sha256": PI_ARCHIVE_SHA256,
                 "pi_binary_sha256": checksum(args.pi), "server_binary_sha256": checksum(args.server),
-                "runner_sha256": checksum(Path(__file__))}
+                "runner_sha256": checksum(Path(__file__)), "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest()}
     args.state.mkdir(mode=0o700, parents=True)
     write_new(args.state / "inputs.private.json", identity)
     settings = args.state / "agent"
@@ -143,7 +152,7 @@ def experiment(args):
                                     "--ro-bind", str(args.server.resolve().parent), "/llama",
                                     "--ro-bind", str(args.weights.resolve()), "/weights.gguf", "--bind", str(settings.resolve()), "/agent",
                                     "--", "/bin/bash", "-c", BOOT, "pi-reference", str(args.seconds), profile["alias"],
-                                    profile["thinking"], profile["reasoning"], case["task"]]
+                                    profile["thinking"], profile["reasoning"], prompt]
         started = monotonic()
         try:
             exit_code = subprocess.run(command, stdout=output, stderr=errors, timeout=args.seconds + 105).returncode
@@ -151,10 +160,19 @@ def experiment(args):
             exit_code = 124
         elapsed = monotonic() - started
         candidate = snapshot(work)
+    archive = args.state / "candidate.private"
+    archive.mkdir(mode=0o700)
+    for name, (data, mode) in candidate.items():
+        path = archive / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+        path.chmod(mode)
+    judge_started = monotonic()
     checks = judge(candidate, root, case, support)
     changed = sorted(path for path in original.keys() | candidate.keys() if original.get(path) != candidate.get(path))
     result = identity | {"agent_exit_code": exit_code, "agent_seconds": elapsed, "changed_files": changed,
                          "candidate_sha256": digest(candidate), "checks": checks, "usage": summarize(log),
+                         "judge_seconds": monotonic() - judge_started,
                          "success": checks["accept"] == "passed" and checks["regression"] in (None, "passed")}
     write_new(args.state / "report.json", result)
     return result

@@ -68,7 +68,7 @@ jobs:
       - run: python research/expanded/adaptive_symbols_probe.py
       - run: python research/expanded/range_edit_probe.py
       - run: python research/expanded/swarm_lendline.py
-      - run: python research/expanded/swarm_citations.py --mode scripted --state "$RUNNER_TEMP/lendline-citation-controls"
+      - run: python research/expanded/swarm_citations.py --mode scripted --state "$RUNNER_TEMP/lendline-citation-controls" --invocation-gate --output-tokens 4096 --seconds 960
       - run: python research/expanded/evidence_controls.py
       - run: python research/expanded/organization_probe.py --output "$RUNNER_TEMP/organization-study"
       - run: python research/expanded/organization_probe.py --output "$RUNNER_TEMP/organization-staffing" --line-contract --staffing-choices --arm single --arm executive --require-pass

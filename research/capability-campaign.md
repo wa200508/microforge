@@ -36,8 +36,9 @@ fresh environment, and a private network namespace shared with the local
 model server. Independent checks run in separate disposable workspaces
 with the judge assets mounted after the agent exits. Pi's JSON event log
 records tool use and backend usage. The model receives its normal Pi
-system prompt and an ordinary task description. Its output uses conventional
-tools and natural-language messages.
+system prompt, the public task, and a shared instruction to leave the work
+in the repository. Its output uses conventional tools and natural-language
+messages. The final candidate and trace stay in the private run directory.
 
 The local CPU screen uses 16,384 context tokens, up to 4,096 tokens per
 completion, and 900 seconds of interactive work per case. It includes
