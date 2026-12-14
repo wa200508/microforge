@@ -117,15 +117,19 @@ def experiment(previous, state, profile):
     facts = trace.evidence_for(refs, study.read(trace_path))
     observed = {role for role, change in challenged.items() if facts[change["proposal"]]["executed_in"]}
     distinguished = {role for role, change in challenged.items() if trace.distinguishes(facts, change["current"], change["proposal"])}
+    invoked = {role for role, change in challenged.items()
+               if trace.distinguishes(facts, change["current"], change["proposal"], invocations_only=True)}
     original = set(challenged)
     selections = {"floor": (floor, {}), "archived_swarm": (proposal, {}),
                   "observed_proposals_only": (apply_choices(floor, proposal, original, observed), {}),
-                  "distinguished_proposals_only": (apply_choices(floor, proposal, original, distinguished), {})}
+                  "distinguished_proposals_only": (apply_choices(floor, proposal, original, distinguished), {}),
+                  "invocation_distinguished_proposals_only": (apply_choices(floor, proposal, original, invoked), {})}
     if profile:
         backend = LocalBackend(profile["endpoint"], profile["model"], profile["api"], profile["temperature"])
         bundle = {"decisions": challenged, "source": declarations(files, refs)}
         text_choices, text_cost = review(state, "source-review", backend, profile["seed"], bundle, challenged)
-        trace_choices, trace_cost = review(state, "trace-review", backend, profile["seed"], bundle | {"execution": facts}, challenged)
+        review_facts = {ref: {key: value for key, value in row.items() if key != "invoked_in"} for ref, row in facts.items()}
+        trace_choices, trace_cost = review(state, "trace-review", backend, profile["seed"], bundle | {"execution": review_facts}, challenged)
         selections.update(source_review=(apply_choices(floor, proposal, text_choices), text_cost),
                           trace_review=(apply_choices(floor, proposal, trace_choices), trace_cost),
                           trace_guarded_review=(apply_choices(floor, proposal, trace_choices, distinguished),
@@ -147,6 +151,7 @@ def experiment(previous, state, profile):
     return identity | {"trace_sha256": study.sha(trace_path.read_bytes()), "trace_steps": [step.name for step in steps],
                        "challenged_roles": sorted(challenged), "executed_proposal_roles": sorted(observed),
                        "distinguished_proposal_roles": sorted(distinguished),
+                       "invocation_distinguished_proposal_roles": sorted(invoked),
                        "observed_effect_paths": {ref: row["effect_paths"] for ref, row in facts.items() if row["effect_paths"]},
                        "arms": outcomes}
 

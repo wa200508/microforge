@@ -110,6 +110,23 @@ cited `Envelope` for normalization. The trace observed its class definition
 during import. That observation supplied weaker evidence than an invocation
 of a function that constructs an envelope.
 
+### Invocation audit
+
+A post-run diagnostic separated function invocations from class and module
+definition frames in the Python profiler. It kept the same archived
+proposals, public workload, and judge, and required an actual invocation
+when using execution as evidence for a replacement. A small independent
+control exercises the distinction on a class imported alongside a publisher.
+
+The invocation gate allowed both correct 8B proposals and retained every
+correct floor citation. That report scored 13/13 and passed public,
+independent acceptance, and regression checks. The same gate brought the
+4B proposals to 11/13. It kept both useful changes and two wrong ones.
+Actual invocation establishes that code ran. Direct responsibility for a
+role remains a separate question. The diagnostic was designed after
+identifying the import-frame error and reused the old model proposals with
+zero new inference. [Invocation audit results](expanded/results/lendline-swarm-invocation-audit.json)
+
 ```sh
 python research/expanded/swarm_evidence_review.py --previous /private/lendline-qwen3-4b \
   --state /private/lendline-review-controls

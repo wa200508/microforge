@@ -62,7 +62,11 @@ def check_boundaries():
 
 def check_trace():
     source = b'''import os
+import sys
 from pathlib import Path
+
+class Blueprint:
+    marker = "definition"
 
 def prepare():
     Path("stage.dat").write_text("sample")
@@ -74,16 +78,20 @@ def publish():
     prepare()
     commit()
 
-publish()
+if sys.argv[1] == "publish":
+    publish()
 '''
-    step = Step("publish", (sys.executable, "-m", "probe_service"), 0, ())
-    refs = [f"probe_service.py:{name}" for name in ("prepare", "commit", "publish")]
-    facts = evidence_for(refs, collect({"probe_service.py": (source, 0o644)}, [step]))
-    prepare, commit, publish = refs
+    command = (sys.executable, "-m", "probe_service")
+    steps = [Step(name, (*command, name), 0, ()) for name in ("inspect", "publish")]
+    refs = [f"probe_service.py:{name}" for name in ("prepare", "commit", "publish", "Blueprint")]
+    facts = evidence_for(refs, collect({"probe_service.py": (source, 0o644)}, steps))
+    prepare, commit, publish, blueprint = refs
     assert facts[prepare]["executed_in"] == facts[commit]["executed_in"] == ["publish"]
     assert facts[commit]["effect_paths"][0]["from_effect_to_caller"][:2] == (commit, publish)
     assert distinguishes(facts, prepare, commit) and not distinguishes(facts, commit, prepare)
-    return {"effect": facts[commit]["effect_paths"][0]["event"], "shared_execution": True, "effect_distinguished": True}
+    assert distinguishes(facts, prepare, blueprint) and not distinguishes(facts, prepare, blueprint, invocations_only=True)
+    return {"effect": facts[commit]["effect_paths"][0]["event"], "shared_execution": True,
+            "effect_distinguished": True, "definition_excluded_by_invocation_gate": True}
 
 
 if __name__ == "__main__":

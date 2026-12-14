@@ -9,6 +9,7 @@ from microforge.workspace import check_command, staged
 
 TRACE_FILE = ".microforge-public-trace.json"
 RECORD = r'''
+import inspect
 import json
 import os
 import runpy
@@ -17,7 +18,7 @@ from pathlib import Path
 
 output, allowed, module, *args = sys.argv[1:]
 paths = {os.path.abspath(path): path for path in json.loads(allowed)}
-calls, edges, effects = set(), set(), set()
+calls, invocations, edges, effects = set(), set(), set(), set()
 references = {}
 
 def reference(frame):
@@ -30,6 +31,8 @@ def reference(frame):
 def capture(frame, event, arg):
     if event == "call" and (callee := reference(frame)):
         calls.add(callee)
+        if frame.f_code.co_flags & inspect.CO_NEWLOCALS:
+            invocations.add(callee)
         if frame.f_back and (caller := reference(frame.f_back)):
             edges.add((caller, callee))
 
@@ -50,9 +53,9 @@ try:
     runpy.run_module(module, run_name="__main__", alter_sys=True)
 finally:
     sys.setprofile(None)
-    if len(calls) + len(edges) + len(effects) > 4096:
+    if len(calls) + len(invocations) + len(edges) + len(effects) > 4096:
         raise ValueError("Public trace exceeded its record limit")
-    Path(output).write_text(json.dumps({"calls": sorted(calls), "edges": sorted(edges),
+    Path(output).write_text(json.dumps({"calls": sorted(calls), "invocations": sorted(invocations), "edges": sorted(edges),
                                        "effects": sorted(effects)}), encoding="utf-8")
 '''
 
@@ -84,13 +87,17 @@ def evidence_for(references, records):
         paths = {(event, tuple(chain)) for row in records.values()
                  for event, *chain in row["effects"] if ref in chain}
         facts[ref] = {"executed_in": [step for step, row in records.items() if ref in row["calls"]],
+                      "invoked_in": [step for step, row in records.items() if ref in row["invocations"]],
                       "callers": sorted({a for row in records.values() for a, b in row["edges"] if b == ref}),
                       "callees": sorted({b for row in records.values() for a, b in row["edges"] if a == ref}),
                       "effect_paths": [{"event": event, "from_effect_to_caller": chain} for event, chain in sorted(paths)]}
     return facts
 
 
-def distinguishes(facts, current, proposal):
+def distinguishes(facts, current, proposal, *, invocations_only=False):
     incumbent, contender = facts[current], facts[proposal]
-    return (bool(set(contender["executed_in"]) - set(incumbent["executed_in"]))
+    visits = "invoked_in" if invocations_only else "executed_in"
+    if invocations_only and not contender[visits]:
+        return False
+    return (bool(set(contender[visits]) - set(incumbent[visits]))
             or any(current not in row["from_effect_to_caller"] for row in contender["effect_paths"]))
