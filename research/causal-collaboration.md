@@ -83,3 +83,26 @@ path. Live cases run with fresh inference and independent scoring. The
 runtime persists dispatches, hypotheses, and observed fixture behavior
 locally. A resumed run reuses completed phases and treats an interrupted
 dispatch as a cancelled attempt with unknown usage.
+
+## Qwen3 4B Lendline result
+
+The initial reviewer chose a transaction covering import and projection.
+It predicted that a late rejected event would leave committed receipts
+under that hypothesis, although that hypothesis predicts rollback. All
+three arms selected the import-only transaction after reconsidering.
+The source-only control reached it from the available source and two
+additional inference calls.
+
+| Arm | Initial choice corrected | Evidence cited | Generated tokens after the shared proposal |
+| --- | --- | --- | ---: |
+| Source-only control | Yes | Source | 1,092 |
+| Single with evidence | Yes | Failed publication | 1,093 |
+| Independent investigator | Yes | Failed publication | 1,095 |
+
+The shared proposal used 567 generated tokens. Both evidence arms requested
+the publication probe after the initial probe failed to distinguish the
+two candidate boundaries. Both made the same reversed predictions about
+publication failure. Their final choices and citations were consistent
+with the observed outcomes. The source-only control also corrected the
+error, so this result does not isolate an improvement caused by evidence
+or by collaboration. [Live and scripted measurements](expanded/results/causal-collaboration-cpu.json)
