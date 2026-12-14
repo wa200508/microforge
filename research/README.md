@@ -8,6 +8,8 @@ engineering task.
 The [model transfer study](model-transfer.md) summarizes what the initial
 experiments showed and defines a matched comparison across model families
 and sizes.
+The [swarm citation study](swarm-citations.md) separates deterministic
+competence, scripted apparatus checks, and live distributed judgment.
 
 These are development experiments on six bundled synthetic fixtures. Each strategy gets one attempt, a 1,200-character repository context limit, at most 512 generated tokens per task, and seed 0. Baseline orders files by path. Hybrid ranks by task terms while keeping the same edit and verification scaffold. The `parse` fixture exercises ranking under truncation. Independent acceptance, compilation, and regression commands score emitted candidates.
 

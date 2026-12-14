@@ -12,6 +12,7 @@ Size the suite for at least 80% power at equal expected success rates, using pai
 
 ## Controls and secondary endpoints
 
+- Run deterministic-only tasks and scripted interface controls as independent apparatus tests. A tool-equipped agent must account for the work those controls already complete. Attribute incremental value using the same apparatus with fresh inference, and report deterministic solutions, model-assisted solutions, and regressions separately.
 - Run a fixed-budget comparison across model sizes and strategies, and a separately reported comparison using each system's documented practical settings. Equip the reference agent with repository search, editing, and executable verification.
 - Include localized repairs, multi-file tasks, debugging, refactoring, applications, comprehension, and long-horizon tasks. Use license-cleared public and owner tasks with pinned revisions. Report results by stratum and distinguish trusted external judge commands from agent-visible checks.
 - Compare baseline, ranked retrieval, and independent proposals with matched budgets and seeds. Ablate hierarchical or adaptive strategies when an explicit task contract and a development experiment justify their inclusion. Keep architecture selection frozen on held-out tasks.
