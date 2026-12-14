@@ -106,3 +106,26 @@ publication failure. Their final choices and citations were consistent
 with the observed outcomes. The source-only control also corrected the
 error, so this result does not isolate an improvement caused by evidence
 or by collaboration. [Live and scripted measurements](expanded/results/causal-collaboration-cpu.json)
+
+## Qwen3 4B Quarry result
+
+The initial reviewer correctly attributed duplicate imports to an
+unconditional database insert. The evidence-equipped single reviewer
+retained that diagnosis. The source-only and independent-investigator
+arms both switched to the incorrect claim that a visible receipt
+prevents duplicate imports.
+
+Both evidence arms requested the same second probe and observed that
+stopping after commit but before publication produces duplicate rows on
+repeat. That observation is consistent with both surviving hypotheses.
+The independent investigator predicted duplication for only one of
+them, and the final reviewer used the matching outcome to endorse
+that hypothesis. A repeat after publication would distinguish them,
+and neither arm requested it. This separates reaching the correct
+answer from selecting evidence that can establish the explanation.
+
+The shared proposal used 568 generated tokens. The source-only,
+single-with-evidence, and independent-investigator arms used 1,091,
+1,080, and 1,097 additional generated tokens, respectively. This
+checkpoint produced a tie on Lendline and a worse Quarry diagnosis
+with the investigator under comparable inference costs.
