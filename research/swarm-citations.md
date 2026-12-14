@@ -69,6 +69,33 @@ reviewer's citation score and used a different distribution of source
 choices. Neither recovered the floor's overall score. Server peak RSS
 was 3.62 GiB for 4B and 5.98 GiB for 8B. [CPU results and replay controls](expanded/results/lendline-swarm-citations-cpu.json)
 
+## Evidence review of archived proposals
+
+The follow-up freezes each prior swarm's proposals and the deterministic
+citations they would replace. A zero-inference control checks which
+proposals ran during the public scenarios. A stronger control requires an
+observed distinction from the incumbent, such as execution in a different
+scenario or participation in an audited effect on a separate call stack.
+The trace retains relative source names and caller chains without call
+arguments or file contents. It covers the existing public observation plan
+plus dashboard, handoff, and successful projection commands.
+
+The live comparison gives one reviewer the same source declarations,
+choices, seed, and budget twice. The second review also receives the public
+trace. The runtime evaluates both outputs and a third result that applies
+the observed-distinction gate to the trace review's decisions. The third
+result reuses the second review. This study measures the incremental cost
+and benefit of reviewing archived work. The original live swarm scores and
+call budgets remain in their published report.
+
+```sh
+python research/expanded/swarm_evidence_review.py --previous /private/lendline-qwen3-4b \
+  --state /private/lendline-review-controls
+python research/expanded/swarm_evidence_review.py --previous /private/lendline-qwen3-4b \
+  --state /private/lendline-review-qwen3-4b \
+  --profile benchmarks/expanded/profiles/swarm-citations-qwen3-4b.json --weights /path/to/weights.gguf
+```
+
 ## Reproduce
 
 ```sh

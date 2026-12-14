@@ -3,16 +3,19 @@
 import argparse
 import ast
 import json
+import sys
 import textwrap
 from pathlib import Path
 
 from microforge.backend import LocalBackend
 from microforge.bench import command_args, digest, read_support, runtime_fingerprint
+from microforge.observations import Step
 from microforge.symbol_edits import entry_call, function_body_span
 from microforge.workspace import snapshot, verify
 
 from declaration_edit_probe import apply
 from lendline_evidence_probe import observe_boundaries
+from public_python_trace import collect, distinguishes, evidence_for
 from swarm_lendline import MANIFEST, ROOT
 from symbol_edit_probe import count_tokens
 
@@ -57,6 +60,32 @@ def check_boundaries():
             "independently_checked_observation_fields": sorted(actual), "main_guard_line": guard_line, "evidence": evidence}
 
 
+def check_trace():
+    source = b'''import os
+from pathlib import Path
+
+def prepare():
+    Path("stage.dat").write_text("sample")
+
+def commit():
+    os.replace("stage.dat", "result.dat")
+
+def publish():
+    prepare()
+    commit()
+
+publish()
+'''
+    step = Step("publish", (sys.executable, "-m", "probe_service"), 0, ())
+    refs = [f"probe_service.py:{name}" for name in ("prepare", "commit", "publish")]
+    facts = evidence_for(refs, collect({"probe_service.py": (source, 0o644)}, [step]))
+    prepare, commit, publish = refs
+    assert facts[prepare]["executed_in"] == facts[commit]["executed_in"] == ["publish"]
+    assert facts[commit]["effect_paths"][0]["from_effect_to_caller"][:2] == (commit, publish)
+    assert distinguishes(facts, prepare, commit) and not distinguishes(facts, commit, prepare)
+    return {"effect": facts[commit]["effect_paths"][0]["event"], "shared_execution": True, "effect_distinguished": True}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tokenizer", help="Loopback root URL of the llama.cpp tokenizer")
@@ -70,6 +99,7 @@ if __name__ == "__main__":
         check_declaration("rill-optimization.json", "rill.py", "connections", tokenizer=tokenizer),
         check_boundaries(),
     ]}
+    result["public_trace"] = check_trace()
     if tokenizer:
         profile = json.loads(args.profile.read_bytes())
         result["tokenizer"] = {key: profile[key] for key in ("checkpoint", "quantization", "weight_sha256", "backend_revision")}
