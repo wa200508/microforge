@@ -85,6 +85,7 @@ observed harness and server executable hashes. [Pi v1.10.0](https://github.com/e
 | Qwen2.5-Coder 7B | Lease v2, explicit workspace objective | 0 | 433 | 158 s | Failed | Passed |
 | Qwen2.5-Coder 7B | Lendline expiry | 0 | 229 | 97 s | Failed | Passed |
 | Qwen3 4B | Lease v2, explicit workspace objective | 2 | 1,965 | 408 s | Failed | Passed |
+| Qwen3 4B | Lendline architecture | 7 | ≥3,198 | 904 s | Failed | Passed |
 
 The 7B configuration stopped normally on each assignment without
 invoking tools. The authored transport control wrote and checked a file
@@ -95,6 +96,15 @@ an undocumented `acquire_lease` method and omitted the documented
 `ack` and `retry` calls. The tool trace shows a source read and no read
 of the supplied API manual. The recorded results separate interaction
 and specification use from independent acceptance.
+
+On Lendline, the 4B model read the brief and the package initializer,
+wrote a malformed JSON report, and subsequently attempted to locate the
+example inputs. Three guessed directories failed before a general
+repository listing succeeded. The agent then hit the 900-second
+interactive limit in a later completion. Public and independent checks
+both rejected the saved report. The token count combines 2,586 tokens
+reported by Pi for completed turns and a lower bound of 612 from the
+backend log for the interrupted turn. Milestone A remains open.
 [Reference screen data](expanded/results/capability-screen-reference-cpu.json)
 
 ## Fresh invocation-gate comparison
