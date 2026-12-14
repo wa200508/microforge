@@ -1,0 +1,478 @@
+{
+  "seed": 29,
+  "snapshot_sha256": "07c363fb34007b42bdc3079659dd5c1f3f5418eae6deebb5ba60b6fb54c7c925",
+  "runtime_sha256": "9486501e69c631c6265344d13b1f75c2d2dc5f1dd01b244b88dfcd05ca7f7426",
+  "inputs_sha256": {
+    "lendline-architecture.json": "68580014c701a9a5f6796cec9a3b6f8f0eddee11a0fd1b0437a68db988ca0332",
+    "lendline-bound.json": "fc2276d73e5ef7006f0ea5edf2af4653d3211a64fddefa8aae5b49efadb8e2df",
+    "lendline-trace.json": "6d7c8112e73487fdae70f19d2654cfa326f8af81853591840ebbb3056eff10e1",
+    "swarm_citations.py": "c4b3ba4c1ad4921a9cdb8257fb11300b98c61752cd2a702d7848d1d97c998157",
+    "lendline_evidence_probe.py": "cd92183dc877d0d57129a2cfe3af091c5ffd32ecd95827d73469cda948348b0f",
+    "swarm_lendline.py": "b3ceb998e81eb985da3c744c5b4dce9df57d6a046271ad450c452bf8dc744ecc"
+  },
+  "token_cap": 512,
+  "seconds_per_arm": 420,
+  "judge_sha256": {
+    "support/lendline_judge.py": "d4bc4a470b53dffe8551b5f7ca402de1db04c089a01bc5cfd5b2e5fd9cab42bc"
+  },
+  "catalogue_sha256": "2d7ae8e7d19ff07c132019fc06fe0b91e147a4884b0672a133a08827d24be13b",
+  "role_count": 13,
+  "missing_catalogue_roles": [],
+  "runtime_revision": "2b5415a14282f2b02f0450c2009da37dd863b5a1",
+  "evidence_scope": "one development repository and one seed",
+  "environment": {
+    "platform": "Linux x86_64",
+    "cpu_quota_cores": 2,
+    "memory_limit_bytes": 8589934592
+  },
+  "floor": {
+    "inference_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "accepted_roles": 11,
+    "corrected_floor_roles": [],
+    "lost_floor_roles": [],
+    "judge": {
+      "public": "passed",
+      "acceptance": "failed",
+      "regression": "passed",
+      "success": false,
+      "seconds": 1.8886813999997685
+    }
+  },
+  "scripted": {
+    "single": {
+      "registered_agents": 1,
+      "inference_concurrency": 0,
+      "dispatches": 1,
+      "inference_calls": 0,
+      "allocated_output_tokens": 512,
+      "input_tokens": 0,
+      "processed_input_tokens": 0,
+      "output_tokens": 0,
+      "rejected_jobs": [],
+      "disputed_roles": [],
+      "resolved_roles": [],
+      "fallback_roles": [],
+      "dispatch": [
+        {
+          "id": "single",
+          "reserved_tokens": 512,
+          "dispatch_seconds": 0.001353564002783969,
+          "input_tokens": null,
+          "output_tokens": null,
+          "seed": 29,
+          "schema_requested": true,
+          "inference_requested": true,
+          "processed_input_tokens": null,
+          "prompt_seconds": null,
+          "inference_and_decode_seconds": 0.001852271998359356,
+          "state": "completed"
+        }
+      ],
+      "seconds": 0.043200514002819546,
+      "accepted_roles": 13,
+      "corrected_floor_roles": [
+        "ordering",
+        "projection_write"
+      ],
+      "lost_floor_roles": [],
+      "judge": {
+        "public": "passed",
+        "acceptance": "passed",
+        "regression": "passed",
+        "success": true,
+        "seconds": 1.682988745997136
+      }
+    },
+    "swarm": {
+      "registered_agents": 4,
+      "inference_concurrency": 0,
+      "dispatches": 4,
+      "inference_calls": 0,
+      "allocated_output_tokens": 512,
+      "input_tokens": 0,
+      "processed_input_tokens": 0,
+      "output_tokens": 0,
+      "rejected_jobs": [],
+      "disputed_roles": [
+        "dispatch"
+      ],
+      "resolved_roles": [
+        "dispatch"
+      ],
+      "fallback_roles": [],
+      "dispatch": [
+        {
+          "id": "intake",
+          "reserved_tokens": 112,
+          "dispatch_seconds": 0.0016621610047877766,
+          "input_tokens": null,
+          "output_tokens": null,
+          "seed": 29,
+          "schema_requested": true,
+          "inference_requested": true,
+          "processed_input_tokens": null,
+          "prompt_seconds": null,
+          "inference_and_decode_seconds": 0.0014129619958112016,
+          "state": "completed"
+        },
+        {
+          "id": "transactions",
+          "reserved_tokens": 128,
+          "dispatch_seconds": 0.0014563969962182455,
+          "input_tokens": null,
+          "output_tokens": null,
+          "seed": 30,
+          "schema_requested": true,
+          "inference_requested": true,
+          "processed_input_tokens": null,
+          "prompt_seconds": null,
+          "inference_and_decode_seconds": 0.001384148999932222,
+          "state": "completed"
+        },
+        {
+          "id": "state",
+          "reserved_tokens": 176,
+          "dispatch_seconds": 0.001573770998220425,
+          "input_tokens": null,
+          "output_tokens": null,
+          "seed": 31,
+          "schema_requested": true,
+          "inference_requested": true,
+          "processed_input_tokens": null,
+          "prompt_seconds": null,
+          "inference_and_decode_seconds": 0.0014173680028761737,
+          "state": "completed"
+        },
+        {
+          "id": "adjudicator",
+          "reserved_tokens": 96,
+          "dispatch_seconds": 0.0013671640044776723,
+          "input_tokens": null,
+          "output_tokens": null,
+          "seed": 32,
+          "schema_requested": true,
+          "inference_requested": true,
+          "processed_input_tokens": null,
+          "prompt_seconds": null,
+          "inference_and_decode_seconds": 0.0014681440006825142,
+          "state": "completed"
+        }
+      ],
+      "seconds": 0.05516827399696922,
+      "accepted_roles": 13,
+      "corrected_floor_roles": [
+        "ordering",
+        "projection_write"
+      ],
+      "lost_floor_roles": [],
+      "judge": {
+        "public": "passed",
+        "acceptance": "passed",
+        "regression": "passed",
+        "success": true,
+        "seconds": 1.779222787998151
+      }
+    }
+  },
+  "live": [
+    {
+      "profile": {
+        "evidence": "cpu",
+        "checkpoint": "Qwen/Qwen3-8B-GGUF@7c41481f57cb95916b40956ab2f0b139b296d974",
+        "weight_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+        "quantization": "Q4_K_M",
+        "backend_revision": "llama.cpp b13146 ade310008, CPU, two threads, 8192 context, one slot, reasoning off, prompt caching and repacking off",
+        "model": "qwen3-8b",
+        "api": "openai",
+        "endpoint": "http://127.0.0.1:18082/v1",
+        "temperature": 0.2,
+        "seed": 29
+      },
+      "server_peak_rss_bytes": 6423285760,
+      "arms": {
+        "single": {
+          "registered_agents": 1,
+          "inference_concurrency": 1,
+          "dispatches": 1,
+          "inference_calls": 1,
+          "allocated_output_tokens": 512,
+          "input_tokens": 3494,
+          "processed_input_tokens": 3494,
+          "output_tokens": 94,
+          "rejected_jobs": [],
+          "disputed_roles": [],
+          "resolved_roles": [],
+          "fallback_roles": [],
+          "dispatch": [
+            {
+              "id": "single",
+              "reserved_tokens": 512,
+              "dispatch_seconds": 0.0017779490008251742,
+              "input_tokens": 3494,
+              "output_tokens": 94,
+              "seed": 29,
+              "schema_requested": true,
+              "inference_requested": true,
+              "processed_input_tokens": 3494,
+              "prompt_seconds": 145.671221,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 177.07283379900036,
+              "state": "completed"
+            }
+          ],
+          "seconds": 177.111354132001,
+          "accepted_roles": 9,
+          "corrected_floor_roles": [
+            "ordering",
+            "projection_write"
+          ],
+          "lost_floor_roles": [
+            "batch_boundary",
+            "event_extension",
+            "normalization",
+            "notice_handoff"
+          ],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.5220992749964353
+          }
+        },
+        "swarm": {
+          "registered_agents": 3,
+          "inference_concurrency": 1,
+          "dispatches": 3,
+          "inference_calls": 3,
+          "allocated_output_tokens": 416,
+          "input_tokens": 4871,
+          "processed_input_tokens": 4871,
+          "output_tokens": 99,
+          "rejected_jobs": [],
+          "disputed_roles": [],
+          "resolved_roles": [],
+          "fallback_roles": [],
+          "dispatch": [
+            {
+              "id": "intake",
+              "reserved_tokens": 112,
+              "dispatch_seconds": 0.0015258259954862297,
+              "input_tokens": 832,
+              "output_tokens": 22,
+              "seed": 29,
+              "schema_requested": true,
+              "inference_requested": true,
+              "processed_input_tokens": 832,
+              "prompt_seconds": 28.008169000000002,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 32.76200172799872,
+              "state": "completed"
+            },
+            {
+              "id": "transactions",
+              "reserved_tokens": 128,
+              "dispatch_seconds": 0.0018262020021211356,
+              "input_tokens": 1562,
+              "output_tokens": 27,
+              "seed": 30,
+              "schema_requested": true,
+              "inference_requested": true,
+              "processed_input_tokens": 1562,
+              "prompt_seconds": 55.619819,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 62.00795758899767,
+              "state": "completed"
+            },
+            {
+              "id": "state",
+              "reserved_tokens": 176,
+              "dispatch_seconds": 0.0023760049953125417,
+              "input_tokens": 2477,
+              "output_tokens": 50,
+              "seed": 31,
+              "schema_requested": true,
+              "inference_requested": true,
+              "processed_input_tokens": 2477,
+              "prompt_seconds": 92.528588,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 107.5649335190028,
+              "state": "completed"
+            }
+          ],
+          "seconds": 202.47552343599818,
+          "accepted_roles": 8,
+          "corrected_floor_roles": [
+            "ordering",
+            "projection_write"
+          ],
+          "lost_floor_roles": [
+            "availability",
+            "batch_boundary",
+            "dispatch",
+            "normalization",
+            "notice_handoff"
+          ],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.5264991209987784
+          }
+        }
+      },
+      "swarm_before_adjudication": 8
+    },
+    {
+      "profile": {
+        "evidence": "cpu",
+        "checkpoint": "Qwen/Qwen3-4B-GGUF@bc640142c66e1fdd12af0bd68f40445458f3869b",
+        "weight_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+        "quantization": "Q4_K_M",
+        "backend_revision": "llama.cpp b13146 ade310008, CPU, two threads, 8192 context, one slot, reasoning off, prompt caching and repacking off",
+        "model": "qwen3-4b",
+        "api": "openai",
+        "endpoint": "http://127.0.0.1:18082/v1",
+        "temperature": 0.2,
+        "seed": 29
+      },
+      "server_peak_rss_bytes": 3890286592,
+      "arms": {
+        "single": {
+          "registered_agents": 1,
+          "inference_concurrency": 1,
+          "dispatches": 1,
+          "inference_calls": 1,
+          "allocated_output_tokens": 512,
+          "input_tokens": 3494,
+          "processed_input_tokens": 3494,
+          "output_tokens": 110,
+          "rejected_jobs": [],
+          "disputed_roles": [],
+          "resolved_roles": [],
+          "fallback_roles": [],
+          "dispatch": [
+            {
+              "id": "single",
+              "reserved_tokens": 512,
+              "dispatch_seconds": 0.0016758600031607784,
+              "input_tokens": 3494,
+              "output_tokens": 110,
+              "seed": 29,
+              "schema_requested": true,
+              "inference_requested": true,
+              "processed_input_tokens": 3494,
+              "prompt_seconds": 102.715374,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 127.48725466000178,
+              "state": "completed"
+            }
+          ],
+          "seconds": 127.5224172340022,
+          "accepted_roles": 9,
+          "corrected_floor_roles": [
+            "ordering",
+            "projection_write"
+          ],
+          "lost_floor_roles": [
+            "batch_boundary",
+            "dispatch",
+            "event_extension",
+            "normalization"
+          ],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.5275341029991978
+          }
+        },
+        "swarm": {
+          "registered_agents": 3,
+          "inference_concurrency": 1,
+          "dispatches": 3,
+          "inference_calls": 3,
+          "allocated_output_tokens": 416,
+          "input_tokens": 4871,
+          "processed_input_tokens": 4871,
+          "output_tokens": 131,
+          "rejected_jobs": [],
+          "disputed_roles": [],
+          "resolved_roles": [],
+          "fallback_roles": [],
+          "dispatch": [
+            {
+              "id": "intake",
+              "reserved_tokens": 112,
+              "dispatch_seconds": 0.001716119993943721,
+              "input_tokens": 832,
+              "output_tokens": 31,
+              "seed": 29,
+              "schema_requested": true,
+              "inference_requested": true,
+              "processed_input_tokens": 832,
+              "prompt_seconds": 15.421118,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 19.333285027001693,
+              "state": "completed"
+            },
+            {
+              "id": "transactions",
+              "reserved_tokens": 128,
+              "dispatch_seconds": 0.001749009003106039,
+              "input_tokens": 1562,
+              "output_tokens": 37,
+              "seed": 30,
+              "schema_requested": true,
+              "inference_requested": true,
+              "processed_input_tokens": 1562,
+              "prompt_seconds": 33.39656,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 38.817923332993814,
+              "state": "completed"
+            },
+            {
+              "id": "state",
+              "reserved_tokens": 176,
+              "dispatch_seconds": 0.0017671060049906373,
+              "input_tokens": 2477,
+              "output_tokens": 63,
+              "seed": 31,
+              "schema_requested": true,
+              "inference_requested": true,
+              "processed_input_tokens": 2477,
+              "prompt_seconds": 56.208648000000004,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 68.03677620599774,
+              "state": "completed"
+            }
+          ],
+          "seconds": 126.22990257100173,
+          "accepted_roles": 9,
+          "corrected_floor_roles": [
+            "ordering",
+            "projection_write"
+          ],
+          "lost_floor_roles": [
+            "availability",
+            "batch_boundary",
+            "event_extension",
+            "normalization"
+          ],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.6320838690007804
+          }
+        }
+      },
+      "swarm_before_adjudication": 9
+    }
+  ]
+}

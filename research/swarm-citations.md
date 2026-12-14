@@ -6,7 +6,9 @@ different property, whether tools, contracts, and coordination execute a
 valid decision. Fresh inference can earn credit for additional correct
 work above that floor. A regression against the floor is a loss attributable
 to the tested system. This separates measurements of the apparatus from
-measurements of the model operating through it.
+measurements of the model operating through it. Verified deterministic
+solutions still count in the product's end-to-end completion rate. The
+model contribution is reported separately.
 
 ## Lendline citation comparison
 
@@ -39,6 +41,33 @@ scripted control both require zero live calls. Qwen3 4B and 8B are compared
 within a family and use the same runtime settings and fixture. This is an
 exploratory comparison of a supplied-decomposition swarm on one task and
 seed. The full held-out and larger-model comparisons remain separate.
+
+## Results
+
+| Arm | Accepted citations | Live calls | Processed input tokens | Generated tokens | Inference and coordination seconds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Deterministic floor | 11/13 | 0 | 0 | 0 | — |
+| Scripted single and scripted swarm | 13/13 each | 0 | 0 | 0 | — |
+| Qwen3 4B single | 9/13 | 1 | 3,494 | 110 | 127.5 |
+| Qwen3 4B swarm | 9/13 | 3 | 4,871 | 131 | 126.2 |
+| Qwen3 8B single | 9/13 | 1 | 3,494 | 94 | 177.1 |
+| Qwen3 8B swarm | 8/13 | 3 | 4,871 | 99 | 202.5 |
+
+Both scripted arms passed the independent acceptance and regression checks.
+The injected dispatch disagreement reached the reviewer and was resolved.
+The deterministic floor and all four live arms passed public verification
+and regression, and failed independent acceptance. All live replies met
+their typed choice contracts and every requested role received a model
+choice. Both model sizes corrected the floor's ordering and projection
+citations. Each live arm replaced at least four previously correct ones.
+
+Neither live swarm disagreed on its overlapping dispatch role. The 8B
+specialists agreed on an incorrect citation, so disagreement-based
+adjudication did not activate. The swarms processed 39% more input tokens
+than their single-reviewer controls. The 4B swarm matched the 8B single
+reviewer's citation score and used a different distribution of source
+choices. Neither recovered the floor's overall score. Server peak RSS
+was 3.62 GiB for 4B and 5.98 GiB for 8B. [CPU results and replay controls](expanded/results/lendline-swarm-citations-cpu.json)
 
 ## Reproduce
 
