@@ -47,6 +47,24 @@ its ordinary instruct configuration. This is a capability screen of useful
 configurations. An ablation that isolates reasoning mode would keep the
 checkpoint and test budgets fixed and change only that setting.
 
+The authored transport control checks that Pi sends all four tool
+definitions, receives structured replies, writes a file, and runs a shell
+check inside the same workspace isolation. The Lease v2 judge control
+rejects the stock implementation and accepts the existing authored repair.
+These controls establish apparatus behavior with no model inference.
+
+```sh
+python research/expanded/check_reference_tools.py --pi /path/to/pi/pi
+```
+
+Classify the first evidenced failure stage before attributing a cause. A
+completed prose reply with no tool calls establishes that repository
+inspection and editing did not occur. It leaves diagnosis of the model,
+prompt and template interaction open. A valid tool action rejected by the
+runtime belongs in the execution category. Judge a written candidate
+independently, and use a matched trial with a supplied diagnosis to isolate
+implementation when the autonomous trial has a plausible causal failure.
+
 ```sh
 python research/expanded/permissive_reference.py --manifest benchmarks/engineering/suite.json \
   --case lease-api --state /private/coder7-lease \
