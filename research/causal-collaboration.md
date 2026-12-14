@@ -47,6 +47,16 @@ the evidence-equipped single reviewer fails. A positive diagnosis result
 would still require testing on full engineering tasks under the
 collaborative-advantage milestone.
 
+The investigator can assign an incorrect prediction to a hypothesis.
+Matching the model's prediction therefore measures internal consistency.
+A separate semantic audit compares observations with the actual
+implications of the written hypotheses. For example, an error on a late
+event predicts rollback under either a CLI-wide transaction or a
+transaction covering just the import. A failed publication distinguishes
+those explanations. The audit records unspecified predictions as
+unknown and is applied only to saved runs. It supplies no information to
+participating agents.
+
 ## Run
 
 ```sh
@@ -60,6 +70,11 @@ for case in lendline quarry; do
     --weights /path/to/qwen3-4b.gguf
 done
 ```
+
+For checkpoint transfer, repeat the two cases with the Qwen3.5 4B
+profile, the `qwen35-4b` server alias, and a separate directory for
+each run. Use `python research/expanded/causal_prediction_audit.py
+/private/causal-live-lendline/report.json` to check a finished report.
 
 To validate probe execution and the handoff independently, run the same
 script with `--check-probes`, a fresh state directory, and no model
