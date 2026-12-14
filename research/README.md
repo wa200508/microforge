@@ -12,6 +12,8 @@ The [swarm citation study](swarm-citations.md) separates deterministic
 competence, scripted apparatus checks, and live distributed judgment.
 The [capability campaign](capability-campaign.md) starts with permissive
 local references and fresh generation under the frozen evidence gate.
+The [causal collaboration study](causal-collaboration.md) compares an
+independent investigator with single-reviewer evidence controls.
 
 These are development experiments on six bundled synthetic fixtures. Each strategy gets one attempt, a 1,200-character repository context limit, at most 512 generated tokens per task, and seed 0. Baseline orders files by path. Hybrid ranks by task terms while keeping the same edit and verification scaffold. The `parse` fixture exercises ranking under truncation. Independent acceptance, compilation, and regression commands score emitted candidates.
 

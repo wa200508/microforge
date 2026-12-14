@@ -1,0 +1,70 @@
+# Correcting hypotheses with executable evidence
+
+This development experiment compares one reviewer with a reviewer that
+hands a causal investigation to another virtual agent using the same
+resident model. It concerns bounded diagnosis on two existing fixtures.
+The finished invocation-gate study and both fixtures retain their revisions.
+
+Lendline asks which boundary determines whether a failed import leaves
+durable receipts. Its probes compare failure on a late event with failure
+after the batch has reached projection publication. Quarry asks what
+causes duplicate inventory rows on repeat after process interruption.
+Its probes compare repeats after stops before commit, after commit, and
+after making the receipt visible. All commands execute in disposable
+copies of the trusted fixtures. The runner chooses among declared probes
+and never executes model-supplied commands.
+
+The model receives a symptom, several candidate explanations, selected
+entry-point source, and a catalogue of public probes. The initial
+reviewer chooses a hypothesis, a rival, and predictions for each before
+the runtime produces the observation. The same initial packet seeds all
+three arms. Each arm gets an investigation turn and a final decision
+turn. The two evidence arms may request a second, different probe.
+
+| Arm | Investigation | Final decision |
+| --- | --- | --- |
+| Source-only control | The reviewer considers the initial proposal and public source. | The reviewer sees both proposals and source. |
+| Single with evidence | The reviewer sees its initial proposal and the requested observation. | The reviewer sees both proposals and observed outcomes. |
+| Independent investigator | A second agent sees the requested observation and both rival predictions with the initial preference withheld. | The original reviewer sees both proposals and observed outcomes. |
+
+Both evidence arms begin with the same requested observation. They
+have the same opportunity to gather additional evidence. Record any
+difference in the probes they actually request. Each call allows 1,024
+generated tokens and 420 seconds. The CPU server allows up to 512 native
+reasoning tokens per call. The shared initial request uses base seed 29.
+The investigation and decision use seeds 30 and 31 for every arm.
+
+Score the final choices independently after all arms have run. Record
+the original choice, incorrect-to-correct and correct-to-incorrect
+transitions, the probes requested, whether observations distinguished
+the predicted outcomes, and whether the final decision credits the
+matching prediction. A corrective result requires an initially wrong
+choice, a distinguishing observation, a correct evidence-based revision,
+and a control that retains the error. Correct initial guesses test
+retention and leave the primary correction question open. A swarm
+advantage in this screen requires a correct, grounded revision where
+the evidence-equipped single reviewer fails. A positive diagnosis result
+would still require testing on full engineering tasks under the
+collaborative-advantage milestone.
+
+## Run
+
+```sh
+llama-server -m /path/to/qwen3-4b.gguf --alias qwen3-4b --port 18082 \
+  -ngl 0 -t 2 -c 16384 -np 1 --no-repack --cache-ram 0 --no-cache-prompt \
+  --reasoning on --reasoning-format deepseek --reasoning-budget 512
+for case in lendline quarry; do
+  python research/expanded/causal_collaboration.py --case "$case" \
+    --state "/private/causal-live-$case" \
+    --profile benchmarks/expanded/profiles/causal-qwen3-4b.json \
+    --weights /path/to/qwen3-4b.gguf
+done
+```
+
+To validate probe execution and the handoff independently, run the same
+script with `--check-probes`, a fresh state directory, and no model
+arguments. Authored scripted replies exercise the incorrect-to-correct
+path. Live cases run with fresh inference and independent scoring. The
+runtime persists dispatches, hypotheses, and observed fixture behavior
+locally. A resumed run reuses completed phases and treats an interrupted
+dispatch as a cancelled attempt with unknown usage.

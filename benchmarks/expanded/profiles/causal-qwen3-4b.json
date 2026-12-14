@@ -1,0 +1,12 @@
+{
+  "evidence": "cpu",
+  "checkpoint": "Qwen/Qwen3-4B-GGUF@bc640142c66e1fdd12af0bd68f40445458f3869b",
+  "weight_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "quantization": "Q4_K_M",
+  "backend_revision": "llama.cpp b13146 ade310008, CPU, two threads, 16384 context, one slot, reasoning on with 512 tokens per call, prompt caching and repacking off",
+  "model": "qwen3-4b",
+  "api": "openai",
+  "endpoint": "http://127.0.0.1:18082/v1",
+  "temperature": 0.6,
+  "seed": 29
+}
