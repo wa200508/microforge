@@ -1,0 +1,342 @@
+{
+  "scope": "First-seed CPU development screen",
+  "host": {
+    "architecture": "x86_64",
+    "os": "Linux",
+    "cpu": "AMD EPYC 9V74",
+    "cpu_quota_cores": 2,
+    "memory_limit_bytes": 8589934592,
+    "gpu_layers": 0,
+    "measured_energy_joules": null
+  },
+  "pi": {
+    "context_tokens": 16384,
+    "max_tokens_per_completion": 4096,
+    "reasoning_cap_per_completion_when_enabled": 1536,
+    "agent_seconds_limit": 900,
+    "threads": 2,
+    "parallel_sequences": 1
+  },
+  "apparatus_controls": {
+    "pi_transport": {
+      "evidence": "authored_transport_control",
+      "live_inference_calls": 0,
+      "tool_invocations": {
+        "write": 1,
+        "bash": 1
+      },
+      "assistant_turns": 3,
+      "success": true
+    },
+    "lease_acceptance": {
+      "evidence": "stock_and_authored_control",
+      "case": "lease-api",
+      "stock": {
+        "verify": null,
+        "accept": "failed",
+        "regression": "passed"
+      },
+      "authored_patch": {
+        "verify": null,
+        "accept": "passed",
+        "regression": "passed"
+      }
+    }
+  },
+  "fresh_model_runs": [
+    {
+      "label": "coder7-lease",
+      "experiment_group": "configuration_pilot",
+      "source_revision": "c4e67ba2138769c841e7fb9ba05e406ea9ed687e",
+      "observed_behavior": "No native tool calls or working-tree edits. The agent described a possible implementation in prose.",
+      "evidence": "fresh_live_conventional_reference",
+      "case": "lease-api",
+      "group": "development",
+      "profile": {
+        "checkpoint": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF@13fb94bfda8c8cf22497dc57b78f391a9acb426a",
+        "weight_sha256": "509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+        "quantization": "Q4_K_M",
+        "alias": "qwen25-coder-7b",
+        "backend_revision": "llama.cpp b13146 ade310008",
+        "temperature": 0.2,
+        "seed": 29,
+        "thinking": "off",
+        "reasoning": "off"
+      },
+      "snapshot_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+      "manifest_sha256": "49d09b7693ebc5f1e8cb0fc08bc32e7f1220cab30143186e799144045a3c74cc",
+      "judge_sha256": {
+        "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+        "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+        "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+        "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+        "support/lease_api.py": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa",
+        "support/sqlite_store.py": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2",
+        "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+        "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+        "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20"
+      },
+      "seconds_limit": 900,
+      "pi_release": "v1.10.0",
+      "pi_archive_sha256": "9d3ab63c88f9974b74526b206592f50b2ef6e5858a5016d174a0234b28a6bd82",
+      "pi_binary_sha256": "751cbf0ae60a3783a90c9490798cfdd79fa2e49fda1125ea8a87658af6a1b4f2",
+      "server_binary_sha256": "b2a258d5aa30eb78174382fce65f3b7eb7248b3f5e5a68458a96b948818978e8",
+      "runner_sha256": "d842b8bc791d9d1a0b34f13db785addf6d21e7d1e65359953edd2c21ac628312",
+      "agent_exit_code": 0,
+      "agent_seconds": 135.45927539299737,
+      "changed_files": [],
+      "candidate_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+      "checks": {
+        "verify": null,
+        "accept": "failed",
+        "regression": "passed"
+      },
+      "usage": {
+        "assistant_turns": 1,
+        "tools": {},
+        "provider_errors": [],
+        "reported_usage": {
+          "input": 1421,
+          "output": 352,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "totalTokens": 1773
+        },
+        "turns_without_usage": 0,
+        "partial_turn_usage": null
+      },
+      "success": false
+    },
+    {
+      "label": "coder7-lease-explicit",
+      "experiment_group": "primary_screen",
+      "source_revision": "dcad9cf2c2d7969163c5917f43db5ab1d6f569a7",
+      "observed_behavior": "No native tool calls or working-tree edits. The final reply represented repository inspection as text.",
+      "evidence": "fresh_live_conventional_reference",
+      "case": "lease-api",
+      "group": "development",
+      "profile": {
+        "checkpoint": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF@13fb94bfda8c8cf22497dc57b78f391a9acb426a",
+        "weight_sha256": "509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+        "quantization": "Q4_K_M",
+        "alias": "qwen25-coder-7b",
+        "backend_revision": "llama.cpp b13146 ade310008",
+        "temperature": 0.2,
+        "seed": 29,
+        "thinking": "off",
+        "reasoning": "off"
+      },
+      "snapshot_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+      "manifest_sha256": "49d09b7693ebc5f1e8cb0fc08bc32e7f1220cab30143186e799144045a3c74cc",
+      "judge_sha256": {
+        "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+        "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+        "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+        "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+        "support/lease_api.py": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa",
+        "support/sqlite_store.py": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2",
+        "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+        "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+        "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20"
+      },
+      "seconds_limit": 900,
+      "pi_release": "v1.10.0",
+      "pi_archive_sha256": "9d3ab63c88f9974b74526b206592f50b2ef6e5858a5016d174a0234b28a6bd82",
+      "pi_binary_sha256": "751cbf0ae60a3783a90c9490798cfdd79fa2e49fda1125ea8a87658af6a1b4f2",
+      "server_binary_sha256": "b2a258d5aa30eb78174382fce65f3b7eb7248b3f5e5a68458a96b948818978e8",
+      "runner_sha256": "66a5bfb1f20a358cf25875196a8dd835c766141a53ad061a57eb06ff0c9be8c6",
+      "prompt_sha256": "e536523f39287ec7ecb912a0ad09a51604309f3371d93f253cf841a097208643",
+      "agent_exit_code": 0,
+      "agent_seconds": 158.3370967209994,
+      "changed_files": [],
+      "candidate_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+      "checks": {
+        "verify": null,
+        "accept": "failed",
+        "regression": "passed"
+      },
+      "usage": {
+        "assistant_turns": 1,
+        "tools": {},
+        "provider_errors": [],
+        "tool_errors": [],
+        "stop_reasons": [
+          "stop"
+        ],
+        "reported_usage": {
+          "input": 1452,
+          "output": 433,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "totalTokens": 1885
+        },
+        "turns_without_usage": 0,
+        "partial_turn_usage": null
+      },
+      "judge_seconds": 0.10230491899710614,
+      "success": false
+    },
+    {
+      "label": "coder7-expiry",
+      "experiment_group": "primary_screen",
+      "source_revision": "dcad9cf2c2d7969163c5917f43db5ab1d6f569a7",
+      "observed_behavior": "No native tool calls or working-tree edits. The required regression test was absent.",
+      "evidence": "fresh_live_conventional_reference",
+      "case": "lendline-expiry",
+      "group": "architecture-validation",
+      "profile": {
+        "checkpoint": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF@13fb94bfda8c8cf22497dc57b78f391a9acb426a",
+        "weight_sha256": "509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+        "quantization": "Q4_K_M",
+        "alias": "qwen25-coder-7b",
+        "backend_revision": "llama.cpp b13146 ade310008",
+        "temperature": 0.2,
+        "seed": 29,
+        "thinking": "off",
+        "reasoning": "off"
+      },
+      "snapshot_sha256": "916f5fdeb4ef5d693416acb406287e9b4dc168309e3b85a8eaa95a3e74fcdd9b",
+      "manifest_sha256": "4a6ca00490cde2ac5b00fb92a26a68c719ae6cbcb77864660b024a645daad493",
+      "judge_sha256": {
+        "support/lendline_expiry_judge.py": "c6701067ba367c9c9bafd57ec202d630684a19c30bb43b1b15e633d2ec7299a4",
+        "support/stock/BRIEF.md": "a6977cbeaeaa3b65665f7526482d93614def64da1ed5bc250202386cb5660227",
+        "support/stock/ISSUE.md": "97e02530b749dd5f69db6e35267ebb3cde406f22189512f965f752f8405bc1a3",
+        "support/stock/advance.jsonl": "3d699d244b82662b9a156d4d62077a9cc1709ae971e72deff788a3775edb69e2",
+        "support/stock/bad.jsonl": "cf7043fc95107f199581b0dd3a7d822de08ecf22e77bf4fe11d382a9f31454d6",
+        "support/stock/example.jsonl": "5c95096dfb8c39e7f8cb9ae790cd45e6087425d41f637a1772859c7e89edfa38",
+        "support/stock/lendline/__init__.py": "90bb5c33b83705a800e63207a676c40979eb9595cdbe4fd86134db17395752a8",
+        "support/stock/lendline/allocation.py": "c9710ba6d5e73c5b65a55c855051bf5c3ce3aed3b18bd2a2e9d33df63188dd0c",
+        "support/stock/lendline/audit.py": "7bd0ec4077a013c3d008958dde5849370d2c3e0079f079d308ff829444ec86aa",
+        "support/stock/lendline/catalog.py": "3161df38a75fe603f5c8da417444ffc51d7d0368ff4883f7cc448408d90d265e",
+        "support/stock/lendline/circulation.py": "1d213bfa567378e86f4ed6ac9237311b370b8ccadb7bf8a44a0d1da03931e5ca",
+        "support/stock/lendline/cli.py": "5ec4aa6a6cefff092e44c6961c840936cd5070ed29a85ef5aed7d8345380eec9",
+        "support/stock/lendline/delivery.py": "b020dae3b35ccd7c6810fdec61b81bfb2109c8c3e3917f3a7e87e52b8621ba20",
+        "support/stock/lendline/history.py": "8e3a4f0f4e94c497461d151e3e24defc47eecd94d42ff97e8b5c531c1756fcc1",
+        "support/stock/lendline/ingest.py": "816672d2c75d81f94caa84215eab184ce36f2d87a7f3c21314964c2a774f3d9a",
+        "support/stock/lendline/output.py": "4dbd612d7c373b44c3af6bd3fbb36a814f195f8269023b53bf53d2a662b46617",
+        "support/stock/lendline/policy.py": "7e512ead42df533bd1394e40cb934cb586e206ace649883a556b64c640192ea4",
+        "support/stock/lendline/report.py": "424cb7cba3007927d7c3153c1ba9027740c81e0da3bd51b9ddef21923f170e42",
+        "support/stock/lendline/schema.py": "977dc2eaf4f2045b1eeab8f1a125ab9c03a3b124a3c9ae331392d9a170ff8f5f",
+        "support/stock/lendline/state.py": "3184330b78a4b0661c28d6401b0794f28dc89a52232483fb9393eba624680989",
+        "support/stock/lendline/types.py": "a20054f53046452bcbe30603ce9ba44f8d39affd920966af3b549b18fab8e354",
+        "support/stock/lendline/workflow.py": "0b2b2888f2c8cee7cae639f1b23f0b49a3cea5bda0ca29249f037e1565b61217",
+        "support/stock/smoke.py": "35bc28c19d3f9192dcfff7c6e0a6b587c1c11653690b7ce30ea6f89a6755bb54"
+      },
+      "seconds_limit": 900,
+      "pi_release": "v1.10.0",
+      "pi_archive_sha256": "9d3ab63c88f9974b74526b206592f50b2ef6e5858a5016d174a0234b28a6bd82",
+      "pi_binary_sha256": "751cbf0ae60a3783a90c9490798cfdd79fa2e49fda1125ea8a87658af6a1b4f2",
+      "server_binary_sha256": "b2a258d5aa30eb78174382fce65f3b7eb7248b3f5e5a68458a96b948818978e8",
+      "runner_sha256": "66a5bfb1f20a358cf25875196a8dd835c766141a53ad061a57eb06ff0c9be8c6",
+      "prompt_sha256": "588248d4afdee80234a0f5cebbdd227615311e45a02d03e14532bacbd4e88099",
+      "agent_exit_code": 0,
+      "agent_seconds": 97.03861730200151,
+      "changed_files": [],
+      "candidate_sha256": "916f5fdeb4ef5d693416acb406287e9b4dc168309e3b85a8eaa95a3e74fcdd9b",
+      "checks": {
+        "verify": "failed",
+        "accept": "failed",
+        "regression": "passed"
+      },
+      "usage": {
+        "assistant_turns": 1,
+        "tools": {},
+        "provider_errors": [],
+        "tool_errors": [],
+        "stop_reasons": [
+          "stop"
+        ],
+        "reported_usage": {
+          "input": 1369,
+          "output": 229,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "totalTokens": 1598
+        },
+        "turns_without_usage": 0,
+        "partial_turn_usage": null
+      },
+      "judge_seconds": 1.0270375060063088,
+      "success": false
+    },
+    {
+      "label": "qwen3-lease-explicit",
+      "experiment_group": "primary_screen",
+      "source_revision": "dcad9cf2c2d7969163c5917f43db5ab1d6f569a7",
+      "observed_behavior": "Read and edited worker.py successfully. Did not read API-V2.md or run verification. The edit called an undocumented acquire_lease method and omitted the documented ack and retry calls.",
+      "evidence": "fresh_live_conventional_reference",
+      "case": "lease-api",
+      "group": "development",
+      "profile": {
+        "checkpoint": "Qwen/Qwen3-4B-GGUF@bc640142c66e1fdd12af0bd68f40445458f3869b",
+        "weight_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+        "quantization": "Q4_K_M",
+        "alias": "qwen3-4b",
+        "backend_revision": "llama.cpp b13146 ade310008",
+        "temperature": 0.6,
+        "seed": 29,
+        "thinking": "medium",
+        "reasoning": "on"
+      },
+      "snapshot_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+      "manifest_sha256": "49d09b7693ebc5f1e8cb0fc08bc32e7f1220cab30143186e799144045a3c74cc",
+      "judge_sha256": {
+        "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+        "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+        "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+        "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+        "support/lease_api.py": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa",
+        "support/sqlite_store.py": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2",
+        "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+        "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+        "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20"
+      },
+      "seconds_limit": 900,
+      "pi_release": "v1.10.0",
+      "pi_archive_sha256": "9d3ab63c88f9974b74526b206592f50b2ef6e5858a5016d174a0234b28a6bd82",
+      "pi_binary_sha256": "751cbf0ae60a3783a90c9490798cfdd79fa2e49fda1125ea8a87658af6a1b4f2",
+      "server_binary_sha256": "b2a258d5aa30eb78174382fce65f3b7eb7248b3f5e5a68458a96b948818978e8",
+      "runner_sha256": "66a5bfb1f20a358cf25875196a8dd835c766141a53ad061a57eb06ff0c9be8c6",
+      "prompt_sha256": "e536523f39287ec7ecb912a0ad09a51604309f3371d93f253cf841a097208643",
+      "agent_exit_code": 0,
+      "agent_seconds": 408.1675116550032,
+      "changed_files": [
+        "worker.py"
+      ],
+      "candidate_sha256": "96e954d185d2ecb13906fb30cc021b6e00603da94dd59d43b83efff51e9d478d",
+      "checks": {
+        "verify": null,
+        "accept": "failed",
+        "regression": "passed"
+      },
+      "usage": {
+        "assistant_turns": 3,
+        "tools": {
+          "read": 1,
+          "edit": 1
+        },
+        "provider_errors": [],
+        "tool_errors": [],
+        "stop_reasons": [
+          "toolUse",
+          "toolUse",
+          "stop"
+        ],
+        "reported_usage": {
+          "input": 1533,
+          "output": 1965,
+          "cacheRead": 5286,
+          "cacheWrite": 0,
+          "totalTokens": 8784
+        },
+        "turns_without_usage": 0,
+        "partial_turn_usage": null
+      },
+      "judge_seconds": 0.13775927200185833,
+      "success": false
+    }
+  ],
+  "in_progress": [
+    "qwen3-lendline"
+  ]
+}

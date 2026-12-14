@@ -77,6 +77,26 @@ Use the Pi Linux archive from its pinned release. Its SHA-256 is
 The profile pins the inference checkpoint and the runner records the
 observed harness and server executable hashes. [Pi v1.10.0](https://github.com/earendil-works/pi/releases/tag/v1.10.0)
 
+### First-seed CPU results
+
+| Model | Assignment | Live tool calls | Generated tokens | Agent time | Independent acceptance | Regression |
+| --- | --- | ---: | ---: | ---: | --- | --- |
+| Qwen2.5-Coder 7B | Lease v2, prompt pilot | 0 | 352 | 135 s | Failed | Passed |
+| Qwen2.5-Coder 7B | Lease v2, explicit workspace objective | 0 | 433 | 158 s | Failed | Passed |
+| Qwen2.5-Coder 7B | Lendline expiry | 0 | 229 | 97 s | Failed | Passed |
+| Qwen3 4B | Lease v2, explicit workspace objective | 2 | 1,965 | 408 s | Failed | Passed |
+
+The 7B configuration stopped normally on each assignment without
+invoking tools. The authored transport control wrote and checked a file
+with the same harness. Native tool-call behavior for the 7B checkpoint
+remains a prerequisite for assessing its repair capability through Pi.
+The 4B model issued valid read and edit calls. Its Lease candidate used
+an undocumented `acquire_lease` method and omitted the documented
+`ack` and `retry` calls. The tool trace shows a source read and no read
+of the supplied API manual. The recorded results separate interaction
+and specification use from independent acceptance.
+[Reference screen data](expanded/results/capability-screen-reference-cpu.json)
+
 ## Fresh invocation-gate comparison
 
 The invocation gate and declared public workload are frozen at the code
