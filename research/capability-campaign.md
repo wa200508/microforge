@@ -88,6 +88,9 @@ as emitted and again after the same invocation gate. The report retains
 the full original proposal costs and shared observation cost. The
 deterministic report uses the same scaffold and independent judge. Pi
 provides the more permissive whole-assignment comparison.
+The fresh citation comparison includes Qwen3 4B and Qwen3 8B. The 8B arm
+retests the checkpoint whose saved proposals passed the retrospective
+audit.
 
 ```sh
 llama-server -m /path/to/model.gguf --alias qwen3-4b --port 18082 \
@@ -97,3 +100,6 @@ python research/expanded/swarm_citations.py --mode live --state /private/fresh-i
   --profile benchmarks/expanded/profiles/swarm-capability-qwen3-4b.json \
   --weights /path/to/model.gguf --output-tokens 4096 --seconds 960 --invocation-gate
 ```
+
+Repeat with the `qwen3-8b` alias and matching profile for the larger
+checkpoint. Use a separate state directory for each configuration.
