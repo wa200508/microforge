@@ -133,3 +133,30 @@ python research/expanded/swarm_citations.py --mode live --state /private/fresh-i
 
 Repeat with the `qwen3-8b` alias and matching profile for the larger
 checkpoint. Use a separate state directory for each configuration.
+
+### Fresh Qwen3 4B results
+
+| Proposal source | Raw roles correct | Gated roles correct | Gated independent acceptance | Calls | Input tokens | Generated tokens | Proposal time |
+| --- | ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| Deterministic floor | 11/13 | — | Failed | 0 | 0 | 0 | Shared setup |
+| Single reviewer | 10/13 | 13/13 | Passed | 1 | 3,490 | 803 | 287 s |
+| Three specialists | 11/13 | 13/13 | Passed | 3 | 4,859 | 2,008 | 451 s |
+
+Both live arms proposed the correct ordering and projection-write
+references and also displaced correct floor references. The frozen gate
+retained both corrections and kept every correct floor role. The
+independent judge accepted both resulting reports, along with their
+public and regression checks. Shared setup took 1.73 seconds. Fresh
+trace collection and both gate applications took 1.02 seconds. The gate
+called no models. The gated scores include the original proposal costs.
+Logical and actually processed input tokens matched for the live arms
+with prompt caching disabled.
+
+This satisfies milestone B on the development fixture. The swarm and
+single reviewer reached the same accepted output score, with higher input,
+generation, and elapsed costs for the swarm. Milestone C remains open.
+The raw proposals show correlated errors in normalization and batch
+boundary attribution. These results isolate useful evidence filtering on
+one benchmark and seed. Establishing causal responsibility requires
+investigations that distinguish competing observable predictions.
+[Fresh gate measurements](expanded/results/capability-screen-fresh-gate-cpu.json)
