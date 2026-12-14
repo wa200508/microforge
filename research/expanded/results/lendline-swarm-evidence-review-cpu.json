@@ -1,0 +1,596 @@
+{
+  "runtime_revision": "b769220fa5c9d175774e89c448e9e8bf73e3e57e",
+  "scope": "retrospective review of one development fixture and two frozen proposal sets",
+  "live_reviewer_peak_server_rss_bytes": 3888680960,
+  "experiments": [
+    {
+      "snapshot_sha256": "07c363fb34007b42bdc3079659dd5c1f3f5418eae6deebb5ba60b6fb54c7c925",
+      "judge_sha256": {
+        "support/lendline_judge.py": "d4bc4a470b53dffe8551b5f7ca402de1db04c089a01bc5cfd5b2e5fd9cab42bc"
+      },
+      "evidence": "live_review_on_archived_proposals",
+      "prior_profile": {
+        "evidence": "cpu",
+        "checkpoint": "Qwen/Qwen3-4B-GGUF@bc640142c66e1fdd12af0bd68f40445458f3869b",
+        "weight_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+        "quantization": "Q4_K_M",
+        "backend_revision": "llama.cpp b13146 ade310008, CPU, two threads, 8192 context, one slot, reasoning off, prompt caching and repacking off",
+        "model": "qwen3-4b",
+        "api": "openai",
+        "endpoint": "http://127.0.0.1:18082/v1",
+        "temperature": 0.2,
+        "seed": 29
+      },
+      "reviewer_profile": {
+        "evidence": "cpu",
+        "checkpoint": "Qwen/Qwen3-4B-GGUF@bc640142c66e1fdd12af0bd68f40445458f3869b",
+        "weight_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+        "quantization": "Q4_K_M",
+        "backend_revision": "llama.cpp b13146 ade310008, CPU, two threads, 8192 context, one slot, reasoning off, prompt caching and repacking off",
+        "model": "qwen3-4b",
+        "api": "openai",
+        "endpoint": "http://127.0.0.1:18082/v1",
+        "temperature": 0.2,
+        "seed": 29
+      },
+      "review_output_cap": 384,
+      "manifest_sha256": "68580014c701a9a5f6796cec9a3b6f8f0eddee11a0fd1b0437a68db988ca0332",
+      "workload_sha256": "31a93bc4c654a284784775448bd0ba179ce891a79dc6a194253353a2344c8c4f",
+      "source_sha256": {
+        "swarm_evidence_review.py": "9feba721543872f5b9d53f16a5caa5f8b990f824eb34e3da95d00c9eb90fac31",
+        "public_python_trace.py": "60310b7d6911e83bffa18df9c97f235f47f4acaf922e3cafa74aacc791eb2a7c",
+        "lendline-bound.json": "fc2276d73e5ef7006f0ea5edf2af4653d3211a64fddefa8aae5b49efadb8e2df",
+        "lendline-trace.json": "6d7c8112e73487fdae70f19d2654cfa326f8af81853591840ebbb3056eff10e1"
+      },
+      "archived_reports_sha256": {
+        "inputs.private.json": "c26a18d0268a1ad54e8ba81670ba50a3f6eac48de45f57ae64ce5a55a917f8b2",
+        "floor.private.json": "8e6bfe510587bc25ebe8a7463560edd4f12705da4af57eac64498c6eac5b97b5",
+        "swarm.private.json": "210d008470405d55bab7dfd1db7368d35c3a1c0e29ff981529d5e11f01992e93"
+      },
+      "trace_sha256": "d04180673ba20f04ac793ab66e8c3acfe543bec2931c4d546b678c94ae849bd2",
+      "trace_steps": [
+        "initial-import",
+        "initial-view",
+        "repeat-import",
+        "clock-advance",
+        "failed-batch",
+        "post-failure-view",
+        "initial-member-after-advance",
+        "member-from-failed-batch",
+        "queue-dashboard",
+        "notice-handoff",
+        "publish-projection"
+      ],
+      "challenged_roles": [
+        "availability",
+        "batch_boundary",
+        "event_extension",
+        "normalization",
+        "notice_handoff",
+        "ordering",
+        "projection_write"
+      ],
+      "executed_proposal_roles": [
+        "availability",
+        "batch_boundary",
+        "event_extension",
+        "normalization",
+        "notice_handoff",
+        "ordering",
+        "projection_write"
+      ],
+      "distinguished_proposal_roles": [
+        "batch_boundary",
+        "event_extension",
+        "normalization",
+        "notice_handoff",
+        "ordering",
+        "projection_write"
+      ],
+      "observed_effect_paths": {
+        "lendline/cli.py:apply": [
+          {
+            "event": "os.rename",
+            "from_effect_to_caller": [
+              "lendline/output.py:put",
+              "lendline/output.py:write",
+              "lendline/cli.py:apply",
+              "lendline/cli.py:main",
+              "lendline/cli.py:<module>"
+            ]
+          }
+        ],
+        "lendline/output.py:write": [
+          {
+            "event": "os.rename",
+            "from_effect_to_caller": [
+              "lendline/output.py:put",
+              "lendline/output.py:write",
+              "lendline/cli.py:apply",
+              "lendline/cli.py:main",
+              "lendline/cli.py:<module>"
+            ]
+          }
+        ]
+      },
+      "no_new_inference": {
+        "floor": {
+          "accepted_roles": 11,
+          "overrides": [],
+          "corrected_floor_roles": [],
+          "lost_floor_roles": [],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.6989699810001184
+          }
+        },
+        "archived_swarm": {
+          "accepted_roles": 9,
+          "overrides": [
+            "availability",
+            "batch_boundary",
+            "event_extension",
+            "normalization",
+            "notice_handoff",
+            "ordering",
+            "projection_write"
+          ],
+          "corrected_floor_roles": [
+            "ordering",
+            "projection_write"
+          ],
+          "lost_floor_roles": [
+            "availability",
+            "batch_boundary",
+            "event_extension",
+            "normalization"
+          ],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.7252267209987622
+          }
+        },
+        "observed_proposals_only": {
+          "accepted_roles": 9,
+          "overrides": [
+            "availability",
+            "batch_boundary",
+            "event_extension",
+            "normalization",
+            "notice_handoff",
+            "ordering",
+            "projection_write"
+          ],
+          "corrected_floor_roles": [
+            "ordering",
+            "projection_write"
+          ],
+          "lost_floor_roles": [
+            "availability",
+            "batch_boundary",
+            "event_extension",
+            "normalization"
+          ],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.6749944620023598
+          }
+        },
+        "distinguished_proposals_only": {
+          "accepted_roles": 10,
+          "overrides": [
+            "batch_boundary",
+            "event_extension",
+            "normalization",
+            "notice_handoff",
+            "ordering",
+            "projection_write"
+          ],
+          "corrected_floor_roles": [
+            "ordering",
+            "projection_write"
+          ],
+          "lost_floor_roles": [
+            "batch_boundary",
+            "event_extension",
+            "normalization"
+          ],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.6328691430026083
+          }
+        }
+      },
+      "review": {
+        "source_review": {
+          "valid": true,
+          "inference_calls": 1,
+          "dispatch": [
+            {
+              "id": "review",
+              "reserved_tokens": 384,
+              "dispatch_seconds": 0.0017000869993353263,
+              "input_tokens": 2065,
+              "output_tokens": 58,
+              "seed": 29,
+              "schema_requested": true,
+              "inference_requested": true,
+              "processed_input_tokens": 2065,
+              "prompt_seconds": 47.252123,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 57.086553114997514,
+              "state": "completed"
+            }
+          ],
+          "input_tokens": 2065,
+          "processed_input_tokens": 2065,
+          "output_tokens": 58,
+          "accepted_roles": 11,
+          "overrides": [
+            "event_extension",
+            "normalization",
+            "ordering",
+            "projection_write"
+          ],
+          "corrected_floor_roles": [
+            "ordering",
+            "projection_write"
+          ],
+          "lost_floor_roles": [
+            "event_extension",
+            "normalization"
+          ],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.4774783559987554
+          }
+        },
+        "trace_review": {
+          "valid": true,
+          "inference_calls": 1,
+          "dispatch": [
+            {
+              "id": "review",
+              "reserved_tokens": 384,
+              "dispatch_seconds": 0.0013392830005614087,
+              "input_tokens": 3448,
+              "output_tokens": 58,
+              "seed": 29,
+              "schema_requested": true,
+              "inference_requested": true,
+              "processed_input_tokens": 3448,
+              "prompt_seconds": 94.76786299999999,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 108.81408325499797,
+              "state": "completed"
+            }
+          ],
+          "input_tokens": 3448,
+          "processed_input_tokens": 3448,
+          "output_tokens": 58,
+          "accepted_roles": 11,
+          "overrides": [],
+          "corrected_floor_roles": [],
+          "lost_floor_roles": [],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.426890025002649
+          }
+        },
+        "trace_guarded_review": {
+          "reuses": "trace_review",
+          "inference_calls": 0,
+          "accepted_roles": 11,
+          "overrides": [],
+          "corrected_floor_roles": [],
+          "lost_floor_roles": [],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.586936578998575
+          }
+        }
+      }
+    },
+    {
+      "snapshot_sha256": "07c363fb34007b42bdc3079659dd5c1f3f5418eae6deebb5ba60b6fb54c7c925",
+      "judge_sha256": {
+        "support/lendline_judge.py": "d4bc4a470b53dffe8551b5f7ca402de1db04c089a01bc5cfd5b2e5fd9cab42bc"
+      },
+      "evidence": "live_review_on_archived_proposals",
+      "prior_profile": {
+        "evidence": "cpu",
+        "checkpoint": "Qwen/Qwen3-8B-GGUF@7c41481f57cb95916b40956ab2f0b139b296d974",
+        "weight_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+        "quantization": "Q4_K_M",
+        "backend_revision": "llama.cpp b13146 ade310008, CPU, two threads, 8192 context, one slot, reasoning off, prompt caching and repacking off",
+        "model": "qwen3-8b",
+        "api": "openai",
+        "endpoint": "http://127.0.0.1:18082/v1",
+        "temperature": 0.2,
+        "seed": 29
+      },
+      "reviewer_profile": {
+        "evidence": "cpu",
+        "checkpoint": "Qwen/Qwen3-4B-GGUF@bc640142c66e1fdd12af0bd68f40445458f3869b",
+        "weight_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+        "quantization": "Q4_K_M",
+        "backend_revision": "llama.cpp b13146 ade310008, CPU, two threads, 8192 context, one slot, reasoning off, prompt caching and repacking off",
+        "model": "qwen3-4b",
+        "api": "openai",
+        "endpoint": "http://127.0.0.1:18082/v1",
+        "temperature": 0.2,
+        "seed": 29
+      },
+      "review_output_cap": 384,
+      "manifest_sha256": "68580014c701a9a5f6796cec9a3b6f8f0eddee11a0fd1b0437a68db988ca0332",
+      "workload_sha256": "31a93bc4c654a284784775448bd0ba179ce891a79dc6a194253353a2344c8c4f",
+      "source_sha256": {
+        "swarm_evidence_review.py": "9feba721543872f5b9d53f16a5caa5f8b990f824eb34e3da95d00c9eb90fac31",
+        "public_python_trace.py": "60310b7d6911e83bffa18df9c97f235f47f4acaf922e3cafa74aacc791eb2a7c",
+        "lendline-bound.json": "fc2276d73e5ef7006f0ea5edf2af4653d3211a64fddefa8aae5b49efadb8e2df",
+        "lendline-trace.json": "6d7c8112e73487fdae70f19d2654cfa326f8af81853591840ebbb3056eff10e1"
+      },
+      "archived_reports_sha256": {
+        "inputs.private.json": "64655e356426738fcf29dd1b76074024b874ead6ec72c63999a539d058ab4d41",
+        "floor.private.json": "8e6bfe510587bc25ebe8a7463560edd4f12705da4af57eac64498c6eac5b97b5",
+        "swarm.private.json": "0a0ec5e632b8dd1e5d59d16a9144883a17301a11ad54affa1f4f3d2f7b5406ae"
+      },
+      "trace_sha256": "d04180673ba20f04ac793ab66e8c3acfe543bec2931c4d546b678c94ae849bd2",
+      "trace_steps": [
+        "initial-import",
+        "initial-view",
+        "repeat-import",
+        "clock-advance",
+        "failed-batch",
+        "post-failure-view",
+        "initial-member-after-advance",
+        "member-from-failed-batch",
+        "queue-dashboard",
+        "notice-handoff",
+        "publish-projection"
+      ],
+      "challenged_roles": [
+        "availability",
+        "batch_boundary",
+        "dispatch",
+        "normalization",
+        "notice_handoff",
+        "ordering",
+        "projection_write"
+      ],
+      "executed_proposal_roles": [
+        "availability",
+        "batch_boundary",
+        "dispatch",
+        "normalization",
+        "notice_handoff",
+        "ordering",
+        "projection_write"
+      ],
+      "distinguished_proposal_roles": [
+        "normalization",
+        "ordering",
+        "projection_write"
+      ],
+      "observed_effect_paths": {
+        "lendline/output.py:write": [
+          {
+            "event": "os.rename",
+            "from_effect_to_caller": [
+              "lendline/output.py:put",
+              "lendline/output.py:write",
+              "lendline/cli.py:apply",
+              "lendline/cli.py:main",
+              "lendline/cli.py:<module>"
+            ]
+          }
+        ]
+      },
+      "no_new_inference": {
+        "floor": {
+          "accepted_roles": 11,
+          "overrides": [],
+          "corrected_floor_roles": [],
+          "lost_floor_roles": [],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.6486669540026924
+          }
+        },
+        "archived_swarm": {
+          "accepted_roles": 8,
+          "overrides": [
+            "availability",
+            "batch_boundary",
+            "dispatch",
+            "normalization",
+            "notice_handoff",
+            "ordering",
+            "projection_write"
+          ],
+          "corrected_floor_roles": [
+            "ordering",
+            "projection_write"
+          ],
+          "lost_floor_roles": [
+            "availability",
+            "batch_boundary",
+            "dispatch",
+            "normalization",
+            "notice_handoff"
+          ],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.6941165429961984
+          }
+        },
+        "observed_proposals_only": {
+          "accepted_roles": 8,
+          "overrides": [
+            "availability",
+            "batch_boundary",
+            "dispatch",
+            "normalization",
+            "notice_handoff",
+            "ordering",
+            "projection_write"
+          ],
+          "corrected_floor_roles": [
+            "ordering",
+            "projection_write"
+          ],
+          "lost_floor_roles": [
+            "availability",
+            "batch_boundary",
+            "dispatch",
+            "normalization",
+            "notice_handoff"
+          ],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.5872860040035448
+          }
+        },
+        "distinguished_proposals_only": {
+          "accepted_roles": 12,
+          "overrides": [
+            "normalization",
+            "ordering",
+            "projection_write"
+          ],
+          "corrected_floor_roles": [
+            "ordering",
+            "projection_write"
+          ],
+          "lost_floor_roles": [
+            "normalization"
+          ],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.631095204000303
+          }
+        }
+      },
+      "review": {
+        "source_review": {
+          "valid": true,
+          "inference_calls": 1,
+          "dispatch": [
+            {
+              "id": "review",
+              "reserved_tokens": 384,
+              "dispatch_seconds": 0.0013276359968585894,
+              "input_tokens": 2088,
+              "output_tokens": 57,
+              "seed": 29,
+              "schema_requested": true,
+              "inference_requested": true,
+              "processed_input_tokens": 2088,
+              "prompt_seconds": 57.182267,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 69.71528989299986,
+              "state": "completed"
+            }
+          ],
+          "input_tokens": 2088,
+          "processed_input_tokens": 2088,
+          "output_tokens": 57,
+          "accepted_roles": 11,
+          "overrides": [],
+          "corrected_floor_roles": [],
+          "lost_floor_roles": [],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.7361580770011642
+          }
+        },
+        "trace_review": {
+          "valid": true,
+          "inference_calls": 1,
+          "dispatch": [
+            {
+              "id": "review",
+              "reserved_tokens": 384,
+              "dispatch_seconds": 0.004883700996288098,
+              "input_tokens": 3370,
+              "output_tokens": 57,
+              "seed": 29,
+              "schema_requested": true,
+              "inference_requested": true,
+              "processed_input_tokens": 3370,
+              "prompt_seconds": 93.668394,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 107.42105525300576,
+              "state": "completed"
+            }
+          ],
+          "input_tokens": 3370,
+          "processed_input_tokens": 3370,
+          "output_tokens": 57,
+          "accepted_roles": 11,
+          "overrides": [],
+          "corrected_floor_roles": [],
+          "lost_floor_roles": [],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.5783029079975677
+          }
+        },
+        "trace_guarded_review": {
+          "reuses": "trace_review",
+          "inference_calls": 0,
+          "accepted_roles": 11,
+          "overrides": [],
+          "corrected_floor_roles": [],
+          "lost_floor_roles": [],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.6018470680064638
+          }
+        }
+      }
+    }
+  ]
+}

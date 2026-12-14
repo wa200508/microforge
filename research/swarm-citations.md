@@ -88,6 +88,28 @@ result reuses the second review. This study measures the incremental cost
 and benefit of reviewing archived work. The original live swarm scores and
 call budgets remain in their published report.
 
+| Frozen swarm proposals | 4B | 8B |
+| --- | ---: | ---: |
+| Archived swarm | 9/13 | 8/13 |
+| Keep proposals seen anywhere in the trace | 9/13 | 8/13 |
+| Require an observed distinction | 10/13 | 12/13 |
+| Fresh 4B review using source | 11/13 | 11/13 |
+| Fresh 4B review using source and trace | 11/13 | 11/13 |
+
+The same 4B reviewer evaluated both proposal sets. All four review replies
+met their contract. The trace review accepted no changes in either run.
+It preserved the 11/13 floor and missed changes that the archived swarm
+had found. The distinction gate applied to the trace review therefore had
+no additional effect. The richer prompts increased logical input tokens
+from 2,065 to 3,448 and from 2,088 to 3,370. No arm passed independent
+acceptance. [Paired review results](expanded/results/lendline-swarm-evidence-review-cpu.json)
+
+The zero-new-inference distinction gate kept both correct changes from
+the 8B proposals while retaining one incorrect one. The remaining error
+cited `Envelope` for normalization. The trace observed its class definition
+during import. That observation supplied weaker evidence than an invocation
+of a function that constructs an envelope.
+
 ```sh
 python research/expanded/swarm_evidence_review.py --previous /private/lendline-qwen3-4b \
   --state /private/lendline-review-controls
