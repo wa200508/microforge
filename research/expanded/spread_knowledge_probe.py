@@ -1,0 +1,142 @@
+"""Test plain Python repairs with and without offline library documentation."""
+
+import argparse
+import ast
+import hashlib
+import json
+from pathlib import Path
+from time import monotonic
+
+from microforge.agent import Run, infer
+from microforge.backend import LocalBackend
+from microforge.bench import digest, runtime_fingerprint
+from microforge.journal import RecordedBackend
+from microforge.workspace import snapshot
+
+from causal_cases import ROOT
+from spread_repair_cases import feedback, initial_candidate
+from spread_repair_check import check
+from spread_repair_study import MANIFEST, MAX_SECONDS, MAX_TOKENS, diagnose, grade, load
+from swarm_lendline import read, sha, write_new
+
+
+VARIANT = "rounded_center"
+REFERENCE = Path(__file__).resolve().parent / "references" / "python-statistics.md"
+SYSTEM = (
+    "Repair the supplied Spread module according to TASK.md. Return only the complete Python source for spread.py. "
+    "Write the explanation requested for NOTE.md as the module docstring. The runner copies the docstring to NOTE.md. "
+    "Use the Python standard library and preserve input validation and the one-shot iterable interface."
+)
+ARMS = ("plain_source", "offline_reference")
+
+
+def bind_source(text):
+    if not isinstance(text, str) or len(text) > 15000:
+        return {"state": "invalid_artifact", "success": False}, None
+    lines = text.strip().splitlines()
+    if len(lines) >= 2 and lines[0] in ("```python", "```py", "```") and lines[-1] == "```":
+        lines = lines[1:-1]
+    code = "\n".join(lines) + "\n"
+    try:
+        note = ast.get_docstring(ast.parse(code))
+    except (SyntaxError, ValueError):
+        return {"state": "invalid_python", "success": False}, None
+    if not note or not note.strip():
+        return {"state": "missing_note", "success": False}, None
+    return None, {"spread.py": code, "NOTE.md": note + "\n"}
+
+
+def run_arm(backend, state, arm, message, seed):
+    response = state / f"{arm}.response.private.json"
+    journal = state / f"{arm}.inference.private.json"
+    if response.exists():
+        return read(response)
+    if journal.exists():
+        record = read(journal)
+        return {"text": None, "event": record | {"status": "interrupted_before_candidate_persistence"}}
+    recorded = RecordedBackend(backend, arm, lambda row: write_new(journal, row))
+    history = Run()
+    reply, event = infer(recorded, history, SYSTEM, message, MAX_TOKENS, MAX_SECONDS, seed, arm)
+    safe_event = {key: value for key, value in event.items() if key != "detail"}
+    data = {"text": reply.text if reply is not None else None, "event": safe_event}
+    write_new(response, data)
+    return data
+
+
+def experiment(state, profile, backend):
+    original, support, commands = load()
+    start = initial_candidate(original, VARIANT)
+    prepared_at = monotonic()
+    initial_checks, cases = diagnose(start, commands, isolate=True)
+    prepare_seconds = monotonic() - prepared_at
+    document = REFERENCE.read_text(encoding="utf-8")
+    packet = {"files": {name: start[name][0].decode() for name in ("TASK.md", "spread.py", "NOTE.md")},
+              "public_smoke": initial_checks["verify"], "public_counterexamples": cases}
+    messages = {arm: json.dumps(packet | ({"offline_reference": document} if arm == "offline_reference" else {}),
+                                sort_keys=True) for arm in ARMS}
+    identity = {
+        "variant": VARIANT, "profile": profile, "starting_snapshot_sha256": digest(start),
+        "manifest_sha256": sha(MANIFEST.read_bytes()), "reference_sha256": sha(document.encode()),
+        "judge_sha256": {name: sha(data) for name, data in support.items()},
+        "runtime_sha256": runtime_fingerprint(), "runner_sha256": sha(Path(__file__).read_bytes()),
+        "judge_bridge_sha256": sha(Path(check.__code__.co_filename).read_bytes()),
+        "counterexample_source_sha256": sha(Path(feedback.__code__.co_filename).read_bytes()),
+        "system_sha256": sha(SYSTEM.encode()),
+        "prompt_sha256": {arm: sha(message.encode()) for arm, message in messages.items()},
+        "tokens_per_call": MAX_TOKENS, "seconds_per_call": MAX_SECONDS,
+    }
+    state.mkdir(parents=True, exist_ok=True, mode=0o700)
+    marker = state / "inputs.private.json"
+    if marker.exists() and read(marker) != identity:
+        raise ValueError("Frozen plain-source experiment differs from this run")
+    if not marker.exists():
+        write_new(marker, identity)
+    answers = {arm: run_arm(backend, state, arm, message, profile["seed"]) for arm, message in messages.items()}
+    outcome = {}
+    for arm, data in answers.items():
+        rejected, candidate = bind_source(data["text"])
+        outcome[arm] = (rejected or grade(start, candidate, commands, check_probes=True)) | {"inference": data["event"]}
+    result = identity | {"evidence": "fresh_live_knowledge_diagnostic", "starting_checks": initial_checks,
+                         "public_counterexamples": cases, "shared_prepare_seconds": prepare_seconds, "arms": outcome}
+    write_new(state / "report.json", result)
+    return result
+
+
+def controls(isolate):
+    original, _, commands = load()
+    files = snapshot(ROOT / "references" / "spread-stability")
+    note = files["NOTE.md"][0].decode()
+    source = repr(note) + "\n" + files["spread.py"][0].decode()
+    rejected, artifacts = bind_source("```python\n" + source + "\n```")
+    if rejected or bind_source("def example(): pass")[0]["state"] != "missing_note":
+        raise ValueError("Plain source binder did not enforce the NOTE artifact")
+    candidate = original | {name: (value.encode(), files[name][1]) for name, value in artifacts.items()}
+    checks = check(candidate, commands, isolate=isolate)
+    if any(result != "passed" for result in checks.values()):
+        raise ValueError(f"Plain source control failed ({checks})")
+    return {"evidence": "authored_plain_source_control", "isolated": isolate, "checks": checks}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check-controls", action="store_true")
+    parser.add_argument("--isolate", action="store_true")
+    for name in ("state", "profile", "weights"):
+        parser.add_argument(f"--{name}", type=Path)
+    args = parser.parse_args()
+    if args.check_controls and not any((args.state, args.profile, args.weights)):
+        result = controls(args.isolate)
+    elif not (args.check_controls or args.isolate) and all((args.state, args.profile, args.weights)):
+        profile = read(args.profile)
+        with args.weights.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != profile["weight_sha256"]:
+                parser.error("Weights differ from the declared digest")
+        backend = LocalBackend(profile["endpoint"], profile["model"], profile["api"], profile["temperature"])
+        result = experiment(args.state, profile, backend)
+    else:
+        parser.error("Supply either an authored control or a live state, profile and weights")
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

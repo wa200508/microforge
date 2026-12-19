@@ -118,3 +118,29 @@ line and reran the tests. One candidate recovered smoke and regression.
 All three failed independent acceptance. That leaves a behavioral defect
 in each candidate after repairing the syntax. The live results retain
 the original outputs and verdicts. [Complete measurements](expanded/results/spread-repair-cpu.json)
+
+## Plain source and offline library documentation
+
+After the repair results above, a separate capability diagnostic uses
+the rounded-center starting candidate and the same measured failures.
+It accepts a complete Python module directly and copies its module
+docstring into the requested `NOTE.md`. The binder accepts a single
+outer Python code fence. Source syntax and the explanation are checked
+before grading. The original judge and the wider public probe panel
+check each candidate.
+
+Both arms use the same prompt and counterexamples. One also receives
+the existing offline Python statistics reference. Only that document
+differs between the two fresh arms. The experiment runs once on each
+4B checkpoint with the original seed, inference backend, and one-call
+limits. Comparisons with the earlier JSON runs involve a separate
+representation change and a saved set of attempts. This diagnostic was
+designed after observing their failures.
+
+```sh
+python research/expanded/spread_knowledge_probe.py --check-controls
+python research/expanded/spread_knowledge_probe.py \
+  --state /private/spread-plain-qwen3 \
+  --profile benchmarks/expanded/profiles/spread-repair-qwen3-4b.json \
+  --weights /path/to/qwen3-4b.gguf
+```

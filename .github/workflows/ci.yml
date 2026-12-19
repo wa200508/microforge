@@ -76,6 +76,7 @@ jobs:
       - run: python research/expanded/rule_prediction_study.py --check-controls
       - run: python research/expanded/numeric_rule_diagnostic.py --check-controls
       - run: python research/expanded/spread_repair_study.py --check-controls
+      - run: python research/expanded/spread_knowledge_probe.py --check-controls
       - run: python research/expanded/evidence_controls.py
       - run: python research/expanded/organization_probe.py --output "$RUNNER_TEMP/organization-study"
       - run: python research/expanded/organization_probe.py --output "$RUNNER_TEMP/organization-staffing" --line-contract --staffing-choices --arm single --arm executive --require-pass
