@@ -163,6 +163,21 @@ That preserves the unstable operation identified in the documentation.
 The source and reference arms used 1,286 and 1,355 generated tokens.
 [Plain-source measurements](expanded/results/spread-knowledge-cpu.json)
 
+Both Qwen3.5 modules reached the judge without a transport correction.
+The reference arm finished within the cap and attempted an online
+variance update. It divided every mean update by the full batch size,
+so it failed even on ordinary inputs. Neither reference-equipped
+reviewer used the population-variance routine described in the note.
+
+| Plain-source arm | Passed all checks after recheck | Public probe panel passed | Generated tokens |
+| --- | ---: | ---: | ---: |
+| Counterexamples alone | 0/2 | 0/2 | 3,334 |
+| Counterexamples plus offline reference | 0/2 | 0/2 | 2,683 |
+
+The saved-response recheck removed the leading marker from both Qwen3
+replies. All four candidates reached behavioral verification.
+[Complete matched measurements](expanded/results/spread-knowledge-cpu.json)
+
 ### Generation budget check
 
 The Qwen3.5 source-only response reached the 2,048-token cap. A
