@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "evidence": "cpu",
+  "strategy": "hybrid",
+  "model": "Mistral-7B-Instruct-v0.3-Q4_K_M",
+  "seed": 2,
+  "budget": {
+    "attempts": 1,
+    "context_chars": 1200,
+    "output_tokens": 512,
+    "seconds": 120.0,
+    "check_seconds": 30.0
+  },
+  "workers": 1,
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "manifest_sha256": "cce52ddb68998cb80e80fa8c184d41b9a60b4201309120cd5993e2318564a16f",
+  "runtime_sha256": "a2511ed0f08f1aae0ddcc3d27fef5a103a61fb4cd61dda55e2cb3d7f3bdb6880",
+  "summary": {
+    "cases": 6,
+    "successes": 2,
+    "regressions": 0,
+    "regression_evaluated": 2,
+    "total_seconds": 88.53280003899272,
+    "wall_seconds": 88.53306060299656,
+    "inference_calls": 6,
+    "judging_seconds": 0.06331921499804594,
+    "input_tokens": 1390,
+    "output_tokens": 1714,
+    "processed_input_tokens": 455,
+    "prompt_seconds": 2.375758,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "clamp",
+      "category": "localized_repair",
+      "snapshot_sha256": "a0f0adab7007ebbd3c2841d030d831a4537819445ab29cde39d86e20bd1af56b",
+      "success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 2,
+          "phase": "edit",
+          "prompt_chars": 668,
+          "input_tokens": 169,
+          "output_tokens": 197,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 1,
+          "prompt_seconds": 0.049796,
+          "inference_seconds": 9.972788516002765,
+          "finish_reason": "stop",
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.0162346150027588
+        }
+      ],
+      "agent_seconds": 9.989194786998269,
+      "total_seconds": 10.030542096006684,
+      "judging_seconds": 0.03175977600039914,
+      "failure": null
+    },
+    {
+      "id": "cart",
+      "category": "multi_file",
+      "snapshot_sha256": "3d4c0272df7fe792cad13ea444b3fdadb389d95a1d300b8bf5b071e0a4cb346a",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 2,
+          "phase": "edit",
+          "prompt_chars": 859,
+          "input_tokens": 227,
+          "output_tokens": 512,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 115,
+          "prompt_seconds": 0.890587,
+          "inference_seconds": 26.56617586000357,
+          "finish_reason": "length",
+          "status": "invalid_edit",
+          "detail": "Return a JSON array of 1 to 64 edits"
+        }
+      ],
+      "agent_seconds": 26.566315976000624,
+      "total_seconds": 26.57582225099759,
+      "judging_seconds": 0,
+      "failure": "exhausted"
+    },
+    {
+      "id": "event",
+      "category": "debugging",
+      "snapshot_sha256": "9b3cb7a18c4f78b29ce952648b5c6f142886b7e6b60e887c499a200f3fbb1f03",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 2,
+          "phase": "edit",
+          "prompt_chars": 676,
+          "input_tokens": 169,
+          "output_tokens": 207,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 1,
+          "prompt_seconds": 0.048606,
+          "inference_seconds": 10.409169239996118,
+          "finish_reason": "stop",
+          "status": "invalid_edit",
+          "detail": "Return a JSON array of 1 to 64 edits"
+        }
+      ],
+      "agent_seconds": 10.40925103900372,
+      "total_seconds": 10.41843613999663,
+      "judging_seconds": 0,
+      "failure": "exhausted"
+    },
+    {
+      "id": "labels",
+      "category": "refactoring",
+      "snapshot_sha256": "272c1ce0cbee4b1c6bcbddc1b0bcf09619daf1d0f7b43fcceffc2e7cc3ccc448",
+      "success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 2,
+          "phase": "edit",
+          "prompt_chars": 765,
+          "input_tokens": 196,
+          "output_tokens": 301,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 1,
+          "prompt_seconds": 0.048464,
+          "inference_seconds": 15.139176627999404,
+          "finish_reason": "stop",
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.0158730219991412
+        }
+      ],
+      "agent_seconds": 15.155223767003918,
+      "total_seconds": 15.195955846997094,
+      "judging_seconds": 0.031559438997646794,
+      "failure": null
+    },
+    {
+      "id": "tally",
+      "category": "application_development",
+      "snapshot_sha256": "69c15dc7a366f4a767e0b77d31f83e6fe6f26319d64f13f2f1deb3e8d1535799",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 2,
+          "phase": "edit",
+          "prompt_chars": 709,
+          "input_tokens": 181,
+          "output_tokens": 337,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 1,
+          "prompt_seconds": 0.049262,
+          "inference_seconds": 17.01142312199954,
+          "finish_reason": "stop",
+          "status": "invalid_edit",
+          "detail": "Return a JSON array of 1 to 64 edits"
+        }
+      ],
+      "agent_seconds": 17.011496291001095,
+      "total_seconds": 17.020684641996922,
+      "judging_seconds": 0,
+      "failure": "exhausted"
+    },
+    {
+      "id": "parse",
+      "category": "localized_repair",
+      "snapshot_sha256": "14e90c805055ba4ddbf97b06f6fe0c28be585999be1eafd8dce9372b5eba514b",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 2,
+          "phase": "edit",
+          "prompt_chars": 1800,
+          "input_tokens": 448,
+          "output_tokens": 160,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 336,
+          "prompt_seconds": 1.289043,
+          "inference_seconds": 9.281949075993907,
+          "finish_reason": "stop",
+          "status": "invalid_edit",
+          "detail": "Existing text file requires a nonempty old anchor: settings.py"
+        }
+      ],
+      "agent_seconds": 9.282087034000142,
+      "total_seconds": 9.291359062997799,
+      "judging_seconds": 0,
+      "failure": "exhausted"
+    }
+  ],
+  "sampling": {
+    "temperature": 0.2
+  },
+  "permissive_json": true
+}

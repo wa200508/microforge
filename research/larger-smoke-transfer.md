@@ -115,6 +115,24 @@ escapes. Permissive parsing makes Mistral comparable to its own intentions
 but still leaves it below the 4B Qwen reference at 4/6. gemma is unaffected,
 which is the control that makes the change safe to keep as an option.
 
+## Multi-seed robustness
+
+The permissive matrix was repeated on seeds 1 and 2 with the same budget and
+traced replies. Scores are stable enough to support the single-seed finding:
+
+| Model / strategy | seed 0 | seed 1 | seed 2 |
+| --- | ---: | ---: | ---: |
+| Mistral 7B baseline | 2/6 | 2/6 | 1/6 |
+| Mistral 7B hybrid | 2/6 | 2/6 | 2/6 |
+| gemma 4B baseline | 2/6 | 2/6 | 2/6 |
+| gemma 4B hybrid | 3/6 | 3/6 | 3/6 |
+
+Mistral hybrid recovers the same two cases on every seed. Baseline recovers
+`clamp` on seeds 0 and 1 but not 2, so the recovered set is not fully stable
+at this sample size. gemma is identical across all three seeds, reinforcing
+that the parser option is neutral for replies that already parse. These are
+still development probes on six cases, not a performance estimate.
+
 ## Reproduce
 
 ```sh
