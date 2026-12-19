@@ -52,6 +52,8 @@ PROBE_COMMAND = '''
 import json
 import math
 import sys
+from decimal import Decimal
+from fractions import Fraction
 
 from spread import summarize
 
@@ -63,7 +65,8 @@ for name, values in json.loads(sys.argv[1]).items():
         observations[name] = {"exception": type(error).__name__}
     else:
         observations[name] = {
-            field: value if type(value) in (int, float) and math.isfinite(value) else repr(value)
+            field: (float(value) if isinstance(value, (Decimal, Fraction)) else value)
+            if type(value) in (int, float, Decimal, Fraction) and math.isfinite(value) else repr(value)
             for field, value in observed.items()
         }
 print(json.dumps(observations))

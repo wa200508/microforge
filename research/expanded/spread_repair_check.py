@@ -4,6 +4,8 @@ import json
 import runpy
 import subprocess
 import sys
+from decimal import Decimal
+from fractions import Fraction
 from pathlib import Path
 from types import ModuleType
 
@@ -13,11 +15,20 @@ import contextlib
 import json
 import resource
 import sys
+from decimal import Decimal
+from fractions import Fraction
 
 resource.setrlimit(resource.RLIMIT_AS, (512 * 1024**2, 512 * 1024**2))
 resource.setrlimit(resource.RLIMIT_CPU, (12, 12))
 with contextlib.redirect_stdout(sys.stderr):
     from spread import summarize
+
+def encode_number(value):
+    if isinstance(value, Decimal):
+        return {"__spread_number__": "decimal", "value": str(value)}
+    if isinstance(value, Fraction):
+        return {"__spread_number__": "fraction", "numerator": value.numerator, "denominator": value.denominator}
+    raise TypeError("Unexpected return value")
 
 for line in sys.stdin:
     request = json.loads(line)
@@ -29,11 +40,22 @@ for line in sys.stdin:
     try:
         with contextlib.redirect_stdout(sys.stderr):
             result = summarize(values)
-        reply = json.dumps({"result": result})
+        reply = json.dumps({"result": result}, default=encode_number)
     except Exception as error:
-        reply = json.dumps({"error": type(error).__name__})
+        categories = (ValueError, OverflowError, ZeroDivisionError, TypeError)
+        category = next((kind for kind in categories if isinstance(error, kind)), type(error))
+        reply = json.dumps({"error": category.__name__})
     print(reply, flush=True)
 '''
+
+
+def decode_number(data):
+    if data.keys() == {"__spread_number__", "value"} and data["__spread_number__"] == "decimal":
+        return Decimal(data["value"])
+    if (data.keys() == {"__spread_number__", "numerator", "denominator"}
+            and data["__spread_number__"] == "fraction"):
+        return Fraction(data["numerator"], data["denominator"])
+    return data
 
 
 def isolated_test(command, worker_command):
@@ -47,7 +69,7 @@ def isolated_test(command, worker_command):
             response = worker.stdout.readline(8193)
             if not response.endswith("\n") or len(response) > 8192:
                 raise RuntimeError("Candidate worker failed to return a bounded response")
-            data = json.loads(response)
+            data = json.loads(response, object_hook=decode_number)
             errors = {"ValueError": ValueError, "OverflowError": OverflowError,
                       "ZeroDivisionError": ZeroDivisionError, "TypeError": TypeError}
             if data.get("error") in errors:

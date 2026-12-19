@@ -68,3 +68,19 @@ Repeat with the Qwen3.5 weights, `qwen35-4b` alias, and
 The journal retains completed candidate responses and the chargeable
 record of an interrupted call. The live run reuses completed inference
 when its frozen inputs match the journal.
+
+## Judge bridge recheck
+
+While the first model call was running, I added preservation of
+`Decimal`, `Fraction`, and `ValueError` subclasses to the judge bridge.
+An authored control now verifies that those values and exceptions pass
+the original checks in both direct and isolated modes. The frozen live
+run uses its original bridge. Every saved candidate is also replayed
+through the updated bridge and the four public numerical probes, with
+zero additional inference calls. The recheck records any changed
+verdict and findings from the larger public probe panel.
+
+```sh
+python research/expanded/spread_repair_study.py \
+  --previous /private/spread-repair-qwen3-rounded_center
+```

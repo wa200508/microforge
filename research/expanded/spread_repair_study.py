@@ -4,6 +4,8 @@ import argparse
 import ast
 import hashlib
 import json
+import sqlite3
+from contextlib import closing
 from pathlib import Path
 from time import monotonic
 
@@ -60,7 +62,7 @@ def request(kernel, arm, packet, seed):
     return result["output"] if result["state"] == "completed" else None
 
 
-def grade(start, answer, commands):
+def grade(start, answer, commands, *, check_probes=False):
     if (not isinstance(answer, dict) or set(answer) != set(ARTIFACTS)
             or any(type(text) is not str or not text.strip() or len(text) > 15000 for text in answer.values())):
         return {"state": "invalid_artifact", "success": False}
@@ -72,9 +74,41 @@ def grade(start, answer, commands):
     candidate = start | artifacts
     started = monotonic()
     checks = check(candidate, commands, isolate=True)
-    return {"state": "judged", "candidate_sha256": digest(candidate), "checks": checks,
-            "success": all(value == "passed" for value in checks.values()),
-            "verification_seconds": monotonic() - started}
+    result = {"state": "judged", "candidate_sha256": digest(candidate), "checks": checks,
+              "success": all(value == "passed" for value in checks.values()),
+              "verification_seconds": monotonic() - started}
+    if check_probes:
+        try:
+            result["public_probes_failed"] = [row["probe"] for row in feedback(candidate, isolate=True)]
+        except ValueError:
+            result["public_probes_failed"] = None
+    return result
+
+
+def rescore(previous):
+    report_path = previous / "report.json"
+    report = read(report_path)
+    original, support, commands = load()
+    start = initial_candidate(original, report["variant"])
+    if (report["starting_snapshot_sha256"] != digest(start)
+            or report["manifest_sha256"] != sha(MANIFEST.read_bytes())
+            or report["judge_sha256"] != {name: sha(data) for name, data in support.items()}):
+        raise ValueError("Saved candidate run differs from the original judge or starting snapshot")
+    database = (previous / "findings.sqlite").resolve()
+    with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True)) as connection:
+        responses = dict(connection.execute("SELECT id, output FROM agents WHERE state='completed'"))
+    results = {}
+    for arm in ARMS:
+        proposed = json.loads(responses[arm]) if arm in responses else None
+        checked = grade(start, proposed, commands, check_probes=True)
+        original_result = report["arms"][arm]
+        if checked.get("candidate_sha256") != original_result.get("candidate_sha256"):
+            raise ValueError("Saved output differs from the graded candidate")
+        results[arm] = {"original_success": original_result["success"], **checked}
+    return {"evidence": "saved_candidate_recheck", "model": report["profile"]["model"], "variant": report["variant"],
+            "original_report_sha256": sha(report_path.read_bytes()),
+            "judge_bridge_sha256": sha(Path(check.__code__.co_filename).read_bytes()),
+            "new_inference_calls": 0, "arms": results}
 
 
 def study(variant, state, profile, backend):
@@ -131,7 +165,18 @@ def controls(isolate):
     positive = check(reference, commands, isolate=isolate)
     if any(status != "passed" for status in positive.values()):
         raise ValueError(f"Authored reference must pass ({positive})")
-    return {"evidence": "authored_controls", "isolated": isolate, "reference": positive, "variants": outcomes}
+    data, mode = reference["spread.py"]
+    alternate_types = (
+        b"from decimal import Decimal\nfrom fractions import Fraction\nfrom statistics import StatisticsError\n"
+        + data.replace(b"raise ValueError", b"raise StatisticsError")
+        .replace(b"float(mean(values))", b"Decimal.from_float(float(mean(values)))")
+        .replace(b"float(pvariance(values))", b"Fraction(pvariance(values))")
+    )
+    exact_output_control = check(reference | {"spread.py": (alternate_types, mode)}, commands, isolate=isolate)
+    if any(status != "passed" for status in exact_output_control.values()):
+        raise ValueError(f"Numeric types or ValueError subclasses changed judge behavior ({exact_output_control})")
+    return {"evidence": "authored_controls", "isolated": isolate, "reference": positive,
+            "exact_output_control": exact_output_control, "variants": outcomes}
 
 
 def main():
@@ -139,13 +184,18 @@ def main():
     parser.add_argument("--variant", choices=VARIANTS)
     parser.add_argument("--check-controls", action="store_true")
     parser.add_argument("--isolate", action="store_true", help="Run authored controls through the live sandbox")
+    parser.add_argument("--previous", type=Path, help="Recheck a completed repair without model inference")
     for name in ("state", "profile", "weights"):
         parser.add_argument(f"--{name}", type=Path)
     args = parser.parse_args()
     if args.check_controls:
-        if any((args.variant, args.state, args.profile, args.weights)):
+        if any((args.variant, args.state, args.profile, args.weights, args.previous)):
             parser.error("Use --check-controls without live inputs")
         result = controls(args.isolate)
+    elif args.previous:
+        if any((args.variant, args.state, args.profile, args.weights, args.isolate)):
+            parser.error("Use --previous with a saved run directory")
+        result = rescore(args.previous)
     else:
         if not all((args.variant, args.state, args.profile, args.weights)) or args.isolate:
             parser.error("Use a variant, state, profile and weights for isolated live repair")
