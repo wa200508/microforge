@@ -30,9 +30,15 @@ SYSTEM = (
 ARMS = ("plain_source", "offline_reference")
 
 
+def has_reasoning_marker(text):
+    return isinstance(text, str) and text.lstrip().partition("\n")[0].rstrip("\r") == "</think>"
+
+
 def bind_source(text):
     if not isinstance(text, str) or len(text) > 15000:
         return {"state": "invalid_artifact", "success": False}, None
+    if has_reasoning_marker(text):
+        text = text.lstrip().partition("\n")[2]
     lines = text.strip().splitlines()
     if len(lines) >= 2 and lines[0] in ("```python", "```py", "```") and lines[-1] == "```":
         lines = lines[1:-1]
@@ -102,12 +108,36 @@ def experiment(state, profile, backend):
     return result
 
 
+def recheck(previous):
+    report_path = previous / "report.json"
+    report = read(report_path)
+    original, support, commands = load()
+    start = initial_candidate(original, VARIANT)
+    if (report["starting_snapshot_sha256"] != digest(start)
+            or report["manifest_sha256"] != sha(MANIFEST.read_bytes())
+            or report["judge_sha256"] != {name: sha(data) for name, data in support.items()}):
+        raise ValueError("Saved plain-source run has a different fixture or judge")
+    outcome = {}
+    for arm in ARMS:
+        response = previous / f"{arm}.response.private.json"
+        text = read(response)["text"] if response.is_file() else None
+        rejected, candidate = bind_source(text)
+        outcome[arm] = (rejected or grade(start, candidate, commands, check_probes=True)) | {
+            "transport_marker_removed": has_reasoning_marker(text),
+            "original_state": report["arms"][arm]["state"],
+            "original_success": report["arms"][arm]["success"],
+        }
+    return {"evidence": "saved_plain_source_recheck", "model": report["profile"]["model"],
+            "original_report_sha256": sha(report_path.read_bytes()), "new_inference_calls": 0,
+            "binder_source_sha256": sha(Path(__file__).read_bytes()), "arms": outcome}
+
+
 def controls(isolate):
     original, _, commands = load()
     files = snapshot(ROOT / "references" / "spread-stability")
     note = files["NOTE.md"][0].decode()
     source = repr(note) + "\n" + files["spread.py"][0].decode()
-    rejected, artifacts = bind_source("```python\n" + source + "\n```")
+    rejected, artifacts = bind_source("</think>\n\n```python\n" + source + "\n```")
     if rejected or bind_source("def example(): pass")[0]["state"] != "missing_note":
         raise ValueError("Plain source binder did not enforce the NOTE artifact")
     candidate = original | {name: (value.encode(), files[name][1]) for name, value in artifacts.items()}
@@ -121,12 +151,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check-controls", action="store_true")
     parser.add_argument("--isolate", action="store_true")
+    parser.add_argument("--previous", type=Path, help="Rebind a saved plain-source response without inference")
     for name in ("state", "profile", "weights"):
         parser.add_argument(f"--{name}", type=Path)
     args = parser.parse_args()
-    if args.check_controls and not any((args.state, args.profile, args.weights)):
+    if args.check_controls and not any((args.state, args.profile, args.weights, args.previous)):
         result = controls(args.isolate)
-    elif not (args.check_controls or args.isolate) and all((args.state, args.profile, args.weights)):
+    elif args.previous and not any((args.check_controls, args.state, args.profile, args.weights, args.isolate)):
+        result = recheck(args.previous)
+    elif not (args.check_controls or args.isolate or args.previous) and all((args.state, args.profile, args.weights)):
         profile = read(args.profile)
         with args.weights.open("rb") as stream:
             if hashlib.file_digest(stream, "sha256").hexdigest() != profile["weight_sha256"]:

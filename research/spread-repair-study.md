@@ -144,3 +144,14 @@ python research/expanded/spread_knowledge_probe.py \
   --profile benchmarks/expanded/profiles/spread-repair-qwen3-4b.json \
   --weights /path/to/qwen3-4b.gguf
 ```
+
+The first plain-source response began with a standalone `</think>`
+line before the code fence. The frozen binder rejected it. The
+updated binder removes one such leading line before parsing the
+source. The recheck keeps the returned Python text and applies the
+same extraction rule to every saved response. It uses no new model
+calls and records both verdicts.
+
+```sh
+python research/expanded/spread_knowledge_probe.py --previous /private/spread-plain-qwen3
+```
