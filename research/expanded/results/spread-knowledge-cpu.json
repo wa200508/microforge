@@ -79,19 +79,19 @@
         {
           "probe": "large_neighboring_values",
           "input": [
-            1e+160,
-            1.0000000000000003e+160,
-            1.0000000000000008e+160
+            1E+160,
+            1.0000000000000003E+160,
+            1.0000000000000008E+160
           ],
           "expected": {
             "count": 3,
-            "mean": 1.0000000000000003e+160,
-            "variance": 1.0286720345366666e+289
+            "mean": 1.0000000000000003E+160,
+            "variance": 1.0286720345366666E+289
           },
           "observed": {
             "count": 3,
-            "mean": 1.0000000000000003e+160,
-            "variance": 1.0557423512349998e+289
+            "mean": 1.0000000000000003E+160,
+            "variance": 1.0557423512349998E+289
           },
           "outside_tolerance": [
             "variance"
@@ -245,19 +245,19 @@
         {
           "probe": "large_neighboring_values",
           "input": [
-            1e+160,
-            1.0000000000000003e+160,
-            1.0000000000000008e+160
+            1E+160,
+            1.0000000000000003E+160,
+            1.0000000000000008E+160
           ],
           "expected": {
             "count": 3,
-            "mean": 1.0000000000000003e+160,
-            "variance": 1.0286720345366666e+289
+            "mean": 1.0000000000000003E+160,
+            "variance": 1.0286720345366666E+289
           },
           "observed": {
             "count": 3,
-            "mean": 1.0000000000000003e+160,
-            "variance": 1.0557423512349998e+289
+            "mean": 1.0000000000000003E+160,
+            "variance": 1.0557423512349998E+289
           },
           "outside_tolerance": [
             "variance"
@@ -402,5 +402,124 @@
       "inference_seconds": 441.52182967200133
     }
   },
-  "in_progress": []
+  "in_progress": [],
+  "generation_budget_diagnostic": {
+    "variant": "rounded_center",
+    "profile": {
+      "evidence": "cpu",
+      "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+      "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+      "quantization": "Q4_K_M",
+      "backend_revision": "llama.cpp b13146 ade310008, CPU, two threads, 16384 context, one slot, reasoning on with 1024 tokens per call, prompt caching and repacking off",
+      "model": "qwen35-4b",
+      "api": "openai",
+      "endpoint": "http://127.0.0.1:18082/v1",
+      "temperature": 0.6,
+      "seed": 29
+    },
+    "starting_snapshot_sha256": "5216bf23cb433e07b1fa8786cd14d40002b64fc26089865b9056ea78b7ac3672",
+    "manifest_sha256": "564fc6931a6f103c656319487599ee76fb49f5dc61777904b8d9d86a3de826ad",
+    "reference_sha256": "43fa9d6410d881c55697a007fae085cf21861ca401f4bfe8ce3088ee57983b4c",
+    "judge_sha256": {
+      "support/spread_judge.py": "b358041639d14bf76b20907dec337fc4248aa6b3d5147e59a01bf0b64f5127cb"
+    },
+    "runtime_sha256": "9486501e69c631c6265344d13b1f75c2d2dc5f1dd01b244b88dfcd05ca7f7426",
+    "runner_sha256": "891c00f519d40d9d90042ee0459b32976fd7b13cbe0f763c997bb3b079de5690",
+    "judge_bridge_sha256": "065d402b21b7378c82ee10c2d8517c0efcb1234acc17dff2945a64c6b2c2560e",
+    "counterexample_source_sha256": "64f67ec06168bf872c56d45cf5d92907df29896a6dec1f5551c9c59a3243ba45",
+    "system_sha256": "6c9374d1e4dae8e23ec3fe242ca10c4f38d5cd4af34bd3fe07e1416f7e7957a1",
+    "prompt_sha256": {
+      "plain_source": "ccdccc568f2da05316811245283381a5c94e1889cd256c3190e80c169a0ac1ce",
+      "offline_reference": "cdab8d7f9585d9e6b1b8901b839caa23a7b26fb20ecc8d1b027eb269c278ba73"
+    },
+    "tokens_per_call": 4096,
+    "seconds_per_call": 1080,
+    "extended_report_sha256": "0f8d72044c9878a04ecaeeff4a8dd08f8610e7cd1d6c7f62f1dfaea3e6832fd3",
+    "evidence": "fresh_generation_budget_extension",
+    "starting_checks": {
+      "verify": "passed",
+      "accept": "failed",
+      "regression": "passed"
+    },
+    "public_counterexamples": [
+      {
+        "probe": "uneven_unit_steps",
+        "input": [
+          4503599627370496.0,
+          4503599627370496.0,
+          4503599627370497.0
+        ],
+        "expected": {
+          "count": 3,
+          "mean": 4503599627370496.0,
+          "variance": 0.2222222222222222
+        },
+        "observed": {
+          "count": 3,
+          "mean": 4503599627370496.0,
+          "variance": 0.3333333333333333
+        },
+        "outside_tolerance": [
+          "variance"
+        ]
+      },
+      {
+        "probe": "large_neighboring_values",
+        "input": [
+          1E+160,
+          1.0000000000000003E+160,
+          1.0000000000000008E+160
+        ],
+        "expected": {
+          "count": 3,
+          "mean": 1.0000000000000003E+160,
+          "variance": 1.0286720345366666E+289
+        },
+        "observed": {
+          "count": 3,
+          "mean": 1.0000000000000003E+160,
+          "variance": 1.0557423512349998E+289
+        },
+        "outside_tolerance": [
+          "variance"
+        ]
+      }
+    ],
+    "shared_prepare_seconds": 0.41555633499956457,
+    "arms": {
+      "plain_source": {
+        "state": "judged",
+        "candidate_sha256": "5d1a9e2d267b3ec1992525bb8927ce464cfb2b2c4ade591cfc21eb057b5136d8",
+        "checks": {
+          "verify": "failed",
+          "accept": "failed",
+          "regression": "failed"
+        },
+        "success": false,
+        "verification_seconds": 0.24570098600088386,
+        "public_probes_failed": [
+          "uneven_unit_steps",
+          "large_neighboring_values",
+          "finite_mean_after_large_sum",
+          "ordinary_values"
+        ],
+        "inference": {
+          "attempt": 1,
+          "seed": 29,
+          "phase": "plain_source",
+          "prompt_chars": 2948,
+          "input_tokens": 931,
+          "output_tokens": 4096,
+          "reserved_output_tokens": 4096,
+          "processed_input_tokens": 931,
+          "prompt_seconds": 19.310766,
+          "inference_seconds": 545.4030135159992,
+          "finish_reason": "length"
+        }
+      }
+    },
+    "frozen_revision": "a0c1e3aa2a2646a822117f3d8f83f9c6c4a6454d",
+    "server_high_water_rss_bytes": 3683291136,
+    "original_response_is_prefix": true
+  }
 }

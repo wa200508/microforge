@@ -194,3 +194,11 @@ python research/expanded/spread_knowledge_probe.py \
   --profile benchmarks/expanded/profiles/spread-repair-qwen35-4b.json \
   --weights /path/to/qwen35-4b.gguf
 ```
+
+The larger run continued the original response verbatim and reached
+the 4,096-token cap. The parsed candidate failed smoke, acceptance,
+regression, and all four public probes. The original and extended
+calls took 270 and 545 seconds, respectively. This shows no repair
+within the tested budgets for that prompt. The experiment covers two
+4B checkpoints, one seed, and authored starting implementations from
+one development fixture. [Measurements](expanded/results/spread-knowledge-cpu.json)
