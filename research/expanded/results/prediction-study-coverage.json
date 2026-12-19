@@ -202,6 +202,212 @@
           }
         }
       }
+    },
+    {
+      "evidence": "retrospective_fixed_predictions",
+      "model": "qwen35-4b",
+      "case": "lendline",
+      "live_report_sha256": "461c49276012f513d09d7f3dacca633c891d853bbb8cd268d442abca5db81475",
+      "snapshot_sha256": "07c363fb34007b42bdc3079659dd5c1f3f5418eae6deebb5ba60b6fb54c7c925",
+      "audit_source_sha256": "bc88e7db3ea850e9d0064d94683bcd63c701e7d60fc265b1cb4e9f15a96103bb",
+      "new_inference_calls": 0,
+      "all_observations": [
+        {
+          "observation": {
+            "probe": "late_event",
+            "outcome": "discard",
+            "exit_status": 2,
+            "receipts_before": 7,
+            "receipts_after": 7
+          },
+          "seconds": 0.7344340509998801
+        },
+        {
+          "observation": {
+            "probe": "publication_error",
+            "outcome": "commit",
+            "exit_status": 2,
+            "receipts_before": 0,
+            "receipts_after": 6
+          },
+          "seconds": 0.24729204600043886
+        }
+      ],
+      "arms": {
+        "single_table": {
+          "original_diagnosis": "b",
+          "original_correct": true,
+          "original_probes": [
+            "late_event",
+            "publication_error"
+          ],
+          "full_coverage": {
+            "status": "selected",
+            "survivors": [
+              "b"
+            ],
+            "diagnosis": "b",
+            "correct": true
+          }
+        },
+        "independent_agreement": {
+          "original_diagnosis": "b",
+          "original_correct": true,
+          "original_probes": [
+            "late_event",
+            "publication_error"
+          ],
+          "full_coverage": {
+            "status": "selected",
+            "survivors": [
+              "b"
+            ],
+            "diagnosis": "b",
+            "correct": true
+          }
+        }
+      }
+    },
+    {
+      "evidence": "retrospective_fixed_predictions",
+      "model": "qwen35-4b",
+      "case": "quarry",
+      "live_report_sha256": "37cbb29ed577c82d993cb6f356fc57ac0fdcdc9a61b1c693a87257e1b06a967a",
+      "snapshot_sha256": "a41c7c4e5b4a4c0aae56d6aad66a4923c30f8e7b671f6b5d5ca4c811b0fe0f97",
+      "audit_source_sha256": "bc88e7db3ea850e9d0064d94683bcd63c701e7d60fc265b1cb4e9f15a96103bb",
+      "new_inference_calls": 0,
+      "all_observations": [
+        {
+          "observation": {
+            "probe": "before_commit",
+            "outcome": "once",
+            "stop_exit_status": 75,
+            "rows_before_repeat": 0,
+            "receipt_before_repeat": false,
+            "rows_after_repeat": 2
+          },
+          "seconds": 0.22174479000022984
+        },
+        {
+          "observation": {
+            "probe": "before_receipt",
+            "outcome": "twice",
+            "stop_exit_status": 75,
+            "rows_before_repeat": 2,
+            "receipt_before_repeat": false,
+            "rows_after_repeat": 4
+          },
+          "seconds": 0.27044656299949565
+        },
+        {
+          "observation": {
+            "probe": "after_receipt",
+            "outcome": "twice",
+            "stop_exit_status": 75,
+            "rows_before_repeat": 2,
+            "receipt_before_repeat": true,
+            "rows_after_repeat": 4
+          },
+          "seconds": 0.2035242539996034
+        }
+      ],
+      "arms": {
+        "single_table": {
+          "original_diagnosis": "b",
+          "original_correct": false,
+          "original_probes": [
+            "before_commit"
+          ],
+          "full_coverage": {
+            "status": "all_predictions_refuted",
+            "survivors": [],
+            "diagnosis": null,
+            "correct": false
+          }
+        },
+        "independent_agreement": {
+          "original_diagnosis": null,
+          "original_correct": false,
+          "original_probes": [],
+          "full_coverage": {
+            "status": "underdetermined",
+            "survivors": [
+              "b",
+              "c"
+            ],
+            "diagnosis": null,
+            "correct": false
+          }
+        }
+      }
+    },
+    {
+      "evidence": "retrospective_fixed_predictions",
+      "model": "qwen35-4b",
+      "case": "spread",
+      "live_report_sha256": "59f1471125423460602de14b3f9703257f11d511957e26ca571b336639255b5c",
+      "snapshot_sha256": "3a3bbdd4754735c87a3e32ecb5e48da70ff84d5a14e1d2a043a0ca581526249c",
+      "audit_source_sha256": "bc88e7db3ea850e9d0064d94683bcd63c701e7d60fc265b1cb4e9f15a96103bb",
+      "new_inference_calls": 0,
+      "all_observations": [
+        {
+          "observation": {
+            "probe": "offset_fraction",
+            "outcome": "zero",
+            "variance": 0.0,
+            "exact_variance": "1/16"
+          },
+          "seconds": 0.06651317400064727
+        },
+        {
+          "observation": {
+            "probe": "near_zero",
+            "outcome": "positive",
+            "variance": 0.0625,
+            "exact_variance": "1/16"
+          },
+          "seconds": 0.0673241099993902
+        },
+        {
+          "observation": {
+            "probe": "offset_integer",
+            "outcome": "zero",
+            "variance": 0.0,
+            "exact_variance": "1/4"
+          },
+          "seconds": 0.06605902400042396
+        }
+      ],
+      "arms": {
+        "single_table": {
+          "original_diagnosis": null,
+          "original_correct": false,
+          "original_probes": [],
+          "full_coverage": {
+            "status": "selected",
+            "survivors": [
+              "a"
+            ],
+            "diagnosis": "a",
+            "correct": false
+          }
+        },
+        "independent_agreement": {
+          "original_diagnosis": null,
+          "original_correct": false,
+          "original_probes": [],
+          "full_coverage": {
+            "status": "underdetermined",
+            "survivors": [
+              "a",
+              "b",
+              "c"
+            ],
+            "diagnosis": null,
+            "correct": false
+          }
+        }
+      }
     }
   ]
 }

@@ -120,3 +120,54 @@ implications. No entries agreed. All three arms declined to diagnose
 the mechanism. Running the full battery ruled out every hypothesis
 under the first table. The agreed table left all hypotheses possible.
 [Coverage audit results](expanded/results/prediction-study-coverage.json)
+
+## Complete CPU panel
+
+| Arm | Correct and supported | Incorrect | No diagnosis | Logical input tokens | Generated tokens |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| One prediction table | 1/6 | 3 | 2 | 2,349 | 3,613 |
+| Model judgment | 0/6 | 2 | 4 | 5,257 | 6,780 |
+| Independent agreement | 1/6 | 1 | 4 | 4,872 | 7,228 |
+
+The totals charge each arm for the initial predictions it uses.
+Inference and decoding took 730, 1,406, and 1,465 seconds by arm,
+respectively. All model calls returned with a normal stop. The observed
+llama.cpp process high-water RSS was 4.75 GiB for Qwen3 and 3.46 GiB for
+Qwen3.5. [Complete measurements](expanded/results/prediction-study-cpu.json)
+
+Qwen3.5's first Lendline table gave five correct predictions and left
+one unknown. The runtime observed rollback on the late event and
+durable receipts after failed publication. Together the probes
+distinguished the correct import-wide transaction. The first table
+cost 584 generated tokens. Agreement also reached the supported
+diagnosis at 1,168 tokens. The model judgment abstained after reading
+the same first table and both observations.
+
+Qwen3.5's first Quarry table used a pre-commit interruption to select
+the receipt-dependent explanation. All three reference hypotheses
+predict one set of rows after that test. Agreement withheld a
+diagnosis. On Spread, neither checkpoint's first table identified a
+probe that guaranteed eliminating a hypothesis. The experiment
+yielded one supported diagnosis on Lendline and zero on both Quarry
+and Spread.
+
+Across 48 prediction cells, agreement reduced incorrect concrete
+predictions from 19 to 3 and increased unknown entries on determinate
+predictions from 4 to 33. It retained 12 exact matches, compared with 25
+for the first table. The second agent prevented two wrong diagnoses
+through abstention. It added no correct diagnoses in this panel.
+
+The full-coverage audit turned all three wrong single-table diagnoses
+into contradictions. On Qwen3.5 Spread, it also turned an abstention
+into a wrong diagnosis. The first table predicted zero variance near
+zero under the raw-moment explanation, so the measured positive
+variance appeared to rule it out. Its unknown predictions for the
+rounding explanation insulated that explanation from two contradictory
+tests. Probe coverage exposes some prediction errors, while reasoning
+from faulty predictions can still defeat even exhaustive testing on
+this panel. [Coverage audit results](expanded/results/prediction-study-coverage.json)
+
+The prediction policy and reference implications were fixed before
+inference. The full-coverage audit was added after the first outcome
+and applied to all six saved runs. The results cover supplied
+hypotheses, three development fixtures, and one seed per checkpoint.
