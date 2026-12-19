@@ -99,3 +99,24 @@ the predictions would still be necessary to recover the right diagnosis.
 ```sh
 python research/expanded/prediction_coverage_audit.py /private/predictions-qwen3-lendline
 ```
+
+## Qwen3 4B panel
+
+| Arm | Correct | Incorrect | No diagnosis | Generated tokens |
+| --- | ---: | ---: | ---: | ---: |
+| One prediction table | 0 | 2 | 1 | 1,780 |
+| Model judgment | 0 | 1 | 2 | 3,363 |
+| Independent agreement | 0 | 1 | 2 | 3,564 |
+
+On Quarry, the independent investigator returned unknown for all
+eight determinate consequences. Agreement declined to select a probe.
+The single prediction table chose two probes and supported the wrong
+diagnosis. The model that read those observations abstained.
+
+On Spread, the first reviewer predicted positive variance for all
+nine combinations of test and hypothesis. The investigator gave three
+concrete zero predictions, two of which matched the reference
+implications. No entries agreed. All three arms declined to diagnose
+the mechanism. Running the full battery ruled out every hypothesis
+under the first table. The agreed table left all hypotheses possible.
+[Coverage audit results](expanded/results/prediction-study-coverage.json)
