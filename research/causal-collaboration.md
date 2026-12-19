@@ -3,7 +3,6 @@
 This development experiment compares one reviewer with a reviewer that
 hands a causal investigation to another virtual agent using the same
 resident model. It concerns bounded diagnosis on two existing fixtures.
-The finished invocation-gate study and both fixtures retain their revisions.
 
 Lendline asks which boundary determines whether a failed import leaves
 durable receipts. Its probes compare failure on a late event with failure
@@ -12,7 +11,7 @@ causes duplicate inventory rows on repeat after process interruption.
 Its probes compare repeats after stops before commit, after commit, and
 after making the receipt visible. All commands execute in disposable
 copies of the trusted fixtures. The runner chooses among declared probes
-and never executes model-supplied commands.
+using the model's selected probe identifier.
 
 The model receives a symptom, several candidate explanations, selected
 entry-point source, and a catalogue of public probes. The initial
@@ -55,7 +54,7 @@ event predicts rollback under either a CLI-wide transaction or a
 transaction covering just the import. A failed publication distinguishes
 those explanations. The audit records unspecified predictions as
 unknown and is applied only to saved runs. It supplies no information to
-participating agents.
+participating agents during inference.
 
 ## Run
 
@@ -104,8 +103,8 @@ the publication probe after the initial probe failed to distinguish the
 two candidate boundaries. Both made the same reversed predictions about
 publication failure. Their final choices and citations were consistent
 with the observed outcomes. The source-only control also corrected the
-error, so this result does not isolate an improvement caused by evidence
-or by collaboration. [Live and scripted measurements](expanded/results/causal-collaboration-cpu.json)
+error, leaving the contribution of evidence and collaboration
+unresolved. [Live and scripted measurements](expanded/results/causal-collaboration-cpu.json)
 
 ## Qwen3 4B Quarry result
 
@@ -129,3 +128,51 @@ single-with-evidence, and independent-investigator arms used 1,091,
 1,080, and 1,097 additional generated tokens, respectively. This
 checkpoint produced a tie on Lendline and a worse Quarry diagnosis
 with the investigator under comparable inference costs.
+
+## Cross-check with Qwen3.5 4B
+
+| Checkpoint | Fixture | Initial diagnosis | Source-only | Single with evidence | Independent investigator |
+| --- | --- | --- | --- | --- | --- |
+| Qwen3 4B | Lendline | Incorrect | Correct | Correct | Correct |
+| Qwen3 4B | Quarry | Correct | Incorrect | Correct | Incorrect |
+| Qwen3.5 4B | Lendline | Incorrect | Incorrect | Incorrect | Incorrect |
+| Qwen3.5 4B | Quarry | Correct | Incorrect | Correct | Incorrect |
+
+The Qwen3.5 Quarry run reproduced the failure to distinguish the two
+remaining hypotheses. Both evidence arms tried the same pre-publication
+stop. The investigator favored the receipt-dependent explanation, and
+the final reviewer followed it. Across all four matched comparisons,
+the two evidence arms requested the same second probe.
+
+On Lendline, Qwen3.5 initially proposed that each event commits
+independently. It correctly predicted that a late error would preserve
+the earlier event under that explanation. The late-error test showed
+that the event was discarded. Both evidence arms also ran the
+failed-publication test, so the two observations together supported
+only the import-wide transaction. All three arms selected the original
+explanation. The investigator arm cited the publication probe, which
+alone was compatible with the selected explanation.
+
+| Arm | Correct diagnoses | Logical input tokens | Generated tokens | Inference and decode time |
+| --- | ---: | ---: | ---: | ---: |
+| Source-only | 1/4 | 5,469 | 6,661 | 894 s |
+| Single with evidence | 3/4 | 5,956 | 6,652 | 904 s |
+| Independent investigator | 1/4 | 5,909 | 6,607 | 901 s |
+
+The totals charge each arm for the same initial proposal as it would
+pay in a standalone run. Each arm made two additional inference calls
+per case. Model loading, probe execution and offline scoring are
+outside the inference totals. Observed peak llama.cpp process RSS was
+4.75 GiB for Qwen3 and 3.47 GiB for Qwen3.5.
+
+The evidence-equipped single reviewer retained the correct Quarry
+diagnosis on both checkpoints, even though neither arm ran the probe
+that would rule out the receipt-dependent explanation. The investigator
+added no correct diagnoses over that reviewer in this screen. The
+evidence-based revisions on Qwen3 Lendline coincided with a source-only
+correction. The criterion requiring a grounded correction and an
+incorrect source-only control was unmet. This comparison uses two
+development fixtures and one seed per checkpoint, with supplied
+hypotheses and publicly specified probes. The semantic audit was
+added after inspecting the first proposal and applied to the saved
+reports. [Complete measurements](expanded/results/causal-collaboration-cpu.json)
