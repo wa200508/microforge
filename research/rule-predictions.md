@@ -64,3 +64,22 @@ Repeat with the Qwen3.5 GGUF, server alias `qwen35-4b`, and profile
 Each call reserves up to 1,536 generated tokens and 540 seconds. The
 runner reuses completed calls and probes when resumed. An interrupted
 request keeps its dispatch record and unknown final usage.
+
+## Qwen3 4B on Quarry
+
+All three expressions compiled. Their results depended only on batch
+size, even though two expressions used a conditional. Each conditional
+returned the same value in both branches. The rule for unconditional
+insertion doubled the batch at every interruption point. For an
+interruption before commit, the first insert rolls back and the repeat
+adds the rows once. Both representations gave the wrong prediction for
+that hypothesis and eliminated the correct diagnosis after the probe.
+The remaining rules predicted identical outcomes. The direct table left
+one of those hypotheses unspecified. The selector could find no probe
+guaranteed to eliminate a remaining explanation.
+
+The rules scored 6/9 on the public inputs and 10/15 on the changed inputs.
+The direct table scored 5/9, with two wrong predictions and two
+unknowns. The rules made three wrong predictions on the public
+inputs. They carried the same transaction error to the next batch
+size. [Measurements](expanded/results/rule-predictions-cpu.json)
