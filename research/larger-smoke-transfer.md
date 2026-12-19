@@ -63,6 +63,32 @@ The same intervention hurts gemma (1/6 versus 3/6 with hybrid), so a shared
 edit schema is not a neutral default. It is useful here as a diagnostic that
 separates formatting failures from targeting failures.
 
+## Reply-parser probe
+
+Because the traced Mistral replies contain valid JSON inside prose, a
+separate probe tested whether a more permissive parser recovers edits that
+the committed run discarded. The probe used an isolated copy of `src`, not
+the working tree: `workspace.parse_json` was extended to try every fenced
+block and then the first balanced JSON array or object before falling back
+to parsing the whole reply. The captured replies were replayed through
+`microbench --evidence replay`, so both parsers saw byte-identical model
+output and no further inference was used.
+
+| Trace | Committed parser | Permissive parser |
+| --- | ---: | ---: |
+| Mistral 7B baseline (captured 09:09) | 0/6 | 2/6 |
+| gemma 4B baseline (fresh trace, 13:30) | 2/6 | 2/6 |
+
+Mistral's `clamp` and `labels` edits pass both acceptance and regression
+under the permissive parser. The remaining cases are unrelated to fencing:
+`cart`, `event`, and `tally` contain no edit array at all, and `parse` uses
+invalid JSON escapes inside its array. The gemma control shows no regression
+from the change on replies that already parsed.
+
+This is a single-seed, six-case diagnostic of the harness boundary. It does
+not justify changing the default parser silently: prior scores would stop
+being comparable. A versioned opt-in mode would preserve both arms.
+
 ## Reproduce
 
 ```sh
