@@ -162,3 +162,20 @@ the sum of squared readings and still subtracted the squared mean.
 That preserves the unstable operation identified in the documentation.
 The source and reference arms used 1,286 and 1,355 generated tokens.
 [Plain-source measurements](expanded/results/spread-knowledge-cpu.json)
+
+### Generation budget check
+
+The Qwen3.5 source-only response reached the 2,048-token cap. A
+separate diagnostic reruns each capped response once at 4,096
+generated tokens and a 1,080-second deadline. The runner requires
+the same prompt, starting state, judge, model profile, and seed.
+The backend's native reasoning limit stays at 1,024 tokens. The
+original capped verdict remains in the matched comparison.
+
+```sh
+python research/expanded/spread_knowledge_probe.py \
+  --extend-from /private/spread-plain-qwen35 \
+  --state /private/spread-extended-qwen35 \
+  --profile benchmarks/expanded/profiles/spread-repair-qwen35-4b.json \
+  --weights /path/to/qwen35-4b.gguf
+```

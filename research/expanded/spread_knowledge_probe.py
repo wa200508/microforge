@@ -21,6 +21,8 @@ from swarm_lendline import read, sha, write_new
 
 
 VARIANT = "rounded_center"
+EXTENDED_TOKENS = 4096
+EXTENDED_SECONDS = 1080
 REFERENCE = Path(__file__).resolve().parent / "references" / "python-statistics.md"
 SYSTEM = (
     "Repair the supplied Spread module according to TASK.md. Return only the complete Python source for spread.py. "
@@ -52,7 +54,7 @@ def bind_source(text):
     return None, {"spread.py": code, "NOTE.md": note + "\n"}
 
 
-def run_arm(backend, state, arm, message, seed):
+def run_arm(backend, state, arm, message, seed, tokens, seconds):
     response = state / f"{arm}.response.private.json"
     journal = state / f"{arm}.inference.private.json"
     if response.exists():
@@ -62,14 +64,14 @@ def run_arm(backend, state, arm, message, seed):
         return {"text": None, "event": record | {"status": "interrupted_before_candidate_persistence"}}
     recorded = RecordedBackend(backend, arm, lambda row: write_new(journal, row))
     history = Run()
-    reply, event = infer(recorded, history, SYSTEM, message, MAX_TOKENS, MAX_SECONDS, seed, arm)
+    reply, event = infer(recorded, history, SYSTEM, message, tokens, seconds, seed, arm)
     safe_event = {key: value for key, value in event.items() if key != "detail"}
     data = {"text": reply.text if reply is not None else None, "event": safe_event}
     write_new(response, data)
     return data
 
 
-def experiment(state, profile, backend):
+def experiment(state, profile, backend, previous=None):
     original, support, commands = load()
     start = initial_candidate(original, VARIANT)
     prepared_at = monotonic()
@@ -91,18 +93,34 @@ def experiment(state, profile, backend):
         "prompt_sha256": {arm: sha(message.encode()) for arm, message in messages.items()},
         "tokens_per_call": MAX_TOKENS, "seconds_per_call": MAX_SECONDS,
     }
+    if previous:
+        report_path = previous / "report.json"
+        prior = read(report_path)
+        keys = ("variant", "profile", "starting_snapshot_sha256", "manifest_sha256", "reference_sha256",
+                "judge_sha256", "system_sha256", "prompt_sha256", "tokens_per_call", "seconds_per_call")
+        if any(prior[key] != identity[key] for key in keys):
+            raise ValueError("The extension requires identical prompts, starting state, judge and profile")
+        messages = {arm: message for arm, message in messages.items()
+                    if prior["arms"][arm]["inference"].get("finish_reason") == "length"}
+        if not messages:
+            raise ValueError("No saved response reached the generated-token cap")
+        identity.update(tokens_per_call=EXTENDED_TOKENS, seconds_per_call=EXTENDED_SECONDS,
+                        extended_report_sha256=sha(report_path.read_bytes()))
     state.mkdir(parents=True, exist_ok=True, mode=0o700)
     marker = state / "inputs.private.json"
     if marker.exists() and read(marker) != identity:
         raise ValueError("Frozen plain-source experiment differs from this run")
     if not marker.exists():
         write_new(marker, identity)
-    answers = {arm: run_arm(backend, state, arm, message, profile["seed"]) for arm, message in messages.items()}
+    answers = {arm: run_arm(backend, state, arm, message, profile["seed"],
+                            identity["tokens_per_call"], identity["seconds_per_call"])
+               for arm, message in messages.items()}
     outcome = {}
     for arm, data in answers.items():
         rejected, candidate = bind_source(data["text"])
         outcome[arm] = (rejected or grade(start, candidate, commands, check_probes=True)) | {"inference": data["event"]}
-    result = identity | {"evidence": "fresh_live_knowledge_diagnostic", "starting_checks": initial_checks,
+    evidence = "fresh_generation_budget_extension" if previous else "fresh_live_knowledge_diagnostic"
+    result = identity | {"evidence": evidence, "starting_checks": initial_checks,
                          "public_counterexamples": cases, "shared_prepare_seconds": prepare_seconds, "arms": outcome}
     write_new(state / "report.json", result)
     return result
@@ -152,12 +170,13 @@ def main():
     parser.add_argument("--check-controls", action="store_true")
     parser.add_argument("--isolate", action="store_true")
     parser.add_argument("--previous", type=Path, help="Rebind a saved plain-source response without inference")
+    parser.add_argument("--extend-from", type=Path, help="Rerun length-limited responses with a larger budget")
     for name in ("state", "profile", "weights"):
         parser.add_argument(f"--{name}", type=Path)
     args = parser.parse_args()
-    if args.check_controls and not any((args.state, args.profile, args.weights, args.previous)):
+    if args.check_controls and not any((args.state, args.profile, args.weights, args.previous, args.extend_from)):
         result = controls(args.isolate)
-    elif args.previous and not any((args.check_controls, args.state, args.profile, args.weights, args.isolate)):
+    elif args.previous and not any((args.check_controls, args.state, args.profile, args.weights, args.isolate, args.extend_from)):
         result = recheck(args.previous)
     elif not (args.check_controls or args.isolate or args.previous) and all((args.state, args.profile, args.weights)):
         profile = read(args.profile)
@@ -165,7 +184,7 @@ def main():
             if hashlib.file_digest(stream, "sha256").hexdigest() != profile["weight_sha256"]:
                 parser.error("Weights differ from the declared digest")
         backend = LocalBackend(profile["endpoint"], profile["model"], profile["api"], profile["temperature"])
-        result = experiment(args.state, profile, backend)
+        result = experiment(args.state, profile, backend, args.extend_from)
     else:
         parser.error("Supply either an authored control or a live state, profile and weights")
     print(json.dumps(result, indent=2))
