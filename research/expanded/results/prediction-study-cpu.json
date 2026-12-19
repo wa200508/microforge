@@ -1,0 +1,402 @@
+{
+  "scope": "CPU development evaluation of model-generated implications on existing fixtures",
+  "study_revision": "923b2627b9b4fa642fed96b62f3da04485e2ac1b",
+  "server_binary_sha256": "b2a258d5aa30eb78174382fce65f3b7eb7248b3f5e5a68458a96b948818978e8",
+  "host": {
+    "architecture": "x86_64",
+    "processor": "AMD EPYC 9V74",
+    "cpu_quota_cores": 2,
+    "memory_limit_bytes": 8589934592,
+    "gpu_layers": 0
+  },
+  "observed_server_high_water_rss_bytes": {
+    "qwen3-4b": null,
+    "qwen35-4b": null
+  },
+  "apparatus_controls": {
+    "evidence": "authored_controls",
+    "observed_diagnoses": {
+      "lendline": {
+        "state": "selected",
+        "observations": [
+          {
+            "probe": "late_event",
+            "outcome": "discard",
+            "exit_status": 2,
+            "receipts_before": 7,
+            "receipts_after": 7
+          },
+          {
+            "probe": "publication_error",
+            "outcome": "commit",
+            "exit_status": 2,
+            "receipts_before": 0,
+            "receipts_after": 6
+          }
+        ],
+        "survivors": [
+          "b"
+        ],
+        "decision": "b"
+      },
+      "quarry": {
+        "state": "selected",
+        "observations": [
+          {
+            "probe": "before_receipt",
+            "outcome": "twice",
+            "stop_exit_status": 75,
+            "rows_before_repeat": 2,
+            "receipt_before_repeat": false,
+            "rows_after_repeat": 4
+          },
+          {
+            "probe": "after_receipt",
+            "outcome": "twice",
+            "stop_exit_status": 75,
+            "rows_before_repeat": 2,
+            "receipt_before_repeat": true,
+            "rows_after_repeat": 4
+          }
+        ],
+        "survivors": [
+          "a"
+        ],
+        "decision": "a"
+      },
+      "spread": {
+        "state": "selected",
+        "observations": [
+          {
+            "probe": "offset_fraction",
+            "outcome": "zero",
+            "variance": 0.0,
+            "exact_variance": "1/16"
+          },
+          {
+            "probe": "near_zero",
+            "outcome": "positive",
+            "variance": 0.0625,
+            "exact_variance": "1/16"
+          }
+        ],
+        "survivors": [
+          "b"
+        ],
+        "decision": "b"
+      }
+    },
+    "correlated_fault_control": {
+      "state": "selected",
+      "observations": [
+        {
+          "probe": "before_receipt",
+          "outcome": "twice",
+          "stop_exit_status": 75,
+          "rows_before_repeat": 2,
+          "receipt_before_repeat": false,
+          "rows_after_repeat": 4
+        },
+        {
+          "probe": "after_receipt",
+          "outcome": "twice",
+          "stop_exit_status": 75,
+          "rows_before_repeat": 2,
+          "receipt_before_repeat": true,
+          "rows_after_repeat": 4
+        }
+      ],
+      "survivors": [
+        "b"
+      ],
+      "decision": "b"
+    },
+    "unknown_prediction_control": {
+      "state": "no_discriminating_probe",
+      "observations": [],
+      "survivors": [
+        "first",
+        "second"
+      ],
+      "decision": null
+    }
+  },
+  "live_runs": [
+    {
+      "case": "lendline",
+      "profile": {
+        "evidence": "cpu",
+        "checkpoint": "Qwen/Qwen3-4B-GGUF@bc640142c66e1fdd12af0bd68f40445458f3869b",
+        "weight_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+        "quantization": "Q4_K_M",
+        "backend_revision": "llama.cpp b13146 ade310008, CPU, two threads, 16384 context, one slot, reasoning on with 512 tokens per call, prompt caching and repacking off",
+        "model": "qwen3-4b",
+        "api": "openai",
+        "endpoint": "http://127.0.0.1:18082/v1",
+        "temperature": 0.6,
+        "seed": 29
+      },
+      "snapshot_sha256": "07c363fb34007b42bdc3079659dd5c1f3f5418eae6deebb5ba60b6fb54c7c925",
+      "packet_sha256": "0f4a64ca9a997d3a40ab2a4451bdd2a1ec6d47efe25ef17c60f2ce97d3b69849",
+      "runtime_sha256": "9486501e69c631c6265344d13b1f75c2d2dc5f1dd01b244b88dfcd05ca7f7426",
+      "study_sha256": "c5cba11c88b26db90c35c39f0dc2f03c6271b4c03676a50987740cf074681197",
+      "probe_source_sha256": "c3efdf8d9342492788419e8eea50ac1b916936ddd16a83a15062479951b9bc4f",
+      "reference_sha256": "4017e11e769803b17f769c43d9de5cd9c677a52431bcccac3d4fafa200eaf4b7",
+      "seed": 29,
+      "probe_limit_per_arm": 2,
+      "tokens_per_call": 1024,
+      "seconds_per_call": 420,
+      "evidence": "fresh_live",
+      "arms": {
+        "single_table": {
+          "state": "selected",
+          "observations": [
+            {
+              "probe": "late_event",
+              "outcome": "discard",
+              "exit_status": 2,
+              "receipts_before": 7,
+              "receipts_after": 7
+            }
+          ],
+          "survivors": [
+            "a"
+          ],
+          "decision": "a",
+          "resources": {
+            "dispatches": [
+              {
+                "id": "predict",
+                "reserved_tokens": 1024,
+                "dispatch_seconds": 0.003024947000085376,
+                "input_tokens": 411,
+                "output_tokens": 571,
+                "seed": 29,
+                "schema_requested": true,
+                "inference_requested": true,
+                "processed_input_tokens": 411,
+                "prompt_seconds": 12.623957,
+                "finish_reason": "stop",
+                "inference_and_decode_seconds": 122.84593058300015,
+                "state": "completed"
+              }
+            ],
+            "inference_calls": 1,
+            "reserved_output_tokens": 1024,
+            "generated_tokens": 571,
+            "logical_input_tokens": 411,
+            "processed_input_tokens": 411
+          },
+          "correct": false,
+          "reference_compatible_hypotheses": [
+            "a",
+            "b"
+          ],
+          "evidence_distinguishes_decision": false,
+          "probe_seconds": 0.4645721050001157
+        },
+        "model_judgment": {
+          "state": "selected",
+          "decision": "a",
+          "observations": [
+            {
+              "probe": "late_event",
+              "outcome": "discard",
+              "exit_status": 2,
+              "receipts_before": 7,
+              "receipts_after": 7
+            }
+          ],
+          "resources": {
+            "dispatches": [
+              {
+                "id": "predict",
+                "reserved_tokens": 1024,
+                "dispatch_seconds": 0.003024947000085376,
+                "input_tokens": 411,
+                "output_tokens": 571,
+                "seed": 29,
+                "schema_requested": true,
+                "inference_requested": true,
+                "processed_input_tokens": 411,
+                "prompt_seconds": 12.623957,
+                "finish_reason": "stop",
+                "inference_and_decode_seconds": 122.84593058300015,
+                "state": "completed"
+              },
+              {
+                "id": "judge",
+                "reserved_tokens": 1024,
+                "dispatch_seconds": 0.0017235040004379698,
+                "input_tokens": 483,
+                "output_tokens": 528,
+                "seed": 30,
+                "schema_requested": true,
+                "inference_requested": true,
+                "processed_input_tokens": 483,
+                "prompt_seconds": 14.920949,
+                "finish_reason": "stop",
+                "inference_and_decode_seconds": 118.16879797599995,
+                "state": "completed"
+              }
+            ],
+            "inference_calls": 2,
+            "reserved_output_tokens": 2048,
+            "generated_tokens": 1099,
+            "logical_input_tokens": 894,
+            "processed_input_tokens": 894
+          },
+          "correct": false,
+          "reference_compatible_hypotheses": [
+            "a",
+            "b"
+          ],
+          "evidence_distinguishes_decision": false,
+          "probe_seconds": 0.4645721050001157
+        },
+        "independent_agreement": {
+          "state": "selected",
+          "observations": [
+            {
+              "probe": "late_event",
+              "outcome": "discard",
+              "exit_status": 2,
+              "receipts_before": 7,
+              "receipts_after": 7
+            }
+          ],
+          "survivors": [
+            "a"
+          ],
+          "decision": "a",
+          "resources": {
+            "dispatches": [
+              {
+                "id": "predict",
+                "reserved_tokens": 1024,
+                "dispatch_seconds": 0.003024947000085376,
+                "input_tokens": 411,
+                "output_tokens": 571,
+                "seed": 29,
+                "schema_requested": true,
+                "inference_requested": true,
+                "processed_input_tokens": 411,
+                "prompt_seconds": 12.623957,
+                "finish_reason": "stop",
+                "inference_and_decode_seconds": 122.84593058300015,
+                "state": "completed"
+              },
+              {
+                "id": "independent",
+                "reserved_tokens": 1024,
+                "dispatch_seconds": 0.0028550679999170825,
+                "input_tokens": 440,
+                "output_tokens": 578,
+                "seed": 30,
+                "schema_requested": true,
+                "inference_requested": true,
+                "processed_input_tokens": 440,
+                "prompt_seconds": 14.574121,
+                "finish_reason": "stop",
+                "inference_and_decode_seconds": 124.93918225200014,
+                "state": "completed"
+              }
+            ],
+            "inference_calls": 2,
+            "reserved_output_tokens": 2048,
+            "generated_tokens": 1149,
+            "logical_input_tokens": 851,
+            "processed_input_tokens": 851
+          },
+          "correct": false,
+          "reference_compatible_hypotheses": [
+            "a",
+            "b"
+          ],
+          "evidence_distinguishes_decision": false,
+          "probe_seconds": 0.4645721050001157
+        }
+      },
+      "prediction_scores": {
+        "first": {
+          "matches": 4,
+          "incorrect_concrete_predictions": 2,
+          "declined_known_predictions": 0
+        },
+        "independent": {
+          "matches": 4,
+          "incorrect_concrete_predictions": 2,
+          "declined_known_predictions": 0
+        },
+        "agreement": {
+          "matches": 3,
+          "incorrect_concrete_predictions": 1,
+          "declined_known_predictions": 2
+        }
+      },
+      "probes_executed": [
+        {
+          "observation": {
+            "probe": "late_event",
+            "outcome": "discard",
+            "exit_status": 2,
+            "receipts_before": 7,
+            "receipts_after": 7
+          },
+          "seconds": 0.4645721050001157
+        }
+      ]
+    }
+  ],
+  "aggregate": {
+    "single_table": {
+      "case_count": 1,
+      "correct": 0,
+      "correct_with_distinguishing_evidence": 0,
+      "abstained_or_incomplete": 0,
+      "incorrect": 1,
+      "model_calls": 1,
+      "output_tokens": 571,
+      "logical_input_tokens": 411,
+      "processed_input_tokens": 411,
+      "inference_and_decode_seconds": 122.84593058300015,
+      "probe_count": 1,
+      "probe_seconds": 0.4645721050001157
+    },
+    "model_judgment": {
+      "case_count": 1,
+      "correct": 0,
+      "correct_with_distinguishing_evidence": 0,
+      "abstained_or_incomplete": 0,
+      "incorrect": 1,
+      "model_calls": 2,
+      "output_tokens": 1099,
+      "logical_input_tokens": 894,
+      "processed_input_tokens": 894,
+      "inference_and_decode_seconds": 241.0147285590001,
+      "probe_count": 1,
+      "probe_seconds": 0.4645721050001157
+    },
+    "independent_agreement": {
+      "case_count": 1,
+      "correct": 0,
+      "correct_with_distinguishing_evidence": 0,
+      "abstained_or_incomplete": 0,
+      "incorrect": 1,
+      "model_calls": 2,
+      "output_tokens": 1149,
+      "logical_input_tokens": 851,
+      "processed_input_tokens": 851,
+      "inference_and_decode_seconds": 247.7851128350003,
+      "probe_count": 1,
+      "probe_seconds": 0.4645721050001157
+    }
+  },
+  "in_progress": [
+    "qwen3-4b-quarry",
+    "qwen3-4b-spread",
+    "qwen35-4b-lendline",
+    "qwen35-4b-quarry",
+    "qwen35-4b-spread"
+  ]
+}

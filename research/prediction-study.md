@@ -66,3 +66,19 @@ Repeat with the Qwen3.5 GGUF, server alias `qwen35-4b`,
 directories. The runner retains completed calls and measurements and
 marks an interrupted call as cancelled on resume. Its outstanding
 token usage remains unknown when the backend supplied no final count.
+
+## Qwen3 4B on Lendline
+
+Each prediction table matched four of six reference entries. Agreement
+preserved three correct entries and one incorrect entry, with two
+entries left unknown. Both agents predicted that a late rejected
+event would leave a durable receipt under the import-wide transaction
+hypothesis. That hypothesis predicts rollback.
+
+The predeclared probe produced rollback. The runtime applied the
+agreed predictions and eliminated the correct hypothesis. The final
+model judgment also selected the incorrect CLI-wide transaction.
+The measured outcome is compatible with either transaction boundary.
+The publication probe would distinguish them, and the runtime stopped
+after the first probe because the predicted consequences gave it a
+single candidate. [Measurements](expanded/results/prediction-study-cpu.json)
