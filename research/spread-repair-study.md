@@ -155,3 +155,10 @@ calls and records both verdicts.
 ```sh
 python research/expanded/spread_knowledge_probe.py --previous /private/spread-plain-qwen3
 ```
+
+After marker removal, both Qwen3 replies produced complete artifacts
+and failed all three checks. The reference arm used `math.fsum` for
+the sum of squared readings and still subtracted the squared mean.
+That preserves the unstable operation identified in the documentation.
+The source and reference arms used 1,286 and 1,355 generated tokens.
+[Plain-source measurements](expanded/results/spread-knowledge-cpu.json)

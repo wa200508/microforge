@@ -1,0 +1,214 @@
+{
+  "scope": "Post hoc CPU development diagnostic on a single authored Spread starting variant",
+  "frozen_revision": "0658ccc232de54654600ae63541cc408269c0de7",
+  "recheck_revision": "c4689dc3b22914c23bd156dac789190cd5beeb06",
+  "server_binary_sha256": "b2a258d5aa30eb78174382fce65f3b7eb7248b3f5e5a68458a96b948818978e8",
+  "authored_control": {
+    "evidence": "authored_plain_source_control",
+    "isolated": true,
+    "checks": {
+      "verify": "passed",
+      "accept": "passed",
+      "regression": "passed"
+    }
+  },
+  "server_high_water_rss_bytes": {
+    "qwen3-4b": 5073469440,
+    "qwen35-4b": null
+  },
+  "runs": [
+    {
+      "variant": "rounded_center",
+      "profile": {
+        "evidence": "cpu",
+        "checkpoint": "Qwen/Qwen3-4B-GGUF@bc640142c66e1fdd12af0bd68f40445458f3869b",
+        "weight_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+        "quantization": "Q4_K_M",
+        "backend_revision": "llama.cpp b13146 ade310008, CPU, two threads, 16384 context, one slot, reasoning on with 1024 tokens per call, prompt caching and repacking off",
+        "model": "qwen3-4b",
+        "api": "openai",
+        "endpoint": "http://127.0.0.1:18082/v1",
+        "temperature": 0.6,
+        "seed": 29
+      },
+      "starting_snapshot_sha256": "5216bf23cb433e07b1fa8786cd14d40002b64fc26089865b9056ea78b7ac3672",
+      "manifest_sha256": "564fc6931a6f103c656319487599ee76fb49f5dc61777904b8d9d86a3de826ad",
+      "reference_sha256": "43fa9d6410d881c55697a007fae085cf21861ca401f4bfe8ce3088ee57983b4c",
+      "judge_sha256": {
+        "support/spread_judge.py": "b358041639d14bf76b20907dec337fc4248aa6b3d5147e59a01bf0b64f5127cb"
+      },
+      "runtime_sha256": "9486501e69c631c6265344d13b1f75c2d2dc5f1dd01b244b88dfcd05ca7f7426",
+      "runner_sha256": "a46c4650f45026494ac2657dce4066aec45d21cd4abb48bcc602ba72560d561a",
+      "judge_bridge_sha256": "065d402b21b7378c82ee10c2d8517c0efcb1234acc17dff2945a64c6b2c2560e",
+      "counterexample_source_sha256": "64f67ec06168bf872c56d45cf5d92907df29896a6dec1f5551c9c59a3243ba45",
+      "system_sha256": "6c9374d1e4dae8e23ec3fe242ca10c4f38d5cd4af34bd3fe07e1416f7e7957a1",
+      "prompt_sha256": {
+        "plain_source": "ccdccc568f2da05316811245283381a5c94e1889cd256c3190e80c169a0ac1ce",
+        "offline_reference": "cdab8d7f9585d9e6b1b8901b839caa23a7b26fb20ecc8d1b027eb269c278ba73"
+      },
+      "tokens_per_call": 2048,
+      "seconds_per_call": 690,
+      "evidence": "fresh_live_knowledge_diagnostic",
+      "starting_checks": {
+        "verify": "passed",
+        "accept": "failed",
+        "regression": "passed"
+      },
+      "public_counterexamples": [
+        {
+          "probe": "uneven_unit_steps",
+          "input": [
+            4503599627370496.0,
+            4503599627370496.0,
+            4503599627370497.0
+          ],
+          "expected": {
+            "count": 3,
+            "mean": 4503599627370496.0,
+            "variance": 0.2222222222222222
+          },
+          "observed": {
+            "count": 3,
+            "mean": 4503599627370496.0,
+            "variance": 0.3333333333333333
+          },
+          "outside_tolerance": [
+            "variance"
+          ]
+        },
+        {
+          "probe": "large_neighboring_values",
+          "input": [
+            1e+160,
+            1.0000000000000003e+160,
+            1.0000000000000008e+160
+          ],
+          "expected": {
+            "count": 3,
+            "mean": 1.0000000000000003e+160,
+            "variance": 1.0286720345366666e+289
+          },
+          "observed": {
+            "count": 3,
+            "mean": 1.0000000000000003e+160,
+            "variance": 1.0557423512349998e+289
+          },
+          "outside_tolerance": [
+            "variance"
+          ]
+        }
+      ],
+      "shared_prepare_seconds": 0.26003797800149187,
+      "arms": {
+        "plain_source": {
+          "state": "invalid_python",
+          "success": false,
+          "inference": {
+            "attempt": 1,
+            "seed": 29,
+            "phase": "plain_source",
+            "prompt_chars": 2948,
+            "input_tokens": 929,
+            "output_tokens": 1286,
+            "reserved_output_tokens": 2048,
+            "processed_input_tokens": 929,
+            "prompt_seconds": 22.596514,
+            "inference_seconds": 230.56380104500204,
+            "finish_reason": "stop"
+          }
+        },
+        "offline_reference": {
+          "state": "invalid_python",
+          "success": false,
+          "inference": {
+            "attempt": 1,
+            "seed": 29,
+            "phase": "offline_reference",
+            "prompt_chars": 4117,
+            "input_tokens": 1156,
+            "output_tokens": 1355,
+            "reserved_output_tokens": 2048,
+            "processed_input_tokens": 1156,
+            "prompt_seconds": 23.465303,
+            "inference_seconds": 253.99098406600024,
+            "finish_reason": "stop"
+          }
+        }
+      },
+      "recheck": {
+        "evidence": "saved_plain_source_recheck",
+        "model": "qwen3-4b",
+        "original_report_sha256": "f400b2f75cd249fbf3d0a845b8860cd60a59de95eeecef5cc12e415f795dcd59",
+        "new_inference_calls": 0,
+        "binder_source_sha256": "6cd7a7a557f36bad0a2d362ca380610dcfec6fb026091813a13e78b3c5985ef9",
+        "arms": {
+          "plain_source": {
+            "state": "judged",
+            "candidate_sha256": "a95bacec0da13728d084321e543b0800594105056a775ee71d0e6dfbafe2bff1",
+            "checks": {
+              "verify": "failed",
+              "accept": "failed",
+              "regression": "failed"
+            },
+            "success": false,
+            "verification_seconds": 0.2981211100013752,
+            "public_probes_failed": [
+              "uneven_unit_steps",
+              "large_neighboring_values",
+              "finite_mean_after_large_sum"
+            ],
+            "transport_marker_removed": true,
+            "original_state": "invalid_python",
+            "original_success": false
+          },
+          "offline_reference": {
+            "state": "judged",
+            "candidate_sha256": "a1945081cd4bc7ed5f27ee46682f0ff463aec2963af7de51160ba65d2bc52d47",
+            "checks": {
+              "verify": "failed",
+              "accept": "failed",
+              "regression": "failed"
+            },
+            "success": false,
+            "verification_seconds": 0.2955585199997586,
+            "public_probes_failed": [
+              "uneven_unit_steps",
+              "large_neighboring_values",
+              "finite_mean_after_large_sum"
+            ],
+            "transport_marker_removed": true,
+            "original_state": "invalid_python",
+            "original_success": false
+          }
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "plain_source": {
+      "attempted": 1,
+      "original_passes": 0,
+      "rechecked_passes": 0,
+      "rechecked_graded": 1,
+      "passed_public_probes": 0,
+      "transport_markers_removed": 1,
+      "generated_tokens": 1286,
+      "logical_input_tokens": 929,
+      "inference_seconds": 230.56380104500204
+    },
+    "offline_reference": {
+      "attempted": 1,
+      "original_passes": 0,
+      "rechecked_passes": 0,
+      "rechecked_graded": 1,
+      "passed_public_probes": 0,
+      "transport_markers_removed": 1,
+      "generated_tokens": 1355,
+      "logical_input_tokens": 1156,
+      "inference_seconds": 253.99098406600024
+    }
+  },
+  "in_progress": [
+    "qwen35-4b"
+  ]
+}
