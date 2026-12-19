@@ -10,6 +10,8 @@ experiments showed and defines a matched comparison across model families
 and sizes.
 The [swarm citation study](swarm-citations.md) separates deterministic
 competence, scripted apparatus checks, and live distributed judgment.
+The [swarm scaling review](swarm-scaling.md) audits live populations,
+reviews published scaling curves, and specifies peer-interaction controls.
 The [capability campaign](capability-campaign.md) starts with permissive
 local references and fresh generation under the frozen evidence gate.
 The [causal collaboration study](causal-collaboration.md) compares an

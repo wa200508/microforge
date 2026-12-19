@@ -12,6 +12,10 @@ model contribution is reported separately.
 
 ## Lendline citation comparison
 
+This is a small-team experiment with three specialists and an optional
+adjudicator. For larger populations and peer-interaction controls, see
+the [swarm scaling review](swarm-scaling.md).
+
 The experiment focuses on 13 source citations on an existing development
 fixture. All arms share the same authored purpose fields from the public
 brief, the same execution-derived boundaries and trace, and the same
