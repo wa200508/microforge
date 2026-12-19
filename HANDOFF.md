@@ -57,6 +57,15 @@ Full write-up: `research/larger-smoke-transfer.md`. Runner scripts and logs:
 Nothing is running now; all processes were launched with `nohup setsid` and
 are independent of this terminal.
 
+## Opt-in reply parser (2026-12-19 13:50)
+
+`--permissive-json` is now available on `microforge` and `microbench`.
+Default remains strict; replay reports validate the recorded mode. Full suite:
+97 tests OK. Four traced matrix runs with the flag are recorded as public
+`research/results/cpu-*-permissive.json` files; the private traces are
+gitignored. Mistral baseline and hybrid each go 0/6 -> 2/6 under the option,
+gemma stays 2/6 baseline and 3/6 hybrid. Logs: `/tmp/opencode/permissive-runs/`.
+
 ## Notes / next steps
 - Results are written into the working tree but **not committed**.
 - If you want to test a truly larger model, add its GGUF to `~/stacks/ollama/models/` (mounted by the compose) and run the same command with `--model <id>`; confirm the model id via `curl http://127.0.0.1:11434/v1/models`.

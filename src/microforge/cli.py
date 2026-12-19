@@ -27,6 +27,8 @@ def common(parser):
     parser.add_argument("--seconds", type=float, default=120)
     parser.add_argument("--check-seconds", type=float, default=30)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--permissive-json", action="store_true",
+                        help="Recover JSON edit replies embedded in prose or fenced blocks")
 
 
 def local(args):
@@ -63,7 +65,7 @@ def main():
         result = run(snapshot(args.repo), args.task,
                      Replay.load(args.replay) if args.replay else local(args),
                      args.verify, args.strategy, budget(args), args.seed, artifacts=args.require_artifact, focus=args.focus,
-                     observation_plan=plan, report_contract=contract)
+                     observation_plan=plan, report_contract=contract, permissive_json=args.permissive_json)
         if args.trace:
             with private_open(args.trace) as handle:
                 handle.write(json_bytes(result.replay))
@@ -141,7 +143,8 @@ def bench_main():
                               args.workers, {"temperature": args.temperature}
                               if args.evidence in ("cpu", "deployment") else None,
                               resume=resume, on_start=on_start, check_artifacts=args.check_artifacts,
-                              on_inference=(lambda event: write_record(inference_journal, event)) if inference_journal else None)
+                              on_inference=(lambda event: write_record(inference_journal, event)) if inference_journal else None,
+                              permissive_json=args.permissive_json)
     except (ValueError, OSError, LookupError, TypeError) as exc:
         parser.exit(2, f"microbench: {exc}\n")
     print(json.dumps(report, indent=2))

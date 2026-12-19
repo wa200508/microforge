@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "evidence": "cpu",
+  "strategy": "hybrid",
+  "model": "Mistral-7B-Instruct-v0.3-Q4_K_M",
+  "seed": 0,
+  "budget": {
+    "attempts": 1,
+    "context_chars": 1200,
+    "output_tokens": 512,
+    "seconds": 120.0,
+    "check_seconds": 30.0
+  },
+  "workers": 1,
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "manifest_sha256": "cce52ddb68998cb80e80fa8c184d41b9a60b4201309120cd5993e2318564a16f",
+  "runtime_sha256": "a2511ed0f08f1aae0ddcc3d27fef5a103a61fb4cd61dda55e2cb3d7f3bdb6880",
+  "summary": {
+    "cases": 6,
+    "successes": 2,
+    "regressions": 0,
+    "regression_evaluated": 3,
+    "total_seconds": 83.15853690298536,
+    "wall_seconds": 83.158866537,
+    "inference_calls": 6,
+    "judging_seconds": 0.09543084599863505,
+    "input_tokens": 1390,
+    "output_tokens": 1608,
+    "processed_input_tokens": 455,
+    "prompt_seconds": 2.3751650000000004,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "clamp",
+      "category": "localized_repair",
+      "snapshot_sha256": "a0f0adab7007ebbd3c2841d030d831a4537819445ab29cde39d86e20bd1af56b",
+      "success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 668,
+          "input_tokens": 169,
+          "output_tokens": 122,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 1,
+          "prompt_seconds": 0.048683,
+          "inference_seconds": 6.14466702700156,
+          "finish_reason": "stop",
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.01612101399950916
+        }
+      ],
+      "agent_seconds": 6.160943837996456,
+      "total_seconds": 6.202399235000485,
+      "judging_seconds": 0.03162011999665992,
+      "failure": null
+    },
+    {
+      "id": "cart",
+      "category": "multi_file",
+      "snapshot_sha256": "3d4c0272df7fe792cad13ea444b3fdadb389d95a1d300b8bf5b071e0a4cb346a",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 859,
+          "input_tokens": 227,
+          "output_tokens": 512,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 115,
+          "prompt_seconds": 0.8815890000000001,
+          "inference_seconds": 26.579869460001646,
+          "finish_reason": "length",
+          "status": "invalid_edit",
+          "detail": "Return a JSON array of 1 to 64 edits"
+        }
+      ],
+      "agent_seconds": 26.580007807002403,
+      "total_seconds": 26.589527498996176,
+      "judging_seconds": 0,
+      "failure": "exhausted"
+    },
+    {
+      "id": "event",
+      "category": "debugging",
+      "snapshot_sha256": "9b3cb7a18c4f78b29ce952648b5c6f142886b7e6b60e887c499a200f3fbb1f03",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 676,
+          "input_tokens": 169,
+          "output_tokens": 187,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 1,
+          "prompt_seconds": 0.048784,
+          "inference_seconds": 9.421705881999515,
+          "finish_reason": "stop",
+          "status": "invalid_edit",
+          "detail": "Return a JSON array of 1 to 64 edits"
+        }
+      ],
+      "agent_seconds": 9.421830769002554,
+      "total_seconds": 9.430911186995218,
+      "judging_seconds": 0,
+      "failure": "exhausted"
+    },
+    {
+      "id": "labels",
+      "category": "refactoring",
+      "snapshot_sha256": "272c1ce0cbee4b1c6bcbddc1b0bcf09619daf1d0f7b43fcceffc2e7cc3ccc448",
+      "success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 765,
+          "input_tokens": 196,
+          "output_tokens": 263,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 1,
+          "prompt_seconds": 0.048624,
+          "inference_seconds": 13.19233983400045,
+          "finish_reason": "stop",
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.01600548200076446
+        }
+      ],
+      "agent_seconds": 13.208529292998719,
+      "total_seconds": 13.24960970399843,
+      "judging_seconds": 0.0319307050012867,
+      "failure": null
+    },
+    {
+      "id": "tally",
+      "category": "application_development",
+      "snapshot_sha256": "69c15dc7a366f4a767e0b77d31f83e6fe6f26319d64f13f2f1deb3e8d1535799",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 709,
+          "input_tokens": 181,
+          "output_tokens": 369,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 1,
+          "prompt_seconds": 0.048593000000000004,
+          "inference_seconds": 18.543146370000613,
+          "finish_reason": "stop",
+          "status": "invalid_edit",
+          "detail": "Return a JSON array of 1 to 64 edits"
+        }
+      ],
+      "agent_seconds": 18.543225888999586,
+      "total_seconds": 18.552657438995084,
+      "judging_seconds": 0,
+      "failure": "exhausted"
+    },
+    {
+      "id": "parse",
+      "category": "localized_repair",
+      "snapshot_sha256": "14e90c805055ba4ddbf97b06f6fe0c28be585999be1eafd8dce9372b5eba514b",
+      "success": false,
+      "agent_status": "unchecked",
+      "acceptance": "failed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 1800,
+          "input_tokens": 448,
+          "output_tokens": 155,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 336,
+          "prompt_seconds": 1.2988920000000002,
+          "inference_seconds": 9.0919553729982,
+          "finish_reason": "stop",
+          "status": "unchecked",
+          "files_changed": 1,
+          "verification_seconds": 6.909998774062842e-06
+        }
+      ],
+      "agent_seconds": 9.092176917998586,
+      "total_seconds": 9.133431838999968,
+      "judging_seconds": 0.03188002100068843,
+      "failure": "acceptance_failed"
+    }
+  ],
+  "sampling": {
+    "temperature": 0.2
+  },
+  "permissive_json": true
+}

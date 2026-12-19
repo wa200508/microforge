@@ -89,6 +89,32 @@ This is a single-seed, six-case diagnostic of the harness boundary. It does
 not justify changing the default parser silently: prior scores would stop
 being comparable. A versioned opt-in mode would preserve both arms.
 
+## Opt-in parser mode and matrix
+
+The probe was implemented as a versioned option rather than a default change.
+`--permissive-json` is available on both `microforge` and `microbench`; strict
+parsing remains the default. Replay reports record the mode and refuse to
+replay a trace under the other one, so both arms stay reproducible. Eight new
+unit tests cover fenced prose, multiple fences, unbalanced candidates, and
+the unchanged strict path; the full suite passes 97 tests.
+
+The smoke matrix was re-run live with `--permissive-json` and traced. Each
+trace was then replayed under both modes to isolate the parser from sampling:
+
+| Model / strategy | Strict replay | Permissive replay | Live permissive |
+| --- | ---: | ---: | ---: |
+| Mistral 7B baseline | 0/6 | 2/6 | 2/6 |
+| Mistral 7B hybrid | 0/6 | 2/6 | 2/6 |
+| gemma 4B baseline | 2/6 | 2/6 | 2/6 |
+| gemma 4B hybrid | 3/6 | 3/6 | 3/6 |
+
+The two recovered Mistral cases (`clamp`, `labels`) are the ones whose replies
+contain a valid edit array inside prose. The other four fail for reasons the
+parser cannot fix: three contain no edit array and one uses invalid JSON
+escapes. Permissive parsing makes Mistral comparable to its own intentions
+but still leaves it below the 4B Qwen reference at 4/6. gemma is unaffected,
+which is the control that makes the change safe to keep as an option.
+
 ## Reproduce
 
 ```sh
@@ -100,8 +126,10 @@ being comparable. A versioned opt-in mode would preserve both arms.
 ```
 
 Replace `--strategy` with `structured-edit` or `constrained-edit` and
-`--attempts` with `3` for the second probe. Traced replies contain private
-model output and belong in a gitignored `*.private.json` path.
+`--attempts` with `3` for the second probe. Add `--permissive-json` to enable
+recovered parsing. Traced replies contain private model output and belong in
+a gitignored `*.private.json` path; publish a public result by removing the
+`replay`, `patch`, `public_failures`, and `judge_logs` case fields.
 
 ## Result files
 

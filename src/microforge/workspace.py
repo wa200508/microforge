@@ -13,6 +13,7 @@ from pathlib import Path, PureWindowsPath
 EXCLUDED = {".git", ".venv", "node_modules", "__pycache__", ".env", ".hg", ".svn"}
 WORD = re.compile(r"[a-zA-Z_][a-zA-Z_0-9]*")
 PYTHON_FRAME = re.compile(r'^\s*File "([^"]+)", line (\d+), in ([^\r\n]+)$', re.MULTILINE)
+FENCE = re.compile(r"```[^\n]*\n(.*?)```", re.DOTALL)
 
 
 def safe_path(name):
@@ -77,15 +78,55 @@ def source_context(files, task, budget, ranked, *, complete=None):
     return "".join(blocks)
 
 
-def parse_json(reply):
+def _json_candidates(reply):
+    """Fenced blocks and balanced arrays/objects found inside a reply."""
+    for match in FENCE.finditer(reply):
+        yield match.group(1).strip()
+    for opener, closer in (("[", "]"), ("{", "}")):
+        start = reply.find(opener)
+        while start != -1:
+            depth = 0
+            in_string = False
+            escaped = False
+            for index in range(start, len(reply)):
+                char = reply[index]
+                if escaped:
+                    escaped = False
+                elif in_string and char == "\\":
+                    escaped = True
+                elif char == '"':
+                    in_string = not in_string
+                elif not in_string:
+                    if char == opener:
+                        depth += 1
+                    elif char == closer:
+                        depth -= 1
+                        if depth == 0:
+                            yield reply[start:index + 1]
+                            break
+            start = reply.find(opener, start + 1)
+
+
+def parse_json(reply, permissive=False):
     reply = reply.strip()
     if reply.startswith("```") and reply.endswith("```"):
-        reply = reply.partition("\n")[2][:-3].strip()
+        stripped = reply.partition("\n")[2][:-3].strip()
+        try:
+            return json.loads(stripped)
+        except (ValueError, TypeError):
+            if not permissive:
+                raise
+    if permissive:
+        for candidate in _json_candidates(reply):
+            try:
+                return json.loads(candidate)
+            except (ValueError, TypeError):
+                continue
     return json.loads(reply)
 
 
-def parse_edits(reply, original):
-    edits = parse_json(reply)
+def parse_edits(reply, original, permissive=False):
+    edits = parse_json(reply, permissive=permissive)
     if not isinstance(edits, list) or not edits or len(edits) > 64:
         raise ValueError("Return a JSON array of 1 to 64 edits")
     changed = {}
