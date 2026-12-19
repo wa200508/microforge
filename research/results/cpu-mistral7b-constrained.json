@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "evidence": "cpu",
+  "strategy": "constrained-edit",
+  "model": "Mistral-7B-Instruct-v0.3-Q4_K_M",
+  "seed": 0,
+  "budget": {
+    "attempts": 1,
+    "context_chars": 1200,
+    "output_tokens": 512,
+    "seconds": 120.0,
+    "check_seconds": 30.0
+  },
+  "workers": 1,
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "manifest_sha256": "cce52ddb68998cb80e80fa8c184d41b9a60b4201309120cd5993e2318564a16f",
+  "runtime_sha256": "9486501e69c631c6265344d13b1f75c2d2dc5f1dd01b244b88dfcd05ca7f7426",
+  "summary": {
+    "cases": 6,
+    "successes": 0,
+    "regressions": 0,
+    "regression_evaluated": 1,
+    "total_seconds": 57.6344778190105,
+    "wall_seconds": 57.63479441000527,
+    "inference_calls": 6,
+    "judging_seconds": 0.03159904100175481,
+    "input_tokens": 1784,
+    "output_tokens": 1105,
+    "processed_input_tokens": 268,
+    "prompt_seconds": 2.122016,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "clamp",
+      "category": "localized_repair",
+      "snapshot_sha256": "a0f0adab7007ebbd3c2841d030d831a4537819445ab29cde39d86e20bd1af56b",
+      "success": false,
+      "agent_status": "passed",
+      "acceptance": "failed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 1022,
+          "input_tokens": 274,
+          "output_tokens": 94,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 1,
+          "prompt_seconds": 0.052621,
+          "inference_seconds": 4.7512332889964455,
+          "finish_reason": "stop",
+          "schema_requested": true,
+          "refines_candidate": false,
+          "traceback_locations": 0,
+          "visible_traceback_locations": 0,
+          "line_edit_blocks": 1,
+          "response_parsed": true,
+          "edit_applied": true,
+          "validation_seconds": 0.0002445030040689744,
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.015923056998872198
+        }
+      ],
+      "agent_seconds": 4.783616098000493,
+      "total_seconds": 4.824784355005249,
+      "judging_seconds": 0.03159904100175481,
+      "failure": "acceptance_failed",
+      "preflight": {
+        "status": "passed",
+        "seconds": 0.016014474000257906
+      }
+    },
+    {
+      "id": "cart",
+      "category": "multi_file",
+      "snapshot_sha256": "3d4c0272df7fe792cad13ea444b3fdadb389d95a1d300b8bf5b071e0a4cb346a",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 1267,
+          "input_tokens": 359,
+          "output_tokens": 282,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 152,
+          "prompt_seconds": 1.021557,
+          "inference_seconds": 15.072812371996406,
+          "finish_reason": "stop",
+          "schema_requested": true,
+          "refines_candidate": false,
+          "traceback_locations": 0,
+          "visible_traceback_locations": 0,
+          "failure_stage": "invalid_operation",
+          "validation_seconds": 3.576900053303689e-05,
+          "status": "invalid_edit",
+          "detail": "Create requires line 1 and count 0"
+        }
+      ],
+      "agent_seconds": 15.088874945002317,
+      "total_seconds": 15.098109329999716,
+      "judging_seconds": 0,
+      "failure": "exhausted",
+      "preflight": {
+        "status": "passed",
+        "seconds": 0.01579062100063311
+      }
+    },
+    {
+      "id": "event",
+      "category": "debugging",
+      "snapshot_sha256": "9b3cb7a18c4f78b29ce952648b5c6f142886b7e6b60e887c499a200f3fbb1f03",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 1032,
+          "input_tokens": 275,
+          "output_tokens": 128,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 1,
+          "prompt_seconds": 0.052044,
+          "inference_seconds": 6.518493827999919,
+          "finish_reason": "stop",
+          "schema_requested": true,
+          "refines_candidate": false,
+          "traceback_locations": 0,
+          "visible_traceback_locations": 0,
+          "failure_stage": "invalid_operation",
+          "validation_seconds": 3.5869001294486225e-05,
+          "status": "invalid_edit",
+          "detail": "Create requires line 1 and count 0"
+        }
+      ],
+      "agent_seconds": 6.534542652996606,
+      "total_seconds": 6.543676672001311,
+      "judging_seconds": 0,
+      "failure": "exhausted",
+      "preflight": {
+        "status": "passed",
+        "seconds": 0.015863740001805127
+      }
+    },
+    {
+      "id": "labels",
+      "category": "refactoring",
+      "snapshot_sha256": "272c1ce0cbee4b1c6bcbddc1b0bcf09619daf1d0f7b43fcceffc2e7cc3ccc448",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 1153,
+          "input_tokens": 319,
+          "output_tokens": 253,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 112,
+          "prompt_seconds": 0.893127,
+          "inference_seconds": 13.574245759002224,
+          "finish_reason": "stop",
+          "schema_requested": true,
+          "refines_candidate": false,
+          "traceback_locations": 0,
+          "visible_traceback_locations": 0,
+          "failure_stage": "invalid_edit_target",
+          "validation_seconds": 6.883800233481452e-05,
+          "status": "invalid_edit",
+          "detail": "FILE must name a new file once: labels.py"
+        }
+      ],
+      "agent_seconds": 13.590425771995797,
+      "total_seconds": 13.599595339997904,
+      "judging_seconds": 0,
+      "failure": "exhausted",
+      "preflight": {
+        "status": "passed",
+        "seconds": 0.015923699000268243
+      }
+    },
+    {
+      "id": "tally",
+      "category": "application_development",
+      "snapshot_sha256": "69c15dc7a366f4a767e0b77d31f83e6fe6f26319d64f13f2f1deb3e8d1535799",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 1066,
+          "input_tokens": 285,
+          "output_tokens": 260,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 1,
+          "prompt_seconds": 0.051526,
+          "inference_seconds": 13.079703190996952,
+          "finish_reason": "stop",
+          "schema_requested": true,
+          "refines_candidate": false,
+          "traceback_locations": 0,
+          "visible_traceback_locations": 0,
+          "failure_stage": "invalid_edit_target",
+          "validation_seconds": 9.332699846709147e-05,
+          "status": "invalid_edit",
+          "detail": "Replacement must only touch visible lines: README.md:3-3"
+        }
+      ],
+      "agent_seconds": 13.095919072999095,
+      "total_seconds": 13.1051537500025,
+      "judging_seconds": 0,
+      "failure": "exhausted",
+      "preflight": {
+        "status": "passed",
+        "seconds": 0.016023158001189586
+      }
+    },
+    {
+      "id": "parse",
+      "category": "localized_repair",
+      "snapshot_sha256": "14e90c805055ba4ddbf97b06f6fe0c28be585999be1eafd8dce9372b5eba514b",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 1035,
+          "input_tokens": 272,
+          "output_tokens": 88,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 1,
+          "prompt_seconds": 0.051141,
+          "inference_seconds": 4.453405257998384,
+          "finish_reason": "stop",
+          "schema_requested": true,
+          "refines_candidate": false,
+          "traceback_locations": 0,
+          "visible_traceback_locations": 0,
+          "failure_stage": "invalid_edit_target",
+          "validation_seconds": 7.007800013525411e-05,
+          "status": "invalid_edit",
+          "detail": "Replacement must only touch visible lines: settings.py:3-3"
+        }
+      ],
+      "agent_seconds": 4.453847646997019,
+      "total_seconds": 4.463158372003818,
+      "judging_seconds": 0,
+      "failure": "exhausted"
+    }
+  ],
+  "sampling": {
+    "temperature": 0.2
+  }
+}

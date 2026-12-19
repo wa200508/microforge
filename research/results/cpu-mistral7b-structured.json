@@ -1,0 +1,277 @@
+{
+  "schema": 1,
+  "evidence": "cpu",
+  "strategy": "structured-edit",
+  "model": "Mistral-7B-Instruct-v0.3-Q4_K_M",
+  "seed": 0,
+  "budget": {
+    "attempts": 1,
+    "context_chars": 1200,
+    "output_tokens": 512,
+    "seconds": 120.0,
+    "check_seconds": 30.0
+  },
+  "workers": 1,
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "manifest_sha256": "cce52ddb68998cb80e80fa8c184d41b9a60b4201309120cd5993e2318564a16f",
+  "runtime_sha256": "9486501e69c631c6265344d13b1f75c2d2dc5f1dd01b244b88dfcd05ca7f7426",
+  "summary": {
+    "cases": 6,
+    "successes": 0,
+    "regressions": 0,
+    "regression_evaluated": 0,
+    "total_seconds": 85.49141986700852,
+    "wall_seconds": 85.49176519799948,
+    "inference_calls": 6,
+    "judging_seconds": 0,
+    "input_tokens": 1784,
+    "output_tokens": 1589,
+    "processed_input_tokens": 749,
+    "prompt_seconds": 5.701840000000001,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "clamp",
+      "category": "localized_repair",
+      "snapshot_sha256": "a0f0adab7007ebbd3c2841d030d831a4537819445ab29cde39d86e20bd1af56b",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 1022,
+          "input_tokens": 274,
+          "output_tokens": 221,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 274,
+          "prompt_seconds": 1.164468,
+          "inference_seconds": 12.285759133999818,
+          "finish_reason": "stop",
+          "schema_requested": false,
+          "refines_candidate": false,
+          "traceback_locations": 0,
+          "visible_traceback_locations": 0,
+          "failure_stage": "invalid_response_syntax",
+          "validation_seconds": 3.262900281697512e-05,
+          "status": "invalid_edit",
+          "detail": "Expecting value: line 1 column 2 (char 1)"
+        }
+      ],
+      "agent_seconds": 12.302084800998273,
+      "total_seconds": 12.311665910005104,
+      "judging_seconds": 0,
+      "failure": "exhausted",
+      "preflight": {
+        "status": "passed",
+        "seconds": 0.016103793001093436
+      }
+    },
+    {
+      "id": "cart",
+      "category": "multi_file",
+      "snapshot_sha256": "3d4c0272df7fe792cad13ea444b3fdadb389d95a1d300b8bf5b071e0a4cb346a",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 1267,
+          "input_tokens": 359,
+          "output_tokens": 425,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 152,
+          "prompt_seconds": 1.024553,
+          "inference_seconds": 22.29297383499943,
+          "finish_reason": "stop",
+          "schema_requested": false,
+          "refines_candidate": false,
+          "traceback_locations": 0,
+          "visible_traceback_locations": 0,
+          "failure_stage": "invalid_response_syntax",
+          "validation_seconds": 1.8069003999698907e-05,
+          "status": "invalid_edit",
+          "detail": "Expecting value: line 1 column 2 (char 1)"
+        }
+      ],
+      "agent_seconds": 22.30916595600138,
+      "total_seconds": 22.318583221000154,
+      "judging_seconds": 0,
+      "failure": "exhausted",
+      "preflight": {
+        "status": "passed",
+        "seconds": 0.01593516799766803
+      }
+    },
+    {
+      "id": "event",
+      "category": "debugging",
+      "snapshot_sha256": "9b3cb7a18c4f78b29ce952648b5c6f142886b7e6b60e887c499a200f3fbb1f03",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 1032,
+          "input_tokens": 275,
+          "output_tokens": 195,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 68,
+          "prompt_seconds": 0.875155,
+          "inference_seconds": 10.63083072000154,
+          "finish_reason": "stop",
+          "schema_requested": false,
+          "refines_candidate": false,
+          "traceback_locations": 0,
+          "visible_traceback_locations": 0,
+          "failure_stage": "invalid_response_syntax",
+          "validation_seconds": 1.5960002201609313e-05,
+          "status": "invalid_edit",
+          "detail": "Expecting value: line 1 column 2 (char 1)"
+        }
+      ],
+      "agent_seconds": 10.646968736000417,
+      "total_seconds": 10.656100000000151,
+      "judging_seconds": 0,
+      "failure": "exhausted",
+      "preflight": {
+        "status": "passed",
+        "seconds": 0.01597058000334073
+      }
+    },
+    {
+      "id": "labels",
+      "category": "refactoring",
+      "snapshot_sha256": "272c1ce0cbee4b1c6bcbddc1b0bcf09619daf1d0f7b43fcceffc2e7cc3ccc448",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 1153,
+          "input_tokens": 319,
+          "output_tokens": 346,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 112,
+          "prompt_seconds": 0.881076,
+          "inference_seconds": 18.257334850000916,
+          "finish_reason": "stop",
+          "schema_requested": false,
+          "refines_candidate": false,
+          "traceback_locations": 0,
+          "visible_traceback_locations": 0,
+          "failure_stage": "invalid_response_syntax",
+          "validation_seconds": 1.6348996723536402e-05,
+          "status": "invalid_edit",
+          "detail": "Expecting value: line 1 column 2 (char 1)"
+        }
+      ],
+      "agent_seconds": 18.273468065999623,
+      "total_seconds": 18.282569672002865,
+      "judging_seconds": 0,
+      "failure": "exhausted",
+      "preflight": {
+        "status": "passed",
+        "seconds": 0.015927952001220547
+      }
+    },
+    {
+      "id": "tally",
+      "category": "application_development",
+      "snapshot_sha256": "69c15dc7a366f4a767e0b77d31f83e6fe6f26319d64f13f2f1deb3e8d1535799",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 1066,
+          "input_tokens": 285,
+          "output_tokens": 257,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 78,
+          "prompt_seconds": 0.8825660000000001,
+          "inference_seconds": 13.77471906899882,
+          "finish_reason": "stop",
+          "schema_requested": false,
+          "refines_candidate": false,
+          "traceback_locations": 0,
+          "visible_traceback_locations": 0,
+          "failure_stage": "invalid_response_syntax",
+          "validation_seconds": 1.5769001038279384e-05,
+          "status": "invalid_edit",
+          "detail": "Expecting value: line 1 column 2 (char 1)"
+        }
+      ],
+      "agent_seconds": 13.790723190999415,
+      "total_seconds": 13.799888616005774,
+      "judging_seconds": 0,
+      "failure": "exhausted",
+      "preflight": {
+        "status": "passed",
+        "seconds": 0.015889365000475664
+      }
+    },
+    {
+      "id": "parse",
+      "category": "localized_repair",
+      "snapshot_sha256": "14e90c805055ba4ddbf97b06f6fe0c28be585999be1eafd8dce9372b5eba514b",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 1035,
+          "input_tokens": 272,
+          "output_tokens": 145,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 65,
+          "prompt_seconds": 0.8740220000000001,
+          "inference_seconds": 8.112993455004471,
+          "finish_reason": "stop",
+          "schema_requested": false,
+          "refines_candidate": false,
+          "traceback_locations": 0,
+          "visible_traceback_locations": 0,
+          "failure_stage": "invalid_response_syntax",
+          "validation_seconds": 1.6009995306376368e-05,
+          "status": "invalid_edit",
+          "detail": "Expecting value: line 1 column 2 (char 1)"
+        }
+      ],
+      "agent_seconds": 8.113378374000604,
+      "total_seconds": 8.12261244799447,
+      "judging_seconds": 0,
+      "failure": "exhausted"
+    }
+  ],
+  "sampling": {
+    "temperature": 0.2
+  }
+}
