@@ -20,6 +20,8 @@ The [executable prediction study](rule-predictions.md) compares direct
 predictions with reusable rules on changed probe inputs.
 The [Spread repair study](spread-repair-study.md) compares candidate
 revisions with and without measured numerical counterexamples.
+The [call binding study](call-binding-study.md) compares a model's
+library choices with enumeration guided by public tests.
 
 These are development experiments on six bundled synthetic fixtures. Each strategy gets one attempt, a 1,200-character repository context limit, at most 512 generated tokens per task, and seed 0. Baseline orders files by path. Hybrid ranks by task terms while keeping the same edit and verification scaffold. The `parse` fixture exercises ranking under truncation. Independent acceptance, compilation, and regression commands score emitted candidates.
 
