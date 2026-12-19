@@ -84,6 +84,33 @@ unknowns. The rules made three wrong predictions on the public
 inputs. They carried the same transaction error to the next batch
 size. [Measurements](expanded/results/rule-predictions-cpu.json)
 
+## Original comparison across both checkpoints
+
+| Arm | Prediction matches | Wrong predictions | Unknown predictions on specified outcomes | Correct diagnoses | Wrong diagnoses | No diagnosis |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Direct predictions, public inputs | 21/36 | 13 | 2 | 0/4 | 2 | 2 |
+| Rules, public inputs | 10/36 | 7 | 19 | 0/4 | 1 | 3 |
+| Rules, changed inputs | 17/60 | 12 | 31 | 0/4 | 1 | 3 |
+
+The public arms used 3,474 generated tokens for direct predictions and
+3,157 for rules. Prediction and decoding took 478 and 431 seconds,
+respectively. Rule replay on changed inputs reused the four saved
+completions. Observed process high-water RSS was 4.73 GiB for Qwen3 and
+3.40 GiB for Qwen3.5.
+
+Both models submitted three compilable Quarry rules. Qwen3.5 repeated
+the mistaken prediction that an interruption before commit preserves
+the first insert under unconditional reapplication. The selector chose
+the receipt-dependent diagnosis after observing a single set of rows
+on repeat. That test result is compatible with all three reference
+hypotheses.
+
+On Spread, Qwen3.5 submitted two arithmetic expressions that the
+interpreter rejected and one that returned a boolean where a label was
+required. Qwen3 had three syntax rejections. None of the original
+Spread rule predictions reached the selector as concrete valid
+outcomes. [Complete comparison data](expanded/results/rule-predictions-cpu.json)
+
 ## Numerical interface diagnostic
 
 The initial Qwen3 Spread run returned arithmetic expressions using
