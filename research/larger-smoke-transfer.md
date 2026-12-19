@@ -133,6 +133,20 @@ at this sample size. gemma is identical across all three seeds, reinforcing
 that the parser option is neutral for replies that already parse. These are
 still development probes on six cases, not a performance estimate.
 
+Each trace was also replayed under strict parsing, giving a fully paired
+control across all twelve runs:
+
+| Model / strategy | Strict (seeds 0/1/2) | Permissive (seeds 0/1/2) |
+| --- | --- | --- |
+| Mistral 7B baseline | 0 / 0 / 0 | 2 / 2 / 1 |
+| Mistral 7B hybrid | 0 / 0 / 0 | 2 / 2 / 2 |
+| gemma 4B baseline | 2 / 2 / 2 | 2 / 2 / 2 |
+| gemma 4B hybrid | 3 / 3 / 3 | 3 / 3 / 3 |
+
+The parser effect is consistent in direction for Mistral and absent for
+gemma under identical replies, which is the strongest evidence in this probe
+that the change recovers lost edits rather than changing model behavior.
+
 ## Reproduce
 
 ```sh
