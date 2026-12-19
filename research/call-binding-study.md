@@ -23,7 +23,10 @@ original fixtures and independent judges supply the behavioral checks.
 | Public-test enumeration | Conventional code enumerates the same calls and takes the first candidate that passes public checks. |
 
 The two model encodings share the same call permissions and compiler.
-The compiler validates each request against the registered snapshot,
+Both use a schema-constrained JSON envelope. The expression arm leaves
+the string contents open, while the typed arm also constrains routine
+and argument names to enumerated choices. The compiler checks arity and
+argument position, validates each request against the registered snapshot,
 requires a unique target expression inside its declared function, and
 preserves the surrounding source. The reviewer works within supplied
 expression sites and routine catalogues. The Spread diagnostic note
@@ -71,3 +74,24 @@ Repeat using the Qwen3.5 weights, `qwen35-4b` alias and
 `causal-qwen35-4b.json` profile in fresh directories. Each live arm
 reserves 1,024 generated tokens and 420 seconds. A resumed journal
 keeps an interrupted call and reuses completed proposals.
+
+## First checkpoint
+
+Qwen3 4B completed all four requests and every proposal compiled.
+On Spread both formats selected `statistics.pvariance(values, mean)`.
+Supplying the rounded center reproduces the numerical error that the
+routine can avoid when called with `values` alone. Both proposals failed
+public and independent acceptance while passing regression.
+
+On Relay the expression proposal selected `copy.copy(options)` and
+failed the nested-state checks. The typed proposal selected
+`copy.deepcopy(options)` and passed all checks, saving two candidate
+checks relative to enumeration. That call took about 100 seconds of
+inference and decoding on this host. The deterministic public search
+and acceptance and regression checks took about 1.2 seconds in total.
+
+An exhaustive diagnostic across the predeclared options found one
+passing binding among 18 on Spread and one among three on Relay. For
+each case the diagnostic enumerated `case.bindings.plans()`, applied
+each binding, and independently judged the public survivors. Qwen3.5
+results are pending in the [CPU results](expanded/results/call-binding-cpu.json).

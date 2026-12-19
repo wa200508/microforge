@@ -11,7 +11,7 @@
     "gpu_layers": 0
   },
   "server_high_water_rss_bytes": {
-    "qwen3-4b": null,
+    "qwen3-4b": 5095677952,
     "qwen35-4b": null
   },
   "controls": {
@@ -133,40 +133,52 @@
       }
     }
   },
+  "exhaustive_public_catalogue_diagnostic": {
+    "spread": {
+      "catalogue_size": 18,
+      "public_passes": 1,
+      "independent_passes": 1
+    },
+    "relay": {
+      "catalogue_size": 3,
+      "public_passes": 1,
+      "independent_passes": 1
+    }
+  },
   "live_aggregates": {
     "expressions": {
-      "attempted": 1,
-      "compiled": 1,
+      "attempted": 2,
+      "compiled": 2,
       "successful": 0,
       "passing_public": 0,
       "passing_acceptance": 0,
-      "passing_regression": 1,
-      "inference_calls": 1,
-      "generated_tokens": 541,
-      "logical_input_tokens": 790,
-      "processed_input_tokens": 790,
-      "inference_and_decode_seconds": 92.32889508200606,
-      "dispatch_seconds": 0.0011196809937246144,
-      "prompt_seconds": 14.561468999999999,
-      "verification_seconds": 0.19604486800380982,
-      "compiled_binding_seconds": 0.0015859939958318137
+      "passing_regression": 2,
+      "inference_calls": 2,
+      "generated_tokens": 1069,
+      "logical_input_tokens": 1683,
+      "processed_input_tokens": 1683,
+      "inference_and_decode_seconds": 186.74795879500743,
+      "dispatch_seconds": 0.002420213997538667,
+      "prompt_seconds": 30.938688,
+      "verification_seconds": 1.258323834001203,
+      "compiled_binding_seconds": 0.005716572995879687
     },
     "typed_calls": {
-      "attempted": 1,
-      "compiled": 1,
-      "successful": 0,
-      "passing_public": 0,
-      "passing_acceptance": 0,
-      "passing_regression": 1,
-      "inference_calls": 1,
-      "generated_tokens": 568,
-      "logical_input_tokens": 782,
-      "processed_input_tokens": 782,
-      "inference_and_decode_seconds": 92.74754752199806,
-      "dispatch_seconds": 0.0012576279987115413,
-      "prompt_seconds": 14.459004,
-      "verification_seconds": 0.16129128899774514,
-      "compiled_binding_seconds": 0.0006101110047893599
+      "attempted": 2,
+      "compiled": 2,
+      "successful": 1,
+      "passing_public": 1,
+      "passing_acceptance": 1,
+      "passing_regression": 2,
+      "inference_calls": 2,
+      "generated_tokens": 1109,
+      "logical_input_tokens": 1667,
+      "processed_input_tokens": 1667,
+      "inference_and_decode_seconds": 193.01977543999965,
+      "dispatch_seconds": 0.0028779889980796725,
+      "prompt_seconds": 32.026429,
+      "verification_seconds": 1.1968408959946828,
+      "compiled_binding_seconds": 0.0028054570066160522
     }
   },
   "fresh_live": [
@@ -304,10 +316,131 @@
           }
         }
       }
+    },
+    {
+      "case": "relay",
+      "profile": {
+        "evidence": "cpu",
+        "checkpoint": "Qwen/Qwen3-4B-GGUF@bc640142c66e1fdd12af0bd68f40445458f3869b",
+        "weight_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+        "quantization": "Q4_K_M",
+        "backend_revision": "llama.cpp b13146 ade310008, CPU, two threads, 16384 context, one slot, reasoning on with 512 tokens per call, prompt caching and repacking off",
+        "model": "qwen3-4b",
+        "api": "openai",
+        "endpoint": "http://127.0.0.1:18082/v1",
+        "temperature": 0.6,
+        "seed": 29
+      },
+      "snapshot_sha256": "bc4690405332e1e052105a205d65506132c65e2548ae8951a7d049e1505799dc",
+      "packet_sha256": "2ecb80d7a9ae0e001a37e86839bfe9168255c946b2ed738b2205a85d63436717",
+      "runtime_sha256": "9486501e69c631c6265344d13b1f75c2d2dc5f1dd01b244b88dfcd05ca7f7426",
+      "source_sha256": {
+        "call_binding_study.py": "41221bedec9913a70fcb7ccd3444c46dedf25dc5bc2c10f8d2f215d6809c06ef",
+        "call_binding.py": "88005a7501b20518f8da11979b0f9a3fdc5258def0f7c56f7e82b2a9f16edd6c",
+        "call_binding_cases.py": "ae84b0a0993e8c47f469b6ed66a86944e995e36d5320d002d1da4482db38c9ef"
+      },
+      "manifest_sha256": "1bed13819c6a5a799184dbf6abb56e47b0b17eb5fdc8df598d3ca42bd44f97b6",
+      "judge_sha256": {
+        "support/relay_judge.py": "eea8ddda4d544ea195c7baa303a25e8be27b5a1e3c754b57bdba1338b7fcc6e5",
+        "support/relay_format.py": "9da8e6f543f7515644be18d2637fce10abca82338a28acaecf1ccc788274121b"
+      },
+      "public_evidence_sha256": "bedb20efe85763134ea53c3b449ecabe651480827bdc36146397d7c28010402a",
+      "tokens_per_call": 1024,
+      "seconds_per_call": 420,
+      "evidence": "fresh_live",
+      "arms": {
+        "expressions": {
+          "state": "judged",
+          "bindings": {
+            "plugin_options": {
+              "call": "copy.copy",
+              "arguments": [
+                "options"
+              ]
+            }
+          },
+          "candidate_sha256": "5f00fe30abe2c20fbd56cbae9bd063b45134e34528caedb0e6f3ec0706c8083b",
+          "checks": {
+            "public": "failed",
+            "accept": "failed",
+            "regression": "passed"
+          },
+          "success": false,
+          "verification_seconds": 1.0622789659973932,
+          "binding_seconds": 0.004130579000047874,
+          "resources": {
+            "dispatches": [
+              {
+                "id": "expressions",
+                "reserved_tokens": 1024,
+                "dispatch_seconds": 0.0013005330038140528,
+                "input_tokens": 893,
+                "output_tokens": 528,
+                "seed": 29,
+                "schema_requested": true,
+                "inference_requested": true,
+                "processed_input_tokens": 893,
+                "prompt_seconds": 16.377219,
+                "finish_reason": "stop",
+                "inference_and_decode_seconds": 94.41906371300138,
+                "state": "completed"
+              }
+            ],
+            "inference_calls": 1,
+            "reserved_output_tokens": 1024,
+            "generated_tokens": 528,
+            "logical_input_tokens": 893,
+            "processed_input_tokens": 893
+          }
+        },
+        "typed_calls": {
+          "state": "judged",
+          "bindings": {
+            "plugin_options": {
+              "arguments": [
+                "options"
+              ],
+              "call": "copy.deepcopy"
+            }
+          },
+          "candidate_sha256": "510cf9ebf2f2b5c19fce7d9e3681ebd9bf023e734bd0e599edf7ce0c244bb02b",
+          "checks": {
+            "public": "passed",
+            "accept": "passed",
+            "regression": "passed"
+          },
+          "success": true,
+          "verification_seconds": 1.0355496069969377,
+          "binding_seconds": 0.0021953460018266924,
+          "resources": {
+            "dispatches": [
+              {
+                "id": "typed_calls",
+                "reserved_tokens": 1024,
+                "dispatch_seconds": 0.0016203609993681312,
+                "input_tokens": 885,
+                "output_tokens": 541,
+                "seed": 29,
+                "schema_requested": true,
+                "inference_requested": true,
+                "processed_input_tokens": 885,
+                "prompt_seconds": 17.567425,
+                "finish_reason": "stop",
+                "inference_and_decode_seconds": 100.27222791800159,
+                "state": "completed"
+              }
+            ],
+            "inference_calls": 1,
+            "reserved_output_tokens": 1024,
+            "generated_tokens": 541,
+            "logical_input_tokens": 885,
+            "processed_input_tokens": 885
+          }
+        }
+      }
     }
   ],
   "in_progress": [
-    "qwen3-4b-relay",
     "qwen35-4b-spread",
     "qwen35-4b-relay"
   ]
