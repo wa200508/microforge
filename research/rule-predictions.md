@@ -1,0 +1,66 @@
+# Executable predictions for causal probes
+
+The prediction study showed how a wrong model prediction can undermine
+an accurate test. This experiment asks whether a model can express each
+proposed mechanism as a small reusable rule. The runtime evaluates the
+rule to obtain predictions, selects probes, and eliminates contradicted
+hypotheses. [Prediction study](prediction-study.md)
+
+## Comparison
+
+Quarry tests duplicate inventory rows after a process interruption.
+Its probes vary batch size and interruption point. Spread tests the
+loss of population variance. Its probes vary offset, input separation,
+rounding, and overflow. Both use the existing starter implementations.
+Each model receives the same hypothetical mechanisms, fields, and three
+public probe inputs in both arms.
+
+| Arm | Model output | Assessment |
+| --- | --- | --- |
+| Direct predictions | A label for each public probe and hypothesis | Prediction accuracy and diagnosis on public inputs |
+| Executable rules | One scalar Python expression per hypothesis | The same public assessment, plus replay on five additional inputs per fixture |
+
+The expression interpreter supports named input fields, scalar arguments,
+arithmetic, comparisons, boolean operators, conditionals, and round.
+It bounds expression and integer sizes and evaluates an explicit syntax
+tree. The runner records syntax rejection, invalid computed outcomes,
+unknown predictions, and incorrect concrete predictions separately.
+
+The two arms use one inference call each at the same seed, token cap,
+and wall-clock limit. They use the same two-probe selector. Transfer
+inputs are fixed before inference and withheld from both prompts.
+The saved rules predict them with zero additional model calls. Reference
+predictions and the observed fixture behavior assess the predictions
+and the selected diagnosis independently. A rule should improve
+supported diagnoses or reduce incorrect predictions under comparable
+resources, and preserve useful predictions on additional inputs.
+A partial rule, a wrong diagnosis and abstention are reported explicitly.
+
+This screen uses two existing development fixtures and one seed on each
+of Qwen3 4B and Qwen3.5 4B. It measures the ability to express supplied
+mechanisms. The authored control checks all 48 prediction cells across
+public and transfer inputs and executes all 16 probes on the existing
+fixtures. It also checks rejection of unsupported expressions and
+invalid arithmetic.
+
+## Run
+
+```sh
+python research/expanded/rule_prediction_study.py --check-controls
+
+llama-server -m /path/to/qwen3-4b.gguf --alias qwen3-4b --host 127.0.0.1 --port 18082 \
+  -ngl 0 -t 2 -c 16384 -np 1 --no-repack --cache-ram 0 --no-cache-prompt \
+  --reasoning on --reasoning-format deepseek --reasoning-budget 768
+for case in quarry spread; do
+  python research/expanded/rule_prediction_study.py --case "$case" \
+    --state "/private/rule-predictions-qwen3-$case" \
+    --profile benchmarks/expanded/profiles/rule-prediction-qwen3-4b.json \
+    --weights /path/to/qwen3-4b.gguf
+done
+```
+
+Repeat with the Qwen3.5 GGUF, server alias `qwen35-4b`, and profile
+`rule-prediction-qwen35-4b.json`. Use separate state directories.
+Each call reserves up to 1,536 generated tokens and 540 seconds. The
+runner reuses completed calls and probes when resumed. An interrupted
+request keeps its dispatch record and unknown final usage.
