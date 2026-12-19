@@ -83,3 +83,43 @@ The direct table scored 5/9, with two wrong predictions and two
 unknowns. The rules made three wrong predictions on the public
 inputs. They carried the same transaction error to the next batch
 size. [Measurements](expanded/results/rule-predictions-cpu.json)
+
+## Numerical interface diagnostic
+
+The initial Qwen3 Spread run returned arithmetic expressions using
+squares, two-argument rounding, and maximum. The interpreter rejected
+all three. Some expressions also returned a number where the original
+interface expected a label. This follow-up measures the effect of
+allowing ordinary arithmetic and deriving the label from the numeric
+variance.
+
+The diagnostic first reruns the saved expressions through the numerical
+interface. It then requests fresh numeric expressions on both checkpoints
+with the same hypotheses, public inputs, seed, and resource cap. Each
+new rule also runs on the same five withheld inputs. The numerical
+interface supports literal squaring, bounded rounding precision, absolute
+value, and two-argument minimum and maximum. It reports numeric
+exceptions and invalid variance separately from parse errors.
+
+This diagnostic was added after observing the Qwen3 Spread result. The
+replay applies the new interpreter and numeric projection to the saved
+formulas with zero model calls. The fresh runs also change the prompt.
+On Qwen3, the replay compiled all three formulas and recovered six of nine
+public predictions and twelve of fifteen changed-input predictions.
+The public diagnosis was wrong. One changed input triggered overflow
+when evaluating an explicit square.
+
+```sh
+python research/expanded/numeric_rule_diagnostic.py --check-controls
+python research/expanded/numeric_rule_diagnostic.py \
+  --previous /private/rule-predictions-qwen3-spread \
+  --state /private/saved-numeric-qwen3
+python research/expanded/numeric_rule_diagnostic.py \
+  --state /private/fresh-numeric-qwen3 \
+  --profile benchmarks/expanded/profiles/rule-prediction-qwen3-4b.json \
+  --weights /path/to/qwen3-4b.gguf
+```
+
+Use the commit recorded in the main results to rerun the original
+comparison. The numerical diagnostic has its own interpreter and runner
+digests in its measurements.

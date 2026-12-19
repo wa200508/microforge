@@ -32,10 +32,10 @@ RULES = ("Provide one executable Python expression string per hypothesis, genera
          "Use multiplication for squares and None for unspecified outcomes.")
 
 
-def get_rules(kernel, name, packet, seed):
+def get_rules(kernel, name, packet, seed, goal=RULES):
     schema = object_schema({claim: {"type": "string"} for claim in PANEL[name].choices})
     if "rules" not in kernel.results():
-        kernel.add(Agent("rules", "reviewer", RULES, packet, max_tokens=MAX_TOKENS,
+        kernel.add(Agent("rules", "reviewer", goal, packet, max_tokens=MAX_TOKENS,
                          max_seconds=MAX_SECONDS, output_schema=schema))
     if kernel.results()["rules"]["state"] == "pending":
         kernel.dispatch(tokens=MAX_TOKENS, seconds=MAX_SECONDS, seed=seed, identity="rules")

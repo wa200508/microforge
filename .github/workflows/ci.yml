@@ -74,6 +74,7 @@ jobs:
       - run: python research/expanded/causal_collaboration.py --case quarry --check-probes --state "$RUNNER_TEMP/quarry-collaboration-control"
       - run: python research/expanded/prediction_study.py --check-controls
       - run: python research/expanded/rule_prediction_study.py --check-controls
+      - run: python research/expanded/numeric_rule_diagnostic.py --check-controls
       - run: python research/expanded/evidence_controls.py
       - run: python research/expanded/organization_probe.py --output "$RUNNER_TEMP/organization-study"
       - run: python research/expanded/organization_probe.py --output "$RUNNER_TEMP/organization-staffing" --line-contract --staffing-choices --arm single --arm executive --require-pass
