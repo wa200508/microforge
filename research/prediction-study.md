@@ -82,3 +82,20 @@ The measured outcome is compatible with either transaction boundary.
 The publication probe would distinguish them, and the runtime stopped
 after the first probe because the predicted consequences gave it a
 single candidate. [Measurements](expanded/results/prediction-study-cpu.json)
+
+## Coverage audit
+
+After the first result, I checked how the stopping rule affected the
+incorrect diagnosis. The coverage audit holds the saved prediction
+tables fixed, measures every declared probe, and applies each observed
+outcome. It runs zero new inference calls and leaves the live outcomes
+as recorded.
+
+On the first Lendline case, the publication test ruled out the only
+remaining candidate. Both tables ended with every hypothesis ruled out.
+The extra test exposed an inconsistency in the predictions. Correcting
+the predictions would still be necessary to recover the right diagnosis.
+
+```sh
+python research/expanded/prediction_coverage_audit.py /private/predictions-qwen3-lendline
+```
