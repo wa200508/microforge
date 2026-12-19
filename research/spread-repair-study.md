@@ -98,3 +98,23 @@ input and both supplied counterexamples.
 The source and counterexample revisions used 1,286 and 1,400 generated
 tokens, respectively. The updated bridge reproduced both verdicts.
 [Measurements](expanded/results/spread-repair-cpu.json)
+
+## Completed repair comparison
+
+| Reviewer input | Passed all checks | Judged candidates | Invalid Python | Generated tokens |
+| --- | ---: | ---: | ---: | ---: |
+| Source and public smoke result | 0/4 | 2 | 2 | 4,884 |
+| Source, public smoke result, and counterexamples | 0/4 | 3 | 1 | 5,951 |
+
+The counterexample arm used about 22% more generated tokens. All
+eight verdicts matched in the updated bridge recheck, and all five
+executed candidates failed at least one of the four public numerical
+probes. The two normalized-large Qwen3 revisions failed all four of
+those probes.
+
+Each of the three invalid Qwen3.5 Python outputs ended in a standalone
+unmatched closing brace. A post-run diagnostic removed only that final
+line and reran the tests. One candidate recovered smoke and regression.
+All three failed independent acceptance. That leaves a behavioral defect
+in each candidate after repairing the syntax. The live results retain
+the original outputs and verdicts. [Complete measurements](expanded/results/spread-repair-cpu.json)
