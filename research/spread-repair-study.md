@@ -84,3 +84,17 @@ verdict and findings from the larger public probe panel.
 python research/expanded/spread_repair_study.py \
   --previous /private/spread-repair-qwen3-rounded_center
 ```
+
+## First matched pair
+
+Qwen3 4B failed smoke, acceptance, and regression on both revisions of
+the rounded-center implementation. The source reviewer reverted to the
+raw-moment formula. The counterexample reviewer switched to an online
+update. Its variance accumulator multiplied the old deviation by
+the raw reading. The second factor in that update needs the deviation
+from the updated mean. The revision consequently failed an ordinary
+input and both supplied counterexamples.
+
+The source and counterexample revisions used 1,286 and 1,400 generated
+tokens, respectively. The updated bridge reproduced both verdicts.
+[Measurements](expanded/results/spread-repair-cpu.json)
