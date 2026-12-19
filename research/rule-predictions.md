@@ -150,3 +150,31 @@ python research/expanded/numeric_rule_diagnostic.py \
 Use the commit recorded in the main results to rerun the original
 comparison. The numerical diagnostic has its own interpreter and runner
 digests in its measurements.
+
+### Numerical outcomes
+
+| Checkpoint and input | Public matches | Changed-input matches | Public diagnosis | Changed-input diagnosis | New generated tokens |
+| --- | ---: | ---: | --- | --- | ---: |
+| Qwen3, saved expressions | 6/9 | 12/15 | Wrong | No diagnosis | 0 |
+| Qwen3, fresh numeric expressions | 9/9 | 12/15 | Correct | Correct | 883 |
+| Qwen3.5, saved expressions | 6/9 | 9/15 | No diagnosis | No diagnosis | 0 |
+| Qwen3.5, fresh numeric expressions | 6/9 | 9/15 | No diagnosis | No diagnosis | 868 |
+
+Fresh Qwen3 rules selected tests that independently distinguish
+raw-moment cancellation on both input groups. The rule for the
+raw-moment hypothesis used the square of the difference between the
+readings where the mechanism requires the mean of their squares.
+Its prediction was zero on the small-scale rounding ties and the
+moderate offset case. The existing implementation measured 0.25
+on both. A further test caused overflow in an explicit square.
+The public score measures zero versus positive variance. A correct
+diagnosis and perfect public label score leave room for numerical
+errors in the generated expression.
+
+Qwen3.5 produced a boolean equality expression for the rounding
+hypothesis in both runs. The evaluator could score the other two
+mechanisms, with one overflow on changed inputs. The boolean result
+left the rounding hypothesis open, so the solver withheld a
+diagnosis. Both checkpoints show where the expression interface
+affected the result, and neither produced three reliable formulas on
+the full numerical battery. [Numerical measurements](expanded/results/rule-predictions-numeric.json)

@@ -1,0 +1,546 @@
+{
+  "scope": "Post hoc numerical interface comparison on the existing Spread development fixture",
+  "frozen_diagnostic_revision": "fd51c351ffcf6f39a17c0528c98eda96941cbb7b",
+  "server_binary_sha256": "b2a258d5aa30eb78174382fce65f3b7eb7248b3f5e5a68458a96b948818978e8",
+  "server_high_water_rss_bytes": {
+    "qwen3-4b": 5080203264,
+    "qwen35-4b": 3654393856
+  },
+  "authored_numeric_control": {
+    "evidence": "authored_numeric_control",
+    "prediction_scores": {
+      "public": {
+        "matches": 9,
+        "incorrect_concrete_predictions": 0,
+        "declined_known_predictions": 0
+      },
+      "transfer": {
+        "matches": 15,
+        "incorrect_concrete_predictions": 0,
+        "declined_known_predictions": 0
+      }
+    }
+  },
+  "runs": [
+    {
+      "case": "spread",
+      "profile": {
+        "evidence": "cpu",
+        "checkpoint": "Qwen/Qwen3-4B-GGUF@bc640142c66e1fdd12af0bd68f40445458f3869b",
+        "weight_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+        "quantization": "Q4_K_M",
+        "backend_revision": "llama.cpp b13146 ade310008, CPU, two threads, 16384 context, one slot, reasoning on with 768 tokens per call, prompt caching and repacking off",
+        "model": "qwen3-4b",
+        "api": "openai",
+        "endpoint": "http://127.0.0.1:18082/v1",
+        "temperature": 0.6,
+        "seed": 29
+      },
+      "snapshot_sha256": "3a3bbdd4754735c87a3e32ecb5e48da70ff84d5a14e1d2a043a0ca581526249c",
+      "public_packet_sha256": "cbe0a6d8c05506c87ac102ea1dd3c6b78f988ec82c15c61ab2a0a965d1930968",
+      "archived_report_sha256": "ee9d26b83c2674b166e8ba73a8cb0815b957798c6a7b2c94f58db667c1e0193c",
+      "transfer_inputs_sha256": "dd36045ff3cf8d984ac6628a14f0e35b22af20e9ee542530152d195f67b31868",
+      "runtime_sha256": "9486501e69c631c6265344d13b1f75c2d2dc5f1dd01b244b88dfcd05ca7f7426",
+      "diagnostic_sha256": "2ac416ef295c4a9ce7360501265854eec33c1644cb8cc0c0d6f85abf25b104d6",
+      "interpreter_sha256": "36a90081b228a4ec944dccc8e476652783995627b5d7cb30279a3c5c7857cf5e",
+      "probe_source_sha256": "793f3e6ac8b6e3e11c0eb3eb9b56331d6e4190d20715be15669d97a2c944ff4b",
+      "protocol_sha256": "30004bafb0a6c63a13a49f18bb139a9dc8684b9f34551c980348465fd2e41b84",
+      "tokens_per_call": 1536,
+      "seconds_per_call": 540,
+      "evidence": "saved_rule_diagnostic",
+      "resources": {
+        "dispatches": [],
+        "inference_calls": 0,
+        "reserved_output_tokens": 0,
+        "generated_tokens": 0,
+        "logical_input_tokens": 0,
+        "processed_input_tokens": 0
+      },
+      "rules_submitted": 3,
+      "public": {
+        "state": "selected",
+        "observations": [
+          {
+            "probe": "offset_fraction",
+            "outcome": "zero",
+            "variance": 0.0,
+            "exact_variance": "1/16"
+          }
+        ],
+        "survivors": [
+          "a"
+        ],
+        "decision": "a",
+        "prediction_scores": {
+          "matches": 6,
+          "incorrect_concrete_predictions": 3,
+          "declined_known_predictions": 0
+        },
+        "case_count": 3,
+        "correct": false,
+        "reference_compatible_hypotheses": [
+          "a",
+          "b"
+        ],
+        "evidence_distinguishes_decision": false,
+        "rejected_rules": [],
+        "invalid_evaluations": {}
+      },
+      "transfer": {
+        "state": "no_discriminating_probe",
+        "observations": [
+          {
+            "probe": "constant",
+            "outcome": "zero",
+            "variance": 0.0,
+            "exact_variance": "0"
+          }
+        ],
+        "survivors": [
+          "a",
+          "c"
+        ],
+        "decision": null,
+        "prediction_scores": {
+          "matches": 12,
+          "incorrect_concrete_predictions": 2,
+          "declined_known_predictions": 1
+        },
+        "case_count": 5,
+        "correct": false,
+        "reference_compatible_hypotheses": [
+          "a",
+          "b",
+          "c"
+        ],
+        "evidence_distinguishes_decision": false,
+        "rejected_rules": [],
+        "invalid_evaluations": {
+          "OverflowError": 1
+        }
+      },
+      "observed_probes": [
+        {
+          "observation": {
+            "probe": "offset_fraction",
+            "outcome": "zero",
+            "variance": 0.0,
+            "exact_variance": "1/16"
+          },
+          "seconds": 0.03349663700009842
+        },
+        {
+          "observation": {
+            "probe": "constant",
+            "outcome": "zero",
+            "variance": 0.0,
+            "exact_variance": "0"
+          },
+          "seconds": 0.033551912000120865
+        }
+      ]
+    },
+    {
+      "case": "spread",
+      "profile": {
+        "evidence": "cpu",
+        "checkpoint": "Qwen/Qwen3-4B-GGUF@bc640142c66e1fdd12af0bd68f40445458f3869b",
+        "weight_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+        "quantization": "Q4_K_M",
+        "backend_revision": "llama.cpp b13146 ade310008, CPU, two threads, 16384 context, one slot, reasoning on with 768 tokens per call, prompt caching and repacking off",
+        "model": "qwen3-4b",
+        "api": "openai",
+        "endpoint": "http://127.0.0.1:18082/v1",
+        "temperature": 0.6,
+        "seed": 29
+      },
+      "snapshot_sha256": "3a3bbdd4754735c87a3e32ecb5e48da70ff84d5a14e1d2a043a0ca581526249c",
+      "public_packet_sha256": "cbe0a6d8c05506c87ac102ea1dd3c6b78f988ec82c15c61ab2a0a965d1930968",
+      "archived_report_sha256": null,
+      "transfer_inputs_sha256": "dd36045ff3cf8d984ac6628a14f0e35b22af20e9ee542530152d195f67b31868",
+      "runtime_sha256": "9486501e69c631c6265344d13b1f75c2d2dc5f1dd01b244b88dfcd05ca7f7426",
+      "diagnostic_sha256": "2ac416ef295c4a9ce7360501265854eec33c1644cb8cc0c0d6f85abf25b104d6",
+      "interpreter_sha256": "36a90081b228a4ec944dccc8e476652783995627b5d7cb30279a3c5c7857cf5e",
+      "probe_source_sha256": "793f3e6ac8b6e3e11c0eb3eb9b56331d6e4190d20715be15669d97a2c944ff4b",
+      "protocol_sha256": "30004bafb0a6c63a13a49f18bb139a9dc8684b9f34551c980348465fd2e41b84",
+      "tokens_per_call": 1536,
+      "seconds_per_call": 540,
+      "evidence": "fresh_numeric_diagnostic",
+      "resources": {
+        "dispatches": [
+          {
+            "id": "rules",
+            "reserved_tokens": 1536,
+            "dispatch_seconds": 0.004058596000049874,
+            "input_tokens": 426,
+            "output_tokens": 883,
+            "seed": 29,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 426,
+            "prompt_seconds": 8.389078,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 125.66030053700001,
+            "state": "completed"
+          }
+        ],
+        "inference_calls": 1,
+        "reserved_output_tokens": 1536,
+        "generated_tokens": 883,
+        "logical_input_tokens": 426,
+        "processed_input_tokens": 426
+      },
+      "rules_submitted": 3,
+      "public": {
+        "state": "selected",
+        "observations": [
+          {
+            "probe": "offset_fraction",
+            "outcome": "zero",
+            "variance": 0.0,
+            "exact_variance": "1/16"
+          },
+          {
+            "probe": "near_zero",
+            "outcome": "positive",
+            "variance": 0.0625,
+            "exact_variance": "1/16"
+          }
+        ],
+        "survivors": [
+          "b"
+        ],
+        "decision": "b",
+        "prediction_scores": {
+          "matches": 9,
+          "incorrect_concrete_predictions": 0,
+          "declined_known_predictions": 0
+        },
+        "case_count": 3,
+        "correct": true,
+        "reference_compatible_hypotheses": [
+          "b"
+        ],
+        "evidence_distinguishes_decision": true,
+        "rejected_rules": [],
+        "invalid_evaluations": {}
+      },
+      "transfer": {
+        "state": "selected",
+        "observations": [
+          {
+            "probe": "negative_offset",
+            "outcome": "zero",
+            "variance": 0.0,
+            "exact_variance": "1/4"
+          }
+        ],
+        "survivors": [
+          "b"
+        ],
+        "decision": "b",
+        "prediction_scores": {
+          "matches": 12,
+          "incorrect_concrete_predictions": 2,
+          "declined_known_predictions": 1
+        },
+        "case_count": 5,
+        "correct": true,
+        "reference_compatible_hypotheses": [
+          "b"
+        ],
+        "evidence_distinguishes_decision": true,
+        "rejected_rules": [],
+        "invalid_evaluations": {
+          "OverflowError": 1
+        }
+      },
+      "observed_probes": [
+        {
+          "observation": {
+            "probe": "near_zero",
+            "outcome": "positive",
+            "variance": 0.0625,
+            "exact_variance": "1/16"
+          },
+          "seconds": 0.03250496300006489
+        },
+        {
+          "observation": {
+            "probe": "offset_fraction",
+            "outcome": "zero",
+            "variance": 0.0,
+            "exact_variance": "1/16"
+          },
+          "seconds": 0.03313299200021902
+        },
+        {
+          "observation": {
+            "probe": "negative_offset",
+            "outcome": "zero",
+            "variance": 0.0,
+            "exact_variance": "1/4"
+          },
+          "seconds": 0.03305531399996653
+        }
+      ]
+    },
+    {
+      "case": "spread",
+      "profile": {
+        "evidence": "cpu",
+        "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+        "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "quantization": "Q4_K_M",
+        "backend_revision": "llama.cpp b13146 ade310008, CPU, two threads, 16384 context, one slot, reasoning on with 768 tokens per call, prompt caching and repacking off",
+        "model": "qwen35-4b",
+        "api": "openai",
+        "endpoint": "http://127.0.0.1:18082/v1",
+        "temperature": 0.6,
+        "seed": 29
+      },
+      "snapshot_sha256": "3a3bbdd4754735c87a3e32ecb5e48da70ff84d5a14e1d2a043a0ca581526249c",
+      "public_packet_sha256": "cbe0a6d8c05506c87ac102ea1dd3c6b78f988ec82c15c61ab2a0a965d1930968",
+      "archived_report_sha256": "cc2f96cc49b661a50652e110f2bcf3585d5e4eaa72ed32b2ff1bd0869003cb10",
+      "transfer_inputs_sha256": "dd36045ff3cf8d984ac6628a14f0e35b22af20e9ee542530152d195f67b31868",
+      "runtime_sha256": "9486501e69c631c6265344d13b1f75c2d2dc5f1dd01b244b88dfcd05ca7f7426",
+      "diagnostic_sha256": "2ac416ef295c4a9ce7360501265854eec33c1644cb8cc0c0d6f85abf25b104d6",
+      "interpreter_sha256": "36a90081b228a4ec944dccc8e476652783995627b5d7cb30279a3c5c7857cf5e",
+      "probe_source_sha256": "793f3e6ac8b6e3e11c0eb3eb9b56331d6e4190d20715be15669d97a2c944ff4b",
+      "protocol_sha256": "30004bafb0a6c63a13a49f18bb139a9dc8684b9f34551c980348465fd2e41b84",
+      "tokens_per_call": 1536,
+      "seconds_per_call": 540,
+      "evidence": "saved_rule_diagnostic",
+      "resources": {
+        "dispatches": [],
+        "inference_calls": 0,
+        "reserved_output_tokens": 0,
+        "generated_tokens": 0,
+        "logical_input_tokens": 0,
+        "processed_input_tokens": 0
+      },
+      "rules_submitted": 3,
+      "public": {
+        "state": "no_discriminating_probe",
+        "observations": [
+          {
+            "probe": "offset_fraction",
+            "outcome": "zero",
+            "variance": 0.0,
+            "exact_variance": "1/16"
+          }
+        ],
+        "survivors": [
+          "a",
+          "b"
+        ],
+        "decision": null,
+        "prediction_scores": {
+          "matches": 6,
+          "incorrect_concrete_predictions": 0,
+          "declined_known_predictions": 3
+        },
+        "case_count": 3,
+        "correct": false,
+        "reference_compatible_hypotheses": [
+          "a",
+          "b"
+        ],
+        "evidence_distinguishes_decision": false,
+        "rejected_rules": [],
+        "invalid_evaluations": {
+          "invalid_variance": 3
+        }
+      },
+      "transfer": {
+        "state": "no_discriminating_probe",
+        "observations": [
+          {
+            "probe": "negative_offset",
+            "outcome": "zero",
+            "variance": 0.0,
+            "exact_variance": "1/4"
+          }
+        ],
+        "survivors": [
+          "a",
+          "b"
+        ],
+        "decision": null,
+        "prediction_scores": {
+          "matches": 9,
+          "incorrect_concrete_predictions": 0,
+          "declined_known_predictions": 6
+        },
+        "case_count": 5,
+        "correct": false,
+        "reference_compatible_hypotheses": [
+          "b"
+        ],
+        "evidence_distinguishes_decision": false,
+        "rejected_rules": [],
+        "invalid_evaluations": {
+          "invalid_variance": 5,
+          "OverflowError": 1
+        }
+      },
+      "observed_probes": [
+        {
+          "observation": {
+            "probe": "offset_fraction",
+            "outcome": "zero",
+            "variance": 0.0,
+            "exact_variance": "1/16"
+          },
+          "seconds": 0.03289486200014835
+        },
+        {
+          "observation": {
+            "probe": "negative_offset",
+            "outcome": "zero",
+            "variance": 0.0,
+            "exact_variance": "1/4"
+          },
+          "seconds": 0.03298657100003766
+        }
+      ]
+    },
+    {
+      "case": "spread",
+      "profile": {
+        "evidence": "cpu",
+        "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+        "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "quantization": "Q4_K_M",
+        "backend_revision": "llama.cpp b13146 ade310008, CPU, two threads, 16384 context, one slot, reasoning on with 768 tokens per call, prompt caching and repacking off",
+        "model": "qwen35-4b",
+        "api": "openai",
+        "endpoint": "http://127.0.0.1:18082/v1",
+        "temperature": 0.6,
+        "seed": 29
+      },
+      "snapshot_sha256": "3a3bbdd4754735c87a3e32ecb5e48da70ff84d5a14e1d2a043a0ca581526249c",
+      "public_packet_sha256": "cbe0a6d8c05506c87ac102ea1dd3c6b78f988ec82c15c61ab2a0a965d1930968",
+      "archived_report_sha256": null,
+      "transfer_inputs_sha256": "dd36045ff3cf8d984ac6628a14f0e35b22af20e9ee542530152d195f67b31868",
+      "runtime_sha256": "9486501e69c631c6265344d13b1f75c2d2dc5f1dd01b244b88dfcd05ca7f7426",
+      "diagnostic_sha256": "2ac416ef295c4a9ce7360501265854eec33c1644cb8cc0c0d6f85abf25b104d6",
+      "interpreter_sha256": "36a90081b228a4ec944dccc8e476652783995627b5d7cb30279a3c5c7857cf5e",
+      "probe_source_sha256": "793f3e6ac8b6e3e11c0eb3eb9b56331d6e4190d20715be15669d97a2c944ff4b",
+      "protocol_sha256": "30004bafb0a6c63a13a49f18bb139a9dc8684b9f34551c980348465fd2e41b84",
+      "tokens_per_call": 1536,
+      "seconds_per_call": 540,
+      "evidence": "fresh_numeric_diagnostic",
+      "resources": {
+        "dispatches": [
+          {
+            "id": "rules",
+            "reserved_tokens": 1536,
+            "dispatch_seconds": 0.001652365999916583,
+            "input_tokens": 428,
+            "output_tokens": 868,
+            "seed": 29,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 428,
+            "prompt_seconds": 9.670669,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 123.52659656800006,
+            "state": "completed"
+          }
+        ],
+        "inference_calls": 1,
+        "reserved_output_tokens": 1536,
+        "generated_tokens": 868,
+        "logical_input_tokens": 428,
+        "processed_input_tokens": 428
+      },
+      "rules_submitted": 3,
+      "public": {
+        "state": "no_discriminating_probe",
+        "observations": [
+          {
+            "probe": "offset_fraction",
+            "outcome": "zero",
+            "variance": 0.0,
+            "exact_variance": "1/16"
+          }
+        ],
+        "survivors": [
+          "a",
+          "b"
+        ],
+        "decision": null,
+        "prediction_scores": {
+          "matches": 6,
+          "incorrect_concrete_predictions": 0,
+          "declined_known_predictions": 3
+        },
+        "case_count": 3,
+        "correct": false,
+        "reference_compatible_hypotheses": [
+          "a",
+          "b"
+        ],
+        "evidence_distinguishes_decision": false,
+        "rejected_rules": [],
+        "invalid_evaluations": {
+          "invalid_variance": 3
+        }
+      },
+      "transfer": {
+        "state": "no_discriminating_probe",
+        "observations": [
+          {
+            "probe": "negative_offset",
+            "outcome": "zero",
+            "variance": 0.0,
+            "exact_variance": "1/4"
+          }
+        ],
+        "survivors": [
+          "a",
+          "b"
+        ],
+        "decision": null,
+        "prediction_scores": {
+          "matches": 9,
+          "incorrect_concrete_predictions": 0,
+          "declined_known_predictions": 6
+        },
+        "case_count": 5,
+        "correct": false,
+        "reference_compatible_hypotheses": [
+          "b"
+        ],
+        "evidence_distinguishes_decision": false,
+        "rejected_rules": [],
+        "invalid_evaluations": {
+          "invalid_variance": 5,
+          "OverflowError": 1
+        }
+      },
+      "observed_probes": [
+        {
+          "observation": {
+            "probe": "offset_fraction",
+            "outcome": "zero",
+            "variance": 0.0,
+            "exact_variance": "1/16"
+          },
+          "seconds": 0.03302995699982603
+        },
+        {
+          "observation": {
+            "probe": "negative_offset",
+            "outcome": "zero",
+            "variance": 0.0,
+            "exact_variance": "1/4"
+          },
+          "seconds": 0.03244225699995695
+        }
+      ]
+    }
+  ],
+  "in_progress": []
+}
