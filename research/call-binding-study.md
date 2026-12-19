@@ -75,23 +75,55 @@ Repeat using the Qwen3.5 weights, `qwen35-4b` alias and
 reserves 1,024 generated tokens and 420 seconds. A resumed journal
 keeps an interrupted call and reuses completed proposals.
 
-## First checkpoint
+## Fresh CPU results
 
-Qwen3 4B completed all four requests and every proposal compiled.
-On Spread both formats selected `statistics.pvariance(values, mean)`.
-Supplying the rounded center reproduces the numerical error that the
-routine can avoid when called with `values` alone. Both proposals failed
-public and independent acceptance while passing regression.
+| Checkpoint | Fixture | Call expression | Typed binding |
+| --- | --- | --- | --- |
+| Qwen3 4B | Spread | Failed | Failed |
+| Qwen3 4B | Relay | Failed | Passed |
+| Qwen3.5 4B | Spread | Passed | Failed |
+| Qwen3.5 4B | Relay | Passed | Passed |
 
-On Relay the expression proposal selected `copy.copy(options)` and
-failed the nested-state checks. The typed proposal selected
-`copy.deepcopy(options)` and passed all checks, saving two candidate
-checks relative to enumeration. That call took about 100 seconds of
-inference and decoding on this host. The deterministic public search
-and acceptance and regression checks took about 1.2 seconds in total.
+All eight live responses completed within their budgets and compiled.
+The four passing proposals passed public verification and independent
+acceptance. All eight retained regression behavior. Every failure
+involved a valid call whose behavior failed the public and independent
+checks.
+
+On Spread both Qwen3 replies and the typed Qwen3.5 reply selected
+`statistics.pvariance(values, mean)`. Supplying the rounded center
+reproduced the numerical fault. For the public case at `2**52` with
+offsets `[0, 0, 1]`, that call returned `1/3`. The exact value is `2/9`.
+The Qwen3.5 expression reply selected `statistics.pvariance(values)`
+alongside `statistics.mean(values)` and passed all checks.
+
+On Relay the Qwen3 expression reply selected `copy.copy(options)` and
+failed the nested-state checks. The other three proposals selected
+`copy.deepcopy(options)` and passed all checks. Each successful Relay
+proposal saved two candidate checks. The successful Spread proposal
+saved 16. Inference and decoding took 66–100 seconds per call on this
+host, including the time spent on the unsuccessful proposals.
+
+| Live format | Generated tokens | Processed input tokens | Inference and decoding | Verification |
+| --- | ---: | ---: | ---: | ---: |
+| Call expressions | 2,024 | 3,369 | 331.2 s | 2.57 s |
+| Typed calls | 2,088 | 3,337 | 344.6 s | 2.47 s |
+
+Each row totals four requests, with model startup excluded. Logical and
+processed input token counts matched for every request. Model-server
+peak resident memory was 4.75 GiB on Qwen3 and 3.46 GiB on Qwen3.5.
+Public-test enumeration and the independent checks passed both fixtures
+in 2.25 seconds total, with zero inference. Each live format passed
+two of four attempts, with wins on different model and fixture pairs.
 
 An exhaustive diagnostic across the predeclared options found one
 passing binding among 18 on Spread and one among three on Relay. For
 each case the diagnostic enumerated `case.bindings.plans()`, applied
-each binding, and independently judged the public survivors. Qwen3.5
-results are pending in the [CPU results](expanded/results/call-binding-cpu.json).
+each binding, and independently judged the public survivors. This
+comparison covers one seed, two development fixtures, and two Qwen-family
+checkpoints. Supplying the edit sites and candidate routines made the
+search space small enough to verify directly. The live results show that
+both representations can express a correct selection and that valid
+operations still require behavioral verification. Exact
+profiles, timings, and check outcomes are in the
+[CPU results](expanded/results/call-binding-cpu.json).
