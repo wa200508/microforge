@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "evidence": "deployment",
+  "strategy": "baseline",
+  "model": "gemma-4-E4B-it",
+  "seed": 0,
+  "budget": {
+    "attempts": 2,
+    "context_chars": 8000,
+    "output_tokens": 4096,
+    "seconds": 300,
+    "check_seconds": 30
+  },
+  "workers": 1,
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "manifest_sha256": "49d09b7693ebc5f1e8cb0fc08bc32e7f1220cab30143186e799144045a3c74cc",
+  "runtime_sha256": "818639d7d02ed24ecb02cbaee9ea3b7e2d18c9e9b25d9a921e2d81d8825cf5aa",
+  "permissive_json": true,
+  "permissive_blocks": true,
+  "summary": {
+    "cases": 2,
+    "successes": 0,
+    "regressions": 0,
+    "regression_evaluated": 0,
+    "total_seconds": 161.69106136499613,
+    "wall_seconds": 161.69121917099983,
+    "inference_calls": 4,
+    "judging_seconds": 0,
+    "input_tokens": 2926,
+    "output_tokens": 8192,
+    "processed_input_tokens": 1393,
+    "prompt_seconds": 1.467548,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "delayed-retry",
+      "category": "python_debugging",
+      "snapshot_sha256": "47d978a9f271f767ae35d6bf9a2a80d085380dccf745719ecf806a4924e48427",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 2001,
+          "input_tokens": 545,
+          "output_tokens": 2048,
+          "reserved_output_tokens": 2048,
+          "processed_input_tokens": 545,
+          "prompt_seconds": 0.547541,
+          "inference_seconds": 40.55366735199641,
+          "finish_reason": "length",
+          "status": "invalid_edit",
+          "detail": "Expecting value: line 1 column 1 (char 0)"
+        },
+        {
+          "attempt": 2,
+          "seed": 1,
+          "phase": "edit",
+          "prompt_chars": 2115,
+          "input_tokens": 573,
+          "output_tokens": 2048,
+          "reserved_output_tokens": 2048,
+          "processed_input_tokens": 33,
+          "prompt_seconds": 0.14543199999999998,
+          "inference_seconds": 40.149887556995964,
+          "finish_reason": "length",
+          "status": "invalid_edit",
+          "detail": "Expecting value: line 1 column 1 (char 0)"
+        }
+      ],
+      "agent_seconds": 80.70364093600074,
+      "total_seconds": 80.7130585989944,
+      "judging_seconds": 0,
+      "failure": "exhausted"
+    },
+    {
+      "id": "lease-api",
+      "category": "unfamiliar_api",
+      "snapshot_sha256": "82ae8553028f5d75b214024d76c29a2081cefd0148b367ed4030f42b8b3dda77",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 3360,
+          "input_tokens": 890,
+          "output_tokens": 2048,
+          "reserved_output_tokens": 2048,
+          "processed_input_tokens": 782,
+          "prompt_seconds": 0.626706,
+          "inference_seconds": 40.77550704800524,
+          "finish_reason": "length",
+          "status": "invalid_edit",
+          "detail": "Expecting value: line 1 column 1 (char 0)"
+        },
+        {
+          "attempt": 2,
+          "seed": 1,
+          "phase": "edit",
+          "prompt_chars": 3474,
+          "input_tokens": 918,
+          "output_tokens": 2048,
+          "reserved_output_tokens": 2048,
+          "processed_input_tokens": 33,
+          "prompt_seconds": 0.147869,
+          "inference_seconds": 40.192592929000966,
+          "finish_reason": "length",
+          "status": "invalid_edit",
+          "detail": "Expecting value: line 1 column 1 (char 0)"
+        }
+      ],
+      "agent_seconds": 80.96819297400361,
+      "total_seconds": 80.97800276600174,
+      "judging_seconds": 0,
+      "failure": "exhausted"
+    }
+  ],
+  "sampling": {
+    "temperature": 0.2
+  },
+  "support_sha256": {
+    "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+    "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+    "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+    "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+    "support/lease_api.py": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa",
+    "support/sqlite_store.py": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2",
+    "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+    "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+    "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20"
+  }
+}

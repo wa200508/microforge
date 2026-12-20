@@ -1,0 +1,102 @@
+{
+  "complete": true,
+  "diagnostic": true,
+  "milestone_met": {},
+  "runs": [
+    {
+      "strategy": "scaffold",
+      "seed": 0,
+      "summary": {
+        "cases": 2,
+        "successes": 1,
+        "regressions": 0,
+        "regression_evaluated": 1,
+        "total_seconds": 108.24131629499607,
+        "wall_seconds": 108.24150948000897,
+        "inference_calls": 2,
+        "judging_seconds": 0.0641941469948506,
+        "input_tokens": 1709,
+        "output_tokens": 5322,
+        "processed_input_tokens": 1504,
+        "prompt_seconds": 1.200496,
+        "peak_host_bytes": null,
+        "peak_gpu_bytes": null,
+        "energy_joules": null
+      },
+      "cases": [
+        {
+          "id": "delayed-retry",
+          "success": true,
+          "acceptance": "passed",
+          "regression": "passed",
+          "failure": null
+        },
+        {
+          "id": "lease-api",
+          "success": false,
+          "acceptance": null,
+          "regression": null,
+          "failure": "exhausted"
+        }
+      ]
+    }
+  ],
+  "source_base": "49c29df9559029339e67c07508c3107464726998",
+  "frozen_inputs": {
+    "profile": {
+      "schema": 1,
+      "evidence": "deployment",
+      "phase": "post-panel budget-allocation diagnostic",
+      "model": "gemma-4-E4B-it",
+      "weight_sha256": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87",
+      "api": "openai",
+      "endpoint": "http://127.0.0.1:11434/v1",
+      "temperature": 0.2,
+      "manifest": "benchmarks/engineering/suite.json",
+      "cases": [
+        "delayed-retry",
+        "lease-api"
+      ],
+      "strategy": "scaffold",
+      "seed": 0,
+      "budget": {
+        "attempts": 1,
+        "context_chars": 8000,
+        "output_tokens": 4096,
+        "seconds": 300,
+        "check_seconds": 30
+      },
+      "permissive_json": true,
+      "permissive_blocks": true,
+      "hypothesis": "A single full-budget completion can emit a complete engineering candidate where two capped 2048-token attempts did not.",
+      "stopping_rule": "Run each case once after the original panel. Do not tune prompts or parsing. This one-seed diagnostic does not satisfy the original two-seed milestone."
+    },
+    "runner_sha256": "bbcfa748fe25e97f72be73604eb817402db0ec720ddd073f9b81a004779ff38b",
+    "original_frozen_inputs_sha256": "b753a505262bbf4e4739beded168eeb742dcfe02a03525c637099a313a6c4915",
+    "source_base": "49c29df9559029339e67c07508c3107464726998"
+  },
+  "trace_sha256": "28d5fd82c7a6f6981d503f36c680e24f8c10d581c271757e2432a9734be690e8",
+  "case_generation": [
+    {
+      "case": "delayed-retry",
+      "output_tokens": 2969,
+      "finish_reasons": [
+        "stop"
+      ],
+      "final_reply_lengths": [
+        914
+      ]
+    },
+    {
+      "case": "lease-api",
+      "output_tokens": 2353,
+      "finish_reasons": [
+        "stop"
+      ],
+      "final_reply_lengths": [
+        988
+      ]
+    }
+  ],
+  "original_milestone_met": false
+}

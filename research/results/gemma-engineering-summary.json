@@ -1,0 +1,341 @@
+{
+  "schema": 1,
+  "evidence": "deployment",
+  "model": "gemma-4-E4B-it",
+  "complete": true,
+  "milestone_met": {
+    "baseline": false,
+    "scaffold": false
+  },
+  "runs": [
+    {
+      "run": "smoke-scaffold-s0",
+      "evidence": "deployment",
+      "strategy": "scaffold",
+      "seed": 0,
+      "summary": {
+        "cases": 6,
+        "successes": 5,
+        "regressions": 0,
+        "regression_evaluated": 5,
+        "total_seconds": 58.80804257598356,
+        "wall_seconds": 58.809458189003635,
+        "inference_calls": 7,
+        "judging_seconds": 0.19386305300577078,
+        "input_tokens": 3020,
+        "output_tokens": 2805,
+        "processed_input_tokens": 1686,
+        "prompt_seconds": 1.94781,
+        "peak_host_bytes": null,
+        "peak_gpu_bytes": null,
+        "energy_joules": null
+      },
+      "trace_sha256": "4482ae05cef65166e2c3764ea120206e58485ade3dc22dd087c3a4479c2f1a4b",
+      "cases": [
+        {
+          "id": "clamp",
+          "success": true,
+          "acceptance": "passed",
+          "regression": "passed",
+          "failure": null,
+          "length_capped": false,
+          "invalid_edit_attempts": 0
+        },
+        {
+          "id": "cart",
+          "success": false,
+          "acceptance": null,
+          "regression": null,
+          "failure": "exhausted",
+          "length_capped": false,
+          "invalid_edit_attempts": 2
+        },
+        {
+          "id": "event",
+          "success": true,
+          "acceptance": "passed",
+          "regression": "passed",
+          "failure": null,
+          "length_capped": false,
+          "invalid_edit_attempts": 0
+        },
+        {
+          "id": "labels",
+          "success": true,
+          "acceptance": "passed",
+          "regression": "passed",
+          "failure": null,
+          "length_capped": false,
+          "invalid_edit_attempts": 0
+        },
+        {
+          "id": "tally",
+          "success": true,
+          "acceptance": "passed",
+          "regression": "passed",
+          "failure": null,
+          "length_capped": false,
+          "invalid_edit_attempts": 0
+        },
+        {
+          "id": "parse",
+          "success": true,
+          "acceptance": "passed",
+          "regression": "passed",
+          "failure": null,
+          "length_capped": false,
+          "invalid_edit_attempts": 0
+        }
+      ],
+      "public_report": "deployment-gemma4e4b-capability-smoke-scaffold-s0.json"
+    },
+    {
+      "run": "engineering-baseline-s0",
+      "evidence": "deployment",
+      "strategy": "baseline",
+      "seed": 0,
+      "summary": {
+        "cases": 2,
+        "successes": 0,
+        "regressions": 0,
+        "regression_evaluated": 0,
+        "total_seconds": 161.69106136499613,
+        "wall_seconds": 161.69121917099983,
+        "inference_calls": 4,
+        "judging_seconds": 0,
+        "input_tokens": 2926,
+        "output_tokens": 8192,
+        "processed_input_tokens": 1393,
+        "prompt_seconds": 1.467548,
+        "peak_host_bytes": null,
+        "peak_gpu_bytes": null,
+        "energy_joules": null
+      },
+      "trace_sha256": "7e3507823b9587e73bcb5c1aa81096b0ed10bfd50f8348907f652d0a6b3770f7",
+      "cases": [
+        {
+          "id": "delayed-retry",
+          "success": false,
+          "acceptance": null,
+          "regression": null,
+          "failure": "exhausted",
+          "length_capped": true,
+          "invalid_edit_attempts": 2
+        },
+        {
+          "id": "lease-api",
+          "success": false,
+          "acceptance": null,
+          "regression": null,
+          "failure": "exhausted",
+          "length_capped": true,
+          "invalid_edit_attempts": 2
+        }
+      ],
+      "public_report": "deployment-gemma4e4b-capability-engineering-baseline-s0.json"
+    },
+    {
+      "run": "engineering-scaffold-s0",
+      "evidence": "deployment",
+      "strategy": "scaffold",
+      "seed": 0,
+      "summary": {
+        "cases": 2,
+        "successes": 0,
+        "regressions": 0,
+        "regression_evaluated": 0,
+        "total_seconds": 162.680877538005,
+        "wall_seconds": 162.68102370400447,
+        "inference_calls": 4,
+        "judging_seconds": 0,
+        "input_tokens": 3472,
+        "output_tokens": 8192,
+        "processed_input_tokens": 1363,
+        "prompt_seconds": 1.390944,
+        "peak_host_bytes": null,
+        "peak_gpu_bytes": null,
+        "energy_joules": null
+      },
+      "trace_sha256": "cb321b722fd98e371dec09bf38e919c13820ac50fd1e93a741b61bdfcf983f19",
+      "cases": [
+        {
+          "id": "delayed-retry",
+          "success": false,
+          "acceptance": null,
+          "regression": null,
+          "failure": "exhausted",
+          "length_capped": true,
+          "invalid_edit_attempts": 2
+        },
+        {
+          "id": "lease-api",
+          "success": false,
+          "acceptance": null,
+          "regression": null,
+          "failure": "exhausted",
+          "length_capped": true,
+          "invalid_edit_attempts": 2
+        }
+      ],
+      "public_report": "deployment-gemma4e4b-capability-engineering-scaffold-s0.json"
+    },
+    {
+      "run": "engineering-baseline-s1",
+      "evidence": "deployment",
+      "strategy": "baseline",
+      "seed": 1,
+      "summary": {
+        "cases": 2,
+        "successes": 0,
+        "regressions": 0,
+        "regression_evaluated": 0,
+        "total_seconds": 161.02523280899914,
+        "wall_seconds": 161.02538533500046,
+        "inference_calls": 4,
+        "judging_seconds": 0,
+        "input_tokens": 2924,
+        "output_tokens": 8192,
+        "processed_input_tokens": 586,
+        "prompt_seconds": 0.8186100000000001,
+        "peak_host_bytes": null,
+        "peak_gpu_bytes": null,
+        "energy_joules": null
+      },
+      "trace_sha256": "252c329be728350f33c58dc61d78c28181c3a306aa413c97a9be35ef1b32deec",
+      "cases": [
+        {
+          "id": "delayed-retry",
+          "success": false,
+          "acceptance": null,
+          "regression": null,
+          "failure": "exhausted",
+          "length_capped": true,
+          "invalid_edit_attempts": 2
+        },
+        {
+          "id": "lease-api",
+          "success": false,
+          "acceptance": null,
+          "regression": null,
+          "failure": "exhausted",
+          "length_capped": true,
+          "invalid_edit_attempts": 2
+        }
+      ],
+      "public_report": "deployment-gemma4e4b-capability-engineering-baseline-s1.json"
+    },
+    {
+      "run": "engineering-scaffold-s1",
+      "evidence": "deployment",
+      "strategy": "scaffold",
+      "seed": 1,
+      "summary": {
+        "cases": 2,
+        "successes": 0,
+        "regressions": 0,
+        "regression_evaluated": 0,
+        "total_seconds": 160.06037015200127,
+        "wall_seconds": 160.0605300580064,
+        "inference_calls": 4,
+        "judging_seconds": 0,
+        "input_tokens": 3463,
+        "output_tokens": 8105,
+        "processed_input_tokens": 38,
+        "prompt_seconds": 0.32554700000000003,
+        "peak_host_bytes": null,
+        "peak_gpu_bytes": null,
+        "energy_joules": null
+      },
+      "trace_sha256": "8cbbe66518daf9e720af1018dd188d8aa208a11fe2f3d7229ee5d371cd123dd3",
+      "cases": [
+        {
+          "id": "delayed-retry",
+          "success": false,
+          "acceptance": null,
+          "regression": null,
+          "failure": "exhausted",
+          "length_capped": true,
+          "invalid_edit_attempts": 2
+        },
+        {
+          "id": "lease-api",
+          "success": false,
+          "acceptance": null,
+          "regression": null,
+          "failure": "exhausted",
+          "length_capped": true,
+          "invalid_edit_attempts": 2
+        }
+      ],
+      "public_report": "deployment-gemma4e4b-capability-engineering-scaffold-s1.json"
+    }
+  ],
+  "source_base": "5cb26c3",
+  "model_profile": "benchmarks/expanded/profiles/gemma-engineering-deployment.json",
+  "failure_audit": [
+    {
+      "run": "engineering-baseline-s0",
+      "case": "delayed-retry",
+      "recorded_replies": 2,
+      "empty_final_replies": 2,
+      "length_terminated_attempts": 2,
+      "candidate_reached_independent_judging": false
+    },
+    {
+      "run": "engineering-baseline-s0",
+      "case": "lease-api",
+      "recorded_replies": 2,
+      "empty_final_replies": 2,
+      "length_terminated_attempts": 2,
+      "candidate_reached_independent_judging": false
+    },
+    {
+      "run": "engineering-scaffold-s0",
+      "case": "delayed-retry",
+      "recorded_replies": 2,
+      "empty_final_replies": 2,
+      "length_terminated_attempts": 2,
+      "candidate_reached_independent_judging": false
+    },
+    {
+      "run": "engineering-scaffold-s0",
+      "case": "lease-api",
+      "recorded_replies": 2,
+      "empty_final_replies": 1,
+      "length_terminated_attempts": 2,
+      "candidate_reached_independent_judging": false
+    },
+    {
+      "run": "engineering-baseline-s1",
+      "case": "delayed-retry",
+      "recorded_replies": 2,
+      "empty_final_replies": 1,
+      "length_terminated_attempts": 2,
+      "candidate_reached_independent_judging": false
+    },
+    {
+      "run": "engineering-baseline-s1",
+      "case": "lease-api",
+      "recorded_replies": 2,
+      "empty_final_replies": 2,
+      "length_terminated_attempts": 2,
+      "candidate_reached_independent_judging": false
+    },
+    {
+      "run": "engineering-scaffold-s1",
+      "case": "delayed-retry",
+      "recorded_replies": 2,
+      "empty_final_replies": 2,
+      "length_terminated_attempts": 2,
+      "candidate_reached_independent_judging": false
+    },
+    {
+      "run": "engineering-scaffold-s1",
+      "case": "lease-api",
+      "recorded_replies": 2,
+      "empty_final_replies": 0,
+      "length_terminated_attempts": 1,
+      "candidate_reached_independent_judging": false
+    }
+  ]
+}

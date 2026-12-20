@@ -109,3 +109,50 @@ it recomputes the short interval after that periodic checkpoint rather than
 using the special graceful-stop snapshot. `status.json` records
 `phase: complete` and `simulation_resumed: true`. No runtime edits were made
 after the live runs. See `research/larger-smoke-transfer.md` for details.
+
+## Gemma engineering screen (2026-12-19 evening)
+
+Local `main` was advanced to `c087288`, then merged into this branch at
+`83fbb72`. The next experiment is frozen at `5cb26c3`; see
+`research/gemma-engineering-screen.md` and
+`benchmarks/expanded/profiles/gemma-engineering-deployment.json`.
+All 109 unit tests, main's call-binding and peer-memory controls, and the
+new authored 14-case screen controls pass offline.
+
+The detached runner is `/tmp/microforge-gemma-capability-20261219/runner.py`.
+It pauses the simulation gracefully, runs the complete frozen panel, restores
+Mistral, and removes its own PAUSE marker for the existing supervisor.
+An independent 40-minute watchdog performs recovery if the runner exits or
+hangs. `status.json`, `runner.log` and `watchdog.log` record lifecycle state.
+The `screen/` directory contains frozen inputs, case and inference journals,
+private traces, public reports, replay checks and the final `summary.json`.
+Resume with `research/run_checkpoint_screen.py --state <screen directory>`
+only while inference can run independently; the host wrapper owns simulation
+pause/resume. Do not delete the PAUSE marker or stop the watchdog during a run.
+
+Both phases are now complete. The fixed panel passed smoke 5/6 and engineering
+0/2 in each workflow/seed arm; 15 of 16 engineering calls hit their 2048-token
+per-attempt cap and no candidate reached independent judging. The results
+are public under `research/results/*capability*.json`, with the failure audit
+in `gemma-engineering-summary.json`. The original milestone is not met.
+
+A separate one-completion diagnostic was frozen at `49c29df`, preserving the
+4096-token total task allowance. Scaffold seed 0 produced a passing queue
+repair in 2969 tokens. Its API reply finished in 2353 tokens but had an
+invalid block kind. Header-only replay exposed an exception-scope defect;
+the implementation still failed acceptance. Original live scores are intact.
+See `research/gemma-engineering-screen.md` and the diagnostic summary/report.
+
+The diagnostic ran autonomously from
+`/tmp/microforge-gemma-single-completion-20261219/runner.py`, with a cleanup
+handler and independent 20-minute watchdog. Both status files now say
+`complete` and `simulation_resumed: true`; both watchdogs confirmed recovery
+and exited. Final resume was verified at 2026-12-20T02:25:49Z. Mistral is
+loaded again, no PAUSE marker remains, and the solver (PID 1330713 at the
+final check) is progressing. Its validated restart checkpoint time was
+46178.587855879443; subsequent solver output advanced beyond that point.
+
+Next: repeat the full-completion queue result on the second seed and test
+public-contract API exception boundaries as a separately declared arm,
+with an unchanged direct-generation control. Do not send private judge
+feedback to the model or replace the original panel with the diagnostic.

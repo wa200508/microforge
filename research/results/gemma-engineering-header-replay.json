@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "evidence": "replay_intervention",
+  "new_inference_calls": 0,
+  "original_trace_sha256": "28d5fd82c7a6f6981d503f36c680e24f8c10d581c271757e2432a9734be690e8",
+  "intervention": "Replace only the explicitly named module header <<<PYTHON worker.py>>> with <<<FILE worker.py>>>. Keep the file path, body, prompt budget, parser flags, judge and source snapshot unchanged. Original live verdict remains invalid_edit.",
+  "original_source_base": "49c29df",
+  "case": {
+    "id": "lease-api",
+    "success": false,
+    "acceptance": "failed",
+    "regression": "passed",
+    "failure": "acceptance_failed"
+  },
+  "agent_status": "unchecked"
+}
