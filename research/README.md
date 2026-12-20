@@ -38,6 +38,8 @@ extension across seeds, workflows, token budgets and library-call controls.
 The [token-budget curve proposal](token-budget-curves.md) separates
 per-completion ceilings from aggregate inference allocation and defines
 the next measurements needed beyond the two-cap screen.
+The [daytime omnibus](daytime-omnibus.md) implements the next development
+sweeps in a frozen queue with automatic simulation recovery by 18:00 Eastern.
 
 ## Historical CPU smoke experiment
 

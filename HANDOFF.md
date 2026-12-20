@@ -229,3 +229,35 @@ uncertainty or equivalence. The completed 4096/8192 settings also differed
 in task-time limits; they are not a pure cap intervention. No new GPU
 campaign was started for this methodology update. All 109 unit tests and
 the register, reporting and host controls passed.
+
+## Daytime omnibus, Dec 20 (restore simulation by 18:00 Eastern)
+
+The user authorized another large batch until 18:00 Eastern. The predeclared
+design is `research/daytime-omnibus.md`; `research/overnight/daytime.py`
+queues 840 entries across completion caps, source context, proposal/feedback
+allocation, peer protocol calibration, conditional populations and binding
+canaries. It extends the measurement program without treating the prior
+two-cap screen as a plateau. Other registered research proposals remain
+unlaunched. This is development evidence, not held-out validation.
+
+All six completion caps now share a 900-second ceiling. Allocation uses
+1/2/4/8 calls at 8192 tokens each, with public early stopping and a common
+1800-second ceiling. Peer populations require 7/8 valid calibration notes;
+nonadmitted populations stay separate from task failures. Fixed-total peer
+arms reduce per-turn tokens with population. Keep transport validity,
+workers completing turns, role coverage and full-report correctness separate.
+
+`launch_daytime.py` freezes inputs, installs independent recovery/review
+timers and detaches `host.py`. State is gitignored under
+`research/overnight-runs/2026-12-20-day/`. The owned-pause/graceful-stop/
+serial-benchmark/resume lifecycle is wholly scripted, including runner-death
+recovery. Test cutoff is 17:45, independent recovery is 17:50, and the local
+read-only review is 18:05 Eastern. This leaves margin to restore by 18:00.
+The old 08:00 historical review remains scheduled; its payload distinguishes
+a newer intentional campaign pause from a historical recovery failure.
+
+109 unit tests, old queue and host controls, and measurement-register controls
+pass. Daytime controls cover forced 1/2/4/8 calls in all four allocation
+workflows, unchanged independent judges, public-contract stock/reference
+behavior, context metadata, peer calibration admission/nonadmission and
+resume. Do not edit frozen Python sources, fixtures or support mid-run.

@@ -23,7 +23,8 @@
       "documents": [
         "research/token-budget-curves.md",
         "research/gemma-engineering-screen.md",
-        "research/overnight/README.md"
+        "research/overnight/README.md",
+        "research/daytime-omnibus.md"
       ],
       "evidence": [
         "research/results/overnight-measurement-audit.json",
@@ -134,7 +135,8 @@
     {
       "id": "context-and-retrieval",
       "documents": [
-        "research/expanded/README.md"
+        "research/expanded/README.md",
+        "research/daytime-omnibus.md"
       ],
       "evidence": [
         "research/expanded/results/lendline-scale-retrieval.json",
@@ -282,7 +284,8 @@
       "documents": [
         "research/swarm-scaling.md",
         "research/swarm-peers.md",
-        "research/swarm-citations.md"
+        "research/swarm-citations.md",
+        "research/daytime-omnibus.md"
       ],
       "evidence": [
         "research/expanded/results/swarm-peers-cpu.json",
@@ -333,7 +336,8 @@
     {
       "id": "communication-and-memory",
       "documents": [
-        "research/swarm-peers.md"
+        "research/swarm-peers.md",
+        "research/daytime-omnibus.md"
       ],
       "evidence": [
         "research/expanded/results/swarm-peers-cpu.json"
@@ -627,7 +631,8 @@
       "id": "verification-and-selection",
       "documents": [
         "research/capability-campaign.md",
-        "research/swarm-citations.md"
+        "research/swarm-citations.md",
+        "research/daytime-omnibus.md"
       ],
       "evidence": [
         "research/expanded/results/capability-screen-gate-diagnostics.json",
@@ -771,7 +776,8 @@
       "id": "measurement-and-reporting",
       "documents": [
         "research/measurement-policy.md",
-        "research/overnight/README.md"
+        "research/overnight/README.md",
+        "research/daytime-omnibus.md"
       ],
       "evidence": [
         "research/results/overnight-measurement-audit.json"

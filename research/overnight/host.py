@@ -151,6 +151,10 @@ def interrupt(signum, frame):
 
 def run(state):
     plan = read(state / 'plan.json')
+    if plan.get('campaign_type') == 'daytime_curves':
+        from daytime import data_inputs
+        if data_inputs(state) != plan['inputs']:
+            raise ValueError('Frozen inputs changed; simulation unchanged')
     cutoff = datetime.fromisoformat(plan['stop_at']).timestamp()
     if time.time() >= cutoff:
         raise RuntimeError('Campaign cutoff has already passed')
@@ -195,7 +199,7 @@ def run(state):
         streak = 0
         for index, entry in enumerate(plan['entries']):
             if cutoff - time.time() < 30:
-                status['stop_reason'] = 'morning_cutoff'
+                status['stop_reason'] = 'campaign_cutoff'
                 break
             directory = state / 'runs' / entry['id']
             if (directory / 'done.json').exists():
@@ -204,14 +208,14 @@ def run(state):
             status.update({'phase': 'benchmarking', 'active_entry': entry['id']})
             log('START ' + entry['id'])
             with (directory / 'worker.log').open('a') as stream:
-                active = subprocess.Popen([str(PYTHON), str(ROOT / 'research/overnight/campaign.py'),
+                active = subprocess.Popen([str(PYTHON), plan.get('worker_script', str(ROOT / 'research/overnight/campaign.py')),
                                            '--state', str(state), '--run-one', str(index)],
                                           stdin=subprocess.DEVNULL, stdout=stream, stderr=subprocess.STDOUT,
                                           start_new_session=True)
                 identity = {'pid': active.pid, 'start': process_start(active.pid)}
                 status['active_worker'] = identity
                 save(state / 'host-status.json', status)
-                limit = ((entry['budget']['seconds'] + 240) if entry['kind'] == 'case'
+                limit = entry.get('worker_seconds') or ((entry['budget']['seconds'] + 240) if entry['kind'] == 'case'
                          else 2 * entry['seconds_per_call'] + 180)
                 timeout = min(limit, max(1, cutoff - time.time()))
                 try:
@@ -234,6 +238,7 @@ def run(state):
             status['active_worker'] = None
             summary = summarize(state)
             status.update({key: summary[key] for key in ('completed', 'errors', 'pending')})
+            status['not_admitted'] = summary.get('not_admitted', 0)
             save(state / 'host-status.json', status)
             log(f'PROGRESS {status["completed"]}/{status["queued"]}, errors={status["errors"]}')
             if streak >= 3:
@@ -264,7 +269,7 @@ def run(state):
                            'resumed_simulation': current, 'finished_at': datetime.now(timezone.utc).isoformat()})
             save(state / 'host-status.json', status)
             summarize(state)
-            log('Simulation recovery verified; overnight runner finished')
+            log('Simulation recovery verified; campaign runner finished')
 
 
 def checks():

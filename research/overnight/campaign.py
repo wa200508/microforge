@@ -103,6 +103,8 @@ def schedule():
 
 
 def manifest_for(entry):
+    if entry.get('manifest'):
+        return Path(entry['manifest'])
     return ROOT / ('benchmarks/smoke.json' if entry.get('suite') == 'smoke' else 'benchmarks/engineering/suite.json')
 
 
@@ -177,7 +179,9 @@ def run_case(plan, entry, directory, mock):
     save(directory / 'report.json', public)
     row = report['cases'][0]
     return {'success': row['success'], 'acceptance': row['acceptance'], 'regression': row['regression'],
-            'failure': row['failure'], 'inference_calls': report['summary']['inference_calls'],
+            'failure': row['failure'], 'agent_status': row['agent_status'],
+            'invalid_edit_attempts': sum(a.get('status') == 'invalid_edit' for a in row['attempts']),
+            'inference_calls': report['summary']['inference_calls'],
             'output_tokens': report['summary']['output_tokens'], 'seconds': report['summary']['total_seconds'],
             'length_capped': any(a.get('finish_reason') == 'length' for a in row['attempts']),
             'empty_final_replies': sum(not r.get('text') for r in row['replay']), 'backend_errors': sum(a.get('status') == 'backend_error' for a in row['attempts']), 'replay_matches': True}
@@ -233,6 +237,9 @@ def run_one(state, index, mock=False):
 
 def summarize(state):
     plan = read(state / 'plan.json')
+    if plan.get('campaign_type') == 'daytime_curves':
+        from daytime import summarize as day_summary
+        return day_summary(state)
     completed, errors, pending = [], [], []
     for entry in plan['entries']:
         directory = state / 'runs' / entry['id']
@@ -265,25 +272,50 @@ def summarize(state):
 
 def review(state):
     summary = summarize(state)
+    plan = read(state / 'plan.json')
     host = read(state / 'host-status.json') if (state / 'host-status.json').exists() else {}
     concise = []
     for row in summary['completed_runs']:
         e, r = row['entry'], row['result']
         concise.append({'model': e['model_key'], 'case': e['case'], 'kind': e['kind'],
-                        'suite': e.get('suite', e['kind']), 'workflow': e.get('strategy'), 'seed': e['seed'], 'budget': e.get('budget'), 'result': r})
+                        'suite': e.get('suite', e['kind']), 'cohort': e.get('cohort'),
+                        'treatment': {k: e[k] for k in ('strategy', 'public_evidence', 'population', 'rounds', 'mode',
+                                                       'regime', 'tokens_per_turn', 'per_call_cap') if k in e},
+                        'workflow': e.get('strategy'), 'seed': e['seed'], 'budget': e.get('budget'),
+                        'result': r | ({'resources': {k: v for k, v in r['resources'].items() if k != 'dispatches'}}
+                                       if 'resources' in r else {})})
+    active = {}
+    pointer = ROOT / 'research/overnight-runs/active.json'
+    if pointer.exists():
+        current = Path(read(pointer)['state'])
+        if current.resolve() != state.resolve() and (current / 'host-status.json').exists():
+            active = {'state': str(current), 'host_status': read(current / 'host-status.json'),
+                      'explanation': 'A separate authorized campaign may intentionally own the current simulation pause. '
+                                     'Judge this historical campaign recovery from its own host_status.'}
     payload = {'host_status': host, 'aggregate': read(state / 'aggregate.json'),
                'completed': concise, 'errors': summary['failed_runs'],
-               'pending_count': summary['pending']}
-    prompt = ('Review this completed overnight Microforge campaign using only the supplied records. Do not use tools, edit files, run more tests, or publish changes. '
-              'Verify whether simulation recovery is recorded; clearly flag any failure to resume. Compare queue repair and lease API across seeds and workflows, '
-              'single 4096/8192-token completions versus matched total-budget retry arms, all Python engineering tasks, and the finite call-binding controls. '
+               'pending_count': summary['pending'], 'not_admitted': summary.get('nonadmitted_runs', []),
+               'other_active_campaign': active, 'questions': plan.get('questions', []), 'notes': plan.get('notes', [])}
+    design = ('This daytime campaign has separate completion-cap, context, allocation, peer-interface, population and binding cohorts. '
+              'Use the frozen questions and notes in the records. Cap-cohort time limits are constant at 900 seconds. '
+              'Nonadmitted peer populations are not task failures. Report valid notes, attempted/completed workers, role coverage '
+              'and full-report success separately. Fixed-total population arms reduce per-turn tokens as N rises; do not attribute '
+              'protocol truncation to a general population effect. Allocation arms keep 8192 tokens per call but early stopping may '
+              'spend less than the reserved total; the time ceiling is not proportional to K. '
+              if plan.get('campaign_type') == 'daytime_curves' else
+              'Compare queue repair and lease API across seeds and workflows, single 4096/8192-token completions '
+              'versus matched total-budget retry arms, all Python engineering tasks, and finite call-binding controls. '
+              'The 4096/8192 one-call settings had 300/480-second task limits; this is a settings contrast, not an isolated cap intervention. ')
+    prompt = ('Review this Microforge campaign using only the supplied records. Do not use tools, edit files, run more tests, or publish changes. '
+              'Verify whether this campaign recorded simulation recovery; clearly flag any failure to resume. '
+              'A newer separately authorized campaign can intentionally pause the simulation after this campaign recovered. '
+              + design +
               'Keep interrupted, errored and unexecuted runs separate from failed judged candidates. Binding success aggregates require both encodings; inspect arm scores separately. '
               'Reported completion tokens include generation without final edit text. State whether one fixed configuration passed delayed-retry and lease-api on two seeds '
               'with clean regressions. Apply the project measurement standard supplied below to every comparison: populations, communication, model families, representations, budgets, context, verification and costs. '
               'Keep smoke, engineering, diagnosis and binding denominators separate. Milestone readiness is not held-out generalization. '
               'A categorical paired contrast can be useful without a dose curve; do not extrapolate quantitative shape from sparse points. '
               'Two tested token ceilings are screening points, not an identified plateau or scaling curve. '
-              'The 4096/8192 one-call settings also had 300/480-second task limits; this is a settings contrast, not an isolated cap intervention. '
               'Do not invent uncertainty intervals, fit curves or infer equivalence from equal scores; identify the measurements still needed. '
               'Distinguish configured output caps from actual consumed tokens; normally finished replies do not automatically spend a larger allowance. '
               'Separate single-completion cap effects from aggregate compute spent on additional proposals or feedback. '
