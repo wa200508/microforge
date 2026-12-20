@@ -8,6 +8,9 @@ engineering task.
 The [model transfer study](model-transfer.md) summarizes what the initial
 experiments showed and defines a matched comparison across model families
 and sizes.
+The [larger-branch review](larger-branch-review.md) links the deployment
+evidence and tests how its budget-allocation findings transfer to a 4B
+CPU workflow.
 The [swarm citation study](swarm-citations.md) separates deterministic
 competence, scripted apparatus checks, and live distributed judgment.
 The [swarm scaling review](swarm-scaling.md) audits live populations,

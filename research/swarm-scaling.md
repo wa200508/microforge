@@ -74,11 +74,15 @@ artifact selection budget across comparable arms.
    against intermittent visibility at a fixed larger population. Keep
    per-read context bounded and retain original evidence and provenance.
 3. **Separate capability from cost.** First give every population
-   enough inference to produce and revisit work. Then compare at matched
-   aggregate inference budgets, charging prompt processing and generated
-   tokens for successes and failures. Measure fixed wall-clock separately
-   and sweep backend concurrency separately. A gain from time-sharing one
-   model measures a different effect from speedup with parallel workers.
+   enough inference to produce and revisit work, with a single-agent
+   control that can use the full allowance for a complete proposal.
+   Record per-turn caps, valid and incomplete work, and whether successful
+   parts combine into a passing artifact. Compare fixed total inference
+   and fixed per-worker inference as separate population curves. Charge
+   prompt processing and generated tokens for successes and failures.
+   Measure fixed wall-clock and backend concurrency separately. A gain
+   from time-sharing one model measures a different effect from speedup
+   with parallel workers. [Budget-allocation evidence](larger-branch-review.md)
 4. **Trace contributions to independently verified outcomes.** Record
    who originated a useful finding, who read or challenged it, and which
    later artifact used it. Compare the rate of verified outcomes against
