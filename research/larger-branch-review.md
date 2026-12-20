@@ -1,6 +1,7 @@
 # What the larger-checkpoint branch changes on main
 
-Reviewed `larger-model-benchmarks` at `45fffd9`. Its overnight queue
+Reviewed the completed `larger-model-benchmarks` results at `45fffd9`
+and the subsequent campaign plan at `ed268c3`. Its overnight queue
 completed 310 entries, comprising 298 case trials and 12 two-arm
 library-binding studies. These Gemma E4B and Mistral 7B runs used a
 Tesla P100 through llama.cpp. Some earlier reports have `cpu` tags
@@ -19,6 +20,13 @@ and hardware. [Overnight audit](https://github.com/wa200508/microforge/blob/45ff
 These are cross-family development observations at different operating
 points. The branch leaves model-size effects, CPU/GPU speedup with matched
 conditions, and 30–32B-class parity open.
+
+The later branch tip records the launch of a queue covering completion
+caps, context, additional proposals and feedback, and agent populations.
+Its proposal series fixes the per-call ceiling and adds calls. The
+CPU pilot below instead divides a fixed total allowance. The two designs
+answer different allocation questions. The launch contains no newly
+published verdicts. [Daytime design](https://github.com/wa200508/microforge/blob/ed268c333e38fcaf88400cffdf320cb27db9482a/research/daytime-omnibus.md)
 
 ## Matched CPU allocation pilot
 
@@ -49,11 +57,34 @@ python research/expanded/run_matrix.py run /private/small-model-allocation.lock.
 
 Restart the final command with the same inputs to reuse completed cases.
 
-### First CPU checkpoint
+### CPU results
 
-The full-allocation queue reply passed at 2,072 generated tokens, above
-the split arm's 2,048-token per-attempt limit. The API reply finished in
-1,885 tokens and applied a valid edit. The independent judge rejected its
-attempt to convert the supplied lease provider to a list. Both outcomes
-reproduced from the archived replies with zero fresh inference. The
-split-allocation arm is running. [CPU records](expanded/results/small-model-allocation-cpu.json)
+| Allocation | Queue repair | Lease API | Generated tokens across both tasks | Inference calls |
+| --- | --- | --- | ---: | ---: |
+| One attempt up to 4,096 | Passed at 2,072 tokens | Failed acceptance at 1,885 tokens | 3,957 | 2 |
+| Two attempts up to 2,048 each | Both capped, no candidate reached the judge | Failed acceptance at 1,885 tokens | 5,981 | 3 |
+
+Both split-budget queue replies ended inside a JSON string. The first
+was a byte prefix of the passing full-budget reply. The cap directly
+prevented that proposal from reaching the judge, and the retry exhausted
+the same-sized allocation. The API produced byte-identical final replies
+under both settings. Because the edit applied and there was no public
+verifier, the split arm had no feedback that would trigger another attempt.
+Both API candidates passed regression and failed independent acceptance.
+All four original outcomes reproduced from the archived replies with
+zero fresh inference. [CPU records](expanded/results/small-model-allocation-cpu.json)
+
+The API candidate tried to convert the supplied lease provider into a
+list. An offline diagnostic changed only that conversion and pool
+construction, reusing the provider supplied by the caller. The unchanged
+exception handler then mishandled an acknowledgement `OSError`, the same
+semantic failure the Gemma diagnostic exposed. The adjusted candidate
+still failed acceptance. That suggests a useful public-feedback arm
+based on which operation raised an exception. Its checks should come
+from the public specification and keep the independent judge separate.
+
+Use the full allocation as the direct control for the next comparison on
+these tasks. This one-seed result identifies truncation on the queue and
+a separate contract error on the API. A per-completion sweep at equal
+deadlines and a separate proposal or repair-round sweep are needed to
+estimate broader resource effects. No runtime default changed.

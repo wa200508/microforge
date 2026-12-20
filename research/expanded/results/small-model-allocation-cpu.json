@@ -68,7 +68,7 @@
     "gpu_layers": 0,
     "cpu_cgroup_quota": "200000 100000",
     "memory_limit_bytes": 8589934592,
-    "peak_server_rss_bytes": null
+    "peak_server_rss_bytes": 3683782656
   },
   "arms": {
     "baseline-29-a1": {
@@ -167,9 +167,141 @@
       "archived_verdicts_reproduced": true,
       "replay_inference_calls": 0,
       "private_report_sha256": "4b54c424f7714d2502f854f6ef93c5fa8c90bcc7abd1128ec0508f03e089678b"
+    },
+    "baseline-29-a2": {
+      "budget": {
+        "attempts": 2,
+        "context_chars": 8000,
+        "output_tokens": 4096,
+        "seconds": 900,
+        "check_seconds": 30
+      },
+      "cases": [
+        {
+          "id": "delayed-retry",
+          "success": false,
+          "acceptance": null,
+          "regression": null,
+          "agent_status": "exhausted",
+          "failure": "exhausted",
+          "category": "python_debugging",
+          "agent_seconds": 536.8051357530001,
+          "total_seconds": 536.8131665690001,
+          "judging_seconds": 0,
+          "snapshot_sha256": "135ee7eb2e113268651c777ce0e2dda2b8c6f003739302eb07d852e51c5c0d14",
+          "attempts": [
+            {
+              "attempt": 1,
+              "seed": 29,
+              "phase": "edit",
+              "prompt_chars": 2001,
+              "input_tokens": 515,
+              "output_tokens": 2048,
+              "reserved_output_tokens": 2048,
+              "processed_input_tokens": 515,
+              "prompt_seconds": 12.060474000000001,
+              "inference_seconds": 280.98380722599995,
+              "finish_reason": "length",
+              "status": "invalid_edit",
+              "final_reply_chars": 1908,
+              "empty_final_reply": false
+            },
+            {
+              "attempt": 2,
+              "seed": 30,
+              "phase": "edit",
+              "prompt_chars": 2135,
+              "input_tokens": 550,
+              "output_tokens": 2048,
+              "reserved_output_tokens": 2048,
+              "processed_input_tokens": 550,
+              "prompt_seconds": 11.348134,
+              "inference_seconds": 255.82092134699997,
+              "finish_reason": "length",
+              "status": "invalid_edit",
+              "final_reply_chars": 1914,
+              "empty_final_reply": false
+            }
+          ]
+        },
+        {
+          "id": "lease-api",
+          "success": false,
+          "acceptance": "failed",
+          "regression": "passed",
+          "agent_status": "unchecked",
+          "failure": "acceptance_failed",
+          "category": "unfamiliar_api",
+          "agent_seconds": 244.7988506050001,
+          "total_seconds": 244.93638471500003,
+          "judging_seconds": 0.09810830099991108,
+          "snapshot_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+          "attempts": [
+            {
+              "attempt": 1,
+              "seed": 29,
+              "phase": "edit",
+              "prompt_chars": 3360,
+              "input_tokens": 839,
+              "output_tokens": 1885,
+              "reserved_output_tokens": 2048,
+              "processed_input_tokens": 839,
+              "prompt_seconds": 15.926242,
+              "inference_seconds": 244.79802128300003,
+              "finish_reason": "stop",
+              "status": "unchecked",
+              "files_changed": 1,
+              "verification_seconds": 3.465200006758096e-05,
+              "final_reply_chars": 1257,
+              "empty_final_reply": false
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "cases": 2,
+        "successes": 0,
+        "regressions": 0,
+        "regression_evaluated": 1,
+        "total_seconds": 781.7495512840002,
+        "wall_seconds": 781.750308729,
+        "inference_calls": 3,
+        "judging_seconds": 0.09810830099991108,
+        "input_tokens": 1904,
+        "output_tokens": 5981,
+        "processed_input_tokens": 1904,
+        "prompt_seconds": 39.33485,
+        "peak_host_bytes": null,
+        "peak_gpu_bytes": null,
+        "energy_joules": null
+      },
+      "archived_verdicts_reproduced": true,
+      "replay_inference_calls": 0,
+      "private_report_sha256": "0cfd3de0ecd4e356f9c67bd9c219585d4e831ae1155cab64df6f03910e6a6a6d"
     }
   },
-  "in_progress": [
-    "baseline-29-a2"
-  ]
+  "in_progress": [],
+  "first_reply_comparisons": {
+    "delayed-retry": {
+      "byte_identical": false,
+      "split_is_strict_prefix": true
+    },
+    "lease-api": {
+      "byte_identical": true,
+      "split_is_strict_prefix": false
+    }
+  },
+  "archived_api_scope_diagnostic": {
+    "evidence": "authored_intervention_on_archived_live_patch",
+    "new_inference_calls": 0,
+    "original_reply_sha256": "b99eafe1f6fd3ba32e27808839b186d495eada3d3c7f2632baff8871b4024a93",
+    "original_candidate_sha256": "be10204c8808894147402494b4149597241e1f1f315e9b5ca1d1b07c6b03d16a",
+    "diagnostic_candidate_sha256": "6975e227f326e8dbef0ce8bc10490d347db86b650b8c68b4c7e50577466fc3dc",
+    "intervention": "Replace iterable conversion and construction of a fresh pool with a reference to the supplied provider.",
+    "original_acceptance": "failed",
+    "original_failure": "non-iterable lease provider passed to list",
+    "diagnostic_acceptance": "failed",
+    "diagnostic_regression": "passed",
+    "diagnostic_failure": "an OSError from acknowledgement reaches the retry handler"
+  }
 }

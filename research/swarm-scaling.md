@@ -77,7 +77,9 @@ artifact selection budget across comparable arms.
    enough inference to produce and revisit work, with a single-agent
    control that can use the full allowance for a complete proposal.
    Record per-turn caps, valid and incomplete work, and whether successful
-   parts combine into a passing artifact. Compare fixed total inference
+   parts combine into a passing artifact. Record note-protocol admission
+   separately from failed engineering outcomes, and give the single-agent
+   control enough turns to cover the task. Compare fixed total inference
    and fixed per-worker inference as separate population curves. Charge
    prompt processing and generated tokens for successes and failures.
    Measure fixed wall-clock and backend concurrency separately. A gain
