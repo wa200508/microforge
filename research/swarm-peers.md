@@ -60,7 +60,9 @@ The public selector corrected `ordering` and preserved the other 11
 correct floor citations. The report passed public verification and
 regression, and failed independent acceptance at 12 of 13 citations.
 The arm used 4,748 generated tokens, 43,222 processed input tokens, and
-1,421 seconds of inference and decoding. The private-memory arm is
+1,421 seconds of inference and decoding. The private arm also corrected
+`ordering`. It admitted an individual event handler in place of the
+correct extension registry and finished at 11 of 13. The delayed arm is
 pending in the [CPU results](expanded/results/swarm-peers-cpu.json).
 
 ## Paired test of delayed visibility
@@ -74,6 +76,14 @@ fixed. The branch copies the 32 finalized attempts, their stored notes,
 and the frozen public evidence. Its second-round attempts are fresh.
 Resource reports give the full per-arm costs and identify the prefix
 shared by the two arms so it is charged once across the campaign.
+
+The primary selector considers all published alternatives, including
+earlier choices from workers who subsequently revise. Independent
+assessment of the second-round proposals can detect a correction before
+it affects the report. An additional offline diagnostic will retain the
+latest note per worker and topic, then apply the same selector and
+independent judge. This diagnostic was specified after the initial two
+arms and is separate from their original outcomes.
 
 ## Reproduce
 
