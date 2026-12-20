@@ -46,6 +46,23 @@ source candidates and one checkpoint. It measures peer interaction at
 scale under this workload and budget. A population curve and transfer
 to open-ended engineering tasks require further comparisons.
 
+## First live checkpoint
+
+All 32 workers in the immediate-sharing arm completed both turns and
+published 64 valid notes. The run recorded 51 peer citations, including
+four disagreements. Twenty workers changed topics on their second turn.
+Two workers corrected their own earlier choice on the same topic while
+citing a visible peer note. This records uptake of peer work. The
+private-memory control will determine whether it improves the final
+result relative to independent exploration.
+
+The public selector corrected `ordering` and preserved the other 11
+correct floor citations. The report passed public verification and
+regression, and failed independent acceptance at 12 of 13 citations.
+The arm used 4,748 generated tokens, 43,222 processed input tokens, and
+1,421 seconds of inference and decoding. The private-memory arm is
+pending in the [CPU results](expanded/results/swarm-peers-cpu.json).
+
 ## Reproduce
 
 Run the scripted visibility, dispatch, and resume checks without weights.
