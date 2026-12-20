@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "evidence": "deployment",
+  "model": "gemma-4-E4B-it",
+  "weight_sha256": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87",
+  "api": "openai",
+  "endpoint": "http://127.0.0.1:11434/v1",
+  "temperature": 0.2,
+  "budget": {
+    "attempts": 2,
+    "context_chars": 8000,
+    "output_tokens": 4096,
+    "seconds": 300,
+    "check_seconds": 30
+  },
+  "permissive_json": true,
+  "permissive_blocks": true,
+  "pilot": {"manifest": "benchmarks/smoke.json", "strategy": "scaffold", "seed": 0},
+  "engineering": {
+    "manifest": "benchmarks/engineering/suite.json",
+    "cases": ["delayed-retry", "lease-api"],
+    "strategies": ["baseline", "scaffold"],
+    "seeds": [0, 1]
+  }
+}
