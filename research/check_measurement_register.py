@@ -28,10 +28,10 @@ def strings(values, label):
         fail(f'{label} must be a nonempty list of statements')
 
 
-def quantitative(levels):
-    return (isinstance(levels, list) and len(levels) >= 3
+def quantitative(levels, minimum=3):
+    return (isinstance(levels, list) and len(levels) >= minimum
             and all(type(v) in (int, float) and math.isfinite(v) and v >= 0 for v in levels)
-            and len(set(levels)) >= 3)
+            and len(set(levels)) >= minimum)
 
 
 def validate(register):
@@ -87,8 +87,12 @@ def validate(register):
             if not axis.get('name') or not isinstance(levels, list):
                 fail(f'{identity}: invalid axis')
             if axis.get('kind') == 'quantitative':
-                if not quantitative(levels):
-                    fail(f'{identity}: quantitative sweep needs at least three distinct finite nonnegative levels')
+                purpose = axis.get('purpose', 'response_shape')
+                if purpose not in ('response_shape', 'point_contrast'):
+                    fail(f'{identity}: unknown quantitative question')
+                minimum = 3 if purpose == 'response_shape' else 2
+                if not quantitative(levels, minimum):
+                    fail(f'{identity}: {purpose} needs at least {minimum} distinct finite nonnegative levels')
             elif axis.get('kind') == 'categorical':
                 if len(set(levels)) < 2 or any(not isinstance(v, str) or not v for v in levels):
                     fail(f'{identity}: categorical contrast needs at least two named levels')
@@ -132,7 +136,12 @@ def checks(register):
     changed['studies'][0]['next_measurement']['axes'] = [
         {'name': 'parser', 'kind': 'categorical', 'levels': ['strict', 'permissive']}]
     assert validate(changed)['studies'] == result['studies']
-    return result | {'control_cases': 5}
+    # Two numerical settings also support a bounded contrast, without a curve claim.
+    changed = copy.deepcopy(register)
+    changed['studies'][0]['next_measurement']['axes'] = [
+        {'name': 'token_cap', 'kind': 'quantitative', 'purpose': 'point_contrast', 'levels': [4096, 8192]}]
+    assert validate(changed)['studies'] == result['studies']
+    return result | {'control_cases': 6}
 
 
 if __name__ == '__main__':

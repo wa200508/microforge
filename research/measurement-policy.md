@@ -35,6 +35,8 @@ it cannot certify scientific validity.
 For a quantitative question, specify the range and enough levels to resolve
 the proposed response shape. A log-spaced resource pilot can guide more
 resolution around changes and extensions of still-constrained ranges.
+Two numerical settings can support a predeclared point contrast; report it
+as that contrast, without claiming a response shape or an equivalence region.
 Three levels allow more shape inspection than two, but are not themselves
 evidence for a scaling law. Report every point and uncertainty. A curve
 need not rise monotonically.
