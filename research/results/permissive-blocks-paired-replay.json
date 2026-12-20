@@ -1,0 +1,472 @@
+{
+  "schema": 1,
+  "evidence": "replay",
+  "environment": "permissive-blocks-environment.json",
+  "method": "Paired replay of byte-identical live replies, with permissive_json always enabled. Separate copies of trace metadata explicitly relabeled permissive_blocks for the intervention; original traces unchanged.",
+  "experiments": [
+    {
+      "report": "deployment-gemma4e4b-scaffold-blocks.json",
+      "strategy": "scaffold",
+      "model": "gemma-4-E4B-it",
+      "manifest_sha256": "cce52ddb68998cb80e80fa8c184d41b9a60b4201309120cd5993e2318564a16f",
+      "runtime_sha256": "818639d7d02ed24ecb02cbaee9ea3b7e2d18c9e9b25d9a921e2d81d8825cf5aa",
+      "private_trace_sha256": "3fc3bbcc4e7cf238f8fb40dc5be0db56221e152b07fca7e90e3887c4059d4c04",
+      "replies_sha256": "6141fa02272ff4bcb55cd8346dcef8f5229529c59fb9e47eff15dd29bd3ed320",
+      "live_successes": 4,
+      "strict_blocks": {
+        "successes": 4,
+        "cases": [
+          {
+            "id": "clamp",
+            "success": true,
+            "agent_status": "passed",
+            "acceptance": "passed",
+            "regression": "passed",
+            "failure": null
+          },
+          {
+            "id": "cart",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "event",
+            "success": true,
+            "agent_status": "passed",
+            "acceptance": "passed",
+            "regression": "passed",
+            "failure": null
+          },
+          {
+            "id": "labels",
+            "success": true,
+            "agent_status": "passed",
+            "acceptance": "passed",
+            "regression": "passed",
+            "failure": null
+          },
+          {
+            "id": "tally",
+            "success": true,
+            "agent_status": "passed",
+            "acceptance": "passed",
+            "regression": "passed",
+            "failure": null
+          },
+          {
+            "id": "parse",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          }
+        ]
+      },
+      "permissive_blocks": {
+        "successes": 4,
+        "cases": [
+          {
+            "id": "clamp",
+            "success": true,
+            "agent_status": "passed",
+            "acceptance": "passed",
+            "regression": "passed",
+            "failure": null
+          },
+          {
+            "id": "cart",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "event",
+            "success": true,
+            "agent_status": "passed",
+            "acceptance": "passed",
+            "regression": "passed",
+            "failure": null
+          },
+          {
+            "id": "labels",
+            "success": true,
+            "agent_status": "passed",
+            "acceptance": "passed",
+            "regression": "passed",
+            "failure": null
+          },
+          {
+            "id": "tally",
+            "success": true,
+            "agent_status": "passed",
+            "acceptance": "passed",
+            "regression": "passed",
+            "failure": null
+          },
+          {
+            "id": "parse",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "report": "deployment-mistral7b-adaptive-blocks.json",
+      "strategy": "adaptive",
+      "model": "Mistral-7B-Instruct-v0.3-Q4_K_M",
+      "manifest_sha256": "cce52ddb68998cb80e80fa8c184d41b9a60b4201309120cd5993e2318564a16f",
+      "runtime_sha256": "818639d7d02ed24ecb02cbaee9ea3b7e2d18c9e9b25d9a921e2d81d8825cf5aa",
+      "private_trace_sha256": "89ed5886bdad268e31065a2e5386ef3dad093a1de58d8593292fcbbd6c00cd73",
+      "replies_sha256": "5b6f40d4dbf9bae6475530310d9b8599a7ae102385b4444bfab23d5c75e243c7",
+      "live_successes": 1,
+      "strict_blocks": {
+        "successes": 0,
+        "cases": [
+          {
+            "id": "clamp",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "cart",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "event",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "labels",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "tally",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "parse",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          }
+        ]
+      },
+      "permissive_blocks": {
+        "successes": 1,
+        "cases": [
+          {
+            "id": "clamp",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "cart",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "event",
+            "success": false,
+            "agent_status": "passed",
+            "acceptance": "failed",
+            "regression": "failed",
+            "failure": "acceptance_failed"
+          },
+          {
+            "id": "labels",
+            "success": true,
+            "agent_status": "passed",
+            "acceptance": "passed",
+            "regression": "passed",
+            "failure": null
+          },
+          {
+            "id": "tally",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "parse",
+            "success": false,
+            "agent_status": "unchecked",
+            "acceptance": "failed",
+            "regression": "passed",
+            "failure": "acceptance_failed"
+          }
+        ]
+      }
+    },
+    {
+      "report": "deployment-mistral7b-indexed-repair-blocks.json",
+      "strategy": "indexed-repair",
+      "model": "Mistral-7B-Instruct-v0.3-Q4_K_M",
+      "manifest_sha256": "cce52ddb68998cb80e80fa8c184d41b9a60b4201309120cd5993e2318564a16f",
+      "runtime_sha256": "818639d7d02ed24ecb02cbaee9ea3b7e2d18c9e9b25d9a921e2d81d8825cf5aa",
+      "private_trace_sha256": "f4e318ffd860d7d2351fd5fe39a055ca88606fff29edccbcc7868c6b0458e14d",
+      "replies_sha256": "b3b4568084512afa07a848fb13c11e2806574088a976b9f17c0d5265075b67b5",
+      "live_successes": 1,
+      "strict_blocks": {
+        "successes": 0,
+        "cases": [
+          {
+            "id": "clamp",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "cart",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "event",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "labels",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "tally",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "parse",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          }
+        ]
+      },
+      "permissive_blocks": {
+        "successes": 1,
+        "cases": [
+          {
+            "id": "clamp",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "cart",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "event",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "labels",
+            "success": true,
+            "agent_status": "passed",
+            "acceptance": "passed",
+            "regression": "passed",
+            "failure": null
+          },
+          {
+            "id": "tally",
+            "success": false,
+            "agent_status": "passed",
+            "acceptance": "failed",
+            "regression": "failed",
+            "failure": "acceptance_failed"
+          },
+          {
+            "id": "parse",
+            "success": false,
+            "agent_status": "unchecked",
+            "acceptance": "failed",
+            "regression": "passed",
+            "failure": "acceptance_failed"
+          }
+        ]
+      }
+    },
+    {
+      "report": "deployment-mistral7b-scaffold-blocks.json",
+      "strategy": "scaffold",
+      "model": "Mistral-7B-Instruct-v0.3-Q4_K_M",
+      "manifest_sha256": "cce52ddb68998cb80e80fa8c184d41b9a60b4201309120cd5993e2318564a16f",
+      "runtime_sha256": "818639d7d02ed24ecb02cbaee9ea3b7e2d18c9e9b25d9a921e2d81d8825cf5aa",
+      "private_trace_sha256": "0139c4eaeda1b3a1dc1856dd2aa63c90aa8efe25e16eb39770ad250d7a79e922",
+      "replies_sha256": "56acc31f31e142de96784019649fef0730bdcbd17bb0a0188f539f50109f59c1",
+      "live_successes": 1,
+      "strict_blocks": {
+        "successes": 0,
+        "cases": [
+          {
+            "id": "clamp",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "cart",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "event",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "labels",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "tally",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "parse",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          }
+        ]
+      },
+      "permissive_blocks": {
+        "successes": 1,
+        "cases": [
+          {
+            "id": "clamp",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "cart",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "event",
+            "success": false,
+            "agent_status": "passed",
+            "acceptance": "failed",
+            "regression": "failed",
+            "failure": "acceptance_failed"
+          },
+          {
+            "id": "labels",
+            "success": true,
+            "agent_status": "passed",
+            "acceptance": "passed",
+            "regression": "passed",
+            "failure": null
+          },
+          {
+            "id": "tally",
+            "success": false,
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "failure": "exhausted"
+          },
+          {
+            "id": "parse",
+            "success": false,
+            "agent_status": "unchecked",
+            "acceptance": "failed",
+            "regression": "passed",
+            "failure": "acceptance_failed"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -65,7 +65,8 @@ def command_args(argv, root, support_files):
 
 def evaluate(manifest, strategy, budget, seed, make_backend, evidence, model,
              trace=False, replay_report=None, archive=None, case_ids=(), progress=None, workers=1, sampling=None, *,
-             resume=None, on_start=None, check_artifacts=False, on_inference=None, permissive_json=False):
+             resume=None, on_start=None, check_artifacts=False, on_inference=None, permissive_json=False,
+             permissive_blocks=False):
     raw = manifest.read_bytes()
     spec = json.loads(raw)
     if not isinstance(spec, dict) or spec.get("version") != 1 or not isinstance(spec.get("cases"), list) or not spec["cases"]:
@@ -87,6 +88,8 @@ def evaluate(manifest, strategy, budget, seed, make_backend, evidence, model,
             raise ValueError("Replay requires the original artifact-check setting")
         if replay_report.get("permissive_json", False) != permissive_json:
             raise ValueError("Replay requires the original reply-parser mode")
+        if replay_report.get("permissive_blocks", False) != permissive_blocks:
+            raise ValueError("Replay requires the original block-parser mode")
         saved = {row["id"]: row for row in replay_report["cases"]}
     if workers < 1:
         raise ValueError("workers must be positive")
@@ -105,6 +108,7 @@ def evaluate(manifest, strategy, budget, seed, make_backend, evidence, model,
         "budget": vars(budget), "evidence": evidence, "model": model, "workers": workers,
         "sampling": sampling, "trace": trace or archive is not None,
         "permissive_json": permissive_json,
+        "permissive_blocks": permissive_blocks,
     }
     if check_artifacts:
         configuration["check_artifacts"] = True
@@ -154,7 +158,8 @@ def evaluate(manifest, strategy, budget, seed, make_backend, evidence, model,
         plan = case.get("public_observations") if strategy in ("observed", "structured-report") else None
         contract = case.get("report_contract") if strategy == "structured-report" else None
         result = run(files, case["task"], backend, public, strategy, budget, seed, artifacts=artifacts, focus=focus,
-                     observation_plan=plan, report_contract=contract, permissive_json=permissive_json)
+                     observation_plan=plan, report_contract=contract, permissive_json=permissive_json,
+                     permissive_blocks=permissive_blocks)
         if evidence == "replay" and result.observations is not None:
             recorded = saved[identity].get("observations", {})
             if recorded.get("sha256") != result.observations["sha256"]:
@@ -219,6 +224,7 @@ def evaluate(manifest, strategy, budget, seed, make_backend, evidence, model,
         "seed": seed, "budget": vars(budget), "workers": workers, "platform": platform.platform(),
         "python": platform.python_version(),
         "manifest_sha256": raw_digest, "runtime_sha256": configuration["runtime_sha256"],
+        "permissive_json": permissive_json, "permissive_blocks": permissive_blocks,
         "summary": {
             "cases": len(rows), "successes": sum(row["success"] for row in rows),
             "regressions": regressions.count("failed"), "regression_evaluated": len(regressions),

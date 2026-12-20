@@ -147,6 +147,68 @@ The parser effect is consistent in direction for Mistral and absent for
 gemma under identical replies, which is the strongest evidence in this probe
 that the change recovers lost edits rather than changing model behavior.
 
+## Opt-in block parser and live follow-up
+
+`--permissive-blocks` now covers scaffold-based strategies on both CLIs.
+It recovers complete `FILE` and `PYTHON` block sequences surrounded by prose
+or code fences, including separate fences around multiple blocks, and
+tolerates `<<<END>>>>`. It keeps every block and rejects incomplete blocks,
+unknown block markers and ambiguous text between blocks. Existing path,
+whole-file visibility, declaration, duplicate-target and syntax checks remain
+in force. It does not infer targets from ordinary Python code fences or
+repair arbitrary malformed headers. Strict parsing remains the default.
+
+The full offline suite passes 109 tests, including 12 new tests covering
+recovery, malformed replies, validation, the agent, both CLIs, journals,
+bundles and replay. Benchmark reports now record both `permissive_json` and
+`permissive_blocks`; the JSON setting was previously recorded in journal
+configuration but accidentally omitted from reports. Replay and resume reject
+different parser settings. Reports missing these fields imply strict parsing;
+older permissive traces need their known original settings supplied in a
+separate, explicitly relabeled copy for controlled parser comparisons.
+
+Four live smoke runs used seed 0, temperature 0.2, the original one-attempt
+budget above, both permissive flags, and the existing llama.cpp backend on
+the Tesla P100. The competing collision simulation was stopped gracefully for
+the entire matrix. Each trace was replayed under both block-parser settings
+while keeping permissive JSON enabled and all replies byte-identical.
+
+| Model / strategy | Strict-block replay | Permissive-block replay | Live permissive blocks |
+| --- | ---: | ---: | ---: |
+| Mistral 7B scaffold | 0/6 | 1/6 | 1/6 |
+| Mistral 7B adaptive | 0/6 | 1/6 | 1/6 |
+| Mistral 7B indexed-repair | 0/6 | 1/6 | 1/6 |
+| gemma E4B scaffold | 4/6 | 4/6 | 4/6 |
+
+Mistral recovers `labels` in every arm. Other replies still contain invalid
+headers, lack explicit edit blocks, or propose implementations rejected by
+independent judging. gemma's four passing cases remain unchanged in replay.
+Each Mistral arm also produced one candidate that failed regression checks;
+gemma produced none. These are single-seed, six-case development probes;
+they support envelope recovery as an option,
+not a general model-performance claim or a change to the default parser.
+
+Public reports are `results/deployment-{mistral7b,gemma4e4b}-*-blocks.json`.
+They use deployment evidence because inference ran on the GPU. The
+[paired replay record](results/permissive-blocks-paired-replay.json) contains
+case outcomes and hashes of the original private traces and replies. The
+[environment record](results/permissive-blocks-environment.json) pins the
+source base, runtime fingerprint, model hashes, backend version, image,
+hardware and settings. Raw replies and patches remain in gitignored private
+reports. The controls deliberately relabel copies of the parser-mode
+metadata; the original live traces remain unchanged.
+
+The pause, benchmark matrix and resume ran autonomously through
+`/tmp/microforge-permissive-blocks-20261219/runner.py`, with a cleanup handler
+and an independent 25-minute recovery watchdog. The solver exited cleanly
+after writing its graceful-stop snapshot. The existing supervisor resumed
+from validated `checkpoints/collision.0025` at simulation time
+`46165.971750743527`, and both runner and watchdog verified restart. The
+supervisor uses periodic checkpoints rather than the special stop snapshot,
+so the interval after the last checkpoint is recomputed. The pause marker
+was removed, the original Mistral model was restored, and no simulation
+configuration was changed.
+
 ## Reproduce
 
 ```sh
@@ -162,6 +224,13 @@ Replace `--strategy` with `structured-edit` or `constrained-edit` and
 recovered parsing. Traced replies contain private model output and belong in
 a gitignored `*.private.json` path; publish a public result by removing the
 `replay`, `patch`, `public_failures`, and `judge_logs` case fields.
+
+For the block follow-up, use `--evidence deployment --strategy scaffold
+--permissive-json --permissive-blocks --trace` with the same budgets and seed;
+substitute `adaptive` or `indexed-repair` for the other Mistral arms. Use
+`--evidence replay` with the saved report and matching flags to check
+reproducibility without inference. A strict-block intervention must use an
+explicitly relabeled copy of the trace metadata rather than the original.
 
 ## Result files
 

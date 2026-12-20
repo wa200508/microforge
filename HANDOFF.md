@@ -67,7 +67,45 @@ gitignored. Mistral baseline and hybrid each go 0/6 -> 2/6 under the option,
 gemma stays 2/6 baseline and 3/6 hybrid. Logs: `/tmp/opencode/permissive-runs/`.
 
 ## Notes / next steps
-- Results are written into the working tree but **not committed**.
+- Public results are under `research/results/`; raw traces stay in gitignored private files.
 - If you want to test a truly larger model, add its GGUF to `~/stacks/ollama/models/` (mounted by the compose) and run the same command with `--model <id>`; confirm the model id via `curl http://127.0.0.1:11434/v1/models`.
 - The smoke suite is `benchmarks/smoke.json` (6 cases). The larger engineering suite is `benchmarks/engineering/suite.json` (see `benchmarks/engineering/README.md`).
 - Keep using the llama.cpp compose in `~/stacks/ollama/` as the serving backend (do not replace it).
+
+## Permissive block parser follow-up (2026-12-19 evening)
+
+`--permissive-blocks` is implemented for scaffold-based strategies on both
+CLIs, with complete block recovery, an extra-`>` terminator allowance, and
+matching replay/resume settings. Benchmark reports now persist both parser
+flags (the earlier JSON option was present in journals but missing from
+reports). The offline suite passes 109 tests, including 12 new tests.
+
+Live smoke benchmarks are controlled by the detached runner
+`/tmp/microforge-permissive-blocks-20261219/runner.py`. Its `status.json`
+records each phase and result; `runner.log` and `watchdog.log` record progress.
+The runner owns the simulation's `PAUSE` marker, gracefully stops the
+`collision_cold400k_v1` container without a forced-kill deadline, and removes
+the marker in a cleanup handler so the existing cron-launched supervisor
+resumes the simulation. An independent watchdog does the same if the runner
+dies or exceeds 25 minutes. No system/user `denton-collision` service exists
+on this host despite the simulation script's service-oriented comments.
+
+Completed live runs: Mistral `scaffold`, `adaptive`, `indexed-repair`, and gemma
+`scaffold`, seed 0, original smoke budget, both permissive flags. Each trace
+is replayed with block recovery enabled and disabled using explicitly
+relabeled copies for the paired parser intervention; original traces remain
+unchanged. New public reports use `deployment-*-blocks.json` because the
+existing llama.cpp backend uses the Tesla P100 GPU. Private traces remain
+gitignored. All four suites completed successfully; the Mistral arms each
+scored 1/6 versus 0/6 on strict-block replay, while gemma scored 4/6 with
+either parser. Full case-level paired replay and environment records are in
+`research/results/permissive-blocks-{paired-replay,environment}.json`.
+
+The runner verified simulation restart at 2026-12-20T01:30:22Z (20:30 EST
+on Dec 19); the watchdog also confirmed it and exited. The PAUSE marker is
+gone and the original Mistral model is loaded again. The supervisor validated
+and resumed checkpoint `collision.0025` at simulation time 46165.971750743527;
+it recomputes the short interval after that periodic checkpoint rather than
+using the special graceful-stop snapshot. `status.json` records
+`phase: complete` and `simulation_resumed: true`. No runtime edits were made
+after the live runs. See `research/larger-smoke-transfer.md` for details.

@@ -49,12 +49,31 @@ FENCED_EDIT = re.compile(
     re.DOTALL,
 )
 
+BLOCK_TOLERANT = re.compile(BLOCK.pattern.replace("<<<END>{2,3}", "<<<END>{2,4}"), BLOCK.flags)
+FENCED_EDIT_TOLERANT = re.compile(
+    FENCED_EDIT.pattern.replace("<<<END>{2,3}", "<<<END>{2,4}"), FENCED_EDIT.flags
+)
+
 
 def unfence(text):
     text = text.strip()
     if text.startswith("```") and text.endswith("```"):
         text = text.partition("\n")[2][:-3].strip()
     return text
+
+
+def recover_blocks(content):
+    """Remove surrounding prose and outer fences without dropping edit blocks."""
+    blocks = list(BLOCK_TOLERANT.finditer(content))
+    if not blocks:
+        return content
+    outside = content[:blocks[0].start()] + content[blocks[-1].end():]
+    gaps = [content[left.end():right.start()] for left, right in zip(blocks, blocks[1:])]
+    if ("<<<" in outside
+            or any(not re.fullmatch(r"\s*(?:```[A-Za-z0-9_+-]*[ \t]*(?:\r?\n|$)\s*)*", gap) for gap in gaps)
+            or any(re.search(r"^<<<", block.group(3), re.MULTILINE) for block in blocks)):
+        raise ValueError("Use complete, unambiguous edit blocks, each ending with <<<END>>>")
+    return "\n".join(block.group() for block in blocks)
 
 
 def complete_module_header(text, original):
@@ -78,7 +97,8 @@ def apply_named_changes(name, source, changes, targets):
     return source
 
 
-def file_edits(text, original, complete, *, atomic_allowed=False, debit_allowed=False, symbol_only=False):
+def file_edits(text, original, complete, *, atomic_allowed=False, debit_allowed=False, symbol_only=False,
+               permissive=False):
     """Convert complete file blocks to edits validated by the standard editor."""
     content = unfence(text)
     if content.startswith("["):
@@ -90,14 +110,16 @@ def file_edits(text, original, complete, *, atomic_allowed=False, debit_allowed=
             ):
                 raise ValueError("Use named declaration blocks to change existing Python modules")
         return content
-    fenced = FENCED_EDIT.fullmatch(content)
+    if permissive:
+        content = recover_blocks(content)
+    fenced = (FENCED_EDIT_TOLERANT if permissive else FENCED_EDIT).fullmatch(content)
     if fenced:
         kind, target, body = fenced.groups()
         content = f"<<<{kind or 'FILE'} {target}>>>\n{body}\n<<<END>>>"
     edited = {}
     targets = {}
     end = 0
-    for block in BLOCK.finditer(content):
+    for block in (BLOCK_TOLERANT if permissive else BLOCK).finditer(content):
         if content[end:block.start()].strip():
             raise ValueError("Use only the requested edit blocks, each ending with <<<END>>>")
         kind, target, new = block.groups()

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "manifest": "benchmarks/smoke.json",
+  "source_base": "79b113ec8647a08b5e7e1e66a1804faae39a5e03",
+  "runtime_sha256": "818639d7d02ed24ecb02cbaee9ea3b7e2d18c9e9b25d9a921e2d81d8825cf5aa",
+  "source_state": "Uncommitted permissive-blocks implementation on larger-model-benchmarks",
+  "evidence": "deployment",
+  "hardware": {
+    "gpu": "Tesla P100-PCIE-16GB",
+    "driver": "580.196.07",
+    "simulation_stopped": true
+  },
+  "backend": {
+    "version": "1.2.0-dev",
+    "build": 13449,
+    "commit": "0e66caddc",
+    "image_sha256": "f332d5c5c4e4372fdd5c9fa44e8de2f8fc26a238e0ac6129c4d1080a8cfeccc4",
+    "endpoint": "http://127.0.0.1:11434/v1",
+    "gpu_layers": 99,
+    "context_size": 32768,
+    "model_slots": 1
+  },
+  "models": {
+    "Mistral-7B-Instruct-v0.3-Q4_K_M": {
+      "sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6"
+    },
+    "gemma-4-E4B-it": {
+      "sha256": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87",
+      "mmproj_sha256": "ddf46c21d7078e95338cfc22306b19b276a29a5ad089023449dd54d4b6170a51"
+    }
+  },
+  "sampling": {
+    "temperature": 0.2,
+    "seed": 0
+  },
+  "budget": {
+    "attempts": 1,
+    "context_chars": 1200,
+    "output_tokens": 512,
+    "seconds": 120,
+    "check_seconds": 30
+  },
+  "parser": {
+    "permissive_json": true,
+    "permissive_blocks": true
+  },
+  "paired_controls": "Replay each original trace with only permissive_blocks toggled in a separate explicitly relabeled copy; do not alter the original trace."
+}

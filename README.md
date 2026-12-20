@@ -109,6 +109,17 @@ For judge scripts outside agent-visible repos, list their relative paths under `
 
 `--evidence` identifies mock, replay, CPU, or deployment runs. For real runs the operator declares the hardware class. Add `--trace` to include raw model responses and patches, then pass the saved JSON with `--evidence replay --replay-report /path/to/report.json` and the original strategy, seed, and budgets. Trace reports can include repository content. Store them privately. Replay validates the manifest and snapshot hashes and measures the local replay, with reported token counts taken from the trace. Transport errors and wall-clock behavior can differ from the original run.
 
+Both CLIs default to strict reply parsing. Use `--permissive-json` to recover
+JSON edits surrounded by prose or code fences. Use `--permissive-blocks` with
+scaffold-based strategies (including `scaffold`, `adaptive`, `indexed-repair`
+and `symbols`) to recover complete edit blocks surrounded by prose or code
+fences, and tolerate an extra `>` in `<<<END>>>>`. All blocks are retained;
+incomplete blocks and ambiguous content between blocks are rejected. Path,
+visibility, declaration and syntax checks still apply. This option does not
+infer file targets from ordinary code fences or change the range-edit format.
+Benchmark reports, bundles and journals record both options; replay and resume
+require matching settings. Older reports without these fields imply strict parsing.
+
 Use `microbench --check-artifacts` to require the repository-relative file
 paths listed in each case's `artifacts` field. Use
 `microforge --require-artifact PATH` for a standalone task. Tests remain

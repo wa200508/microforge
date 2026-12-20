@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "evidence": "deployment",
+  "strategy": "indexed-repair",
+  "model": "Mistral-7B-Instruct-v0.3-Q4_K_M",
+  "seed": 0,
+  "budget": {
+    "attempts": 1,
+    "context_chars": 1200,
+    "output_tokens": 512,
+    "seconds": 120.0,
+    "check_seconds": 30.0
+  },
+  "workers": 1,
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "manifest_sha256": "cce52ddb68998cb80e80fa8c184d41b9a60b4201309120cd5993e2318564a16f",
+  "runtime_sha256": "818639d7d02ed24ecb02cbaee9ea3b7e2d18c9e9b25d9a921e2d81d8825cf5aa",
+  "permissive_json": true,
+  "permissive_blocks": true,
+  "summary": {
+    "cases": 6,
+    "successes": 1,
+    "regressions": 1,
+    "regression_evaluated": 3,
+    "total_seconds": 27.781888773009996,
+    "wall_seconds": 27.782239918000414,
+    "inference_calls": 6,
+    "judging_seconds": 0.1277403290005168,
+    "input_tokens": 1980,
+    "output_tokens": 1215,
+    "processed_input_tokens": 346,
+    "prompt_seconds": 1.15533,
+    "peak_host_bytes": null,
+    "peak_gpu_bytes": null,
+    "energy_joules": null
+  },
+  "cases": [
+    {
+      "id": "clamp",
+      "category": "localized_repair",
+      "snapshot_sha256": "a0f0adab7007ebbd3c2841d030d831a4537819445ab29cde39d86e20bd1af56b",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 1210,
+          "input_tokens": 306,
+          "output_tokens": 183,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 63,
+          "prompt_seconds": 0.231708,
+          "inference_seconds": 4.20452303699858,
+          "finish_reason": "stop",
+          "status": "invalid_edit",
+          "detail": "Use only the requested edit blocks, each ending with <<<END>>>"
+        }
+      ],
+      "agent_seconds": 4.220710350011359,
+      "total_seconds": 4.230366799994954,
+      "judging_seconds": 0,
+      "failure": "exhausted",
+      "preflight": {
+        "status": "passed",
+        "seconds": 0.016023039002902806
+      }
+    },
+    {
+      "id": "cart",
+      "category": "multi_file",
+      "snapshot_sha256": "3d4c0272df7fe792cad13ea444b3fdadb389d95a1d300b8bf5b071e0a4cb346a",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 1447,
+          "input_tokens": 383,
+          "output_tokens": 224,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 140,
+          "prompt_seconds": 0.35229000000000005,
+          "inference_seconds": 5.1890099000011105,
+          "finish_reason": "stop",
+          "status": "invalid_edit",
+          "detail": "Use only the requested edit blocks, each ending with <<<END>>>"
+        }
+      ],
+      "agent_seconds": 5.205309619996115,
+      "total_seconds": 5.21459369600052,
+      "judging_seconds": 0,
+      "failure": "exhausted",
+      "preflight": {
+        "status": "passed",
+        "seconds": 0.016070909012341872
+      }
+    },
+    {
+      "id": "event",
+      "category": "debugging",
+      "snapshot_sha256": "9b3cb7a18c4f78b29ce952648b5c6f142886b7e6b60e887c499a200f3fbb1f03",
+      "success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 1218,
+          "input_tokens": 305,
+          "output_tokens": 117,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 62,
+          "prompt_seconds": 0.230533,
+          "inference_seconds": 2.7620982079970418,
+          "finish_reason": "stop",
+          "status": "invalid_edit",
+          "detail": "Use only the requested edit blocks, each ending with <<<END>>>"
+        }
+      ],
+      "agent_seconds": 2.7944393919897266,
+      "total_seconds": 2.803781697002705,
+      "judging_seconds": 0,
+      "failure": "exhausted",
+      "preflight": {
+        "status": "passed",
+        "seconds": 0.03215287099010311
+      }
+    },
+    {
+      "id": "labels",
+      "category": "refactoring",
+      "snapshot_sha256": "272c1ce0cbee4b1c6bcbddc1b0bcf09619daf1d0f7b43fcceffc2e7cc3ccc448",
+      "success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 1335,
+          "input_tokens": 345,
+          "output_tokens": 285,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 1,
+          "prompt_seconds": 0.021658,
+          "inference_seconds": 6.18715323098877,
+          "finish_reason": "stop",
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.01603020599577576
+        }
+      ],
+      "agent_seconds": 6.21968401200138,
+      "total_seconds": 6.261019322002539,
+      "judging_seconds": 0.03174400399439037,
+      "failure": null,
+      "preflight": {
+        "status": "passed",
+        "seconds": 0.015914509000140242
+      }
+    },
+    {
+      "id": "tally",
+      "category": "application_development",
+      "snapshot_sha256": "69c15dc7a366f4a767e0b77d31f83e6fe6f26319d64f13f2f1deb3e8d1535799",
+      "success": false,
+      "agent_status": "passed",
+      "acceptance": "failed",
+      "regression": "failed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 1256,
+          "input_tokens": 319,
+          "output_tokens": 366,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 1,
+          "prompt_seconds": 0.022094000000000003,
+          "inference_seconds": 7.946587627011468,
+          "finish_reason": "stop",
+          "status": "passed",
+          "files_changed": 1,
+          "verification_seconds": 0.015984880999894813
+        }
+      ],
+      "agent_seconds": 7.9788633640127955,
+      "total_seconds": 8.05218408300425,
+      "judging_seconds": 0.06415445600578096,
+      "failure": "acceptance_failed",
+      "preflight": {
+        "status": "passed",
+        "seconds": 0.01583730400307104
+      }
+    },
+    {
+      "id": "parse",
+      "category": "localized_repair",
+      "snapshot_sha256": "14e90c805055ba4ddbf97b06f6fe0c28be585999be1eafd8dce9372b5eba514b",
+      "success": false,
+      "agent_status": "unchecked",
+      "acceptance": "failed",
+      "regression": "passed",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 0,
+          "phase": "edit",
+          "prompt_chars": 1308,
+          "input_tokens": 322,
+          "output_tokens": 40,
+          "reserved_output_tokens": 512,
+          "processed_input_tokens": 79,
+          "prompt_seconds": 0.297047,
+          "inference_seconds": 1.1780423650052398,
+          "finish_reason": "stop",
+          "status": "unchecked",
+          "files_changed": 1,
+          "verification_seconds": 6.50000583846122e-06
+        }
+      ],
+      "agent_seconds": 1.1786648910056101,
+      "total_seconds": 1.219943175005028,
+      "judging_seconds": 0.03184186900034547,
+      "failure": "acceptance_failed"
+    }
+  ],
+  "sampling": {
+    "temperature": 0.2
+  }
+}

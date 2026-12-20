@@ -92,7 +92,7 @@ def infer(backend, result, system, prompt, limit, timeout, seed, phase, *, schem
 
 
 def run(files, task, backend, argv=(), strategy="baseline", budget=Budget(), seed=0, *, artifacts=(), focus=(),
-        observation_plan=None, report_contract=None, permissive_json=False):
+        observation_plan=None, report_contract=None, permissive_json=False, permissive_blocks=False):
     if strategy not in STRATEGIES:
         raise ValueError(f"Unknown strategy: {strategy}")
     if not isinstance(artifacts, (tuple, list)):
@@ -345,7 +345,7 @@ def run(files, task, backend, argv=(), strategy="baseline", budget=Budget(), see
                         event["completed_module_header"] = True
                 has_debit_recipe = debit_allowed and "<<<LEDGER_DEBIT " in text
                 text = scaffold.file_edits(text, working, complete, atomic_allowed=atomic_allowed, symbol_only=symbol_only,
-                                           debit_allowed=debit_allowed)
+                                           debit_allowed=debit_allowed, permissive=permissive_blocks)
                 if has_debit_recipe:
                     event["compiled_ledger_debit"] = True
             failure_stage = "invalid_edit_target"
