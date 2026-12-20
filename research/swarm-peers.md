@@ -63,6 +63,18 @@ The arm used 4,748 generated tokens, 43,222 processed input tokens, and
 1,421 seconds of inference and decoding. The private-memory arm is
 pending in the [CPU results](expanded/results/swarm-peers-cpu.json).
 
+## Paired test of delayed visibility
+
+The private and intermittent modes expose the same context in their
+first round because neither delivers peer notes during that round. To
+test the effect of opening access after independent exploration, branch
+from the private first-round journal and run a fresh intermittent second
+round. This comparison holds the original proposals and observations
+fixed. The branch copies the 32 finalized attempts, their stored notes,
+and the frozen public evidence. Its second-round attempts are fresh.
+Resource reports give the full per-arm costs and identify the prefix
+shared by the two arms so it is charged once across the campaign.
+
 ## Reproduce
 
 Run the scripted visibility, dispatch, and resume checks without weights.
@@ -83,7 +95,14 @@ python research/expanded/swarm_peers.py --mode immediate --population 32 --round
 
 Repeat with `--mode private` and a separate state directory. Use
 `--mode intermittent` for the visibility-timing arm and a separate
-directory for each population, seed, or budget. Restarting a run
+directory for each population, seed, or budget. To stage the paired
+intermittent branch before running that arm, use the private journal.
+
+```sh
+python research/expanded/swarm_peer_branch.py /private/swarm-private-32 /private/swarm-delayed-32
+```
+
+Restarting a run
 reconstructs its previous contexts from saved responses and retains any
 interrupted inference attempt in the journal. The process must have
 exclusive access to the state directory while it runs.
