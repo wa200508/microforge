@@ -156,3 +156,42 @@ Next: repeat the full-completion queue result on the second seed and test
 public-contract API exception boundaries as a separately declared arm,
 with an unchanged direct-generation control. Do not send private judge
 feedback to the model or replace the original panel with the diagnostic.
+
+## Overnight campaign, Dec 19–20 (review at 08:00 Eastern)
+
+The user requested the largest useful batch that fits overnight and an
+08:00 America/New_York results review. The fixed plan at `c1633e9` has 310
+entries: 298 case runs plus 12 two-encoding library-call studies, at most
+342 completion attempts. See `research/overnight/README.md` for the matrix,
+priorities and stopping rules. No source or model-prompt tuning mid-run.
+
+State: `/home/gus/software/microforge/research/overnight-runs/2026-12-19/`
+(gitignored). `plan.json` pins inputs and the queue; `host.log` and
+`host-status.json` show execution and recovery. `summary.json`,
+`morning-brief.md` and `morning-review.md` are the review artifacts. Every
+entry retains its own private progress/usage journals and public report.
+Unexecuted/cutoff/error rows must not be counted as judged failures.
+
+The detached host script owns the simulation PAUSE marker, gracefully stops
+the solver, executes serially, restores Mistral, and resumes in cleanup.
+An independent watchdog detects runner death. Testing stops by Dec 20
+07:45 EST; independent recovery is scheduled for 07:50 EST. Verified active
+systemd user timers are `microforge-overnight-recovery-20261220.timer` and
+`microforge-overnight-review-20261220.timer`. The latter starts a local
+read-only Codex CLI review at 08:00 EST, using supplied normalized results,
+without tools, subagents, edits, new benchmarks or publication. It writes
+the review artifact and logs; this does not depend on a ChatGPT automation.
+
+Before launch: all seven selected Python engineering fixtures fail stock
+acceptance, preserve regressions and pass authored references; 109 unit
+tests, the queue mock controls, owned-pause/idempotent/parent-death recovery
+controls and worker-descendant cleanup checks pass. Node is absent, so
+port-buckets and sqlite-store are excluded. Server version/build/hash are
+the same as the previous runs; the server logs confirm 32768 context per
+slot and four available slots, while this campaign submits serially.
+
+Do not edit frozen Python sources or fixtures while the batch runs. At
+morning review, verify `simulation_resumed` and inspect both binding arms;
+look for one configuration passing both queue and API assignments on two
+seeds, with clean independent acceptance/regression. No such result should
+be inferred from pending rows or the earlier one-seed queue diagnostic.
