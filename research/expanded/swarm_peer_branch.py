@@ -57,9 +57,34 @@ def branch(private, destination):
     return prefix
 
 
+def check_controls():
+    from swarm_peers import Scripted, run
+
+    with TemporaryDirectory(prefix="microforge-peer-branch-") as directory:
+        root = Path(directory)
+        population = 16
+        private = run(root / "private", "private", population, 2, Scripted())
+        prefix = branch(root / "private", root / "intermittent")
+        delayed = run(root / "intermittent", "intermittent", population, 2, Scripted())
+        if (prefix["shared_attempts"] != population or
+                private["resources"]["dispatches"][:population] != delayed["resources"]["dispatches"][:population] or
+                private["valid_notes"][:population] != delayed["valid_notes"][:population] or
+                any(note["shown"] for note in delayed["valid_notes"][:population]) or
+                not any(note["shown"] for note in delayed["valid_notes"][population:])):
+            raise ValueError("The paired branch did not preserve the private prefix and delay sharing")
+        return {"evidence": "scripted_control", **prefix}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("private", type=Path)
-    parser.add_argument("destination", type=Path)
+    parser.add_argument("private", type=Path, nargs="?")
+    parser.add_argument("destination", type=Path, nargs="?")
+    parser.add_argument("--check-controls", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(branch(args.private, args.destination), indent=2))
+    if args.check_controls:
+        result = check_controls()
+    elif args.private and args.destination:
+        result = branch(args.private, args.destination)
+    else:
+        parser.error("Provide the private and destination directories")
+    print(json.dumps(result, indent=2))

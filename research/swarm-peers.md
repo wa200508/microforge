@@ -21,7 +21,7 @@ distinct. The notes remain hypotheses during the run.
 
 | Mode | Peer access |
 | --- | --- |
-| Private | Each worker sees its own notes. |
+| Private | Each worker sees its own preceding note. |
 | Immediate | The worker sees up to three distinct peer proposals for the current topic, including proposals from the current round. |
 | Intermittent | Same retrieval and bound. Peer proposals become visible in the next round. |
 
@@ -91,6 +91,7 @@ Run the scripted visibility, dispatch, and resume checks without weights.
 
 ```sh
 python research/expanded/swarm_peers.py --check-controls
+python research/expanded/swarm_peer_branch.py --check-controls
 ```
 
 For each live mode start a fresh local server with the pinned GGUF.
