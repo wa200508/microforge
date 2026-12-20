@@ -1,0 +1,72 @@
+# Live peer memory at 32 agents
+
+This development experiment asks whether virtual agents improve a shared
+architectural report by picking up one another's work. It uses the
+existing Lendline source catalogue, public workloads, report contract,
+and independent judge. All arms start from the same deterministic
+report. The agents are responsible for 13 source citations. The public
+workload supplies the other report fields.
+
+## Comparison
+
+Workers share one objective. Each starts with a source question from a
+seeded schedule that covers the full catalogue at a population of 32.
+The initial questions are leads. On later turns workers can stay with
+their question or pick a new one. Each turn can publish one short
+hypothesis or abstain, cite a note it used or disputed, choose a next
+topic, and request invocation evidence from the existing public trace.
+The next turn sees the worker's own preceding note and its requested
+observation. Observed invocations and inferred responsibilities are
+distinct. The notes remain hypotheses during the run.
+
+| Mode | Peer access |
+| --- | --- |
+| Private | Each worker sees its own notes. |
+| Immediate | The worker sees up to three distinct peer proposals for the current topic, including proposals from the current round. |
+| Intermittent | Same retrieval and bound. Peer proposals become visible in the next round. |
+
+Workers receive bounded excerpts for their current topic and identify
+other proposed citations by stable note IDs. The scheduler dispatches
+turns serially. SQLite retains the original responses, validated notes,
+and inference accounting. Final selection admits a unique alternative
+when it passes the existing public invocation gate. When two or more
+alternatives pass, the deterministic report retains its initial choice
+for that role. Every mode uses the same rule without voting or another
+model call. Independent acceptance and regression run after selection.
+
+The first matched live comparison uses 32 agents with two turns each,
+192 generated tokens and 90 seconds reserved per turn, one inference
+slot, and seed 29. Qwen3.5 4B runs in regular generation mode. The two
+arms have the same reservations. Processed input and generated output
+are measured separately because visibility changes prompts and responses.
+Each arm begins on a fresh server. Reuse of prompt prefixes inside its
+one inference slot is enabled and reported separately from logical
+prompt size. This is a two-turn comprehension experiment with supplied
+source candidates and one checkpoint. It measures peer interaction at
+scale under this workload and budget. A population curve and transfer
+to open-ended engineering tasks require further comparisons.
+
+## Reproduce
+
+Run the scripted visibility, dispatch, and resume checks without weights.
+
+```sh
+python research/expanded/swarm_peers.py --check-controls
+```
+
+For each live mode start a fresh local server with the pinned GGUF.
+
+```sh
+llama-server -m /path/to/qwen35-4b.gguf --alias qwen35-4b --host 127.0.0.1 --port 18082 \
+  -ngl 0 -t 2 -c 4096 -np 1 --no-repack --cache-ram 0 --cache-prompt --reasoning off
+python research/expanded/swarm_peers.py --mode immediate --population 32 --rounds 2 \
+  --state /private/swarm-immediate-32 --weights /path/to/qwen35-4b.gguf \
+  --profile benchmarks/expanded/profiles/swarm-peers-qwen35-4b.json
+```
+
+Repeat with `--mode private` and a separate state directory. Use
+`--mode intermittent` for the visibility-timing arm and a separate
+directory for each population, seed, or budget. Restarting a run
+reconstructs its previous contexts from saved responses and retains any
+interrupted inference attempt in the journal. The process must have
+exclusive access to the state directory while it runs.

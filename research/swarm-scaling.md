@@ -90,5 +90,6 @@ artifact selection budget across comparable arms.
 
 Publish the entire performance curve, including failures and plateaus.
 Keep development evidence separate from independently authored held-out
-experiments. Current MicroForge results support small-team and scheduler
-claims. The comparison above is proposed future live work.
+experiments. The [32-agent peer memory experiment](swarm-peers.md) is
+the first implementation of the visibility comparison. The full
+population sweep and held-out comparisons remain future work.
