@@ -195,3 +195,37 @@ morning review, verify `simulation_resumed` and inspect both binding arms;
 look for one configuration passing both queue and API assignments on two
 seeds, with clean independent acceptance/regression. No such result should
 be inferred from pending rows or the earlier one-seed queue diagnostic.
+
+## Project-wide measurement standard (Dec 20 morning)
+
+The user asked to apply the distinction between limited observations and
+response-curve conclusions throughout the project. See
+`research/measurement-policy.md` and `research/measurement-register.json`:
+16 directions now record bounded observations, unestablished claims and
+specific next controls/sweeps/transfer studies. Binary categorical contrasts
+remain valid; numerical response shapes need broader coverage and uncertainty.
+Milestones are readiness screens on predeclared tasks, not generalization.
+
+`research/check_measurement_register.py --check-controls` checks coverage of
+21 research documents and 24 evidence files, rejects unsupported curve
+metadata/missing evidence, and accepts valid two-level categorical questions.
+It is in CI and does not certify the truth of a scientific conclusion.
+Contributor guidance and study/index claims now point to the shared method.
+Legacy larger-smoke `cpu` labels are explicitly identified as GPU-served
+inference, without changing the historical reports.
+
+The completed overnight run has 310/310 entries, zero execution errors, and
+verified simulation recovery. Its previous summary mixed smoke and
+engineering cohorts. The reporting key now separates them; a three-stratum
+authored regression control checks smoke, engineering and binding groups.
+Old summaries are archived in the run state's `before-measurement-audit/`.
+The versioned `research/results/overnight-measurement-audit.json` contains
+sanitized observations for 298 case trials and 24 binding arms, with source
+provenance and configuration limits. No original live verdict was replaced.
+
+The 08:00 local review remains scheduled and now receives the project-wide
+standard, stratified records, and instructions not to invent curve fits,
+uncertainty or equivalence. The completed 4096/8192 settings also differed
+in task-time limits; they are not a pure cap intervention. No new GPU
+campaign was started for this methodology update. All 109 unit tests and
+the register, reporting and host controls passed.

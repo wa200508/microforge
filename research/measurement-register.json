@@ -1,0 +1,788 @@
+{
+  "schema": 1,
+  "standard": "research/measurement-policy.md",
+  "shared_next_design": {
+    "status": "proposals, not frozen executable campaigns",
+    "freeze_before_execution": [
+      "exact tasks and independent groups",
+      "actual checkpoints and backend/template",
+      "factor grid and controls",
+      "seed schedule and ordering",
+      "primary responses and denominators",
+      "configured versus actual resource measurements",
+      "uncertainty and clustering procedure",
+      "admission, stopping and refinement rules",
+      "resource ceiling and recovery"
+    ],
+    "reporting": "Task-level paired outcomes plus uncertainty and costs; no forced curve model. Binary categorical contrasts can be valid. Three numerical levels alone do not establish a law.",
+    "budget_rule": "Select a bounded question at a time; do not launch the full Cartesian product or continue until a favorable result appears."
+  },
+  "studies": [
+    {
+      "id": "generation-and-allocation",
+      "documents": [
+        "research/token-budget-curves.md",
+        "research/gemma-engineering-screen.md",
+        "research/overnight/README.md"
+      ],
+      "evidence": [
+        "research/results/overnight-measurement-audit.json",
+        "research/results/gemma-engineering-summary.json"
+      ],
+      "claim_level": "observation",
+      "scope": "Seven Python engineering fixtures, two local checkpoints; Gemma primary repeats at seeds 0-4. Workflows and smoke are separate strata.",
+      "observation": "Gemma baseline passed 8/35 at both 4096 and 8192; task time limits also differed. Most replies ended below the larger cap.",
+      "not_established": [
+        "A plateau, optimum, minimum successful budget or scaling law.",
+        "A cap-only causal contrast with the different task time limits."
+      ],
+      "next_measurement": {
+        "axes": [
+          {
+            "name": "completion_token_cap",
+            "kind": "quantitative",
+            "levels": [
+              512,
+              1024,
+              2048,
+              4096,
+              8192,
+              16384
+            ]
+          },
+          {
+            "name": "proposal_or_repair_count",
+            "kind": "quantitative",
+            "levels": [
+              1,
+              2,
+              4,
+              8
+            ]
+          },
+          {
+            "name": "native_reasoning_token_budget",
+            "kind": "quantitative",
+            "levels": [
+              0,
+              128,
+              512,
+              1024,
+              2048
+            ]
+          }
+        ],
+        "controls": [
+          "Same checkpoint, task, seed, context, parser and nonbinding time limit for cap sweep.",
+          "Separate per-call cap from matched aggregate independent-proposal and public-feedback arms.",
+          "Where the backend exposes a real separate reasoning budget, isolate it from the completion cap and record reasoning/final-output usage; do not invent unsupported model settings."
+        ],
+        "decision_rule": "Refine observed changes; extend a still-binding cap only within context and resource limits. Preserve early stops and unfavorable points.",
+        "execution_status": "proposal_not_launched"
+      }
+    },
+    {
+      "id": "model-transfer",
+      "documents": [
+        "research/model-transfer.md",
+        "research/larger-smoke-transfer.md"
+      ],
+      "evidence": [
+        "research/expanded/results/engineering-transfer-cpu.json",
+        "research/results/permissive-blocks-environment.json"
+      ],
+      "claim_level": "observation",
+      "scope": "Documented model-family, checkpoint, backend and hardware operating points; not an isolated parameter-count treatment.",
+      "observation": "Recorded checkpoint rankings differ by task and configuration; larger named checkpoints did not dominate every tested screen.",
+      "not_established": [
+        "A universal best model or a parameter-size response law.",
+        "Dense total parameters and MoE active parameters are interchangeable."
+      ],
+      "next_measurement": {
+        "axes": [
+          {
+            "name": "dense_parameter_target_billions",
+            "kind": "quantitative",
+            "levels": [
+              2,
+              4,
+              8
+            ]
+          },
+          {
+            "name": "quantization_target",
+            "kind": "categorical",
+            "levels": [
+              "Q4",
+              "Q6",
+              "Q8"
+            ]
+          }
+        ],
+        "controls": [
+          "First identify feasible actual checkpoint sizes within one family; target bands are not promises of available weights.",
+          "Separate same-family size sweeps from cross-family practical-configuration comparisons; record active and total parameters."
+        ],
+        "decision_rule": "Freeze actual supported checkpoints and memory limits before inference; confirm ranking on fresh task groups.",
+        "execution_status": "proposal_not_launched"
+      }
+    },
+    {
+      "id": "context-and-retrieval",
+      "documents": [
+        "research/expanded/README.md"
+      ],
+      "evidence": [
+        "research/expanded/results/lendline-scale-retrieval.json",
+        "research/expanded/results/lendline-104k-prompt-coverage.json"
+      ],
+      "claim_level": "observation",
+      "scope": "Prepared expanded repositories and selected context budgets, with source coverage and task-specific outcomes.",
+      "observation": "Indexing can expose relevant source while some observed prompts still omit required declarations.",
+      "not_established": [
+        "A context-volume threshold for general comprehension.",
+        "A repository line-count effect independent of relevance and task difficulty."
+      ],
+      "next_measurement": {
+        "axes": [
+          {
+            "name": "source_context_characters",
+            "kind": "quantitative",
+            "levels": [
+              1000,
+              2000,
+              4000,
+              8000,
+              16000
+            ]
+          },
+          {
+            "name": "repository_target_lines",
+            "kind": "quantitative",
+            "levels": [
+              10000,
+              30000,
+              100000
+            ]
+          }
+        ],
+        "controls": [
+          "Hold fault semantics and relevant declarations fixed across materialized size variants.",
+          "Compare ranking methods at equal context; include supplied-correct-context diagnostic and independent judging."
+        ],
+        "decision_rule": "Separate retrieval coverage failures from implementation failures before increasing context; transfer to independent repositories.",
+        "execution_status": "proposal_not_launched"
+      }
+    },
+    {
+      "id": "edit-representations",
+      "documents": [
+        "research/architecture-interventions.md",
+        "research/engineering-cycle/README.md"
+      ],
+      "evidence": [
+        "research/expanded/results/edit-decoding-cpu.json",
+        "research/expanded/results/semantic-expressions-cpu.json"
+      ],
+      "claim_level": "observation",
+      "scope": "Localized authored targets and live development edits across specified protocol variants.",
+      "observation": "Some encodings reach execution where another rejects syntax or a target; valid encodings can still implement wrong behavior.",
+      "not_established": [
+        "A universally superior edit language.",
+        "A bundled workflow change is an isolated representation effect."
+      ],
+      "next_measurement": {
+        "axes": [
+          {
+            "name": "encoding",
+            "kind": "categorical",
+            "levels": [
+              "anchored_json",
+              "file_blocks",
+              "symbols",
+              "ranges",
+              "typed_calls"
+            ]
+          },
+          {
+            "name": "edit_site_count",
+            "kind": "quantitative",
+            "levels": [
+              1,
+              2,
+              4,
+              8
+            ]
+          }
+        ],
+        "controls": [
+          "Match target visibility, permissions and public feedback; disclose bundled retrieval changes.",
+          "Use authored transport controls and fresh candidates; judge implementation separately from parsing."
+        ],
+        "decision_rule": "Resolve demonstrated transport failure before treating zero emitted candidates as a capability boundary.",
+        "execution_status": "proposal_not_launched"
+      }
+    },
+    {
+      "id": "reply-parser-recovery",
+      "documents": [
+        "research/larger-smoke-transfer.md"
+      ],
+      "evidence": [
+        "research/results/cpu-mistral7b-baseline-permissive.json",
+        "research/results/permissive-blocks-paired-replay.json"
+      ],
+      "claim_level": "paired_contrast",
+      "scope": "Six smoke fixtures with replayed identical replies; JSON repeats at seeds 0-2 and a one-seed block follow-up.",
+      "observation": "Recovered some Mistral edits; no verdict changed for the observed Gemma JSON replay controls.",
+      "not_established": [
+        "Universal neutrality, safety or absence of regression.",
+        "Replay is new model inference or evidence of changed model behavior."
+      ],
+      "next_measurement": {
+        "axes": [
+          {
+            "name": "parser_mode",
+            "kind": "categorical",
+            "levels": [
+              "strict",
+              "permissive"
+            ]
+          },
+          {
+            "name": "reply_family",
+            "kind": "categorical",
+            "levels": [
+              "plain",
+              "prose_wrapped",
+              "multiple_blocks",
+              "malformed",
+              "ambiguous"
+            ]
+          }
+        ],
+        "controls": [
+          "Byte-identical replay, original verdict retained, independent path/target/syntax checks.",
+          "Fresh responses on more checkpoints and task groups; preserve recovery failures and rejected ambiguous replies."
+        ],
+        "decision_rule": "Keep the option versioned; establish effects on new reply families before expanding default behavior.",
+        "execution_status": "proposal_not_launched"
+      },
+      "pairing": "Every strict/permissive replay uses byte-identical model reply text, matched task snapshot, budget, seed and judge."
+    },
+    {
+      "id": "population-and-rounds",
+      "documents": [
+        "research/swarm-scaling.md",
+        "research/swarm-peers.md",
+        "research/swarm-citations.md"
+      ],
+      "evidence": [
+        "research/expanded/results/swarm-peers-cpu.json",
+        "research/expanded/results/capability-screen-fresh-gate-cpu.json"
+      ],
+      "claim_level": "observation",
+      "scope": "Small-team controls and a 32-active-worker, two-turn Lendline comparison at one seed/checkpoint.",
+      "observation": "The private/immediate/delayed 32-worker reports scored 11/13, 12/13 and 11/13 roles; none passed complete acceptance.",
+      "not_established": [
+        "A population scaling curve, optimal team size or plateau.",
+        "Registered population equals activation, contribution or parallel inference."
+      ],
+      "next_measurement": {
+        "axes": [
+          {
+            "name": "active_population",
+            "kind": "quantitative",
+            "levels": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32
+            ]
+          },
+          {
+            "name": "turns_per_worker",
+            "kind": "quantitative",
+            "levels": [
+              1,
+              2,
+              4,
+              8
+            ]
+          }
+        ],
+        "controls": [
+          "Separate fixed aggregate budget from fixed per-worker budget; include iterative single agent and private notes.",
+          "Hold backend concurrency fixed for quality and sweep it separately for throughput."
+        ],
+        "decision_rule": "Resolve useful repeat-turn behavior on multiple tasks before extending to 64/100 workers; retain losing sizes.",
+        "execution_status": "proposal_not_launched"
+      }
+    },
+    {
+      "id": "communication-and-memory",
+      "documents": [
+        "research/swarm-peers.md"
+      ],
+      "evidence": [
+        "research/expanded/results/swarm-peers-cpu.json"
+      ],
+      "claim_level": "observation",
+      "scope": "Immediate/private/delayed visibility at 32 workers, two turns, one task, seed and checkpoint; delayed continuation shares first-round data.",
+      "observation": "Immediate access retained one more correct citation in that trajectory and processed more input; delayed and private final citations matched.",
+      "not_established": [
+        "General communication benefit or an optimal visibility schedule.",
+        "A cited peer note alone proves causal contribution."
+      ],
+      "next_measurement": {
+        "axes": [
+          {
+            "name": "visibility",
+            "kind": "categorical",
+            "levels": [
+              "private",
+              "immediate",
+              "delayed"
+            ]
+          },
+          {
+            "name": "peer_notes_per_read",
+            "kind": "quantitative",
+            "levels": [
+              0,
+              1,
+              3,
+              6
+            ]
+          },
+          {
+            "name": "exchange_period_rounds",
+            "kind": "quantitative",
+            "levels": [
+              1,
+              2,
+              4,
+              8
+            ]
+          }
+        ],
+        "controls": [
+          "Branch from identical stored prefixes where possible; match retrieval and selection.",
+          "Measure actual exposures, corrections, error propagation and unresolved-topic coverage as well as final quality."
+        ],
+        "decision_rule": "Test timing and retrieval bounds separately, then predeclare a small interaction check and repeat on new tasks.",
+        "execution_status": "proposal_not_launched"
+      }
+    },
+    {
+      "id": "adaptive-organization",
+      "documents": [
+        "research/adaptive-organization.md"
+      ],
+      "evidence": [
+        "research/expanded/results/organization-formation-cpu.json",
+        "research/expanded/results/organization-deterministic-control.json"
+      ],
+      "claim_level": "observation",
+      "scope": "Existing constrained staffing and engineering development exercises, including authored apparatus controls.",
+      "observation": "Management, permissions and retained state execute; observed organizational decisions and implementation outcomes differ by arm.",
+      "not_established": [
+        "General adaptive-organization superiority or an optimal management frequency.",
+        "Finite staffing-choice success establishes open-ended team formation."
+      ],
+      "next_measurement": {
+        "axes": [
+          {
+            "name": "management_policy",
+            "kind": "categorical",
+            "levels": [
+              "fixed",
+              "periodic",
+              "exception_triggered"
+            ]
+          },
+          {
+            "name": "review_period_attempts",
+            "kind": "quantitative",
+            "levels": [
+              1,
+              2,
+              4,
+              8
+            ]
+          }
+        ],
+        "controls": [
+          "Match aggregate inference, public evidence and permissions; charge management and handoff.",
+          "Include flat, fixed-role, single-agent and deterministic policies where applicable."
+        ],
+        "decision_rule": "Freeze a measurable reassignment rule and independent task endpoints before the next comparison.",
+        "execution_status": "proposal_not_launched"
+      }
+    },
+    {
+      "id": "evidence-and-causal-diagnosis",
+      "documents": [
+        "research/causal-collaboration.md",
+        "research/prediction-study.md"
+      ],
+      "evidence": [
+        "research/expanded/results/causal-collaboration-cpu.json",
+        "research/expanded/results/prediction-study-cpu.json"
+      ],
+      "claim_level": "observation",
+      "scope": "Lendline/Quarry diagnosis and a three-fixture prediction screen on two 4B checkpoints, with documented seeds and probe catalogues.",
+      "observation": "Evidence and additional reviewers sometimes correct, retain or introduce errors; a correct guess can coexist with wrong predictions.",
+      "not_established": [
+        "General corrective intelligence or a collaboration benefit.",
+        "Prediction consistency is the same as a semantically correct causal explanation."
+      ],
+      "next_measurement": {
+        "axes": [
+          {
+            "name": "public_probe_budget",
+            "kind": "quantitative",
+            "levels": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "name": "investigation",
+            "kind": "categorical",
+            "levels": [
+              "source_only",
+              "single_with_evidence",
+              "independent_investigator"
+            ]
+          }
+        ],
+        "controls": [
+          "Use distinguishing public probes and an initial-error/initial-correct split.",
+          "Semantic prediction audit after decisions; withhold private answers and match available evidence and inference."
+        ],
+        "decision_rule": "Repeat wrong-to-correct and correct-to-wrong transitions across mechanism families and seeds before a broader claim.",
+        "execution_status": "proposal_not_launched"
+      }
+    },
+    {
+      "id": "executable-predictions",
+      "documents": [
+        "research/rule-predictions.md"
+      ],
+      "evidence": [
+        "research/expanded/results/rule-predictions-cpu.json",
+        "research/expanded/results/rule-predictions-numeric.json"
+      ],
+      "claim_level": "observation",
+      "scope": "Two development mechanisms with fixed public and changed inputs, two checkpoints and a one-seed initial comparison.",
+      "observation": "Some rule interfaces reject outputs; after acceptance, formulas can still predict wrong numeric values despite correct diagnosis labels.",
+      "not_established": [
+        "General reusable-mechanism competence.",
+        "A finite label match establishes numeric accuracy or transfer outside the tested domain."
+      ],
+      "next_measurement": {
+        "axes": [
+          {
+            "name": "representation",
+            "kind": "categorical",
+            "levels": [
+              "direct_predictions",
+              "label_rules",
+              "numeric_rules"
+            ]
+          },
+          {
+            "name": "numeric_offset",
+            "kind": "quantitative",
+            "levels": [
+              0,
+              1,
+              1048576,
+              1099511627776,
+              4503599627370496
+            ]
+          }
+        ],
+        "controls": [
+          "Match expressible mechanisms and classify interpreter rejection before accuracy.",
+          "Freeze public and transfer inputs, numeric error thresholds and overflow scoring; keep withheld implications outside prompts."
+        ],
+        "decision_rule": "Extend input families and held-out mechanisms; do not repair a formula through post-result scoring changes without separate labeling.",
+        "execution_status": "proposal_not_launched"
+      }
+    },
+    {
+      "id": "repair-feedback-and-knowledge",
+      "documents": [
+        "research/spread-repair-study.md"
+      ],
+      "evidence": [
+        "research/expanded/results/spread-repair-cpu.json",
+        "research/expanded/results/spread-knowledge-cpu.json"
+      ],
+      "claim_level": "observation",
+      "scope": "Spread authored starting candidates and frozen counterexamples on two 4B checkpoints, mostly one seed.",
+      "observation": "The tested feedback and reference arms did not produce fully accepted repairs; larger generation for a capped reply also failed in that diagnostic.",
+      "not_established": [
+        "No amount of feedback, documentation or computation can help.",
+        "A diagnosis success establishes implementation competence."
+      ],
+      "next_measurement": {
+        "axes": [
+          {
+            "name": "counterexample_count",
+            "kind": "quantitative",
+            "levels": [
+              0,
+              1,
+              2,
+              4
+            ]
+          },
+          {
+            "name": "reference_access",
+            "kind": "categorical",
+            "levels": [
+              "absent",
+              "offline_documentation"
+            ]
+          }
+        ],
+        "controls": [
+          "Hold fault, prompt budget, template and judge fixed; separate feedback quantity from quality.",
+          "Confirm public examples distinguish mechanisms; test implementation with and without a supplied public diagnosis."
+        ],
+        "decision_rule": "Map the tested range on more repair families; preserve original outputs and post-result syntax/marker interventions.",
+        "execution_status": "proposal_not_launched"
+      }
+    },
+    {
+      "id": "library-call-selection",
+      "documents": [
+        "research/call-binding-study.md"
+      ],
+      "evidence": [
+        "research/expanded/results/call-binding-cpu.json",
+        "research/results/overnight-measurement-audit.json"
+      ],
+      "claim_level": "observation",
+      "scope": "Spread/Relay finite supplied sites and catalogues; original Qwen CPU screen and separately configured Gemma/Mistral GPU repetitions.",
+      "observation": "Both encodings can produce correct bindings and valid but behaviorally wrong calls. Public enumeration solves the small supplied catalogues.",
+      "not_established": [
+        "Open-ended library discovery or repair competence.",
+        "Fewer verifier candidates implies lower full-system cost or neural advantage."
+      ],
+      "next_measurement": {
+        "axes": [
+          {
+            "name": "catalogue_size",
+            "kind": "quantitative",
+            "levels": [
+              3,
+              6,
+              12,
+              24
+            ]
+          },
+          {
+            "name": "binding_sites",
+            "kind": "quantitative",
+            "levels": [
+              1,
+              2,
+              4
+            ]
+          }
+        ],
+        "controls": [
+          "Same permissions, source sites, candidate routines and public selection checks per arm.",
+          "Include public-test enumeration and full inference/verification costs; do not pool 1024/4096-cap or CPU/GPU settings."
+        ],
+        "decision_rule": "Vary catalogue and composition complexity while preserving task meaning; transfer to unsupplied sites before open-ended claims.",
+        "execution_status": "proposal_not_launched"
+      }
+    },
+    {
+      "id": "verification-and-selection",
+      "documents": [
+        "research/capability-campaign.md",
+        "research/swarm-citations.md"
+      ],
+      "evidence": [
+        "research/expanded/results/capability-screen-gate-diagnostics.json",
+        "research/expanded/results/evidence-authored-controls.json"
+      ],
+      "claim_level": "observation",
+      "scope": "Development citation gates and saved-proposal interventions, plus fresh checkpoint comparisons on Lendline.",
+      "observation": "Some gates retain correct floor facts and admit useful proposals; public-pass reports can still fail the independent role judge.",
+      "not_established": [
+        "Universal gate correctness, a general neural contribution or independent validation after gate tuning.",
+        "Private-judge best-of-N is a deployable selection rule."
+      ],
+      "next_measurement": {
+        "axes": [
+          {
+            "name": "gate",
+            "kind": "categorical",
+            "levels": [
+              "none",
+              "execution",
+              "invocation",
+              "effect_path"
+            ]
+          },
+          {
+            "name": "candidate_count",
+            "kind": "quantitative",
+            "levels": [
+              1,
+              2,
+              4,
+              8
+            ]
+          }
+        ],
+        "controls": [
+          "Freeze gates after diagnostics and evaluate on new tasks with negative and ambiguous candidates.",
+          "Keep public selection separate from private final judging; include the deterministic floor and charge rejected proposals."
+        ],
+        "decision_rule": "Measure false admission and rejection alongside full-task success; confirm any selected gate independently.",
+        "execution_status": "proposal_not_launched"
+      }
+    },
+    {
+      "id": "hardware-cache-and-concurrency",
+      "documents": [
+        "research/model-transfer.md",
+        "research/README.md",
+        "research/overnight/README.md"
+      ],
+      "evidence": [
+        "research/results/cpu-qwen4-baseline.json",
+        "research/results/permissive-blocks-environment.json",
+        "research/results/overnight-measurement-audit.json"
+      ],
+      "claim_level": "observation",
+      "scope": "Different historical CPU and GPU operating points; current overnight client submits serially to a four-slot server.",
+      "observation": "Backend and hardware costs are recorded at selected configurations; full-system energy and memory are not measured everywhere.",
+      "not_established": [
+        "A controlled CPU/GPU acceleration factor, concurrency curve or full-system energy estimate.",
+        "Process RSS and GPU memory reservation establish end-to-end resource cost."
+      ],
+      "next_measurement": {
+        "axes": [
+          {
+            "name": "active_backend_slots",
+            "kind": "quantitative",
+            "levels": [
+              1,
+              2,
+              4
+            ]
+          },
+          {
+            "name": "cache_state",
+            "kind": "categorical",
+            "levels": [
+              "cold",
+              "warm"
+            ]
+          }
+        ],
+        "controls": [
+          "Match checkpoint, quantization, context per request, tasks and client load.",
+          "Separate resident models, configured slots and active requests; meter startup, queueing, generation, verification and idle boundaries."
+        ],
+        "decision_rule": "Instrument missing cost boundaries first; calibrate measurements and then compare throughput and quality separately.",
+        "execution_status": "proposal_not_launched"
+      }
+    },
+    {
+      "id": "task-transfer-and-milestones",
+      "documents": [
+        "research/capability-campaign.md",
+        "research/evaluation-protocol.md",
+        "research/gemma-engineering-screen.md"
+      ],
+      "evidence": [
+        "research/results/gemma-engineering-summary.json",
+        "research/results/overnight-measurement-audit.json"
+      ],
+      "claim_level": "observation",
+      "scope": "Development fixtures and variants used repeatedly; no claimed owner-held-out confirmation.",
+      "observation": "Several task/seed cells pass while others fail at transport or judging. The fixed queue/API screen remains open.",
+      "not_established": [
+        "General task competence from a selected passing pair.",
+        "More repeated seeds are equivalent to more independent repositories."
+      ],
+      "next_measurement": {
+        "axes": [
+          {
+            "name": "independent_task_group_target",
+            "kind": "quantitative",
+            "levels": [
+              7,
+              14,
+              28
+            ]
+          },
+          {
+            "name": "selection_phase",
+            "kind": "categorical",
+            "levels": [
+              "development",
+              "frozen_confirmation"
+            ]
+          }
+        ],
+        "controls": [
+          "Predeclare task pairs and strata; retain all attempted configurations and task denominators.",
+          "Freeze selected settings on development data and use independently selected tasks for confirmation, with repository grouping."
+        ],
+        "decision_rule": "Choose confirmatory sample sizes from a separate pilot and declared effect/precision target; screen gates only authorize the next experiment.",
+        "execution_status": "proposal_not_launched"
+      }
+    },
+    {
+      "id": "measurement-and-reporting",
+      "documents": [
+        "research/measurement-policy.md",
+        "research/overnight/README.md"
+      ],
+      "evidence": [
+        "research/results/overnight-measurement-audit.json"
+      ],
+      "claim_level": "observation",
+      "scope": "All 310 completed overnight entries, with 298 case trials and 24 binding-arm outcomes, plus existing study records.",
+      "observation": "A reporting key mixed smoke and engineering cohorts; the audit preserves old summaries and separates those denominators.",
+      "not_established": [
+        "A registry check certifies scientific truth.",
+        "A complete queue removes task-selection bias, interface confounding or missing cost boundaries."
+      ],
+      "next_measurement": {
+        "axes": [
+          {
+            "name": "evidence_category",
+            "kind": "categorical",
+            "levels": [
+              "authored_control",
+              "fresh_inference",
+              "archived_replay",
+              "post_result_intervention"
+            ]
+          }
+        ],
+        "controls": [
+          "Version original reports; publish transformations and exclusions explicitly.",
+          "Preserve unknown usage and interrupted reservations; keep admission, validity and judged correctness separate."
+        ],
+        "decision_rule": "Run the coverage checker, manually audit conclusions against evidence, and repair measurement gaps before adding a larger empirical claim.",
+        "execution_status": "proposal_not_launched"
+      }
+    }
+  ]
+}

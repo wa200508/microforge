@@ -2,6 +2,14 @@
 
 Status is drafted before held-out evaluation. The smoke fixtures and all smoke results are development evidence. Freeze the protocol, analysis code, model and backend hashes, commits, hyperparameters, case manifests, tool permissions, and seeds before running the held-out suite. Have the owner supply or approve hidden acceptance and regression checks.
 
+Development screens and research claims follow the
+[project measurement standard](measurement-policy.md). Two-point resource
+contrasts do not identify a curve or plateau. Resolve response shape and
+separate configured limits from actual consumption before extrapolating.
+Binary categorical interventions can answer a narrow paired question. The
+study register records the controls, sweeps and transfer measurements each
+existing direction still needs.
+
 ## Primary endpoint
 
 A task succeeds if the final patch passes all independent acceptance and regression checks in clean copies of the starting revision. A timeout, exhausted budget, unavailable result, or invalid patch counts as a failure. Keep every scheduled task in the denominator. Pair systems on identical task revisions and test harnesses. Deduplicate and group variants by repository or underlying task to reduce leakage.

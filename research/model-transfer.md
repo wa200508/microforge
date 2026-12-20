@@ -5,7 +5,7 @@ is a resource reference. An 8B checkpoint is a candidate for the normal
 local workflow if it completes more useful work within the owner's
 memory and latency budget.
 
-## What the experiments established
+## Measured development outcomes
 
 | Approach | What worked | Where it broke down |
 | --- | --- | --- |

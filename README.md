@@ -2,7 +2,11 @@
 
 MicroForge is an experimental local coding agent. It proposes a Git patch for a software task, checks candidate changes in a temporary workspace, and leaves the working tree untouched. MicroBench runs repeatable comparisons across strategies and models.
 
-The current implementation targets scoped changes in small UTF-8 repositories. The [research notes](research/README.md) contain CPU smoke results and the planned held-out evaluation.
+The current implementation targets scoped changes in small UTF-8 repositories.
+The [research notes](research/README.md) contain CPU/GPU development studies,
+the [measurement standard](research/measurement-policy.md), and the planned
+held-out evaluation. Measured operating points and screen milestones do not
+establish general performance or scaling behavior.
 
 ## Install
 

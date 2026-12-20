@@ -1,5 +1,7 @@
 # Generalization research
 
+These development measurements follow the [project standard](../measurement-policy.md). The [study register](../measurement-register.json) separates observed operating points from the sweeps, controls and independent transfer still needed.
+
 The [architecture interventions](../architecture-interventions.md) record the
 constrained decoder, budget sweep, distributed comprehension, and expression
 editing experiments on these existing fixtures.

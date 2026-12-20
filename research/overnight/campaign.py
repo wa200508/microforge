@@ -249,16 +249,16 @@ def summarize(state):
     groups = defaultdict(lambda: [0, 0, 0, 0, 0])
     for row in completed:
         e, r = row['entry'], row['result']
-        key = (e['model_key'], e['kind'], e.get('strategy', 'bindings'), e.get('budget', {}).get('output_tokens', 4096), e.get('budget', {}).get('attempts', 1))
+        key = (e['model_key'], e.get('suite', e['kind']), e.get('strategy', 'bindings'), e.get('budget', {}).get('output_tokens', 4096), e.get('budget', {}).get('attempts', 1))
         g = groups[key]
         g[0] += int(r['success']); g[1] += 1; g[2] += r.get('output_tokens') or 0; g[3] += int(r.get('length_capped', False)); g[4] += int(r.get('output_tokens') is None)
     lines = ['# Overnight Microforge results', '', f'Completed {len(completed)} / {len(plan["entries"])} queued runs; {len(errors)} execution errors; {len(pending)} pending.', '',
              'Pending rows are unexecuted, not failed tasks. Binding runs contain two independently scored encodings.', '',
-             '| Model | Kind | Workflow | Token budget | Attempts | Passed / completed | Reported tokens | Capped | Unknown token runs |',
+             '| Model | Suite | Workflow | Token budget | Attempts | Passed / completed | Reported tokens | Capped | Unknown token runs |',
              '| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |']
     lines += ['| ' + ' | '.join(map(str, (*k, f'{v[0]}/{v[1]}', v[2], v[3], v[4]))) + ' |' for k, v in sorted(groups.items())]
     lines += ['', 'This table covers completed runs. Interrupted/error runs retain partial inference journals and are not charged as zero-cost calls. Structured-call cap flags are not inferred from missing finish reasons.']
-    save(state / 'aggregate.json', {'groups': [{'key': k, 'passed': v[0], 'completed': v[1], 'tokens': v[2], 'capped': v[3], 'unknown_token_runs': v[4]} for k, v in sorted(groups.items())]})
+    save(state / 'aggregate.json', {'group_columns': ['model', 'suite', 'workflow', 'token_cap', 'attempts'], 'groups': [{'key': k, 'passed': v[0], 'completed': v[1], 'tokens': v[2], 'capped': v[3], 'unknown_token_runs': v[4]} for k, v in sorted(groups.items())]})
     (state / 'morning-brief.md').write_text('\n'.join(lines) + '\n')
     return result
 
@@ -270,7 +270,7 @@ def review(state):
     for row in summary['completed_runs']:
         e, r = row['entry'], row['result']
         concise.append({'model': e['model_key'], 'case': e['case'], 'kind': e['kind'],
-                        'workflow': e.get('strategy'), 'seed': e['seed'], 'budget': e.get('budget'), 'result': r})
+                        'suite': e.get('suite', e['kind']), 'workflow': e.get('strategy'), 'seed': e['seed'], 'budget': e.get('budget'), 'result': r})
     payload = {'host_status': host, 'aggregate': read(state / 'aggregate.json'),
                'completed': concise, 'errors': summary['failed_runs'],
                'pending_count': summary['pending']}
@@ -279,11 +279,17 @@ def review(state):
               'single 4096/8192-token completions versus matched total-budget retry arms, all Python engineering tasks, and the finite call-binding controls. '
               'Keep interrupted, errored and unexecuted runs separate from failed judged candidates. Binding success aggregates require both encodings; inspect arm scores separately. '
               'Reported completion tokens include generation without final edit text. State whether one fixed configuration passed delayed-retry and lease-api on two seeds '
-              'with clean regressions. Two tested token ceilings are screening points, not an identified plateau or scaling curve. '
+              'with clean regressions. Apply the project measurement standard supplied below to every comparison: populations, communication, model families, representations, budgets, context, verification and costs. '
+              'Keep smoke, engineering, diagnosis and binding denominators separate. Milestone readiness is not held-out generalization. '
+              'A categorical paired contrast can be useful without a dose curve; do not extrapolate quantitative shape from sparse points. '
+              'Two tested token ceilings are screening points, not an identified plateau or scaling curve. '
+              'The 4096/8192 one-call settings also had 300/480-second task limits; this is a settings contrast, not an isolated cap intervention. '
+              'Do not invent uncertainty intervals, fit curves or infer equivalence from equal scores; identify the measurements still needed. '
               'Distinguish configured output caps from actual consumed tokens; normally finished replies do not automatically spend a larger allowance. '
               'Separate single-completion cap effects from aggregate compute spent on additional proposals or feedback. '
               'These are development fixtures, not held-out evidence. Give a concise Markdown assessment with a compact table, relevant costs, '
-              'failure stages and one recommended next experiment. Do not claim a result for a missing run.\n\n' + json.dumps(payload))
+              'failure stages and one recommended next experiment. Do not claim a result for a missing run.\n\nProject measurement standard:\n'
+              + (ROOT / 'research/measurement-policy.md').read_text() + '\n\nRecords:\n' + json.dumps(payload))
     with (state / 'morning-review.log').open('w') as log:
         proc = subprocess.run(['/home/gus/.local/bin/codex', 'exec', '--sandbox', 'read-only', '--no-subagents',
                                '--color', 'never', '-C', str(ROOT), '-o', str(state / 'morning-review.md'), '-'],
@@ -301,15 +307,17 @@ def checks():
     with tempfile.TemporaryDirectory(prefix='overnight-controls-') as tmp:
         state = Path(tmp)
         selected = [next(e for e in entries if e['kind'] == 'case'),
-                    next(e for e in entries if e['kind'] == 'bindings')]
+                    next(e for e in entries if e['kind'] == 'bindings'),
+                    next(e for e in entries if e.get('suite') == 'smoke' and e['strategy'] == 'scaffold')]
         plan = {'models': MODELS, 'endpoint': 'http://127.0.0.1:11434/v1', 'temperature': 0.2,
                 'source_base': 'scripted-control', 'stop_at': 'control', 'inputs': inputs(), 'entries': selected}
         save(state / 'plan.json', plan)
-        for index in range(2):
+        for index in range(3):
             result = run_one(state, index, mock=True)
             assert result['result']['success']
             assert run_one(state, index, mock=True) == result
-        assert summarize(state)['completed'] == 2
+        assert summarize(state)['completed'] == 3
+        assert {g['key'][1] for g in read(state / 'aggregate.json')['groups']} == {'engineering', 'smoke', 'bindings'}
     return {'evidence': 'scripted_control', 'queued': len(entries), 'case_runs': sum(e['kind'] == 'case' for e in entries),
             'binding_studies': sum(e['kind'] == 'bindings' for e in entries)}
 

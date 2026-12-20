@@ -1,5 +1,7 @@
 # Engineering cycle
 
+These development measurements follow the [project standard](../measurement-policy.md). The [study register](../measurement-register.json) separates observed operating points from the sweeps, controls and independent transfer still needed.
+
 The nine engineering tasks are development tasks. The runtime receives each task,
 its source files, and the output of its declared public verifier. MicroBench alone
 runs independent acceptance and regression judges. The agent receives no

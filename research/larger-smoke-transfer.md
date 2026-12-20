@@ -8,7 +8,11 @@ probe of why one checkpoint could not produce a valid edit at all.
 
 Serving backend: the existing llama.cpp Compose in `~/stacks/ollama/`, OpenAI
 compatible endpoint `http://127.0.0.1:11434/v1`, one model slot, 32K context,
-all GPU layers. Budget follows the earlier CPU smoke runs: `attempts=1`,
+all GPU layers. Legacy `cpu-*` filenames and `cpu` evidence tags in this
+larger-checkpoint series describe GPU-served inference according to this
+setup; they must not be pooled as CPU latency measurements. Original reports
+are retained. New GPU reports use `deployment`. Budget follows the earlier
+CPU smoke runs: `attempts=1`,
 `context_chars=1200`, `output_tokens=512`, `seconds=120`,
 `check_seconds=30`, `seed=0`. Results are single-seed development evidence,
 not a performance claim.
@@ -59,9 +63,10 @@ must only touch visible lines`. In the one-attempt Mistral run, `clamp`
 applied an edit and reached independent acceptance, which rejected it. Extra
 attempts with rejection feedback did not convert any additional case.
 
-The same intervention hurts gemma (1/6 versus 3/6 with hybrid), so a shared
-edit schema is not a neutral default. It is useful here as a diagnostic that
-separates formatting failures from targeting failures.
+The constrained configuration scored 1/6 versus hybrid's 3/6 for gemma in
+this screen. These workflow settings produced different outcomes; the
+comparison does not establish a universal effect of schema constraints.
+It helps distinguish formatting failures from targeting failures here.
 
 ## Reply-parser probe
 
@@ -112,13 +117,15 @@ The two recovered Mistral cases (`clamp`, `labels`) are the ones whose replies
 contain a valid edit array inside prose. The other four fail for reasons the
 parser cannot fix: three contain no edit array and one uses invalid JSON
 escapes. Permissive parsing makes Mistral comparable to its own intentions
-but still leaves it below the 4B Qwen reference at 4/6. gemma is unaffected,
-which is the control that makes the change safe to keep as an option.
+but still leaves it below the 4B Qwen reference at 4/6 in this comparison.
+No gemma outcome changed in the paired replay. That observation and the
+functional checks support retaining an opt-in mode; they do not establish
+general neutrality or safety across replies and tasks.
 
-## Multi-seed robustness
+## Multi-seed observations
 
 The permissive matrix was repeated on seeds 1 and 2 with the same budget and
-traced replies. Scores are stable enough to support the single-seed finding:
+traced replies. These are three measured repetitions of the same six cases:
 
 | Model / strategy | seed 0 | seed 1 | seed 2 |
 | --- | ---: | ---: | ---: |
@@ -130,8 +137,9 @@ traced replies. Scores are stable enough to support the single-seed finding:
 Mistral hybrid recovers the same two cases on every seed. Baseline recovers
 `clamp` on seeds 0 and 1 but not 2, so the recovered set is not fully stable
 at this sample size. gemma is identical across all three seeds, reinforcing
-that the parser option is neutral for replies that already parse. These are
-still development probes on six cases, not a performance estimate.
+that none of these observed gemma verdicts changed under the parser option.
+This does not establish equivalence on other replies or repositories. These
+are development probes on six cases, not a general performance estimate.
 
 Each trace was also replayed under strict parsing, giving a fully paired
 control across all twelve runs:

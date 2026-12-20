@@ -1,4 +1,11 @@
-# Smoke experiments
+# Research program
+
+All empirical comparisons follow the
+[project measurement standard](measurement-policy.md). The
+[study register](measurement-register.json) records each direction's bounded
+observations, unsupported broader claims, controls and next measurements.
+Resource sweeps, categorical interventions and held-out transfer answer
+different questions; a few operating points do not identify a response law.
 
 The [expanded benchmark research](expanded/README.md) covers scientific
 translation and the workflow for owner-controlled held-out evaluation.
@@ -32,7 +39,15 @@ The [token-budget curve proposal](token-budget-curves.md) separates
 per-completion ceilings from aggregate inference allocation and defines
 the next measurements needed beyond the two-cap screen.
 
-These are development experiments on six bundled synthetic fixtures. Each strategy gets one attempt, a 1,200-character repository context limit, at most 512 generated tokens per task, and seed 0. Baseline orders files by path. Hybrid ranks by task terms while keeping the same edit and verification scaffold. The `parse` fixture exercises ranking under truncation. Independent acceptance, compilation, and regression commands score emitted candidates.
+## Historical CPU smoke experiment
+
+The remainder of this page describes the early six-fixture CPU screen,
+not the scope or current hardware of every study linked above. Each strategy
+gets one attempt, a 1,200-character repository context limit, at most 512
+generated tokens per task, and seed 0. Baseline orders files by path. Hybrid
+ranks by task terms with the same editor and verifier. The `parse` fixture
+exercises ranking under truncation. Independent acceptance, compilation and
+regression score emitted candidates.
 
 The CPU machine was Linux x86-64 with an AMD EPYC 9V74, three visible vCPUs, a two-core cgroup quota and an 8 GiB cgroup memory limit. The inference server was llama.cpp b13146 (commit `ade310008`), using three threads, zero GPU layers, a 4,096-token context and one server slot. Runs were sequential by strategy on the same server process for each model. Backend prompt cache state was not reset between cases and server startup time is excluded. Other development commands also ran on this machine. Treat elapsed times as descriptive.
 
@@ -79,6 +94,13 @@ done
 python research/kernel_experiment.py --evidence cpu --endpoint http://127.0.0.1:18080/v1 --model local-coder
 ```
 
-The mock benchmark and kernel run use authored responses and exercise integration. The CPU reports use actual local inference. Memory fields in the MicroBench JSON refer to full-system measurement and remain null when instrumentation is unavailable. Linux server process high-water RSS, where listed, is a narrower measurement. Energy and GPU deployment evidence are unavailable. No larger-model baseline or held-out evaluation has run.
+The mock benchmark and kernel run use authored responses and exercise
+integration. These CPU reports use actual local inference. Memory fields
+refer to full-system measurement and remain null when unavailable; server
+process high-water RSS is narrower. This early panel did not measure energy
+or GPU deployment. Subsequent [larger-checkpoint](larger-smoke-transfer.md)
+and [overnight](overnight/README.md) studies include GPU operating points.
+They do not establish a matched CPU/GPU speedup, a model-size response
+curve, or the proposed held-out comparison.
 
 The [held-out protocol](evaluation-protocol.md) states the proposed comparison and success criteria. The initial experiments do not establish an advantage from broader hierarchical decomposition, adaptive selection, additional concurrent inference slots, or retained per-agent KV caches.

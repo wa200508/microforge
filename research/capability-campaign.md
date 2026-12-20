@@ -6,11 +6,19 @@ Tune resource use after identifying configurations that pass independent
 checks. Preserve failed, interrupted, scripted, and deterministic outcomes
 with their own evidence categories.
 
-## Screen and stopping points
+## Readiness screens and stopping points
+
+These milestones govern which experiment to attempt next. They do not
+establish a universal capability, population law or resource optimum.
+Freeze each gate's task set and contrasts before inference; selecting a
+different passing pair after a broad screen defines a new hypothesis.
+Apply the [measurement standard](measurement-policy.md) and the
+[study register](measurement-register.json) to resource ranges, uncertainty,
+failure stages and independent transfer beyond a gate.
 
 | Milestone | Evidence needed to advance |
 | --- | --- |
-| A. Individual competence | One permissive local configuration passes two distinct engineering assignments with clean regressions on two seeds. Use the initial first-seed screen to identify candidates for repetition. |
+| A. Individual competence | One permissive local configuration passes two predeclared distinct engineering assignments with clean regressions on two paired seeds. Use the initial screen to select a configuration, then freeze it for repetition. |
 | B. Verified neural contribution | A fresh candidate passes a full independent judge where the deterministic control fails. For a partial contribution, record the exact verified facts gained and any lost. |
 | C. Collaborative advantage | The swarm improves full-task outcomes over a live single model under the same evidence gate and aggregate budget, and repeats that advantage on a second repository. |
 | D. Corrective intelligence | A recorded investigation distinguishes competing predictions and causes an initially wrong finding to be revised to a verified one. Include a control without the investigation. |

@@ -49,6 +49,14 @@ an experimental question. [Bernstein, Shore and Lazer, PNAS](https://doi.org/10.
 
 ## Experiment design for MicroForge
 
+The current 32-worker comparison is one population operating point, not a
+measured population curve. Quality versus population at fixed total compute
+and quality versus population at fixed per-worker compute are distinct
+questions. The [project standard](measurement-policy.md) and
+[register](measurement-register.json) also separate rounds, visibility,
+memory retrieval, inference concurrency and actual agent activity. Binary
+visibility contrasts do not imply a numeric response shape or an optimum.
+
 Use existing tasks with multiple plausible lines of investigation, such
 as architecture reconstruction on the larger repository variants and
 crash-recovery debugging across several interruption boundaries.

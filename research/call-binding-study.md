@@ -127,3 +127,9 @@ both representations can express a correct selection and that valid
 operations still require behavioral verification. Exact
 profiles, timings, and check outcomes are in the
 [CPU results](expanded/results/call-binding-cpu.json).
+
+These are outcomes at supplied sites and catalogue sizes, not a curve of
+library-selection capability. The [study register](measurement-register.json)
+proposes catalogue-size and binding-site sweeps, full-cost enumeration
+controls and transfer to unsupplied sites under the
+[project standard](measurement-policy.md).
