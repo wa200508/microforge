@@ -279,7 +279,10 @@ def review(state):
               'single 4096/8192-token completions versus matched total-budget retry arms, all Python engineering tasks, and the finite call-binding controls. '
               'Keep interrupted, errored and unexecuted runs separate from failed judged candidates. Binding success aggregates require both encodings; inspect arm scores separately. '
               'Reported completion tokens include generation without final edit text. State whether one fixed configuration passed delayed-retry and lease-api on two seeds '
-              'with clean regressions. These are development fixtures, not held-out evidence. Give a concise Markdown assessment with a compact table, relevant costs, '
+              'with clean regressions. Two tested token ceilings are screening points, not an identified plateau or scaling curve. '
+              'Distinguish configured output caps from actual consumed tokens; normally finished replies do not automatically spend a larger allowance. '
+              'Separate single-completion cap effects from aggregate compute spent on additional proposals or feedback. '
+              'These are development fixtures, not held-out evidence. Give a concise Markdown assessment with a compact table, relevant costs, '
               'failure stages and one recommended next experiment. Do not claim a result for a missing run.\n\n' + json.dumps(payload))
     with (state / 'morning-review.log').open('w') as log:
         proc = subprocess.run(['/home/gus/.local/bin/codex', 'exec', '--sandbox', 'read-only', '--no-subagents',
