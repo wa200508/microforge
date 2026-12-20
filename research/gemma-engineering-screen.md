@@ -70,3 +70,19 @@ wrapper dies. Status and recovery records are retained in
 
 The frozen panel is pending. Publication will include all five reports,
 case-level outcomes, costs, failures and the milestone verdict.
+
+## Post-panel budget-allocation diagnostic
+
+After both seed-0 workflows and the seed-1 baseline produced no candidates,
+their recorded calls all ended at the 2,048-token per-attempt cap. Most final
+reply texts were empty; one contained an incomplete edit. The agent splits
+the 4,096-token case allowance across its two attempts. This observation
+motivates a separate diagnostic after the full fixed panel has finished.
+
+The [diagnostic profile](../benchmarks/expanded/profiles/gemma-engineering-single-completion.json)
+changes scaffold seed 0 to one full 4,096-token completion on each of the
+same two engineering cases. Task, context, sampling, time limit, parsers,
+judges and total per-case token allowance stay fixed. Run each case once,
+preserve both failures and successes, and replay completed results. This
+post-panel diagnostic tests budget allocation and does not replace any
+original verdict or satisfy the two-seed milestone.
