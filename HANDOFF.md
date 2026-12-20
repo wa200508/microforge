@@ -261,3 +261,12 @@ pass. Daytime controls cover forced 1/2/4/8 calls in all four allocation
 workflows, unchanged independent judges, public-contract stock/reference
 behavior, context metadata, peer calibration admission/nonadmission and
 resume. Do not edit frozen Python sources, fixtures or support mid-run.
+
+Launch observed at 07:34:55 Eastern from source `8ba834c` (pushed). The
+solver exited cleanly at 07:35:07 Eastern, exit code 0, with no OOM or forced
+kill; the runner started the first live cap-cohort entry. Runner PID 1716470
+and independent watchdog PID 1716486 are detached. Active systemd timers:
+`microforge-daytime-recovery-20261220.timer` (17:50) and
+`microforge-daytime-review-20261220.timer` (18:05). `plan.json` records verified
+weight hashes, the server image/arguments, complete input fingerprints and
+all 840 treatments. `research/overnight-runs/active.json` points to this state.
