@@ -48,3 +48,12 @@ python research/expanded/run_matrix.py run /private/small-model-allocation.lock.
 ```
 
 Restart the final command with the same inputs to reuse completed cases.
+
+### First CPU checkpoint
+
+The full-allocation queue reply passed at 2,072 generated tokens, above
+the split arm's 2,048-token per-attempt limit. The API reply finished in
+1,885 tokens and applied a valid edit. The independent judge rejected its
+attempt to convert the supplied lease provider to a list. Both outcomes
+reproduced from the archived replies with zero fresh inference. The
+split-allocation arm is running. [CPU records](expanded/results/small-model-allocation-cpu.json)

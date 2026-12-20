@@ -1,0 +1,175 @@
+{
+  "scope": "Development allocation pilot on two engineering tasks; no model-size or scaling inference",
+  "evidence": "fresh_cpu_with_archived_verdict_replay",
+  "frozen_revision": "6c967f8e998ffb854932e566dd3b49961d4586f2",
+  "reference_branch_review_revision": "45fffd92f11d4e3015cd5039e69ed00e7f74bbae",
+  "profile": {
+    "role": "development",
+    "evidence": "cpu",
+    "api": "openai",
+    "endpoint": "http://127.0.0.1:18082/v1",
+    "backend_revision": "llama.cpp b13146 ade310008, CPU two threads, 16384 context, one slot, reasoning budget 1536, prompt caching and repacking off",
+    "temperature": 0.2,
+    "workers": 1,
+    "private_trace": true,
+    "case_ids": [
+      "delayed-retry",
+      "lease-api"
+    ],
+    "budget": {
+      "attempts": 1,
+      "context_chars": 8000,
+      "output_tokens": 4096,
+      "seconds": 900,
+      "check_seconds": 30
+    },
+    "arms": [
+      {
+        "strategy": "baseline",
+        "seed": 29,
+        "attempts": 1
+      },
+      {
+        "strategy": "baseline",
+        "seed": 29,
+        "attempts": 2
+      }
+    ],
+    "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+    "model": "qwen35-4b",
+    "quantization": "Q4_K_M",
+    "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+  },
+  "runtime_sha256": "9486501e69c631c6265344d13b1f75c2d2dc5f1dd01b244b88dfcd05ca7f7426",
+  "runner_sha256": "dd946b26ed5ffaeae8fb15b51561574400c227b0893c98678b7b2ea882ea320c",
+  "suite": {
+    "lock_sha256": "08cd610e5047ac63781d0f8334805c15fc57648de8f7362a5d75dbd53cde091d",
+    "manifest_sha256": "49d09b7693ebc5f1e8cb0fc08bc32e7f1220cab30143186e799144045a3c74cc",
+    "support_sha256": {
+      "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+      "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+      "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+      "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+      "support/lease_api.py": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa",
+      "support/sqlite_store.py": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2",
+      "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+      "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+      "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20"
+    },
+    "snapshot_sha256": {
+      "delayed-retry": "135ee7eb2e113268651c777ce0e2dda2b8c6f003739302eb07d852e51c5c0d14",
+      "lease-api": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202"
+    }
+  },
+  "server_sha256": "b2a258d5aa30eb78174382fce65f3b7eb7248b3f5e5a68458a96b948818978e8",
+  "host": {
+    "architecture": "x86_64",
+    "python": "3.12.14",
+    "gpu_layers": 0,
+    "cpu_cgroup_quota": "200000 100000",
+    "memory_limit_bytes": 8589934592,
+    "peak_server_rss_bytes": null
+  },
+  "arms": {
+    "baseline-29-a1": {
+      "budget": {
+        "attempts": 1,
+        "context_chars": 8000,
+        "output_tokens": 4096,
+        "seconds": 900,
+        "check_seconds": 30
+      },
+      "cases": [
+        {
+          "id": "delayed-retry",
+          "success": true,
+          "acceptance": "passed",
+          "regression": "passed",
+          "agent_status": "passed",
+          "failure": null,
+          "category": "python_debugging",
+          "agent_seconds": 272.032613629,
+          "total_seconds": 272.139678873,
+          "judging_seconds": 0.09885464299998148,
+          "snapshot_sha256": "135ee7eb2e113268651c777ce0e2dda2b8c6f003739302eb07d852e51c5c0d14",
+          "attempts": [
+            {
+              "attempt": 1,
+              "seed": 29,
+              "phase": "edit",
+              "prompt_chars": 2001,
+              "input_tokens": 515,
+              "output_tokens": 2072,
+              "reserved_output_tokens": 4096,
+              "processed_input_tokens": 515,
+              "prompt_seconds": 9.800475,
+              "inference_seconds": 271.95923168600007,
+              "finish_reason": "stop",
+              "status": "passed",
+              "files_changed": 1,
+              "verification_seconds": 0.07168665099999316,
+              "final_reply_chars": 2029,
+              "empty_final_reply": false
+            }
+          ]
+        },
+        {
+          "id": "lease-api",
+          "success": false,
+          "acceptance": "failed",
+          "regression": "passed",
+          "agent_status": "unchecked",
+          "failure": "acceptance_failed",
+          "category": "unfamiliar_api",
+          "agent_seconds": 243.04300832400003,
+          "total_seconds": 243.15236269000002,
+          "judging_seconds": 0.09815094999999019,
+          "snapshot_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+          "attempts": [
+            {
+              "attempt": 1,
+              "seed": 29,
+              "phase": "edit",
+              "prompt_chars": 3360,
+              "input_tokens": 839,
+              "output_tokens": 1885,
+              "reserved_output_tokens": 4096,
+              "processed_input_tokens": 839,
+              "prompt_seconds": 15.968391,
+              "inference_seconds": 243.04262735499998,
+              "finish_reason": "stop",
+              "status": "unchecked",
+              "files_changed": 1,
+              "verification_seconds": 8.953000019573665e-06,
+              "final_reply_chars": 1257,
+              "empty_final_reply": false
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "cases": 2,
+        "successes": 1,
+        "regressions": 0,
+        "regression_evaluated": 2,
+        "total_seconds": 515.292041563,
+        "wall_seconds": 515.2929446630001,
+        "inference_calls": 2,
+        "judging_seconds": 0.19700559299997167,
+        "input_tokens": 1354,
+        "output_tokens": 3957,
+        "processed_input_tokens": 1354,
+        "prompt_seconds": 25.768866000000003,
+        "peak_host_bytes": null,
+        "peak_gpu_bytes": null,
+        "energy_joules": null
+      },
+      "archived_verdicts_reproduced": true,
+      "replay_inference_calls": 0,
+      "private_report_sha256": "4b54c424f7714d2502f854f6ef93c5fa8c90bcc7abd1128ec0508f03e089678b"
+    }
+  },
+  "in_progress": [
+    "baseline-29-a2"
+  ]
+}
