@@ -46,7 +46,13 @@
     "memory_limit_bytes": 8589934592,
     "gpu_layers": 0
   },
-  "unique_campaign_inference_calls": 128,
+  "unique_campaign_inference_calls": 160,
+  "unique_campaign_usage": {
+    "input_tokens": 119600,
+    "processed_input_tokens": 96891,
+    "output_tokens": 11741,
+    "inference_and_decode_seconds": 3222.683492211043
+  },
   "comparisons": {
     "immediate-32": {
       "mode": "immediate",
@@ -2697,6 +2703,33 @@
             "valid_notes": 64,
             "conflicts": []
           }
+        },
+        "latest_note_diagnostic": {
+          "evidence": "offline_regrade_of_archived_live_proposals",
+          "new_inference_calls": 0,
+          "correct_roles": [
+            "availability",
+            "batch_boundary",
+            "dispatch",
+            "durable_notices",
+            "event_extension",
+            "expiry",
+            "fingerprint",
+            "intake",
+            "normalization",
+            "notice_handoff",
+            "ordering",
+            "write_lock"
+          ],
+          "conflicts": [],
+          "changed_roles": [],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.431894935994933
+          }
         }
       },
       "source_selections": {
@@ -5215,6 +5248,2782 @@
             "valid_notes": 64,
             "conflicts": []
           }
+        },
+        "latest_note_diagnostic": {
+          "evidence": "offline_regrade_of_archived_live_proposals",
+          "new_inference_calls": 0,
+          "correct_roles": [
+            "availability",
+            "batch_boundary",
+            "dispatch",
+            "durable_notices",
+            "expiry",
+            "fingerprint",
+            "intake",
+            "normalization",
+            "notice_handoff",
+            "ordering",
+            "write_lock"
+          ],
+          "conflicts": [],
+          "changed_roles": [],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.5375590219991864
+          }
+        }
+      },
+      "source_selections": {
+        "floor": {
+          "entry": "lendline/cli.py:main",
+          "normalization": "lendline/types.py:document",
+          "intake": "lendline/ingest.py:read_events",
+          "fingerprint": "lendline/ingest.py:fingerprint",
+          "batch_boundary": "lendline/workflow.py:apply_batch",
+          "write_lock": "lendline/schema.py:transaction",
+          "dispatch": "lendline/workflow.py:handle",
+          "availability": "lendline/state.py:available",
+          "ordering": "lendline/report.py:queue_view",
+          "expiry": "lendline/allocation.py:discard_expired",
+          "event_extension": "lendline/workflow.py:OPERATIONS",
+          "durable_notices": "lendline/state.py:notices",
+          "notice_handoff": "lendline/cli.py:handoff",
+          "projection_write": "lendline/cli.py:show"
+        },
+        "final": {
+          "entry": "lendline/cli.py:main",
+          "normalization": "lendline/types.py:document",
+          "intake": "lendline/ingest.py:read_events",
+          "fingerprint": "lendline/ingest.py:fingerprint",
+          "batch_boundary": "lendline/workflow.py:apply_batch",
+          "write_lock": "lendline/schema.py:transaction",
+          "dispatch": "lendline/workflow.py:handle",
+          "availability": "lendline/state.py:available",
+          "ordering": "lendline/policy.py:queue_order",
+          "expiry": "lendline/allocation.py:discard_expired",
+          "event_extension": "lendline/catalog.py:new_copy",
+          "durable_notices": "lendline/state.py:notices",
+          "notice_handoff": "lendline/cli.py:handoff",
+          "projection_write": "lendline/cli.py:apply"
+        }
+      }
+    },
+    "intermittent-32": {
+      "mode": "intermittent",
+      "evidence": "fresh_cpu",
+      "resident_model_instances": 1,
+      "serial_dispatch_concurrency": 1,
+      "role_count": 13,
+      "setup_seconds": 0.036355866002850235,
+      "this_invocation_seconds": 742.0103511839989,
+      "resources": {
+        "dispatches": [
+          {
+            "id": "note-001",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0010501149954507127,
+            "input_tokens": 746,
+            "output_tokens": 70,
+            "seed": 29,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 746,
+            "prompt_seconds": 14.678987999999999,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 23.4412077090019,
+            "state": "completed",
+            "worker": 0
+          },
+          {
+            "id": "note-002",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.001225298001372721,
+            "input_tokens": 746,
+            "output_tokens": 72,
+            "seed": 30,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 4,
+            "prompt_seconds": 0.31934500000000005,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 8.886056638002628,
+            "state": "completed",
+            "worker": 1
+          },
+          {
+            "id": "note-003",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0013224240028648637,
+            "input_tokens": 746,
+            "output_tokens": 79,
+            "seed": 31,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 4,
+            "prompt_seconds": 0.338705,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 9.190119316001073,
+            "state": "completed",
+            "worker": 2
+          },
+          {
+            "id": "note-004",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0011830350049422123,
+            "input_tokens": 727,
+            "output_tokens": 80,
+            "seed": 32,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 712,
+            "prompt_seconds": 12.695771,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 21.84765311299998,
+            "state": "completed",
+            "worker": 3
+          },
+          {
+            "id": "note-005",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0017879709994303994,
+            "input_tokens": 727,
+            "output_tokens": 83,
+            "seed": 33,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 4,
+            "prompt_seconds": 0.331428,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 9.361905464000301,
+            "state": "completed",
+            "worker": 4
+          },
+          {
+            "id": "note-006",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0010384769993834198,
+            "input_tokens": 554,
+            "output_tokens": 59,
+            "seed": 34,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 539,
+            "prompt_seconds": 9.983469999999999,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 16.392016985999362,
+            "state": "completed",
+            "worker": 5
+          },
+          {
+            "id": "note-007",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0011414719992899336,
+            "input_tokens": 554,
+            "output_tokens": 77,
+            "seed": 35,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 4,
+            "prompt_seconds": 0.31518,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 8.734547298998223,
+            "state": "completed",
+            "worker": 6
+          },
+          {
+            "id": "note-008",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0014861990057397634,
+            "input_tokens": 554,
+            "output_tokens": 76,
+            "seed": 36,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 4,
+            "prompt_seconds": 0.31320800000000004,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 8.598341427998093,
+            "state": "completed",
+            "worker": 7
+          },
+          {
+            "id": "note-009",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0012667899936786853,
+            "input_tokens": 721,
+            "output_tokens": 73,
+            "seed": 37,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 706,
+            "prompt_seconds": 12.69273,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 20.443445044002146,
+            "state": "completed",
+            "worker": 8
+          },
+          {
+            "id": "note-010",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0013134510008967482,
+            "input_tokens": 721,
+            "output_tokens": 71,
+            "seed": 38,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 4,
+            "prompt_seconds": 0.307602,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 8.801630738998938,
+            "state": "completed",
+            "worker": 9
+          },
+          {
+            "id": "note-011",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0011920289980480447,
+            "input_tokens": 621,
+            "output_tokens": 65,
+            "seed": 39,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 606,
+            "prompt_seconds": 11.849097,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 19.38249466400157,
+            "state": "completed",
+            "worker": 10
+          },
+          {
+            "id": "note-012",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.001331608000327833,
+            "input_tokens": 621,
+            "output_tokens": 70,
+            "seed": 40,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 4,
+            "prompt_seconds": 0.383918,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 9.583399262999592,
+            "state": "completed",
+            "worker": 11
+          },
+          {
+            "id": "note-013",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.001439097999536898,
+            "input_tokens": 621,
+            "output_tokens": 69,
+            "seed": 41,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 4,
+            "prompt_seconds": 0.426039,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 9.027554124004382,
+            "state": "completed",
+            "worker": 12
+          },
+          {
+            "id": "note-014",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0015786980002303608,
+            "input_tokens": 602,
+            "output_tokens": 77,
+            "seed": 42,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 587,
+            "prompt_seconds": 10.900938,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 19.45149899199896,
+            "state": "completed",
+            "worker": 13
+          },
+          {
+            "id": "note-015",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0012427249967004173,
+            "input_tokens": 602,
+            "output_tokens": 74,
+            "seed": 43,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 4,
+            "prompt_seconds": 0.324144,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 8.536132585002633,
+            "state": "completed",
+            "worker": 14
+          },
+          {
+            "id": "note-016",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0012630429991986603,
+            "input_tokens": 620,
+            "output_tokens": 66,
+            "seed": 44,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 605,
+            "prompt_seconds": 11.059467,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 18.316624680999666,
+            "state": "completed",
+            "worker": 15
+          },
+          {
+            "id": "note-017",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0013856639998266473,
+            "input_tokens": 620,
+            "output_tokens": 70,
+            "seed": 45,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 4,
+            "prompt_seconds": 0.374183,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 7.743365321002784,
+            "state": "completed",
+            "worker": 16
+          },
+          {
+            "id": "note-018",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0013751509977737442,
+            "input_tokens": 620,
+            "output_tokens": 77,
+            "seed": 46,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 4,
+            "prompt_seconds": 0.34687799999999996,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 8.93088709100266,
+            "state": "completed",
+            "worker": 17
+          },
+          {
+            "id": "note-019",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0012556400033645332,
+            "input_tokens": 656,
+            "output_tokens": 70,
+            "seed": 47,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 641,
+            "prompt_seconds": 11.562318999999999,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 19.118755996998516,
+            "state": "completed",
+            "worker": 18
+          },
+          {
+            "id": "note-020",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0014561750067514367,
+            "input_tokens": 656,
+            "output_tokens": 74,
+            "seed": 48,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 4,
+            "prompt_seconds": 0.33376999999999996,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 8.275473802998022,
+            "state": "completed",
+            "worker": 19
+          },
+          {
+            "id": "note-021",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.001288642997678835,
+            "input_tokens": 577,
+            "output_tokens": 69,
+            "seed": 49,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 562,
+            "prompt_seconds": 11.225342000000001,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 18.69332499000302,
+            "state": "completed",
+            "worker": 20
+          },
+          {
+            "id": "note-022",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.001150253003288526,
+            "input_tokens": 577,
+            "output_tokens": 76,
+            "seed": 50,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 4,
+            "prompt_seconds": 0.32933999999999997,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 8.422414909000508,
+            "state": "completed",
+            "worker": 21
+          },
+          {
+            "id": "note-023",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.002186339996114839,
+            "input_tokens": 577,
+            "output_tokens": 67,
+            "seed": 51,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 4,
+            "prompt_seconds": 0.425139,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 7.37894240100286,
+            "state": "completed",
+            "worker": 22
+          },
+          {
+            "id": "note-024",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.001581504002388101,
+            "input_tokens": 604,
+            "output_tokens": 66,
+            "seed": 52,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 589,
+            "prompt_seconds": 10.699854,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 17.816125999001088,
+            "state": "completed",
+            "worker": 23
+          },
+          {
+            "id": "note-025",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.001453279000998009,
+            "input_tokens": 604,
+            "output_tokens": 81,
+            "seed": 53,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 4,
+            "prompt_seconds": 0.32549,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 8.987092308001593,
+            "state": "completed",
+            "worker": 24
+          },
+          {
+            "id": "note-026",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0027700400023604743,
+            "input_tokens": 605,
+            "output_tokens": 67,
+            "seed": 54,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 590,
+            "prompt_seconds": 10.410401,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 17.391473344003316,
+            "state": "completed",
+            "worker": 25
+          },
+          {
+            "id": "note-027",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0016247039966401644,
+            "input_tokens": 605,
+            "output_tokens": 69,
+            "seed": 55,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 4,
+            "prompt_seconds": 0.331498,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 7.673766300002171,
+            "state": "completed",
+            "worker": 26
+          },
+          {
+            "id": "note-028",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0013005110013182275,
+            "input_tokens": 605,
+            "output_tokens": 78,
+            "seed": 56,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 4,
+            "prompt_seconds": 0.351351,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 8.68807980800193,
+            "state": "completed",
+            "worker": 27
+          },
+          {
+            "id": "note-029",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0015601070044795051,
+            "input_tokens": 612,
+            "output_tokens": 74,
+            "seed": 57,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 597,
+            "prompt_seconds": 10.960507,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 19.05674154999724,
+            "state": "completed",
+            "worker": 28
+          },
+          {
+            "id": "note-030",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0011503679997986183,
+            "input_tokens": 612,
+            "output_tokens": 67,
+            "seed": 58,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 4,
+            "prompt_seconds": 0.331501,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 7.411994759997469,
+            "state": "completed",
+            "worker": 29
+          },
+          {
+            "id": "note-031",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0011439469963079318,
+            "input_tokens": 702,
+            "output_tokens": 75,
+            "seed": 59,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 687,
+            "prompt_seconds": 12.352823,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 20.897715931001585,
+            "state": "completed",
+            "worker": 30
+          },
+          {
+            "id": "note-032",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0011792889999924228,
+            "input_tokens": 702,
+            "output_tokens": 64,
+            "seed": 60,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 4,
+            "prompt_seconds": 0.39581700000000003,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 11.766730808005377,
+            "state": "completed",
+            "worker": 31
+          },
+          {
+            "id": "note-033",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0010965979963657446,
+            "input_tokens": 1026,
+            "output_tokens": 71,
+            "seed": 61,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 1026,
+            "prompt_seconds": 18.964982,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 26.954771964003157,
+            "state": "completed",
+            "worker": 0
+          },
+          {
+            "id": "note-034",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0011377289993106388,
+            "input_tokens": 797,
+            "output_tokens": 79,
+            "seed": 62,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 782,
+            "prompt_seconds": 14.288375,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 22.989032536002924,
+            "state": "completed",
+            "worker": 1
+          },
+          {
+            "id": "note-035",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.002946945998701267,
+            "input_tokens": 1027,
+            "output_tokens": 76,
+            "seed": 63,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 1012,
+            "prompt_seconds": 20.579348999999997,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 30.36544129899994,
+            "state": "completed",
+            "worker": 2
+          },
+          {
+            "id": "note-036",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0012659760031965561,
+            "input_tokens": 843,
+            "output_tokens": 74,
+            "seed": 64,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 828,
+            "prompt_seconds": 19.20381,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 27.121994335997442,
+            "state": "completed",
+            "worker": 3
+          },
+          {
+            "id": "note-037",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0011143679948872887,
+            "input_tokens": 908,
+            "output_tokens": 79,
+            "seed": 65,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 893,
+            "prompt_seconds": 16.520838,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 24.94167667700094,
+            "state": "completed",
+            "worker": 4
+          },
+          {
+            "id": "note-038",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0011534450022736564,
+            "input_tokens": 824,
+            "output_tokens": 78,
+            "seed": 66,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 809,
+            "prompt_seconds": 15.096655,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 23.492372255997907,
+            "state": "completed",
+            "worker": 5
+          },
+          {
+            "id": "note-039",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.001397760002873838,
+            "input_tokens": 824,
+            "output_tokens": 77,
+            "seed": 67,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 516,
+            "prompt_seconds": 9.624701,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 18.160887089994503,
+            "state": "completed",
+            "worker": 6
+          },
+          {
+            "id": "note-040",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.001583035998919513,
+            "input_tokens": 807,
+            "output_tokens": 74,
+            "seed": 68,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 792,
+            "prompt_seconds": 14.828111999999999,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 22.579351460000908,
+            "state": "completed",
+            "worker": 7
+          },
+          {
+            "id": "note-041",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0013893919967813417,
+            "input_tokens": 932,
+            "output_tokens": 72,
+            "seed": 69,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 917,
+            "prompt_seconds": 16.970276000000002,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 24.705926349000947,
+            "state": "completed",
+            "worker": 8
+          },
+          {
+            "id": "note-042",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.00140539000130957,
+            "input_tokens": 927,
+            "output_tokens": 73,
+            "seed": 70,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 912,
+            "prompt_seconds": 16.899475,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 24.727200856999843,
+            "state": "completed",
+            "worker": 9
+          },
+          {
+            "id": "note-043",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.001181067003926728,
+            "input_tokens": 812,
+            "output_tokens": 73,
+            "seed": 71,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 797,
+            "prompt_seconds": 14.861880999999999,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 22.79094551000162,
+            "state": "completed",
+            "worker": 10
+          },
+          {
+            "id": "note-044",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0016327400007867254,
+            "input_tokens": 777,
+            "output_tokens": 76,
+            "seed": 72,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 762,
+            "prompt_seconds": 14.409120999999999,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 22.800202275997435,
+            "state": "completed",
+            "worker": 11
+          },
+          {
+            "id": "note-045",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0013897000026190653,
+            "input_tokens": 815,
+            "output_tokens": 83,
+            "seed": 73,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 800,
+            "prompt_seconds": 14.44495,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 23.403063950994692,
+            "state": "completed",
+            "worker": 12
+          },
+          {
+            "id": "note-046",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.001462542000808753,
+            "input_tokens": 816,
+            "output_tokens": 74,
+            "seed": 74,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 801,
+            "prompt_seconds": 14.72106,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 22.805725138001435,
+            "state": "completed",
+            "worker": 13
+          },
+          {
+            "id": "note-047",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0014303779971669428,
+            "input_tokens": 816,
+            "output_tokens": 75,
+            "seed": 75,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 516,
+            "prompt_seconds": 9.763633,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 17.876329949998762,
+            "state": "completed",
+            "worker": 14
+          },
+          {
+            "id": "note-048",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0017152639993582852,
+            "input_tokens": 822,
+            "output_tokens": 77,
+            "seed": 76,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 807,
+            "prompt_seconds": 15.514366,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 23.83612015000108,
+            "state": "completed",
+            "worker": 15
+          },
+          {
+            "id": "note-049",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.001125627000874374,
+            "input_tokens": 827,
+            "output_tokens": 77,
+            "seed": 77,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 521,
+            "prompt_seconds": 9.548231,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 17.809306283001206,
+            "state": "completed",
+            "worker": 16
+          },
+          {
+            "id": "note-050",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0011589469941100106,
+            "input_tokens": 897,
+            "output_tokens": 84,
+            "seed": 78,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 882,
+            "prompt_seconds": 16.284145,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 25.481109163003566,
+            "state": "completed",
+            "worker": 17
+          },
+          {
+            "id": "note-051",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0011768530021072365,
+            "input_tokens": 797,
+            "output_tokens": 70,
+            "seed": 79,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 782,
+            "prompt_seconds": 14.79305,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 22.307507063997036,
+            "state": "completed",
+            "worker": 18
+          },
+          {
+            "id": "note-052",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.00550885599659523,
+            "input_tokens": 911,
+            "output_tokens": 73,
+            "seed": 80,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 896,
+            "prompt_seconds": 16.950331,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 24.869916732001002,
+            "state": "completed",
+            "worker": 19
+          },
+          {
+            "id": "note-053",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0011100609990535304,
+            "input_tokens": 812,
+            "output_tokens": 81,
+            "seed": 81,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 797,
+            "prompt_seconds": 14.895052,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 24.751370842997858,
+            "state": "completed",
+            "worker": 20
+          },
+          {
+            "id": "note-054",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0019076500029768795,
+            "input_tokens": 782,
+            "output_tokens": 71,
+            "seed": 82,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 767,
+            "prompt_seconds": 14.391892,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 22.747505376995832,
+            "state": "completed",
+            "worker": 21
+          },
+          {
+            "id": "note-055",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0014097599996603094,
+            "input_tokens": 812,
+            "output_tokens": 81,
+            "seed": 83,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 797,
+            "prompt_seconds": 14.799588,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 23.81148442799895,
+            "state": "completed",
+            "worker": 22
+          },
+          {
+            "id": "note-056",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0014468959998339415,
+            "input_tokens": 789,
+            "output_tokens": 69,
+            "seed": 84,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 493,
+            "prompt_seconds": 11.223827,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 18.70245995699952,
+            "state": "completed",
+            "worker": 23
+          },
+          {
+            "id": "note-057",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0014832340020802803,
+            "input_tokens": 809,
+            "output_tokens": 74,
+            "seed": 85,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 513,
+            "prompt_seconds": 9.604512000000001,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 17.51427740100189,
+            "state": "completed",
+            "worker": 24
+          },
+          {
+            "id": "note-058",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0015177029999904335,
+            "input_tokens": 811,
+            "output_tokens": 76,
+            "seed": 86,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 515,
+            "prompt_seconds": 9.503147,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 17.680314728997473,
+            "state": "completed",
+            "worker": 25
+          },
+          {
+            "id": "note-059",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0013954440000816248,
+            "input_tokens": 814,
+            "output_tokens": 76,
+            "seed": 87,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 518,
+            "prompt_seconds": 9.706777,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 18.119783895999717,
+            "state": "completed",
+            "worker": 26
+          },
+          {
+            "id": "note-060",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0014746259985258803,
+            "input_tokens": 814,
+            "output_tokens": 72,
+            "seed": 88,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 516,
+            "prompt_seconds": 9.561884,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 17.81007607900392,
+            "state": "completed",
+            "worker": 27
+          },
+          {
+            "id": "note-061",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0015723030010121875,
+            "input_tokens": 932,
+            "output_tokens": 83,
+            "seed": 89,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 917,
+            "prompt_seconds": 17.859925999999998,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 27.511019197001588,
+            "state": "completed",
+            "worker": 28
+          },
+          {
+            "id": "note-062",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.001650649996008724,
+            "input_tokens": 821,
+            "output_tokens": 79,
+            "seed": 90,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 806,
+            "prompt_seconds": 15.552776,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 24.772442963003414,
+            "state": "completed",
+            "worker": 29
+          },
+          {
+            "id": "note-063",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.0017273780031246133,
+            "input_tokens": 927,
+            "output_tokens": 82,
+            "seed": 91,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 912,
+            "prompt_seconds": 19.207673,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 28.665666334003618,
+            "state": "completed",
+            "worker": 30
+          },
+          {
+            "id": "note-064",
+            "reserved_tokens": 192,
+            "dispatch_seconds": 0.001624598000489641,
+            "input_tokens": 897,
+            "output_tokens": 69,
+            "seed": 92,
+            "schema_requested": true,
+            "inference_requested": true,
+            "processed_input_tokens": 882,
+            "prompt_seconds": 17.786047,
+            "finish_reason": "stop",
+            "inference_and_decode_seconds": 26.491635767000844,
+            "state": "completed",
+            "worker": 31
+          }
+        ],
+        "inference_calls": 64,
+        "reserved_output_tokens": 12288,
+        "generated_tokens": 4733,
+        "logical_input_tokens": 47642,
+        "processed_input_tokens": 32727,
+        "attempted_agents": 32,
+        "completed_all_turns_agents": 32
+      },
+      "outcomes": {
+        "floor": {
+          "correct_roles": [
+            "availability",
+            "batch_boundary",
+            "dispatch",
+            "durable_notices",
+            "event_extension",
+            "expiry",
+            "fingerprint",
+            "intake",
+            "normalization",
+            "notice_handoff",
+            "write_lock"
+          ],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.6134012649999931
+          }
+        },
+        "final": {
+          "correct_roles": [
+            "availability",
+            "batch_boundary",
+            "dispatch",
+            "durable_notices",
+            "expiry",
+            "fingerprint",
+            "intake",
+            "normalization",
+            "notice_handoff",
+            "ordering",
+            "write_lock"
+          ],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.4345895739970729
+          }
+        }
+      },
+      "selected_conflicts": [],
+      "peer_note_exposures": 46,
+      "valid_notes": [
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "ordering",
+          "pick": 6,
+          "id": "note-001",
+          "worker": 0,
+          "round": 0,
+          "topic": "ordering",
+          "source": "lendline/policy.py:queue_order",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "clock-advance",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "intake",
+          "pick": 4,
+          "id": "note-002",
+          "worker": 1,
+          "round": 0,
+          "topic": "ordering",
+          "source": "lendline/circulation.py:waiting_items",
+          "observation": {
+            "invoked_in": [],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "ordering",
+          "pick": 6,
+          "id": "note-003",
+          "worker": 2,
+          "round": 0,
+          "topic": "ordering",
+          "source": "lendline/policy.py:queue_order",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "clock-advance",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "notice_handoff",
+          "pick": 2,
+          "id": "note-004",
+          "worker": 3,
+          "round": 0,
+          "topic": "durable_notices",
+          "source": "lendline/state.py:notices",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "clock-advance",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "none",
+          "next": "durable_notices",
+          "pick": 2,
+          "id": "note-005",
+          "worker": 4,
+          "round": 0,
+          "topic": "durable_notices",
+          "source": "lendline/state.py:notices",
+          "observation": null,
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "normalization",
+          "pick": 1,
+          "id": "note-006",
+          "worker": 5,
+          "round": 0,
+          "topic": "normalization",
+          "source": "lendline/types.py:Envelope",
+          "observation": {
+            "invoked_in": [],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "normalization",
+          "pick": 6,
+          "id": "note-007",
+          "worker": 6,
+          "round": 0,
+          "topic": "normalization",
+          "source": "lendline/types.py:document",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "intake",
+          "pick": 2,
+          "id": "note-008",
+          "worker": 7,
+          "round": 0,
+          "topic": "normalization",
+          "source": "lendline/catalog.py:new_item",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "normalization",
+          "pick": 5,
+          "id": "note-009",
+          "worker": 8,
+          "round": 0,
+          "topic": "availability",
+          "source": "lendline/state.py:available",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "initial-view",
+              "clock-advance",
+              "post-failure-view",
+              "queue-dashboard",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "availability",
+          "pick": 1,
+          "id": "note-010",
+          "worker": 9,
+          "round": 0,
+          "topic": "availability",
+          "source": "lendline/report.py:desk_view",
+          "observation": {
+            "invoked_in": [
+              "initial-view",
+              "post-failure-view",
+              "queue-dashboard",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "dispatch",
+          "pick": 8,
+          "id": "note-011",
+          "worker": 10,
+          "round": 0,
+          "topic": "batch_boundary",
+          "source": "lendline/workflow.py:apply_batch",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "write_lock",
+          "pick": 8,
+          "id": "note-012",
+          "worker": 11,
+          "round": 0,
+          "topic": "batch_boundary",
+          "source": "lendline/workflow.py:apply_batch",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "dispatch",
+          "pick": 8,
+          "id": "note-013",
+          "worker": 12,
+          "round": 0,
+          "topic": "batch_boundary",
+          "source": "lendline/workflow.py:apply_batch",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "fingerprint",
+          "pick": 7,
+          "id": "note-014",
+          "worker": 13,
+          "round": 0,
+          "topic": "fingerprint",
+          "source": "lendline/ingest.py:fingerprint",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "fingerprint",
+          "pick": 7,
+          "id": "note-015",
+          "worker": 14,
+          "round": 0,
+          "topic": "fingerprint",
+          "source": "lendline/ingest.py:fingerprint",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "batch_boundary",
+          "pick": 4,
+          "id": "note-016",
+          "worker": 15,
+          "round": 0,
+          "topic": "projection_write",
+          "source": "lendline/cli.py:apply",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": [
+              "os.rename"
+            ]
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "batch_boundary",
+          "pick": 4,
+          "id": "note-017",
+          "worker": 16,
+          "round": 0,
+          "topic": "projection_write",
+          "source": "lendline/cli.py:apply",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": [
+              "os.rename"
+            ]
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "none",
+          "next": "normalization",
+          "pick": 4,
+          "id": "note-018",
+          "worker": 17,
+          "round": 0,
+          "topic": "projection_write",
+          "source": "lendline/cli.py:apply",
+          "observation": null,
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "intake",
+          "pick": 6,
+          "id": "note-019",
+          "worker": 18,
+          "round": 0,
+          "topic": "notice_handoff",
+          "source": "lendline/cli.py:handoff",
+          "observation": {
+            "invoked_in": [
+              "notice-handoff"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "normalization",
+          "pick": 6,
+          "id": "note-020",
+          "worker": 19,
+          "round": 0,
+          "topic": "notice_handoff",
+          "source": "lendline/cli.py:handoff",
+          "observation": {
+            "invoked_in": [
+              "notice-handoff"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "intake",
+          "pick": 7,
+          "id": "note-021",
+          "worker": 20,
+          "round": 0,
+          "topic": "write_lock",
+          "source": "lendline/schema.py:transaction",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "write_lock",
+          "pick": 7,
+          "id": "note-022",
+          "worker": 21,
+          "round": 0,
+          "topic": "write_lock",
+          "source": "lendline/schema.py:transaction",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "dispatch",
+          "pick": 7,
+          "id": "note-023",
+          "worker": 22,
+          "round": 0,
+          "topic": "write_lock",
+          "source": "lendline/schema.py:transaction",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "dispatch",
+          "pick": 4,
+          "id": "note-024",
+          "worker": 23,
+          "round": 0,
+          "topic": "event_extension",
+          "source": "lendline/workflow.py:OPERATIONS",
+          "observation": {
+            "invoked_in": [],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "dispatch",
+          "pick": 5,
+          "id": "note-025",
+          "worker": 24,
+          "round": 0,
+          "topic": "event_extension",
+          "source": "lendline/catalog.py:new_copy",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "dispatch",
+          "pick": 7,
+          "id": "note-026",
+          "worker": 25,
+          "round": 0,
+          "topic": "dispatch",
+          "source": "lendline/workflow.py:handle",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "dispatch",
+          "pick": 7,
+          "id": "note-027",
+          "worker": 26,
+          "round": 0,
+          "topic": "dispatch",
+          "source": "lendline/workflow.py:handle",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "dispatch",
+          "pick": 7,
+          "id": "note-028",
+          "worker": 27,
+          "round": 0,
+          "topic": "dispatch",
+          "source": "lendline/workflow.py:handle",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "normalization",
+          "pick": 2,
+          "id": "note-029",
+          "worker": 28,
+          "round": 0,
+          "topic": "intake",
+          "source": "lendline/ingest.py:read_events",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "intake",
+          "pick": 2,
+          "id": "note-030",
+          "worker": 29,
+          "round": 0,
+          "topic": "intake",
+          "source": "lendline/ingest.py:read_events",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "normalization",
+          "pick": 4,
+          "id": "note-031",
+          "worker": 30,
+          "round": 0,
+          "topic": "expiry",
+          "source": "lendline/allocation.py:discard_expired",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "none",
+          "inspect": "trace",
+          "next": "expiry",
+          "pick": 4,
+          "id": "note-032",
+          "worker": 31,
+          "round": 0,
+          "topic": "expiry",
+          "source": "lendline/allocation.py:discard_expired",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": []
+        },
+        {
+          "cite": "note-003",
+          "inspect": "trace",
+          "next": "ordering",
+          "pick": 6,
+          "id": "note-033",
+          "worker": 0,
+          "round": 1,
+          "topic": "ordering",
+          "source": "lendline/policy.py:queue_order",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "clock-advance",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-003",
+            "note-002"
+          ]
+        },
+        {
+          "cite": "note-030",
+          "inspect": "trace",
+          "next": "fingerprint",
+          "pick": 2,
+          "id": "note-034",
+          "worker": 1,
+          "round": 1,
+          "topic": "intake",
+          "source": "lendline/ingest.py:read_events",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-030"
+          ]
+        },
+        {
+          "cite": "note-001",
+          "inspect": "trace",
+          "next": "ordering",
+          "pick": 6,
+          "id": "note-035",
+          "worker": 2,
+          "round": 1,
+          "topic": "ordering",
+          "source": "lendline/policy.py:queue_order",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "clock-advance",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-002",
+            "note-001"
+          ]
+        },
+        {
+          "cite": "note-020",
+          "inspect": "trace",
+          "next": "dispatch",
+          "pick": 6,
+          "id": "note-036",
+          "worker": 3,
+          "round": 1,
+          "topic": "notice_handoff",
+          "source": "lendline/cli.py:handoff",
+          "observation": {
+            "invoked_in": [
+              "notice-handoff"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-020"
+          ]
+        },
+        {
+          "cite": "note-004",
+          "inspect": "trace",
+          "next": "write_lock",
+          "pick": 2,
+          "id": "note-037",
+          "worker": 4,
+          "round": 1,
+          "topic": "durable_notices",
+          "source": "lendline/state.py:notices",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "clock-advance",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-004"
+          ]
+        },
+        {
+          "cite": "note-008",
+          "inspect": "trace",
+          "next": "intake",
+          "pick": 8,
+          "id": "note-038",
+          "worker": 5,
+          "round": 1,
+          "topic": "normalization",
+          "source": "lendline/catalog.py:new_copy",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-008",
+            "note-007"
+          ]
+        },
+        {
+          "cite": "note-008",
+          "inspect": "trace",
+          "next": "intake",
+          "pick": 2,
+          "id": "note-039",
+          "worker": 6,
+          "round": 1,
+          "topic": "normalization",
+          "source": "lendline/catalog.py:new_item",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-008",
+            "note-006"
+          ]
+        },
+        {
+          "cite": "note-030",
+          "inspect": "trace",
+          "next": "intake",
+          "pick": 2,
+          "id": "note-040",
+          "worker": 7,
+          "round": 1,
+          "topic": "intake",
+          "source": "lendline/ingest.py:read_events",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-030"
+          ]
+        },
+        {
+          "cite": "note-006",
+          "inspect": "trace",
+          "next": "intake",
+          "pick": 2,
+          "id": "note-041",
+          "worker": 8,
+          "round": 1,
+          "topic": "normalization",
+          "source": "lendline/catalog.py:new_item",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-008",
+            "note-007",
+            "note-006"
+          ]
+        },
+        {
+          "cite": "note-009",
+          "inspect": "trace",
+          "next": "availability",
+          "pick": 5,
+          "id": "note-042",
+          "worker": 9,
+          "round": 1,
+          "topic": "availability",
+          "source": "lendline/state.py:available",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "initial-view",
+              "clock-advance",
+              "post-failure-view",
+              "queue-dashboard",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-009"
+          ]
+        },
+        {
+          "cite": "note-028",
+          "inspect": "trace",
+          "next": "dispatch",
+          "pick": 7,
+          "id": "note-043",
+          "worker": 10,
+          "round": 1,
+          "topic": "dispatch",
+          "source": "lendline/workflow.py:handle",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-028"
+          ]
+        },
+        {
+          "cite": "note-023",
+          "inspect": "trace",
+          "next": "write_lock",
+          "pick": 7,
+          "id": "note-044",
+          "worker": 11,
+          "round": 1,
+          "topic": "write_lock",
+          "source": "lendline/schema.py:transaction",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-023"
+          ]
+        },
+        {
+          "cite": "note-028",
+          "inspect": "trace",
+          "next": "dispatch",
+          "pick": 7,
+          "id": "note-045",
+          "worker": 12,
+          "round": 1,
+          "topic": "dispatch",
+          "source": "lendline/workflow.py:handle",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-028"
+          ]
+        },
+        {
+          "cite": "note-015",
+          "inspect": "trace",
+          "next": "dispatch",
+          "pick": 7,
+          "id": "note-046",
+          "worker": 13,
+          "round": 1,
+          "topic": "fingerprint",
+          "source": "lendline/ingest.py:fingerprint",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-015"
+          ]
+        },
+        {
+          "cite": "note-014",
+          "inspect": "trace",
+          "next": "intake",
+          "pick": 7,
+          "id": "note-047",
+          "worker": 14,
+          "round": 1,
+          "topic": "fingerprint",
+          "source": "lendline/ingest.py:fingerprint",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-014"
+          ]
+        },
+        {
+          "cite": "note-013",
+          "inspect": "trace",
+          "next": "dispatch",
+          "pick": 8,
+          "id": "note-048",
+          "worker": 15,
+          "round": 1,
+          "topic": "batch_boundary",
+          "source": "lendline/workflow.py:apply_batch",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-013"
+          ]
+        },
+        {
+          "cite": "note-013",
+          "inspect": "trace",
+          "next": "dispatch",
+          "pick": 8,
+          "id": "note-049",
+          "worker": 16,
+          "round": 1,
+          "topic": "batch_boundary",
+          "source": "lendline/workflow.py:apply_batch",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-013"
+          ]
+        },
+        {
+          "cite": "note-007",
+          "inspect": "trace",
+          "next": "intake",
+          "pick": 6,
+          "id": "note-050",
+          "worker": 17,
+          "round": 1,
+          "topic": "normalization",
+          "source": "lendline/types.py:document",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-008",
+            "note-007",
+            "note-006"
+          ]
+        },
+        {
+          "cite": "note-030",
+          "inspect": "trace",
+          "next": "normalization",
+          "pick": 2,
+          "id": "note-051",
+          "worker": 18,
+          "round": 1,
+          "topic": "intake",
+          "source": "lendline/ingest.py:read_events",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-030"
+          ]
+        },
+        {
+          "cite": "note-007",
+          "inspect": "trace",
+          "next": "intake",
+          "pick": 6,
+          "id": "note-052",
+          "worker": 19,
+          "round": 1,
+          "topic": "normalization",
+          "source": "lendline/types.py:document",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-008",
+            "note-007",
+            "note-006"
+          ]
+        },
+        {
+          "cite": "note-030",
+          "inspect": "trace",
+          "next": "normalization",
+          "pick": 2,
+          "id": "note-053",
+          "worker": 20,
+          "round": 1,
+          "topic": "intake",
+          "source": "lendline/ingest.py:read_events",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-030"
+          ]
+        },
+        {
+          "cite": "note-023",
+          "inspect": "trace",
+          "next": "write_lock",
+          "pick": 7,
+          "id": "note-054",
+          "worker": 21,
+          "round": 1,
+          "topic": "write_lock",
+          "source": "lendline/schema.py:transaction",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-023"
+          ]
+        },
+        {
+          "cite": "note-028",
+          "inspect": "trace",
+          "next": "dispatch",
+          "pick": 7,
+          "id": "note-055",
+          "worker": 22,
+          "round": 1,
+          "topic": "dispatch",
+          "source": "lendline/workflow.py:handle",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-028"
+          ]
+        },
+        {
+          "cite": "note-028",
+          "inspect": "trace",
+          "next": "dispatch",
+          "pick": 7,
+          "id": "note-056",
+          "worker": 23,
+          "round": 1,
+          "topic": "dispatch",
+          "source": "lendline/workflow.py:handle",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-028"
+          ]
+        },
+        {
+          "cite": "note-028",
+          "inspect": "trace",
+          "next": "dispatch",
+          "pick": 7,
+          "id": "note-057",
+          "worker": 24,
+          "round": 1,
+          "topic": "dispatch",
+          "source": "lendline/workflow.py:handle",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-028"
+          ]
+        },
+        {
+          "cite": "note-028",
+          "inspect": "trace",
+          "next": "intake",
+          "pick": 7,
+          "id": "note-058",
+          "worker": 25,
+          "round": 1,
+          "topic": "dispatch",
+          "source": "lendline/workflow.py:handle",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-028"
+          ]
+        },
+        {
+          "cite": "note-028",
+          "inspect": "trace",
+          "next": "dispatch",
+          "pick": 7,
+          "id": "note-059",
+          "worker": 26,
+          "round": 1,
+          "topic": "dispatch",
+          "source": "lendline/workflow.py:handle",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-028"
+          ]
+        },
+        {
+          "cite": "note-027",
+          "inspect": "trace",
+          "next": "dispatch",
+          "pick": 7,
+          "id": "note-060",
+          "worker": 27,
+          "round": 1,
+          "topic": "dispatch",
+          "source": "lendline/workflow.py:handle",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-027"
+          ]
+        },
+        {
+          "cite": "note-006",
+          "inspect": "trace",
+          "next": "intake",
+          "pick": 6,
+          "id": "note-061",
+          "worker": 28,
+          "round": 1,
+          "topic": "normalization",
+          "source": "lendline/types.py:document",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-008",
+            "note-007",
+            "note-006"
+          ]
+        },
+        {
+          "cite": "note-029",
+          "inspect": "trace",
+          "next": "intake",
+          "pick": 2,
+          "id": "note-062",
+          "worker": 29,
+          "round": 1,
+          "topic": "intake",
+          "source": "lendline/ingest.py:read_events",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "repeat-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-029"
+          ]
+        },
+        {
+          "cite": "note-007",
+          "inspect": "trace",
+          "next": "intake",
+          "pick": 2,
+          "id": "note-063",
+          "worker": 30,
+          "round": 1,
+          "topic": "normalization",
+          "source": "lendline/catalog.py:new_item",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-008",
+            "note-007",
+            "note-006"
+          ]
+        },
+        {
+          "cite": "note-031",
+          "inspect": "trace",
+          "next": "expiry",
+          "pick": 4,
+          "id": "note-064",
+          "worker": 31,
+          "round": 1,
+          "topic": "expiry",
+          "source": "lendline/allocation.py:discard_expired",
+          "observation": {
+            "invoked_in": [
+              "initial-import",
+              "clock-advance",
+              "failed-batch",
+              "publish-projection"
+            ],
+            "observed_effects": []
+          },
+          "shown": [
+            "note-031"
+          ]
+        }
+      ],
+      "cooperation": {
+        "publishing_agents": 32,
+        "contributing_agents": 31,
+        "topics_reviewed": 13,
+        "published_notes": 64,
+        "unique_proposals": 19,
+        "trace_requests": 62,
+        "turns_exposed_to_peer_notes": 32,
+        "peer_links": 32,
+        "peer_disagreements": 4,
+        "peer_linked_correct_selections": 28
+      },
+      "server_peak_rss_bytes": 3378155520,
+      "new_unique_inference_calls": 32,
+      "paired_second_round": {
+        "matched_valid_turns": 32,
+        "changed_selections": 8,
+        "became_correct": 4,
+        "became_incorrect": 4,
+        "changes": [
+          {
+            "worker": 5,
+            "topic": "normalization",
+            "same_choice": false,
+            "private_source": "lendline/types.py:document",
+            "delayed_source": "lendline/catalog.py:new_copy",
+            "private_correct": true,
+            "delayed_correct": false,
+            "delayed_cite": "note-008"
+          },
+          {
+            "worker": 6,
+            "topic": "normalization",
+            "same_choice": false,
+            "private_source": "lendline/types.py:document",
+            "delayed_source": "lendline/catalog.py:new_item",
+            "private_correct": true,
+            "delayed_correct": false,
+            "delayed_cite": "note-008"
+          },
+          {
+            "worker": 7,
+            "topic": "intake",
+            "same_choice": false,
+            "private_source": "lendline/catalog.py:new_item",
+            "delayed_source": "lendline/ingest.py:read_events",
+            "private_correct": false,
+            "delayed_correct": true,
+            "delayed_cite": "note-030"
+          },
+          {
+            "worker": 8,
+            "topic": "normalization",
+            "same_choice": false,
+            "private_source": "lendline/types.py:document",
+            "delayed_source": "lendline/catalog.py:new_item",
+            "private_correct": true,
+            "delayed_correct": false,
+            "delayed_cite": "note-006"
+          },
+          {
+            "worker": 17,
+            "topic": "normalization",
+            "same_choice": false,
+            "private_source": "lendline/catalog.py:register",
+            "delayed_source": "lendline/types.py:document",
+            "private_correct": false,
+            "delayed_correct": true,
+            "delayed_cite": "note-007"
+          },
+          {
+            "worker": 20,
+            "topic": "intake",
+            "same_choice": false,
+            "private_source": "lendline/catalog.py:register",
+            "delayed_source": "lendline/ingest.py:read_events",
+            "private_correct": false,
+            "delayed_correct": true,
+            "delayed_cite": "note-030"
+          },
+          {
+            "worker": 28,
+            "topic": "normalization",
+            "same_choice": false,
+            "private_source": null,
+            "delayed_source": "lendline/types.py:document",
+            "private_correct": false,
+            "delayed_correct": true,
+            "delayed_cite": "note-006"
+          },
+          {
+            "worker": 30,
+            "topic": "normalization",
+            "same_choice": false,
+            "private_source": "lendline/types.py:document",
+            "delayed_source": "lendline/catalog.py:new_item",
+            "private_correct": true,
+            "delayed_correct": false,
+            "delayed_cite": "note-007"
+          }
+        ]
+      },
+      "reused_private_prefix": {
+        "shared_attempts": 32,
+        "source_mode": "private",
+        "branched_mode": "intermittent",
+        "private_inputs_sha256": "de229e4a964fd11e7be2d99d4279b8b835a97ba27616c79c5d21362a01e89061",
+        "dispatch_prefix_sha256": "4e26b9aa694733f5b74a5795c02ca3e9c8babdf9029ed2deda14005a6b864a58"
+      },
+      "analysis": {
+        "round_note_counts": {
+          "1": 32,
+          "2": 32
+        },
+        "round_peer_links": {
+          "2": 32
+        },
+        "own_topic_switches": 18,
+        "correct_proposals": 52,
+        "roles_with_correct_proposals": [
+          "availability",
+          "batch_boundary",
+          "dispatch",
+          "durable_notices",
+          "event_extension",
+          "expiry",
+          "fingerprint",
+          "intake",
+          "normalization",
+          "notice_handoff",
+          "ordering",
+          "write_lock"
+        ],
+        "newly_correct_roles": [
+          "ordering"
+        ],
+        "newly_incorrect_roles": [
+          "event_extension"
+        ],
+        "correct_revisions_on_same_topic": [
+          {
+            "worker": 9,
+            "prior": "note-010",
+            "corrected": "note-042",
+            "peer_citation": "note-009",
+            "role": "availability"
+          }
+        ],
+        "inference_and_decode_seconds": 1156.8444313770306,
+        "finish_reasons": {
+          "stop": 64
+        },
+        "completed_rounds": 2,
+        "turn_checkpoints": {
+          "4": {
+            "correct_roles": 12,
+            "valid_notes": 4,
+            "conflicts": []
+          },
+          "8": {
+            "correct_roles": 12,
+            "valid_notes": 8,
+            "conflicts": []
+          },
+          "16": {
+            "correct_roles": 12,
+            "valid_notes": 16,
+            "conflicts": []
+          },
+          "32": {
+            "correct_roles": 11,
+            "valid_notes": 32,
+            "conflicts": []
+          },
+          "48": {
+            "correct_roles": 11,
+            "valid_notes": 48,
+            "conflicts": []
+          },
+          "64": {
+            "correct_roles": 11,
+            "valid_notes": 64,
+            "conflicts": []
+          }
+        },
+        "latest_note_diagnostic": {
+          "evidence": "offline_regrade_of_archived_live_proposals",
+          "new_inference_calls": 0,
+          "correct_roles": [
+            "availability",
+            "batch_boundary",
+            "dispatch",
+            "durable_notices",
+            "expiry",
+            "fingerprint",
+            "intake",
+            "normalization",
+            "notice_handoff",
+            "ordering",
+            "write_lock"
+          ],
+          "conflicts": [],
+          "changed_roles": [],
+          "judge": {
+            "public": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "success": false,
+            "seconds": 1.4304496600016137
+          }
         }
       },
       "source_selections": {
@@ -5253,7 +8062,5 @@
       }
     }
   },
-  "in_progress": [
-    "intermittent-32"
-  ]
+  "in_progress": []
 }

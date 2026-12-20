@@ -46,24 +46,42 @@ source candidates and one checkpoint. It measures peer interaction at
 scale under this workload and budget. A population curve and transfer
 to open-ended engineering tasks require further comparisons.
 
-## First live checkpoint
+## Results
 
-All 32 workers in the immediate-sharing arm completed both turns and
-published 64 valid notes. The run recorded 51 peer citations, including
-four disagreements. Twenty workers changed topics on their second turn.
-Two workers corrected their own earlier choice on the same topic while
-citing a visible peer note. This records uptake of peer work. The
-private-memory control will determine whether it improves the final
-result relative to independent exploration.
+| Peer visibility | Correct source roles | Distinct proposals | Peer citations | Processed input tokens | Generated tokens | Inference and decoding |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Private | 11/13 | 21 | 0 | 29,185 | 4,565 | 1,063 s |
+| Immediate | 12/13 | 15 | 51 | 43,222 | 4,748 | 1,421 s |
+| Delayed, paired first round | 11/13 | 19 | 32 | 32,727 | 4,733 | 1,157 s |
 
-The public selector corrected `ordering` and preserved the other 11
-correct floor citations. The report passed public verification and
-regression, and failed independent acceptance at 12 of 13 citations.
-The arm used 4,748 generated tokens, 43,222 processed input tokens, and
-1,421 seconds of inference and decoding. The private arm also corrected
-`ordering`. It admitted an individual event handler in place of the
-correct extension registry and finished at 11 of 13. The delayed arm is
-pending in the [CPU results](expanded/results/swarm-peers-cpu.json).
+All 32 workers in each arm completed both turns. Public verification and
+regression passed in all three arms. None passed full independent
+acceptance. The campaign used 160 unique live inference calls. The
+delayed row includes its 32 shared first-round calls for comparison,
+while the campaign total charges them once. The full campaign processed
+96,891 input tokens and generated 11,741 tokens, including all failed
+reports. The one-slot server peaked between 3.15 and 3.24 GiB RSS.
+[CPU results and per-turn records](expanded/results/swarm-peers-cpu.json)
+
+The deterministic report started at 11 correct roles. The first worker
+found the correct ordering citation before receiving peer notes. All
+three reports kept that correction. Immediate sharing preserved the
+correct extension registry. Both other reports replaced it with an
+invoked handler accepted by the public selector and rejected by the
+independent judge. Immediate sharing used 48% more processed input than
+private memory and yielded fewer distinct proposals. Two immediate
+workers corrected their own earlier choice while citing a peer. One of
+those workers made the same correction in the private arm.
+
+Across all three arms, the projection-writing proposals pointed to the
+CLI caller. The catalogue included two accepted declarations in the
+output module, and the public selector would have admitted either as a
+unique alternative. No agent returned to that topic in the second
+round. The common miss suggests testing whether agents can identify an
+unresolved part of the report and commission a competing investigation.
+The prefix scores in the result file track progress within the fixed
+32-agent roster. Dedicated runs at multiple sizes are needed for a
+population curve.
 
 ## Paired test of delayed visibility
 
@@ -77,13 +95,22 @@ and the frozen public evidence. Its second-round attempts are fresh.
 Resource reports give the full per-arm costs and identify the prefix
 shared by the two arms so it is charged once across the campaign.
 
+The delayed second round changed eight of 32 selections. Four changed
+from incorrect to correct and four from correct to incorrect. The two
+final reports had identical citations. Delayed access processed 24,484
+tokens in the second round versus 20,942 with continued private access.
+The delayed second round restarted the server and had a cold inference
+slot. All 32 delayed workers cited a peer note. All eight changed
+selections concerned intake or normalization. These paired observations
+come from one task, one seed, one checkpoint, and one second-round
+trajectory per arm.
+
 The primary selector considers all published alternatives, including
-earlier choices from workers who subsequently revise. Independent
-assessment of the second-round proposals can detect a correction before
-it affects the report. An additional offline diagnostic will retain the
-latest note per worker and topic, then apply the same selector and
-independent judge. This diagnostic was specified after the initial two
-arms and is separate from their original outcomes.
+earlier choices from workers who subsequently revise. An offline
+diagnostic retained the latest note per worker and topic and used the
+same public selector and independent judge. Every report kept the same
+citations. This diagnostic was specified after the first two arms and
+uses archived live proposals with zero new inference.
 
 ## Reproduce
 
