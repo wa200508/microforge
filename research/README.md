@@ -40,6 +40,9 @@ per-completion ceilings from aggregate inference allocation and defines
 the next measurements needed beyond the two-cap screen.
 The [daytime omnibus](daytime-omnibus.md) implements the next development
 sweeps in a frozen queue with automatic simulation recovery by 18:00 Eastern.
+The [overnight follow-up](overnight-followup.md) records the daytime outcomes,
+the missed recovery deadline and repair, and a new paired edit-format sweep
+alongside unfinished allocation and population treatments.
 
 ## Historical CPU smoke experiment
 

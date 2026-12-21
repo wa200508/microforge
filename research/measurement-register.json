@@ -24,11 +24,13 @@
         "research/token-budget-curves.md",
         "research/gemma-engineering-screen.md",
         "research/overnight/README.md",
-        "research/daytime-omnibus.md"
+        "research/daytime-omnibus.md",
+        "research/overnight-followup.md"
       ],
       "evidence": [
         "research/results/overnight-measurement-audit.json",
-        "research/results/gemma-engineering-summary.json"
+        "research/results/gemma-engineering-summary.json",
+        "research/results/daytime-20261220.jsonl"
       ],
       "claim_level": "observation",
       "scope": "Seven Python engineering fixtures, two local checkpoints; Gemma primary repeats at seeds 0-4. Workflows and smoke are separate strata.",
@@ -186,11 +188,13 @@
       "id": "edit-representations",
       "documents": [
         "research/architecture-interventions.md",
-        "research/engineering-cycle/README.md"
+        "research/engineering-cycle/README.md",
+        "research/overnight-followup.md"
       ],
       "evidence": [
         "research/expanded/results/edit-decoding-cpu.json",
-        "research/expanded/results/semantic-expressions-cpu.json"
+        "research/expanded/results/semantic-expressions-cpu.json",
+        "research/results/daytime-20261220.jsonl"
       ],
       "claim_level": "observation",
       "scope": "Localized authored targets and live development edits across specified protocol variants.",
@@ -235,11 +239,13 @@
     {
       "id": "reply-parser-recovery",
       "documents": [
-        "research/larger-smoke-transfer.md"
+        "research/larger-smoke-transfer.md",
+        "research/overnight-followup.md"
       ],
       "evidence": [
         "research/results/cpu-mistral7b-baseline-permissive.json",
-        "research/results/permissive-blocks-paired-replay.json"
+        "research/results/permissive-blocks-paired-replay.json",
+        "research/results/daytime-20261220.jsonl"
       ],
       "claim_level": "paired_contrast",
       "scope": "Six smoke fixtures with replayed identical replies; JSON repeats at seeds 0-2 and a one-seed block follow-up.",
@@ -285,11 +291,13 @@
         "research/swarm-scaling.md",
         "research/swarm-peers.md",
         "research/swarm-citations.md",
-        "research/daytime-omnibus.md"
+        "research/daytime-omnibus.md",
+        "research/overnight-followup.md"
       ],
       "evidence": [
         "research/expanded/results/swarm-peers-cpu.json",
-        "research/expanded/results/capability-screen-fresh-gate-cpu.json"
+        "research/expanded/results/capability-screen-fresh-gate-cpu.json",
+        "research/results/daytime-20261220.jsonl"
       ],
       "claim_level": "observation",
       "scope": "Small-team controls and a 32-active-worker, two-turn Lendline comparison at one seed/checkpoint.",
@@ -337,10 +345,12 @@
       "id": "communication-and-memory",
       "documents": [
         "research/swarm-peers.md",
-        "research/daytime-omnibus.md"
+        "research/daytime-omnibus.md",
+        "research/overnight-followup.md"
       ],
       "evidence": [
-        "research/expanded/results/swarm-peers-cpu.json"
+        "research/expanded/results/swarm-peers-cpu.json",
+        "research/results/daytime-20261220.jsonl"
       ],
       "claim_level": "observation",
       "scope": "Immediate/private/delayed visibility at 32 workers, two turns, one task, seed and checkpoint; delayed continuation shares first-round data.",
@@ -632,11 +642,13 @@
       "documents": [
         "research/capability-campaign.md",
         "research/swarm-citations.md",
-        "research/daytime-omnibus.md"
+        "research/daytime-omnibus.md",
+        "research/overnight-followup.md"
       ],
       "evidence": [
         "research/expanded/results/capability-screen-gate-diagnostics.json",
-        "research/expanded/results/evidence-authored-controls.json"
+        "research/expanded/results/evidence-authored-controls.json",
+        "research/results/daytime-20261220.jsonl"
       ],
       "claim_level": "observation",
       "scope": "Development citation gates and saved-proposal interventions, plus fresh checkpoint comparisons on Lendline.",
@@ -777,10 +789,12 @@
       "documents": [
         "research/measurement-policy.md",
         "research/overnight/README.md",
-        "research/daytime-omnibus.md"
+        "research/daytime-omnibus.md",
+        "research/overnight-followup.md"
       ],
       "evidence": [
-        "research/results/overnight-measurement-audit.json"
+        "research/results/overnight-measurement-audit.json",
+        "research/results/daytime-20261220.jsonl"
       ],
       "claim_level": "observation",
       "scope": "All 310 completed overnight entries, with 298 case trials and 24 binding-arm outcomes, plus existing study records.",

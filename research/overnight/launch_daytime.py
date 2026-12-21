@@ -4,6 +4,7 @@ from datetime import datetime
 import os
 from pathlib import Path
 import subprocess
+from zoneinfo import ZoneInfo
 
 import daytime
 from campaign import ROOT, read, save
@@ -11,10 +12,10 @@ from campaign import ROOT, read, save
 PYTHON = ROOT / '.venv/bin/python'
 
 
-def launch(state):
+def launch(state, freezer=daytime.freeze):
     state = state.resolve()
     # All fallible setup precedes the host's owned pause and graceful stop.
-    frozen = daytime.freeze(state)
+    frozen = freezer(state)
     plan = read(state / 'plan.json')
     if datetime.now().astimezone() >= datetime.fromisoformat(plan['stop_at']):
         raise RuntimeError('The daytime cutoff has passed; simulation unchanged')
@@ -23,11 +24,12 @@ def launch(state):
         ('recovery', plan['watchdog_at'], 'host.py', '--recover'),
         ('review', plan['review_at'], 'campaign.py', '--review'),
     ):
-        when = datetime.fromisoformat(moment)
-        unit = f'microforge-daytime-{name}-{when:%Y%m%d}'
+        when = datetime.fromisoformat(moment).astimezone(ZoneInfo('America/New_York'))
+        unit = f'microforge-{plan.get("timer_prefix", "daytime")}-{name}-{when:%Y%m%d}'
         subprocess.run(['systemd-run', '--user', '--unit=' + unit,
                         '--on-calendar=' + when.strftime('%Y-%m-%d %H:%M:%S America/New_York'),
                         '--timer-property=AccuracySec=1s', '--property=WorkingDirectory=' + str(ROOT),
+                        *(['--property=Restart=on-failure', '--property=RestartSec=30s'] if name == 'recovery' else []),
                         '--collect', str(PYTHON), str(ROOT / 'research/overnight' / script),
                         '--state', str(state), flag], check=True)
         subprocess.run(['systemctl', '--user', 'is-active', unit + '.timer'], check=True)

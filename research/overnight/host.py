@@ -78,23 +78,64 @@ def pause_marker(state):
         Path(temp).unlink(missing_ok=True)
 
 
+def ensure_supervisor(state):
+    if (SIM / 'SUPERVISOR_HALTED').exists() or (SIM / 'COMPLETE').exists():
+        raise RuntimeError('Simulation supervisor halted or completed; inspect its marker and log')
+    found = subprocess.run(['pgrep', '-f', '^bash ' + str(SIM / 'supervise_collision.sh')],
+                           capture_output=True, text=True, check=False)
+    if found.returncode == 0:
+        return
+    if found.returncode != 1:
+        raise RuntimeError('Unable to inspect simulation supervisor')
+    with (state / 'supervisor-restart.log').open('a') as stream:
+        proc = subprocess.Popen(['bash', str(SIM / 'supervise_collision.sh')], stdin=subprocess.DEVNULL,
+                                stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
+    log(f'Restarted existing checkpoint-validating supervisor: PID {proc.pid}')
+
+
+def solver_active(current):
+    if not current['Running'] or current['Paused'] or current.get('OOMKilled'):
+        return False
+    # PID 1 can be alive during startup; require the actual solver child too.
+    rows = command(['docker', 'top', CONTAINER, '-eo', 'pid,comm']).stdout.splitlines()
+    return any(row.split()[-1:] == ['miluphcuda'] for row in rows)
+
+
+def wait_pause_ack(state, offset):
+    deadline = time.monotonic() + 60
+    while time.monotonic() < deadline:
+        ensure_supervisor(state)
+        with (SIM / 'supervisor.log').open('rb') as stream:
+            stream.seek(offset)
+            if b'PAUSE file present; waiting' in stream.read():
+                log('Supervisor acknowledged maintenance pause')
+                return
+        time.sleep(.5)
+    raise RuntimeError('Supervisor did not acknowledge maintenance pause')
+
+
 def resume(state):
     if PAUSE.exists():
         if PAUSE.read_text() != token(state):
             raise RuntimeError('A different owner controls PAUSE; refusing to remove it')
+    ensure_supervisor(state)
+    if PAUSE.exists():
         try:
             PAUSE.unlink()
         except FileNotFoundError:
             pass
         log('Released campaign pause marker')
+    stable = 0
     for _ in range(150):
         try:
             current = solver_state()
-            if current['Running'] and not current['Paused']:
+            stable = stable + 1 if solver_active(current) else 0
+            if stable >= 3:
                 log(f'Simulation running: PID {current["Pid"]}')
                 return current
         except subprocess.CalledProcessError:
-            pass
+            stable = 0
+        ensure_supervisor(state)
         time.sleep(2)
     raise RuntimeError('Simulation did not resume within five minutes')
 
@@ -107,7 +148,13 @@ def recover(state):
     active = status.get('active_worker')
     if active:
         terminate_tree(active['pid'], active['start'])
-    current = resume(state)
+    try:
+        current = resume(state)
+    except Exception as exc:
+        status.update({'phase': 'recovery_failed', 'recovery_error': str(exc),
+                       'recovery_failed_at': datetime.now(timezone.utc).isoformat()})
+        save(status_path, status)
+        raise
     status.update({'phase': 'recovered', 'simulation_resumed': True, 'resumed_simulation': current,
                    'recovered_at': datetime.now(timezone.utc).isoformat()})
     save(status_path, status)
@@ -151,7 +198,7 @@ def interrupt(signum, frame):
 
 def run(state):
     plan = read(state / 'plan.json')
-    if plan.get('campaign_type') == 'daytime_curves':
+    if plan.get('campaign_type') in ('daytime_curves', 'overnight_followup'):
         from daytime import data_inputs
         if data_inputs(state) != plan['inputs']:
             raise ValueError('Frozen inputs changed; simulation unchanged')
@@ -163,7 +210,11 @@ def run(state):
     initial = solver_state()
     if not initial['Running']:
         raise RuntimeError('Simulation was not running; refusing to change its state')
-    command(['pgrep', '-f', '^bash ' + str(SIM / 'supervise_collision.sh')])
+    ensure_supervisor(state)
+    for name, expected in plan.get('simulation_control_sha256', {}).items():
+        from campaign import sha
+        if sha((SIM / name).read_bytes()) != expected:
+            raise ValueError('Simulation control changed; refusing to pause')
     command(['curl', '--fail', '--silent', '--max-time', '10', plan['endpoint'] + '/models'])
     status = {'phase': 'preflight', 'runner_pid': os.getpid(), 'initial_simulation': initial,
               'simulation_resumed': False, 'completed': 0, 'queued': len(plan['entries']), 'active_worker': None}
@@ -184,6 +235,7 @@ def run(state):
     signal.signal(signal.SIGINT, interrupt)
     pause_owned, failure, active = False, None, None
     try:
+        supervisor_offset = (SIM / 'supervisor.log').stat().st_size
         pause_marker(state)
         pause_owned = True
         status['phase'] = 'graceful-stop'
@@ -195,6 +247,8 @@ def run(state):
             raise RuntimeError(f'Unclean solver stop: {stopped}')
         status['stopped_simulation'] = stopped
         save(state / 'simulation-stopped.json', stopped)
+        wait_pause_ack(state, supervisor_offset)
+        status['supervisor_pause_acknowledged'] = True
         log('Simulation exited cleanly; running frozen queue')
         streak = 0
         for index, entry in enumerate(plan['entries']):
@@ -274,6 +328,7 @@ def run(state):
 
 def checks():
     from unittest.mock import patch
+    from types import SimpleNamespace
     global SIM, PAUSE
     original = SIM, PAUSE
     try:
@@ -290,7 +345,9 @@ def checks():
                 pass
             else:
                 raise AssertionError('Existing pause owner overwritten')
-            with patch(__name__ + '.solver_state', return_value={'Running': True, 'Paused': False, 'Pid': 123}):
+            with (patch(__name__ + '.solver_state', return_value={'Running': True, 'Paused': False, 'Pid': 123}),
+                  patch(__name__ + '.solver_active', return_value=True),
+                  patch(__name__ + '.ensure_supervisor'), patch(__name__ + '.time.sleep')):
                 resume(state)
                 resume(state)
                 pause_marker(state)
@@ -305,9 +362,29 @@ def checks():
             else:
                 raise AssertionError('Foreign pause removed')
             assert PAUSE.read_text() == 'foreign owner'
+            PAUSE.unlink()
+            with patch(__name__ + '.command', return_value=SimpleNamespace(stdout='PID COMMAND\n42 bash\n43 miluphcuda\n')) as inspect:
+                assert solver_active({'Running': True, 'Paused': False})
+                assert inspect.call_args.args[0][-1] == 'pid,comm'
+            with patch(__name__ + '.command', return_value=SimpleNamespace(stdout='PID COMMAND\n42 bash\n')):
+                assert not solver_active({'Running': True, 'Paused': False})
+            journal = SIM / 'supervisor.log'
+            journal.write_text('old PAUSE file present; waiting\n')
+            offset = journal.stat().st_size
+            journal.write_text(journal.read_text() + 'new PAUSE file present; waiting\n')
+            with patch(__name__ + '.ensure_supervisor'):
+                wait_pause_ack(state, offset)
+            (SIM / 'SUPERVISOR_HALTED').touch()
+            try:
+                ensure_supervisor(state)
+            except RuntimeError:
+                pass
+            else:
+                raise AssertionError('A halted supervisor was restarted')
     finally:
         SIM, PAUSE = original
-    return {'evidence': 'scripted_host_controls', 'pause_ownership': True, 'parent_death_recovery': True}
+    return {'evidence': 'scripted_host_controls', 'pause_ownership': True, 'parent_death_recovery': True,
+            'halt_marker_preserved': True, 'solver_child_required': True, 'maintenance_acknowledgement': True}
 
 
 def main():

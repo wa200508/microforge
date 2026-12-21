@@ -245,15 +245,33 @@ def summarize(state):
     aggregate={'group_columns':['cohort','model','workflow/mode','token_budget','context_chars','attempts','public_evidence','population','population_budget_regime'],
                'groups':[{'key':k,'passed':v[0],'completed':v[1],'tokens':v[2],'unknown_token_runs':v[3]} for k,v in groups.items()]}
     save(state/'aggregate.json',aggregate)
-    lines=['# Daytime omnibus: observed points','',f'{len(completed)}/{len(plan["entries"])} completed; {len(errors)} execution errors; {len(nonadmitted)} not admitted; {len(pending)} pending.','',
+    lines=['# '+plan.get('title','Daytime omnibus')+': observed points','',f'{len(completed)}/{len(plan["entries"])} completed; {len(errors)} execution errors; {len(nonadmitted)} not admitted; {len(pending)} pending.','',
            'Cohorts are separate experiments. Partial curves are not fitted laws. Peer rows are complete-report success, with role and valid-turn counts in JSON.','',
            '| Cohort | Model | Workflow/mode | Tokens | Context | Attempts | Public checks | N | Regime | Passed / completed | Reported tokens |',
            '| --- | --- | --- | ---: | ---: | ---: | --- | ---: | --- | ---: | ---: |']
     for k,v in groups.items():lines.append('| '+' | '.join(map(str,(*k,f'{v[0]}/{v[1]}',v[2])))+' |')
     (state/'morning-brief.md').write_text('\n'.join(lines)+'\n')
     (state/'daytime-brief.md').write_text('\n'.join(lines)+'\n')
+    (state/'campaign-brief.md').write_text('\n'.join(lines)+'\n')
     save(state/'curve-points.json',{'records':[{'entry':r['entry'],'result':r['result']} for r in completed],
                                    'warning':'Observed development points; incomplete cohorts and task-group uncertainty must remain explicit.'})
+    pairs=defaultdict(dict)
+    for row in completed:
+        e=row['entry']
+        if e['cohort'].startswith('transport-') and e.get('strategy') in ('structured-edit','constrained-edit'):
+            pairs[(e['cohort'],e['case'],e['seed'],e['budget']['output_tokens'])][e['strategy']]=row
+    paired=[]
+    for key,arms in pairs.items():
+        if len(arms)!=2:continue
+        a,b=(arms[name] for name in ('structured-edit','constrained-edit'))
+        ar,br=a['result'].get('requests',[]),b['result'].get('requests',[])
+        matched=(len(ar)==len(br)==1 and ar[0]['messages_sha256']==br[0]['messages_sha256']
+                 and ar[0]['seed']==br[0]['seed'] and ar[0]['reserved_tokens']==br[0]['reserved_tokens']
+                 and ar[0]['schema_sha256'] is None and br[0]['schema_sha256'] is not None)
+        paired.append({'key':key,'submitted_requests_matched_except_schema':matched,
+                       'unconstrained_entry':a['entry']['id'],'constrained_entry':b['entry']['id'],
+                       'unconstrained_success':a['result']['success'],'constrained_success':b['result']['success']})
+    save(state/'transport-pairs.json',{'completed_pairs':len(paired),'pairs':paired})
     return summary
 
 

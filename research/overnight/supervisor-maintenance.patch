@@ -1,0 +1,16 @@
+--- a/supervise_collision.sh
++++ b/supervise_collision.sh
+@@ -446,6 +446,13 @@
+     log "container $NAME exited rc=$rc; recent log:"
+     docker logs --tail 40 "$NAME" 2>&1 | sed 's/^/    /' || true
+ 
++    # A successful operator pause is maintenance, not a solver failure.
++    # Preserve the existing crash budget for unplanned or nonzero exits.
++    if [ "$rc" -eq 0 ] && [ -e "$RUN/PAUSE" ]; then
++        log "clean exit during intentional PAUSE; not counting as a failure"
++        continue
++    fi
++
+     key="$SELECTED_N:$SELECTED_KIND"
+     if [ "$key" = "$FAIL_KEY" ]; then
+         FAIL_COUNT=$((FAIL_COUNT + 1))

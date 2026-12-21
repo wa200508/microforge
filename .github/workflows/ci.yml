@@ -48,6 +48,7 @@ jobs:
       - run: python research/overnight/campaign.py --check-controls
       - run: python research/overnight/host.py --check-controls
       - run: python research/overnight/daytime.py --check-controls
+      - run: python research/overnight/night.py --check-controls
       - run: python research/check_measurement_register.py --check-controls
       - run: python benchmarks/expanded/check_suite.py
       - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/ribbon-binary.json

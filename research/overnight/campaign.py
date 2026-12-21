@@ -144,6 +144,28 @@ def backend(plan, entry):
     return LocalBackend(plan['endpoint'], plan['models'][entry['model_key']]['model'], 'openai', plan['temperature'])
 
 
+class AuditedBackend:
+    """Hash submitted prompts and schemas without storing their content."""
+    def __init__(self, client, path):
+        self.client, self.path = client, path
+
+    def request(self, messages, limit, timeout, seed, schema=None):
+        metadata = {'messages_sha256': sha(json.dumps(messages, sort_keys=True).encode()),
+                    'schema_sha256': sha(json.dumps(schema, sort_keys=True).encode()) if schema else None,
+                    'seed': seed, 'reserved_tokens': limit}
+        with self.path.open('a') as stream:
+            stream.write(json.dumps(metadata) + '\n'); stream.flush(); os.fsync(stream.fileno())
+        if schema is None:
+            return self.client.complete(messages, limit, timeout, seed)
+        return self.client.complete_structured(messages, limit, timeout, seed, schema)
+
+    def complete(self, messages, limit, timeout, seed):
+        return self.request(messages, limit, timeout, seed)
+
+    def complete_structured(self, messages, limit, timeout, seed, schema):
+        return self.request(messages, limit, timeout, seed, schema)
+
+
 def run_case(plan, entry, directory, mock):
     manifest = manifest_for(entry)
     journals = sorted(directory.glob('cases-*.private.jsonl'))
@@ -162,7 +184,8 @@ def run_case(plan, entry, directory, mock):
             record(journal, {'type': 'microbench-run', 'configuration': config})
             record(inference, {'type': 'microbench-inference', 'configuration': config})
         report = evaluate(manifest, entry['strategy'], Budget(**entry['budget']), entry['seed'],
-                          lambda: backend(plan, entry), 'mock' if mock else 'deployment',
+                          lambda: AuditedBackend(backend(plan, entry), directory / 'request-metadata.jsonl'),
+                          'mock' if mock else 'deployment',
                           plan['models'][entry['model_key']]['model'], trace=True, case_ids=[entry['case']],
                           sampling=None if mock else {'temperature': plan['temperature']}, resume=restored,
                           on_start=start, progress=lambda row: record(journal, row),
@@ -178,8 +201,16 @@ def run_case(plan, entry, directory, mock):
                                  for row in report['cases']]}
     save(directory / 'report.json', public)
     row = report['cases'][0]
+    requests = directory / 'request-metadata.jsonl'
     return {'success': row['success'], 'acceptance': row['acceptance'], 'regression': row['regression'],
+            'requests': [json.loads(line) for line in requests.read_text().splitlines(keepends=True)
+                         if line.endswith('\n')] if requests.exists() else [],
             'failure': row['failure'], 'agent_status': row['agent_status'],
+            'failure_stages': dict(Counter(a.get('failure_stage', a.get('status')) for a in row['attempts'])),
+            'input_tokens': report['summary']['input_tokens'],
+            'processed_input_tokens': report['summary']['processed_input_tokens'],
+            'prompt_seconds': report['summary']['prompt_seconds'],
+            'judging_seconds': report['summary']['judging_seconds'],
             'invalid_edit_attempts': sum(a.get('status') == 'invalid_edit' for a in row['attempts']),
             'inference_calls': report['summary']['inference_calls'],
             'output_tokens': report['summary']['output_tokens'], 'seconds': report['summary']['total_seconds'],
@@ -237,7 +268,7 @@ def run_one(state, index, mock=False):
 
 def summarize(state):
     plan = read(state / 'plan.json')
-    if plan.get('campaign_type') == 'daytime_curves':
+    if plan.get('campaign_type') in ('daytime_curves', 'overnight_followup'):
         from daytime import summarize as day_summary
         return day_summary(state)
     completed, errors, pending = [], [], []
@@ -296,13 +327,21 @@ def review(state):
                'completed': concise, 'errors': summary['failed_runs'],
                'pending_count': summary['pending'], 'not_admitted': summary.get('nonadmitted_runs', []),
                'other_active_campaign': active, 'questions': plan.get('questions', []), 'notes': plan.get('notes', [])}
+    payload['models'] = plan['models']
+    payload['server_runtime'] = plan.get('server_runtime')
+    if (state / 'transport-pairs.json').exists():
+        payload['transport_pairs'] = read(state / 'transport-pairs.json')
+    payload['pending_entries'] = [e for e in plan['entries'] if e['id'] in set(summary['pending_ids'])]
     design = ('This daytime campaign has separate completion-cap, context, allocation, peer-interface, population and binding cohorts. '
               'Use the frozen questions and notes in the records. Cap-cohort time limits are constant at 900 seconds. '
               'Nonadmitted peer populations are not task failures. Report valid notes, attempted/completed workers, role coverage '
               'and full-report success separately. Fixed-total population arms reduce per-turn tokens as N rises; do not attribute '
               'protocol truncation to a general population effect. Allocation arms keep 8192 tokens per call but early stopping may '
               'spend less than the reserved total; the time ceiling is not proportional to K. '
-              if plan.get('campaign_type') == 'daytime_curves' else
+              'Transport cohorts compare baseline to line-addressed workflows; that is a bundle contrast. '
+              'Structured-edit and constrained-edit share prompts, source excerpts and edit permissions; '
+              'only constrained-edit requests the existing backend JSON schema. Report those as the primary paired transport contrast. '
+              if plan.get('campaign_type') in ('daytime_curves', 'overnight_followup') else
               'Compare queue repair and lease API across seeds and workflows, single 4096/8192-token completions '
               'versus matched total-budget retry arms, all Python engineering tasks, and finite call-binding controls. '
               'The 4096/8192 one-call settings had 300/480-second task limits; this is a settings contrast, not an isolated cap intervention. ')

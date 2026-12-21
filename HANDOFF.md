@@ -270,3 +270,55 @@ and independent watchdog PID 1716486 are detached. Active systemd timers:
 `microforge-daytime-review-20261220.timer` (18:05). `plan.json` records verified
 weight hashes, the server image/arguments, complete input fingerprints and
 all 840 treatments. `research/overnight-runs/active.json` points to this state.
+
+## Overnight follow-up, Dec 20–21 (restore by 08:00 Eastern)
+
+Daytime finished at its test cutoff: 690 completed, one interrupted at cutoff,
+149 pending. Completed generation was 1,822,637 tokens across 915 calls.
+Sanitized per-entry observations are `research/results/daytime-20261220.jsonl`.
+See `research/overnight-followup.md` for results, limits and the next design.
+
+The promised 18:00 simulation restoration was missed. The simulation's
+supervisor counted the planned clean shutdown toward its five-failure limit
+and halted at 07:35 Eastern; after PAUSE removal the host/watchdog could only
+wait for an exited supervisor. The 18:05 local review flagged this correctly.
+At 20:11 the checkpoint validated and the halted marker was archived after
+inspection of the exact clean exit. The existing supervisor was restarted.
+Original review/failure logs are preserved, and host status explicitly records
+the missed deadline and later repair. No science parameters or HDF5 state
+were changed.
+
+The deployed Thea/Gaia `supervise_collision.sh` now excludes clean exits
+while PAUSE exists from its failure count. Only this seven-line addition was
+made; preexisting Thea/Gaia changes remain intact and uncommitted. The exact
+delta is `research/overnight/supervisor-maintenance.patch`; original script,
+hashes and halt evidence are in the daytime state's `recovery-repair/`.
+Fake-host tests run the actual supervisor: six maintenance exits stay healthy,
+while five unplanned or nonzero exits still halt. The live detached control
+at `research/overnight-runs/2026-12-20-recovery-cycle-ack/` completed at
+20:18:53 Eastern with exit zero, explicit supervisor PAUSE acknowledgement,
+validated checkpoint restart and three observations of the solver child.
+
+Host cleanup now requires those solver observations, checks supervisor health,
+can restart an absent nonhalted supervisor, preserves legitimate halt markers,
+and writes explicit recovery errors. It waits for a new PAUSE acknowledgement
+before testing so short queues cannot race the supervisor's maintenance check.
+The independent recovery service retries on failure. A Docker process-list
+format issue was found in the first exploratory cycle and corrected; both
+exploratory and passing cycle logs remain available.
+
+The next frozen backlog has 439 entries: 240 six-cap transport comparisons,
+45 development transfer comparisons, four fresh peer protocol controls and
+150 unfinished daytime assignments (including one fresh retry of the cutoff
+entry). Main paired contrast: existing structured-edit versus constrained-edit
+with identical messages, source visibility and edit permissions; only the
+backend schema request differs. Hash submitted messages/schemas and inspect
+`transport-pairs.json` before claiming a matched comparison. Baseline is a
+workflow bundle control. Private judging never enters model feedback.
+
+State: `research/overnight-runs/2026-12-20-night/`. The user selected 08:00
+Eastern on Dec 21. Testing stops 07:35; independent recovery is 07:40; read-only
+review is 08:00. The new plan checks the passed live recovery control, pins
+simulation control hashes, and verifies unchanged runtime/task/judge inputs
+before continuing daytime treatments. Fresh runs retain prior interruption
+costs and provenance. Do not edit frozen Python sources or fixtures mid-run.
