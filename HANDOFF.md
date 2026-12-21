@@ -322,3 +322,15 @@ review is 08:00. The new plan checks the passed live recovery control, pins
 simulation control hashes, and verifies unchanged runtime/task/judge inputs
 before continuing daytime treatments. Fresh runs retain prior interruption
 costs and provenance. Do not edit frozen Python sources or fixtures mid-run.
+
+Launch observed at 20:25:05 Eastern from pushed source `184439c`. The solver
+exited zero at 20:25:18, the supervisor acknowledged PAUSE, and runner PID
+1829080 started the queue with a detached watchdog. Verified active timers:
+`microforge-overnight-followup-recovery-20261221.timer` (07:40, recovery service
+restarts on failure with 30-second backoff) and
+`microforge-overnight-followup-review-20261221.timer` (08:00). First live
+structured-edit request completed with matching replay and no backend error;
+its 1024-token cap was reached and the assignment did not pass. This is an
+observed trial, not an inferred transport conclusion. All 109 unit tests and
+old/daytime/night, measurement-register and host controls passed before launch.
+The active-state pointer now references the overnight follow-up directory.
