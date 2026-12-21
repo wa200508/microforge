@@ -38,6 +38,15 @@ It preserves the earlier profile and independent acceptance tests. The
 same archived candidate fails the new public checks, and the nine
 authored references still pass their staged suite. [Verifier control](expanded/results/recheck-lease-verifier.json)
 
+Spread exposed the other direction. `statistics.fmean` passed the original
+independent check and overflowed on a public case whose correct mean and
+variance are finite. The original independent cases lacked that edge.
+The new `spread-finite-domain.json` manifest retains the original judge
+and adds different finite-result batches with an overflowing intermediate
+sum. It rejects the archived `fmean` candidate and accepts the archived
+`statistics.mean` candidate and the authored reference. The two judge
+versions have separate verdicts. [Judge coverage control](expanded/results/recheck-spread-verifier.json)
+
 ## Run unattended
 
 Use a checkout of the chosen revision and a private workspace directory.

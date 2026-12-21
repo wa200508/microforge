@@ -43,6 +43,24 @@ def walked_attempts(value):
             yield from walked_attempts(child)
 
 
+def checked_disagreements(value):
+    if isinstance(value, dict):
+        checks = value.get("checks")
+        if isinstance(checks, dict):
+            public = checks.get("public", checks.get("verify"))
+            accepted = checks.get("accept", checks.get("acceptance"))
+            if (public, accepted) == ("passed", "failed"):
+                yield "public_pass_acceptance_fail"
+            elif (public, accepted) == ("failed", "passed"):
+                yield "public_fail_acceptance_pass"
+        for key, child in value.items():
+            if key not in ("replay", "raw_replies", "trace"):
+                yield from checked_disagreements(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from checked_disagreements(child)
+
+
 def case_summary(row):
     replies = iter(row.get("replay", []))
     attempts = [attempt_summary(event, None if event.get("status") == "backend_error" else next(replies, None))
@@ -87,6 +105,7 @@ def historical(paths, root):
                         "declared_evidence": declared if isinstance(declared, str) else None,
                         "visible_attempt_records": len(attempts),
                         "completion_boundaries": dict(Counter(row["completion_boundary"] for row in attempts)),
+                        "paired_check_disagreements": dict(Counter(checked_disagreements(result))),
                         "length_with_no_model_output_measurement": sum(
                             row["completion_boundary"] == "reported_length" and row.get("final_reply_chars") is None
                             for row in attempts),

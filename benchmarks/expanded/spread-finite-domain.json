@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "group": "development",
+  "cases": [
+    {
+      "id": "spread-stability",
+      "category": "numerical_stability",
+      "difficulty": "localized",
+      "repo": "fixtures/spread",
+      "task": "Repair summarize in spread.py to compute a stable population variance and mean for widely separated scales and nearly equal large readings. Preserve the iterable interface and invalid-input behavior from TASK.md. Add NOTE.md explaining the original error and replacement. Use the standard library and the public smoke check.",
+      "artifacts": ["spread.py", "NOTE.md"],
+      "reference_replacements": ["spread.py"],
+      "verify": ["{python}", "smoke.py"],
+      "accept": ["{python}", "-c", "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')", "{support}/spread_domain_judge.py"],
+      "regression": ["{python}", "-c", "import runpy,sys; runpy.run_path(sys.argv.pop(1), run_name='__main__')", "{support}/spread_judge.py", "regression"]
+    }
+  ],
+  "support_files": ["support/spread_judge.py", "support/spread_domain_judge.py"]
+}

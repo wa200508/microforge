@@ -1,0 +1,37 @@
+{
+  "evidence": "judge_coverage_diagnostic_on_archived_candidates",
+  "new_inference_calls": 0,
+  "original_judge_preserved": true,
+  "revised_manifest": "benchmarks/expanded/spread-finite-domain.json",
+  "arms": {
+    "expressions": {
+      "original_checks": {
+        "public": "failed",
+        "accept": "passed",
+        "regression": "passed"
+      },
+      "revised_checks": {
+        "accept": "failed",
+        "regression": "passed"
+      },
+      "public_counterexamples": [
+        {
+          "probe": "finite_mean_after_large_sum",
+          "exception": "OverflowError"
+        }
+      ]
+    },
+    "typed_calls": {
+      "original_checks": {
+        "public": "passed",
+        "accept": "passed",
+        "regression": "passed"
+      },
+      "revised_checks": {
+        "accept": "passed",
+        "regression": "passed"
+      },
+      "public_counterexamples": []
+    }
+  }
+}

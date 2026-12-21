@@ -54,6 +54,7 @@ jobs:
       - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/mf2400-integration.json
       - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/workshop-mrp.json
       - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/spread-stability.json
+      - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/spread-finite-domain.json
       - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/crew-scheduler.json
       - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/aster-api.json
       - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/plate-interoperability.json
