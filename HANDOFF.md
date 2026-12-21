@@ -334,3 +334,36 @@ its 1024-token cap was reached and the assignment did not pass. This is an
 observed trial, not an inferred transport conclusion. All 109 unit tests and
 old/daytime/night, measurement-register and host controls passed before launch.
 The active-state pointer now references the overnight follow-up directory.
+
+## Overnight completion and publication, Dec 21
+
+The 439-entry follow-up ended at its 07:35 cutoff: 430 completed, one
+cutoff-interrupted transfer assignment, eight unexecuted transfer assignments.
+There were no other execution/backend errors. Completed rows used 1,443 calls
+and 2,003,887 generation tokens; interrupted usage remains separately unknown.
+The simulation restarted at 07:35:22 Eastern and recovery was confirmed at
+07:35:27, before the 08:00 deadline. The watchdog exited normally. The 08:00
+read-only review returned zero. Live Docker and solver-child checks after
+08:45 also confirmed the simulation was running. No benchmark remains active.
+
+Results: `research/results/overnight-20261221.jsonl`; preserved automated
+review: `research/results/overnight-20261221-review.md`; human-readable
+outcomes and limits: `research/overnight-followup.md`. Export validation
+reconciles all 439 assignments, costs and all 72 matched request pairs, and
+checks completed case replay agreement. The morning review could not audit
+the three intermediate recovery observations: the code makes those checks,
+but logs only final confirmation. Do not invent per-observation timestamps.
+
+Primary 60 cap pairs: constrained JSON 10/60 versus free JSON 0/60, with
+identical submitted prompts/seeds/caps except native schema enforcement.
+Every cap-cohort win was queue repair; the API milestone remains open.
+Transfer: constrained 1/12 versus free 0/12 and range 0/12, on incomplete
+development task/seed coverage. Overall matched pairs: 11/72 versus 0/72,
+without treating different cohorts or repeated seeds as independent tasks.
+Allocation continuations: 0/114. Population continuations: 3/32 full reports,
+all seed 1 at N=8 or N=16; none at N=32. Fixed-total N=16/32 mostly failed
+note validity because per-turn caps shrank. Binding both-encoding success:
+Gemma/Relay only. Preserve these boundaries before any broader claim.
+
+The run is finished and the simulation is restored. Future live work needs
+a new frozen campaign and the same fully scripted recovery safeguards.

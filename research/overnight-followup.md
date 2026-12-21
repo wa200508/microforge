@@ -1,10 +1,99 @@
 # Overnight follow-up, December 20–21
 
-Status: predeclared after reviewing the daytime results. The user authorized
-another overnight batch with the simulation restored by **08:00 Eastern on
-December 21, 2026**. This campaign follows the
+Status: completed at the frozen cutoff on December 21: **430 completed,
+one cutoff interruption and eight unexecuted assignments**. The simulation
+restarted at **07:35:22 Eastern**, before the authorized 08:00 deadline, and
+the read-only review completed successfully. The design below was predeclared
+after reviewing the daytime results. This campaign follows the
 [measurement standard](measurement-policy.md) and preserves the original
 [daytime design](daytime-omnibus.md) and verdicts.
+
+## Overnight results
+
+The [sanitized observations](results/overnight-20261221.jsonl) retain all 430
+completed entries, exact cutoff/pending accounting, model/server provenance,
+submitted-request hashes, paired outcomes and recovery evidence. The
+[automated review](results/overnight-20261221-review.md) is preserved separately;
+its interpretation is not a substitute for the observations. Completed rows
+used **1,443 inference calls and 2,003,887 generated tokens**. Additional
+interrupted generation remains unknown rather than being charged as zero.
+
+The complete two-task/five-seed transport grid has ten assignments per cell,
+one call, 8000 source characters and a common 900-second ceiling:
+
+| Cap | Structured JSON | Schema-constrained JSON | Baseline | Range blocks |
+| ---: | ---: | ---: | ---: | ---: |
+| 512 | 0/10 | 0/10 | 0/10 | 0/10 |
+| 1024 | 0/10 | 0/10 | 0/10 | 0/10 |
+| 2048 | 0/10 | 0/10 | 0/10 | 0/10 |
+| 4096 | 0/10 | 2/10 | 4/10 | 5/10 |
+| 8192 | 0/10 | 4/10 | 4/10 | 4/10 |
+| 16384 | 0/10 | 4/10 | 4/10 | 4/10 |
+
+All **60 primary pairs** had identical submitted messages, seeds and output
+caps; only the native schema request differed. Schema-constrained editing
+passed **10/60 versus 0/60** for unconstrained structured JSON. All ten wins
+were queue repairs. At the three larger caps the free JSON arm produced
+response-syntax rejections on all 30 assignments; at the smaller caps it
+produced 30 incomplete generations. Schema enforcement helped this specific
+transport interface reach correct repairs, while still allowing invalid
+targets, invalid implementation syntax and behaviorally incorrect edits.
+Baseline and range comparisons change the edit interface and, for baseline,
+source presentation; they do not isolate native schema enforcement.
+
+The observed cap responses are not a universal threshold, optimum or
+plateau. Baseline scored 4/10 at each of the three larger caps; range blocks
+scored 5/10, then 4/10 and 4/10. Configured caps do not force additional
+generation. No cap configuration passed the API task, so the two-task,
+two-seed readiness milestone remains unmet.
+
+Transfer completed 36/45 assignments: each line-edit workflow completed 12
+assignments. Schema-constrained editing passed **1/12**, structured JSON
+**0/12**, and range blocks **0/12**. The sole win was earth-models, seed 1.
+All 12 completed transfer pairs also matched submitted requests except for
+the schema. Combined across the two distinct cohorts there were 72 matched
+pairs, 11 constrained successes and zero unconstrained successes; retain the
+cohort/task breakdown. These are reused development fixtures. Transfer
+coverage includes all five tasks at seeds 0–1 and access/checkpoint at seed 2;
+one partial-refunds assignment was interrupted and eight assignments were
+unexecuted. Neither supplies a judged failure or a win.
+
+All 114 allocation continuations completed, with **zero independent accepted
+repairs**. Public checks still sometimes admitted wrong candidates and ended
+the search early; configured K=8 could therefore use only one call. This is
+evidence about the tested proposal/feedback and stopping policies, not proof
+that additional actual proposals or better public evidence cannot help.
+
+All 32 population continuations completed, with **three full-report passes**:
+seed 1 at N=8/immediate/fixed-per-worker, N=16/immediate/fixed-per-worker and
+N=8/private/fixed-total. The prior daytime N=1/2/4/8 seed-zero panel had no
+full-report pass. N=32 did not pass on either seed. At fixed total budget,
+N=16 and N=32 reduced per-turn allowances to 512 and 256: this overnight
+panel produced 2/128 and 0/256 valid notes respectively. At fixed per-worker
+budget, every scheduled note was valid, but most reports still failed.
+These distinguish protocol capacity from correctness, without establishing
+a general population benefit, a monotonic curve or a causal communication
+advantage. All workers used one serial inference client on one fixture.
+
+Binding canaries passed both encodings for Gemma/Relay only. Gemma/Spread
+passed expressions but failed typed calls; Mistral passed neither encoding
+on either task. Four entries contain eight calls; representation/model
+comparisons must retain those arm-level outcomes.
+
+Operational recovery succeeded: the host released PAUSE at 07:35:03, the
+checkpoint-validating supervisor restarted the simulation at 07:35:22, and
+the host confirmed recovery at 07:35:27. The watchdog then exited after
+seeing the recovery record. The export independently confirmed the running
+container and actual solver child after 08:45. The host's three successive
+child checks are implemented in code; its log retains only the final
+confirmation, rather than three separately timestamped observations.
+The earlier daytime recovery failure remains documented below.
+
+The next discriminating work is an archived-response diagnostic of free
+JSON syntax failures, preserving original live verdicts, followed by a
+predeclared schema comparison on independent repository groups. The current
+results support a local transport benefit; they do not establish broad
+repair reliability. No further campaign was launched for this publication.
 
 ## Daytime observations and operational repair
 

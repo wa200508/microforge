@@ -30,7 +30,9 @@
       "evidence": [
         "research/results/overnight-measurement-audit.json",
         "research/results/gemma-engineering-summary.json",
-        "research/results/daytime-20261220.jsonl"
+        "research/results/daytime-20261220.jsonl",
+        "research/results/overnight-20261221.jsonl",
+        "research/results/overnight-20261221-review.md"
       ],
       "claim_level": "observation",
       "scope": "Seven Python engineering fixtures, two local checkpoints; Gemma primary repeats at seeds 0-4. Workflows and smoke are separate strata.",
@@ -194,7 +196,9 @@
       "evidence": [
         "research/expanded/results/edit-decoding-cpu.json",
         "research/expanded/results/semantic-expressions-cpu.json",
-        "research/results/daytime-20261220.jsonl"
+        "research/results/daytime-20261220.jsonl",
+        "research/results/overnight-20261221.jsonl",
+        "research/results/overnight-20261221-review.md"
       ],
       "claim_level": "observation",
       "scope": "Localized authored targets and live development edits across specified protocol variants.",
@@ -245,7 +249,9 @@
       "evidence": [
         "research/results/cpu-mistral7b-baseline-permissive.json",
         "research/results/permissive-blocks-paired-replay.json",
-        "research/results/daytime-20261220.jsonl"
+        "research/results/daytime-20261220.jsonl",
+        "research/results/overnight-20261221.jsonl",
+        "research/results/overnight-20261221-review.md"
       ],
       "claim_level": "paired_contrast",
       "scope": "Six smoke fixtures with replayed identical replies; JSON repeats at seeds 0-2 and a one-seed block follow-up.",
@@ -297,7 +303,9 @@
       "evidence": [
         "research/expanded/results/swarm-peers-cpu.json",
         "research/expanded/results/capability-screen-fresh-gate-cpu.json",
-        "research/results/daytime-20261220.jsonl"
+        "research/results/daytime-20261220.jsonl",
+        "research/results/overnight-20261221.jsonl",
+        "research/results/overnight-20261221-review.md"
       ],
       "claim_level": "observation",
       "scope": "Small-team controls and a 32-active-worker, two-turn Lendline comparison at one seed/checkpoint.",
@@ -350,7 +358,9 @@
       ],
       "evidence": [
         "research/expanded/results/swarm-peers-cpu.json",
-        "research/results/daytime-20261220.jsonl"
+        "research/results/daytime-20261220.jsonl",
+        "research/results/overnight-20261221.jsonl",
+        "research/results/overnight-20261221-review.md"
       ],
       "claim_level": "observation",
       "scope": "Immediate/private/delayed visibility at 32 workers, two turns, one task, seed and checkpoint; delayed continuation shares first-round data.",
@@ -596,7 +606,9 @@
       ],
       "evidence": [
         "research/expanded/results/call-binding-cpu.json",
-        "research/results/overnight-measurement-audit.json"
+        "research/results/overnight-measurement-audit.json",
+        "research/results/overnight-20261221.jsonl",
+        "research/results/overnight-20261221-review.md"
       ],
       "claim_level": "observation",
       "scope": "Spread/Relay finite supplied sites and catalogues; original Qwen CPU screen and separately configured Gemma/Mistral GPU repetitions.",
@@ -648,7 +660,9 @@
       "evidence": [
         "research/expanded/results/capability-screen-gate-diagnostics.json",
         "research/expanded/results/evidence-authored-controls.json",
-        "research/results/daytime-20261220.jsonl"
+        "research/results/daytime-20261220.jsonl",
+        "research/results/overnight-20261221.jsonl",
+        "research/results/overnight-20261221-review.md"
       ],
       "claim_level": "observation",
       "scope": "Development citation gates and saved-proposal interventions, plus fresh checkpoint comparisons on Lendline.",
@@ -794,7 +808,9 @@
       ],
       "evidence": [
         "research/results/overnight-measurement-audit.json",
-        "research/results/daytime-20261220.jsonl"
+        "research/results/daytime-20261220.jsonl",
+        "research/results/overnight-20261221.jsonl",
+        "research/results/overnight-20261221-review.md"
       ],
       "claim_level": "observation",
       "scope": "All 310 completed overnight entries, with 298 case trials and 24 binding-arm outcomes, plus existing study records.",
