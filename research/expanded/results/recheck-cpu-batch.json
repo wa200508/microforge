@@ -1,0 +1,3225 @@
+{
+  "kind": "research_recheck_results",
+  "scope": "CPU development reruns, authored controls and preserved archived verdicts",
+  "primary": {
+    "source_revision": "a55015d676ce253abf87b6bfa32219bc3e46ea7b",
+    "profile": {
+      "evidence": "cpu",
+      "api": "openai",
+      "endpoint": "http://127.0.0.1:18082/v1",
+      "temperature": 0.2,
+      "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+      "model": "qwen35-4b",
+      "quantization": "Q4_K_M",
+      "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+      "seed": 29,
+      "backend_revision": "llama.cpp CPU, two threads, 16384 context, one slot, reasoning off, cache off"
+    },
+    "status": {
+      "apparatus_control": {
+        "completed": 40
+      },
+      "fresh_cpu": {
+        "completed": 16,
+        "pending": 25
+      }
+    },
+    "completion_comparisons": [
+      {
+        "case": "delayed-retry",
+        "short": "cap-delayed-retry-512",
+        "wide": "cap-delayed-retry-4096",
+        "same_request_and_seed": true,
+        "same_snapshot": true,
+        "higher_requested_cap": true,
+        "short_reply_reported_length": false,
+        "wide_first_attempt_verified": false,
+        "short_is_strict_prefix": false,
+        "byte_identical_final_replies": true,
+        "confirmed_loss_from_truncation": false
+      },
+      {
+        "case": "delayed-retry",
+        "short": "cap-delayed-retry-2048",
+        "wide": "cap-delayed-retry-4096",
+        "same_request_and_seed": true,
+        "same_snapshot": true,
+        "higher_requested_cap": true,
+        "short_reply_reported_length": false,
+        "wide_first_attempt_verified": false,
+        "short_is_strict_prefix": false,
+        "byte_identical_final_replies": true,
+        "confirmed_loss_from_truncation": false
+      },
+      {
+        "case": "delayed-retry",
+        "short": "split-delayed-retry",
+        "wide": "cap-delayed-retry-4096",
+        "same_request_and_seed": true,
+        "same_snapshot": true,
+        "higher_requested_cap": true,
+        "short_reply_reported_length": false,
+        "wide_first_attempt_verified": false,
+        "short_is_strict_prefix": false,
+        "byte_identical_final_replies": true,
+        "confirmed_loss_from_truncation": false
+      },
+      {
+        "case": "lease-api",
+        "short": "cap-lease-api-512",
+        "wide": "cap-lease-api-4096",
+        "same_request_and_seed": true,
+        "same_snapshot": true,
+        "higher_requested_cap": true,
+        "short_reply_reported_length": false,
+        "wide_first_attempt_verified": false,
+        "short_is_strict_prefix": false,
+        "byte_identical_final_replies": true,
+        "confirmed_loss_from_truncation": false
+      },
+      {
+        "case": "lease-api",
+        "short": "cap-lease-api-2048",
+        "wide": "cap-lease-api-4096",
+        "same_request_and_seed": true,
+        "same_snapshot": true,
+        "higher_requested_cap": true,
+        "short_reply_reported_length": false,
+        "wide_first_attempt_verified": false,
+        "short_is_strict_prefix": false,
+        "byte_identical_final_replies": true,
+        "confirmed_loss_from_truncation": false
+      },
+      {
+        "case": "lease-api",
+        "short": "split-lease-api",
+        "wide": "cap-lease-api-4096",
+        "same_request_and_seed": true,
+        "same_snapshot": true,
+        "higher_requested_cap": true,
+        "short_reply_reported_length": false,
+        "wide_first_attempt_verified": false,
+        "short_is_strict_prefix": false,
+        "byte_identical_final_replies": true,
+        "confirmed_loss_from_truncation": false
+      }
+    ],
+    "rows": [
+      {
+        "job": {
+          "id": "unit",
+          "evidence": "apparatus_control",
+          "argv": [
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-q"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "job": {
+          "id": "smoke-authored",
+          "evidence": "apparatus_control",
+          "argv": [
+            "-c",
+            "from microforge.cli import bench_main; raise SystemExit(bench_main())",
+            "benchmarks/smoke.json",
+            "--evidence",
+            "mock"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "425ad95b9e780679b7651c18eacd3d0cf076e1f6ba1694467ac543c777b5a73a"
+        }
+      },
+      {
+        "job": {
+          "id": "kernel-100",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/kernel_experiment.py",
+            "--activate-standby"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "59614fbb2af38b91d5542d67fceebe05643a1eeccfcf051ff6af4862085c1e9b"
+        }
+      },
+      {
+        "job": {
+          "id": "engineering-stock-and-reference",
+          "evidence": "apparatus_control",
+          "argv": [
+            "benchmarks/engineering/check_suite.py"
+          ],
+          "requires": "node",
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "55d30b57c4f8cae0ab4fa53fdf4326c9c28613c135add6f343392aed426920cb"
+        }
+      },
+      {
+        "job": {
+          "id": "engineering-public-contracts",
+          "evidence": "apparatus_control",
+          "argv": [
+            "benchmarks/engineering/check_suite.py",
+            "{state}/contracts/suite.json"
+          ],
+          "requires": "node",
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "55d30b57c4f8cae0ab4fa53fdf4326c9c28613c135add6f343392aed426920cb"
+        }
+      },
+      {
+        "job": {
+          "id": "fixture-aster-api",
+          "evidence": "apparatus_control",
+          "argv": [
+            "benchmarks/expanded/check_suite.py",
+            "benchmarks/expanded/aster-api.json"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "da7d12b21e12e0b05cfc7b7292303a5eeddf90200ee630417e553bbf6928c1fc"
+        }
+      },
+      {
+        "job": {
+          "id": "fixture-crew-scheduler",
+          "evidence": "apparatus_control",
+          "argv": [
+            "benchmarks/expanded/check_suite.py",
+            "benchmarks/expanded/crew-scheduler.json"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "3aa4ca812c900b6b170a1e47190edeb106dd4da135395f339a81a0b72341d691"
+        }
+      },
+      {
+        "job": {
+          "id": "fixture-fluxgrid-translation",
+          "evidence": "apparatus_control",
+          "argv": [
+            "benchmarks/expanded/check_suite.py"
+          ],
+          "requires": "julia",
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "2d90c35ab0189194ecf2450fd6e1099201f496fbdaa4c0682ff0e9fa2996fc7a"
+        }
+      },
+      {
+        "job": {
+          "id": "fixture-lendline-architecture",
+          "evidence": "apparatus_control",
+          "argv": [
+            "benchmarks/expanded/check_suite.py",
+            "benchmarks/expanded/lendline-architecture.json"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "dfb43502136af82e48ca1b5ef7f65bbda6fef146ddb71e197821c7682086db82"
+        }
+      },
+      {
+        "job": {
+          "id": "fixture-mf2400-integration",
+          "evidence": "apparatus_control",
+          "argv": [
+            "benchmarks/expanded/check_suite.py",
+            "benchmarks/expanded/mf2400-integration.json"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "869f4d63b198ba5f3208b120f92d55950521454eb571cff71a129b03c72a09e9"
+        }
+      },
+      {
+        "job": {
+          "id": "fixture-plate-interoperability",
+          "evidence": "apparatus_control",
+          "argv": [
+            "benchmarks/expanded/check_suite.py",
+            "benchmarks/expanded/plate-interoperability.json"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "d7d7e9ce7cefe6f2c98334b2f54fb30e5c3d9aa407cb692aaf56d4517210e0c8"
+        }
+      },
+      {
+        "job": {
+          "id": "fixture-quarry-recovery",
+          "evidence": "apparatus_control",
+          "argv": [
+            "benchmarks/expanded/check_suite.py",
+            "benchmarks/expanded/quarry-recovery.json"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "9acfeb0415f560bacff43668acdb448269ff613a9422ed878aa5c5b32751f6b0"
+        }
+      },
+      {
+        "job": {
+          "id": "fixture-relay-plugins",
+          "evidence": "apparatus_control",
+          "argv": [
+            "benchmarks/expanded/check_suite.py",
+            "benchmarks/expanded/relay-plugins.json"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "b67b849222a93ac1be58cea0b1503e9d78cc3f191d51ed13e4cbcef31c5ec859"
+        }
+      },
+      {
+        "job": {
+          "id": "fixture-ribbon-binary",
+          "evidence": "apparatus_control",
+          "argv": [
+            "benchmarks/expanded/check_suite.py",
+            "benchmarks/expanded/ribbon-binary.json"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "7aa70aaf60288190beb8682c7006f2162738189f4acddddac9ca8c41ecaa4730"
+        }
+      },
+      {
+        "job": {
+          "id": "fixture-rill-optimization",
+          "evidence": "apparatus_control",
+          "argv": [
+            "benchmarks/expanded/check_suite.py",
+            "benchmarks/expanded/rill-optimization.json"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "cf3f2f346262a0d3ccc5a5920b09ec27caaaf55825b33a49c25010f2850716cd"
+        }
+      },
+      {
+        "job": {
+          "id": "fixture-spread-stability",
+          "evidence": "apparatus_control",
+          "argv": [
+            "benchmarks/expanded/check_suite.py",
+            "benchmarks/expanded/spread-stability.json"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "ede272fc53679c7bad8b5fd5579aa4ff432baacdf54c9a1458ad4b46ecd6b77e"
+        }
+      },
+      {
+        "job": {
+          "id": "fixture-workshop-mrp",
+          "evidence": "apparatus_control",
+          "argv": [
+            "benchmarks/expanded/check_suite.py",
+            "benchmarks/expanded/workshop-mrp.json"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "8e0b8a936fa445a2294b65c0c422d77dd0e717ac94497dba63b22b17302d86b9"
+        }
+      },
+      {
+        "job": {
+          "id": "fixture-yard-simulation",
+          "evidence": "apparatus_control",
+          "argv": [
+            "benchmarks/expanded/check_suite.py",
+            "benchmarks/expanded/yard-simulation.json"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "861f434a35662044bacec210a9b43b3cba361928a6d2f8a6ce5a94dd7dc58a82"
+        }
+      },
+      {
+        "job": {
+          "id": "swarm_peers",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/expanded/swarm_peers.py",
+            "--check-controls"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "14107a1fb301b8299b6882d9b10759b58192dc037830385691ee5cf5159b9564"
+        }
+      },
+      {
+        "job": {
+          "id": "swarm_peer_branch",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/expanded/swarm_peer_branch.py",
+            "--check-controls"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "e7fd0ba394f3c6864b96dc1d4fbd28487cb6f64b0eefc74d8247803577080039"
+        }
+      },
+      {
+        "job": {
+          "id": "prediction_study",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/expanded/prediction_study.py",
+            "--check-controls"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "7257f40632ab481e45e66fdc07ccc2f1aa1547e4b01d59a822c09797f1823836"
+        }
+      },
+      {
+        "job": {
+          "id": "rule_prediction_study",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/expanded/rule_prediction_study.py",
+            "--check-controls"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "1222dc1ade6e6a0ac588785b733c1e7b8a59a158b4022787e62f39b5c5ef0cc3"
+        }
+      },
+      {
+        "job": {
+          "id": "numeric_rule_diagnostic",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/expanded/numeric_rule_diagnostic.py",
+            "--check-controls"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "8aa42dd77b1e507fc92b5c14b329d7ce0bcae0b3a945d5579e2df0bc2b4712b7"
+        }
+      },
+      {
+        "job": {
+          "id": "spread_repair_study",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/expanded/spread_repair_study.py",
+            "--check-controls"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "9265546e4d150b94de64efb636257a26e1e9ecceb777cc74dea89e8075adab50"
+        }
+      },
+      {
+        "job": {
+          "id": "spread_knowledge_probe",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/expanded/spread_knowledge_probe.py",
+            "--check-controls"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "59b39fd74f09691fed6569736414ba0caceb26752c382c20bb9295f0bbb8711e"
+        }
+      },
+      {
+        "job": {
+          "id": "call_binding_study",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/expanded/call_binding_study.py",
+            "--check-controls"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "7b3bbf174bea50c56265bd4fc2b1737dd203644cb7281c959e18460e3633cd7a"
+        }
+      },
+      {
+        "job": {
+          "id": "yard_scope_probe",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/expanded/yard_scope_probe.py"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "e466394f4c0e78caedff6718b1fb81315a039097636ceb6b6e83421df2db64ff"
+        }
+      },
+      {
+        "job": {
+          "id": "yard_binding_probe",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/expanded/yard_binding_probe.py"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "6590b0abfe36df543479589e7029808b47ca29fb00a8c98c4eb88fff4a1bbae3"
+        }
+      },
+      {
+        "job": {
+          "id": "symbol_edit_probe",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/expanded/symbol_edit_probe.py"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "87ca8d5fa40e33ea6acedcb6998531d13402f76faadd25dd0536528743d45c13"
+        }
+      },
+      {
+        "job": {
+          "id": "adaptive_symbols_probe",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/expanded/adaptive_symbols_probe.py"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "505426606cae2c4e10ecd29bbfd414bf96acc65e93556c74f5defafad7939e87"
+        }
+      },
+      {
+        "job": {
+          "id": "range_edit_probe",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/expanded/range_edit_probe.py"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "f44c108229cd2586b4d7b8502b9a87a7f6124c021569e522036a3745fe41eb4f"
+        }
+      },
+      {
+        "job": {
+          "id": "lendline_causal_control",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/expanded/lendline_causal_control.py"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "00f9ac97f40833c126f504aaff35157837ff0eeba4820b1550d067aaf458cf1b"
+        }
+      },
+      {
+        "job": {
+          "id": "evidence_controls",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/expanded/evidence_controls.py"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "9caa7a4e98dfdc8a27f059f526c835d6883856b32b7c7dcdb5ce1335243a53c8"
+        }
+      },
+      {
+        "job": {
+          "id": "swarm_lendline",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/expanded/swarm_lendline.py"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "13a76da3f6f2b2462887fe34b252ca10400a9d66bed5c386b6d8746a94c5e330"
+        }
+      },
+      {
+        "job": {
+          "id": "causal-lendline-control",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/expanded/causal_collaboration.py",
+            "--case",
+            "lendline",
+            "--check-probes",
+            "--state",
+            "{invocation}/analysis"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "11ac2f4a9ef57f9c0e9fe309ad87954234193173a8b1e1d6890ab215b9c852f6"
+        }
+      },
+      {
+        "job": {
+          "id": "causal-quarry-control",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/expanded/causal_collaboration.py",
+            "--case",
+            "quarry",
+            "--check-probes",
+            "--state",
+            "{invocation}/analysis"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "295778ad14afdbfc832b59eda2e973742b4b0fe40c355ea31a17fde5dc1b730b"
+        }
+      },
+      {
+        "job": {
+          "id": "citation-control",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/expanded/swarm_citations.py",
+            "--mode",
+            "scripted",
+            "--state",
+            "{invocation}/analysis",
+            "--invocation-gate",
+            "--output-tokens",
+            "4096"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "9ce7a6f6cf6a5f76126ab364cc5cdaabade1bf05fe539da9e21b1337ffdf3e64"
+        }
+      },
+      {
+        "job": {
+          "id": "organization-control",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/expanded/organization_probe.py",
+            "--output",
+            "{invocation}/analysis"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "ce806957ece710c03c151d9ca0baabeda6f2880eac70193dbf2742f86e635f1d"
+        }
+      },
+      {
+        "job": {
+          "id": "retrieval-at-scale",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/expanded/lendline_scale_probe.py",
+            "{invocation}/variants",
+            "--sites",
+            "96",
+            "--sites",
+            "384",
+            "--budget",
+            "2400",
+            "--budget",
+            "6000"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "26a0a3c2c18c70703e28c2d3211d284ef995f9e9c72d67496417b8b9e64a4631"
+        }
+      },
+      {
+        "job": {
+          "id": "workshop-100-registered",
+          "evidence": "apparatus_control",
+          "argv": [
+            "research/expanded/swarm_workshop.py",
+            "--evidence",
+            "mock",
+            "--population",
+            "100"
+          ],
+          "requires": null,
+          "timeout": 240
+        },
+        "status": "completed",
+        "result": {
+          "stdout_sha256": "9a904b30b8f46a3ad92edd4351adf97a71f07a73bf089f6f7f73337b6d385e39"
+        }
+      },
+      {
+        "job": {
+          "id": "cap-delayed-retry-512",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "delayed-retry",
+          "manifest": "benchmarks/engineering/suite.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 512,
+            "attempts": 1,
+            "context_chars": 8000,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "completed",
+        "result": {
+          "case": {
+            "id": "delayed-retry",
+            "success": false,
+            "failure": "exhausted",
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "snapshot_sha256": "135ee7eb2e113268651c777ce0e2dda2b8c6f003739302eb07d852e51c5c0d14",
+            "total_seconds": 25.241862059999903,
+            "attempts": [
+              {
+                "attempt": 1,
+                "seed": 29,
+                "phase": "edit",
+                "prompt_chars": 2001,
+                "input_tokens": 517,
+                "output_tokens": 114,
+                "reserved_output_tokens": 512,
+                "request_sha256": "5f62d9ee2e937415691cf77652264958f99b652d3605292a720300ca135ab309",
+                "processed_input_tokens": 517,
+                "prompt_seconds": 11.001313,
+                "inference_seconds": 25.20083053099995,
+                "final_reply_chars": 389,
+                "empty_final_reply": false,
+                "finish_reason": "stop",
+                "edit_applied": true,
+                "validation_seconds": 0.00022645000001375593,
+                "status": "failed",
+                "files_changed": 1,
+                "verification_seconds": 0.032891531000018404,
+                "failure_stage": "public_verifier_failed",
+                "completion_boundary": "reported_stop"
+              }
+            ]
+          },
+          "budget": {
+            "attempts": 1,
+            "context_chars": 8000,
+            "output_tokens": 512,
+            "seconds": 600.0,
+            "check_seconds": 30.0
+          },
+          "summary": {
+            "cases": 1,
+            "successes": 0,
+            "regressions": 0,
+            "regression_evaluated": 0,
+            "total_seconds": 25.241862059999903,
+            "wall_seconds": 25.242054929999995,
+            "inference_calls": 1,
+            "judging_seconds": 0,
+            "input_tokens": 517,
+            "output_tokens": 114,
+            "processed_input_tokens": 517,
+            "prompt_seconds": 11.001313,
+            "peak_host_bytes": null,
+            "peak_gpu_bytes": null,
+            "energy_joules": null
+          },
+          "manifest_sha256": "49d09b7693ebc5f1e8cb0fc08bc32e7f1220cab30143186e799144045a3c74cc",
+          "support_sha256": {
+            "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+            "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+            "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+            "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+            "support/lease_api.py": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa",
+            "support/sqlite_store.py": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2",
+            "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+            "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+            "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20"
+          },
+          "runtime_sha256": "0da7132978d6f0e7b1c369bd5d4e66b433dedd63789063395cd05aa0dd783d3d",
+          "sampling": {
+            "temperature": 0.2
+          }
+        }
+      },
+      {
+        "job": {
+          "id": "cap-delayed-retry-2048",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "delayed-retry",
+          "manifest": "benchmarks/engineering/suite.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 2048,
+            "attempts": 1,
+            "context_chars": 8000,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "completed",
+        "result": {
+          "case": {
+            "id": "delayed-retry",
+            "success": false,
+            "failure": "exhausted",
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "snapshot_sha256": "135ee7eb2e113268651c777ce0e2dda2b8c6f003739302eb07d852e51c5c0d14",
+            "total_seconds": 29.693623237999986,
+            "attempts": [
+              {
+                "attempt": 1,
+                "seed": 29,
+                "phase": "edit",
+                "prompt_chars": 2001,
+                "input_tokens": 517,
+                "output_tokens": 114,
+                "reserved_output_tokens": 2048,
+                "request_sha256": "5f62d9ee2e937415691cf77652264958f99b652d3605292a720300ca135ab309",
+                "processed_input_tokens": 517,
+                "prompt_seconds": 10.325318,
+                "inference_seconds": 29.65243418299997,
+                "final_reply_chars": 389,
+                "empty_final_reply": false,
+                "finish_reason": "stop",
+                "edit_applied": true,
+                "validation_seconds": 0.00021960100002615945,
+                "status": "failed",
+                "files_changed": 1,
+                "verification_seconds": 0.03289365000000544,
+                "failure_stage": "public_verifier_failed",
+                "completion_boundary": "reported_stop"
+              }
+            ]
+          },
+          "budget": {
+            "attempts": 1,
+            "context_chars": 8000,
+            "output_tokens": 2048,
+            "seconds": 600.0,
+            "check_seconds": 30.0
+          },
+          "summary": {
+            "cases": 1,
+            "successes": 0,
+            "regressions": 0,
+            "regression_evaluated": 0,
+            "total_seconds": 29.693623237999986,
+            "wall_seconds": 29.69378148599992,
+            "inference_calls": 1,
+            "judging_seconds": 0,
+            "input_tokens": 517,
+            "output_tokens": 114,
+            "processed_input_tokens": 517,
+            "prompt_seconds": 10.325318,
+            "peak_host_bytes": null,
+            "peak_gpu_bytes": null,
+            "energy_joules": null
+          },
+          "manifest_sha256": "49d09b7693ebc5f1e8cb0fc08bc32e7f1220cab30143186e799144045a3c74cc",
+          "support_sha256": {
+            "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+            "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+            "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+            "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+            "support/lease_api.py": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa",
+            "support/sqlite_store.py": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2",
+            "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+            "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+            "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20"
+          },
+          "runtime_sha256": "0da7132978d6f0e7b1c369bd5d4e66b433dedd63789063395cd05aa0dd783d3d",
+          "sampling": {
+            "temperature": 0.2
+          }
+        }
+      },
+      {
+        "job": {
+          "id": "cap-delayed-retry-4096",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "delayed-retry",
+          "manifest": "benchmarks/engineering/suite.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 4096,
+            "attempts": 1,
+            "context_chars": 8000,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "completed",
+        "result": {
+          "case": {
+            "id": "delayed-retry",
+            "success": false,
+            "failure": "exhausted",
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "snapshot_sha256": "135ee7eb2e113268651c777ce0e2dda2b8c6f003739302eb07d852e51c5c0d14",
+            "total_seconds": 33.221454236,
+            "attempts": [
+              {
+                "attempt": 1,
+                "seed": 29,
+                "phase": "edit",
+                "prompt_chars": 2001,
+                "input_tokens": 517,
+                "output_tokens": 114,
+                "reserved_output_tokens": 4096,
+                "request_sha256": "5f62d9ee2e937415691cf77652264958f99b652d3605292a720300ca135ab309",
+                "processed_input_tokens": 517,
+                "prompt_seconds": 15.492964,
+                "inference_seconds": 33.17410208499996,
+                "final_reply_chars": 389,
+                "empty_final_reply": false,
+                "finish_reason": "stop",
+                "edit_applied": true,
+                "validation_seconds": 0.000788575999990826,
+                "status": "failed",
+                "files_changed": 1,
+                "verification_seconds": 0.03843089899999086,
+                "failure_stage": "public_verifier_failed",
+                "completion_boundary": "reported_stop"
+              }
+            ]
+          },
+          "budget": {
+            "attempts": 1,
+            "context_chars": 8000,
+            "output_tokens": 4096,
+            "seconds": 600.0,
+            "check_seconds": 30.0
+          },
+          "summary": {
+            "cases": 1,
+            "successes": 0,
+            "regressions": 0,
+            "regression_evaluated": 0,
+            "total_seconds": 33.221454236,
+            "wall_seconds": 33.22173507699995,
+            "inference_calls": 1,
+            "judging_seconds": 0,
+            "input_tokens": 517,
+            "output_tokens": 114,
+            "processed_input_tokens": 517,
+            "prompt_seconds": 15.492964,
+            "peak_host_bytes": null,
+            "peak_gpu_bytes": null,
+            "energy_joules": null
+          },
+          "manifest_sha256": "49d09b7693ebc5f1e8cb0fc08bc32e7f1220cab30143186e799144045a3c74cc",
+          "support_sha256": {
+            "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+            "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+            "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+            "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+            "support/lease_api.py": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa",
+            "support/sqlite_store.py": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2",
+            "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+            "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+            "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20"
+          },
+          "runtime_sha256": "0da7132978d6f0e7b1c369bd5d4e66b433dedd63789063395cd05aa0dd783d3d",
+          "sampling": {
+            "temperature": 0.2
+          }
+        }
+      },
+      {
+        "job": {
+          "id": "cap-lease-api-512",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "lease-api",
+          "manifest": "benchmarks/engineering/suite.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 512,
+            "attempts": 1,
+            "context_chars": 8000,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "completed",
+        "result": {
+          "case": {
+            "id": "lease-api",
+            "success": false,
+            "failure": "acceptance_failed",
+            "agent_status": "unchecked",
+            "acceptance": "failed",
+            "regression": "passed",
+            "snapshot_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+            "total_seconds": 49.39909646299998,
+            "attempts": [
+              {
+                "attempt": 1,
+                "seed": 29,
+                "phase": "edit",
+                "prompt_chars": 3360,
+                "input_tokens": 841,
+                "output_tokens": 261,
+                "reserved_output_tokens": 512,
+                "request_sha256": "eb4f75eb55c4921d17eb19f19c93299b39296bc8fa3fb7e1498fc61ceaf7bbed",
+                "processed_input_tokens": 841,
+                "prompt_seconds": 17.561279,
+                "inference_seconds": 49.24211311399995,
+                "final_reply_chars": 909,
+                "empty_final_reply": false,
+                "finish_reason": "stop",
+                "edit_applied": true,
+                "validation_seconds": 0.00027477200001158053,
+                "status": "unchecked",
+                "files_changed": 1,
+                "verification_seconds": 1.1808000067503599e-05,
+                "completion_boundary": "reported_stop"
+              }
+            ]
+          },
+          "budget": {
+            "attempts": 1,
+            "context_chars": 8000,
+            "output_tokens": 512,
+            "seconds": 600.0,
+            "check_seconds": 30.0
+          },
+          "summary": {
+            "cases": 1,
+            "successes": 0,
+            "regressions": 0,
+            "regression_evaluated": 1,
+            "total_seconds": 49.39909646299998,
+            "wall_seconds": 49.39929925799993,
+            "inference_calls": 1,
+            "judging_seconds": 0.14850951899995835,
+            "input_tokens": 841,
+            "output_tokens": 261,
+            "processed_input_tokens": 841,
+            "prompt_seconds": 17.561279,
+            "peak_host_bytes": null,
+            "peak_gpu_bytes": null,
+            "energy_joules": null
+          },
+          "manifest_sha256": "49d09b7693ebc5f1e8cb0fc08bc32e7f1220cab30143186e799144045a3c74cc",
+          "support_sha256": {
+            "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+            "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+            "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+            "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+            "support/lease_api.py": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa",
+            "support/sqlite_store.py": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2",
+            "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+            "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+            "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20"
+          },
+          "runtime_sha256": "0da7132978d6f0e7b1c369bd5d4e66b433dedd63789063395cd05aa0dd783d3d",
+          "sampling": {
+            "temperature": 0.2
+          }
+        }
+      },
+      {
+        "job": {
+          "id": "cap-lease-api-2048",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "lease-api",
+          "manifest": "benchmarks/engineering/suite.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 2048,
+            "attempts": 1,
+            "context_chars": 8000,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "completed",
+        "result": {
+          "case": {
+            "id": "lease-api",
+            "success": false,
+            "failure": "acceptance_failed",
+            "agent_status": "unchecked",
+            "acceptance": "failed",
+            "regression": "passed",
+            "snapshot_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+            "total_seconds": 48.48952874400004,
+            "attempts": [
+              {
+                "attempt": 1,
+                "seed": 29,
+                "phase": "edit",
+                "prompt_chars": 3360,
+                "input_tokens": 841,
+                "output_tokens": 261,
+                "reserved_output_tokens": 2048,
+                "request_sha256": "eb4f75eb55c4921d17eb19f19c93299b39296bc8fa3fb7e1498fc61ceaf7bbed",
+                "processed_input_tokens": 841,
+                "prompt_seconds": 17.859651999999997,
+                "inference_seconds": 48.41437998599997,
+                "final_reply_chars": 909,
+                "empty_final_reply": false,
+                "finish_reason": "stop",
+                "edit_applied": true,
+                "validation_seconds": 0.000214519999985896,
+                "status": "unchecked",
+                "files_changed": 1,
+                "verification_seconds": 8.813000022200868e-06,
+                "completion_boundary": "reported_stop"
+              }
+            ]
+          },
+          "budget": {
+            "attempts": 1,
+            "context_chars": 8000,
+            "output_tokens": 2048,
+            "seconds": 600.0,
+            "check_seconds": 30.0
+          },
+          "summary": {
+            "cases": 1,
+            "successes": 0,
+            "regressions": 0,
+            "regression_evaluated": 1,
+            "total_seconds": 48.48952874400004,
+            "wall_seconds": 48.48967540400008,
+            "inference_calls": 1,
+            "judging_seconds": 0.06590253799993206,
+            "input_tokens": 841,
+            "output_tokens": 261,
+            "processed_input_tokens": 841,
+            "prompt_seconds": 17.859651999999997,
+            "peak_host_bytes": null,
+            "peak_gpu_bytes": null,
+            "energy_joules": null
+          },
+          "manifest_sha256": "49d09b7693ebc5f1e8cb0fc08bc32e7f1220cab30143186e799144045a3c74cc",
+          "support_sha256": {
+            "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+            "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+            "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+            "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+            "support/lease_api.py": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa",
+            "support/sqlite_store.py": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2",
+            "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+            "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+            "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20"
+          },
+          "runtime_sha256": "0da7132978d6f0e7b1c369bd5d4e66b433dedd63789063395cd05aa0dd783d3d",
+          "sampling": {
+            "temperature": 0.2
+          }
+        }
+      },
+      {
+        "job": {
+          "id": "cap-lease-api-4096",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "lease-api",
+          "manifest": "benchmarks/engineering/suite.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 4096,
+            "attempts": 1,
+            "context_chars": 8000,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "completed",
+        "result": {
+          "case": {
+            "id": "lease-api",
+            "success": false,
+            "failure": "acceptance_failed",
+            "agent_status": "unchecked",
+            "acceptance": "failed",
+            "regression": "passed",
+            "snapshot_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+            "total_seconds": 45.97034184200004,
+            "attempts": [
+              {
+                "attempt": 1,
+                "seed": 29,
+                "phase": "edit",
+                "prompt_chars": 3360,
+                "input_tokens": 841,
+                "output_tokens": 261,
+                "reserved_output_tokens": 4096,
+                "request_sha256": "eb4f75eb55c4921d17eb19f19c93299b39296bc8fa3fb7e1498fc61ceaf7bbed",
+                "processed_input_tokens": 841,
+                "prompt_seconds": 16.377672,
+                "inference_seconds": 45.86366542500002,
+                "final_reply_chars": 909,
+                "empty_final_reply": false,
+                "finish_reason": "stop",
+                "edit_applied": true,
+                "validation_seconds": 0.0004250580000189075,
+                "status": "unchecked",
+                "files_changed": 1,
+                "verification_seconds": 1.8507999925532204e-05,
+                "completion_boundary": "reported_stop"
+              }
+            ]
+          },
+          "budget": {
+            "attempts": 1,
+            "context_chars": 8000,
+            "output_tokens": 4096,
+            "seconds": 600.0,
+            "check_seconds": 30.0
+          },
+          "summary": {
+            "cases": 1,
+            "successes": 0,
+            "regressions": 0,
+            "regression_evaluated": 1,
+            "total_seconds": 45.97034184200004,
+            "wall_seconds": 45.97056172100008,
+            "inference_calls": 1,
+            "judging_seconds": 0.09832978400004322,
+            "input_tokens": 841,
+            "output_tokens": 261,
+            "processed_input_tokens": 841,
+            "prompt_seconds": 16.377672,
+            "peak_host_bytes": null,
+            "peak_gpu_bytes": null,
+            "energy_joules": null
+          },
+          "manifest_sha256": "49d09b7693ebc5f1e8cb0fc08bc32e7f1220cab30143186e799144045a3c74cc",
+          "support_sha256": {
+            "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+            "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+            "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+            "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+            "support/lease_api.py": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa",
+            "support/sqlite_store.py": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2",
+            "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+            "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+            "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20"
+          },
+          "runtime_sha256": "0da7132978d6f0e7b1c369bd5d4e66b433dedd63789063395cd05aa0dd783d3d",
+          "sampling": {
+            "temperature": 0.2
+          }
+        }
+      },
+      {
+        "job": {
+          "id": "split-delayed-retry",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "delayed-retry",
+          "manifest": "benchmarks/engineering/suite.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 4096,
+            "attempts": 2,
+            "context_chars": 8000,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "completed",
+        "result": {
+          "case": {
+            "id": "delayed-retry",
+            "success": false,
+            "failure": "exhausted",
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "snapshot_sha256": "135ee7eb2e113268651c777ce0e2dda2b8c6f003739302eb07d852e51c5c0d14",
+            "total_seconds": 50.14382697899998,
+            "attempts": [
+              {
+                "attempt": 1,
+                "seed": 29,
+                "phase": "edit",
+                "prompt_chars": 2001,
+                "input_tokens": 517,
+                "output_tokens": 114,
+                "reserved_output_tokens": 2048,
+                "request_sha256": "5f62d9ee2e937415691cf77652264958f99b652d3605292a720300ca135ab309",
+                "processed_input_tokens": 517,
+                "prompt_seconds": 11.173012,
+                "inference_seconds": 24.141544434000025,
+                "final_reply_chars": 389,
+                "empty_final_reply": false,
+                "finish_reason": "stop",
+                "edit_applied": true,
+                "validation_seconds": 0.00026046000004953385,
+                "status": "failed",
+                "files_changed": 1,
+                "verification_seconds": 0.033430818999931944,
+                "failure_stage": "public_verifier_failed",
+                "completion_boundary": "reported_stop"
+              },
+              {
+                "attempt": 2,
+                "seed": 30,
+                "phase": "edit",
+                "prompt_chars": 2393,
+                "input_tokens": 628,
+                "output_tokens": 114,
+                "reserved_output_tokens": 2048,
+                "request_sha256": "99423648978b4efa907d88ed1ed41db9e0db089a664f1966e3ff8f7ffad9223e",
+                "processed_input_tokens": 628,
+                "prompt_seconds": 12.812253,
+                "inference_seconds": 25.927182621000043,
+                "final_reply_chars": 389,
+                "empty_final_reply": false,
+                "finish_reason": "stop",
+                "edit_applied": true,
+                "validation_seconds": 0.00045434999992721714,
+                "status": "failed",
+                "files_changed": 1,
+                "verification_seconds": 0.03274154400003226,
+                "failure_stage": "public_verifier_failed",
+                "completion_boundary": "reported_stop"
+              }
+            ]
+          },
+          "budget": {
+            "attempts": 2,
+            "context_chars": 8000,
+            "output_tokens": 4096,
+            "seconds": 600.0,
+            "check_seconds": 30.0
+          },
+          "summary": {
+            "cases": 1,
+            "successes": 0,
+            "regressions": 0,
+            "regression_evaluated": 0,
+            "total_seconds": 50.14382697899998,
+            "wall_seconds": 50.14407744499999,
+            "inference_calls": 2,
+            "judging_seconds": 0,
+            "input_tokens": 1145,
+            "output_tokens": 228,
+            "processed_input_tokens": 1145,
+            "prompt_seconds": 23.985265,
+            "peak_host_bytes": null,
+            "peak_gpu_bytes": null,
+            "energy_joules": null
+          },
+          "manifest_sha256": "49d09b7693ebc5f1e8cb0fc08bc32e7f1220cab30143186e799144045a3c74cc",
+          "support_sha256": {
+            "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+            "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+            "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+            "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+            "support/lease_api.py": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa",
+            "support/sqlite_store.py": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2",
+            "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+            "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+            "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20"
+          },
+          "runtime_sha256": "0da7132978d6f0e7b1c369bd5d4e66b433dedd63789063395cd05aa0dd783d3d",
+          "sampling": {
+            "temperature": 0.2
+          }
+        }
+      },
+      {
+        "job": {
+          "id": "split-lease-api",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "lease-api",
+          "manifest": "benchmarks/engineering/suite.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 4096,
+            "attempts": 2,
+            "context_chars": 8000,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "completed",
+        "result": {
+          "case": {
+            "id": "lease-api",
+            "success": false,
+            "failure": "acceptance_failed",
+            "agent_status": "unchecked",
+            "acceptance": "failed",
+            "regression": "passed",
+            "snapshot_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+            "total_seconds": 45.106943494999996,
+            "attempts": [
+              {
+                "attempt": 1,
+                "seed": 29,
+                "phase": "edit",
+                "prompt_chars": 3360,
+                "input_tokens": 841,
+                "output_tokens": 261,
+                "reserved_output_tokens": 2048,
+                "request_sha256": "eb4f75eb55c4921d17eb19f19c93299b39296bc8fa3fb7e1498fc61ceaf7bbed",
+                "processed_input_tokens": 841,
+                "prompt_seconds": 16.132120999999998,
+                "inference_seconds": 44.99706696199996,
+                "final_reply_chars": 909,
+                "empty_final_reply": false,
+                "finish_reason": "stop",
+                "edit_applied": true,
+                "validation_seconds": 0.0004759930000091117,
+                "status": "unchecked",
+                "files_changed": 1,
+                "verification_seconds": 3.118699999049568e-05,
+                "completion_boundary": "reported_stop"
+              }
+            ]
+          },
+          "budget": {
+            "attempts": 2,
+            "context_chars": 8000,
+            "output_tokens": 4096,
+            "seconds": 600.0,
+            "check_seconds": 30.0
+          },
+          "summary": {
+            "cases": 1,
+            "successes": 0,
+            "regressions": 0,
+            "regression_evaluated": 1,
+            "total_seconds": 45.106943494999996,
+            "wall_seconds": 45.10720249199994,
+            "inference_calls": 1,
+            "judging_seconds": 0.09860807699999441,
+            "input_tokens": 841,
+            "output_tokens": 261,
+            "processed_input_tokens": 841,
+            "prompt_seconds": 16.132120999999998,
+            "peak_host_bytes": null,
+            "peak_gpu_bytes": null,
+            "energy_joules": null
+          },
+          "manifest_sha256": "49d09b7693ebc5f1e8cb0fc08bc32e7f1220cab30143186e799144045a3c74cc",
+          "support_sha256": {
+            "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+            "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+            "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+            "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+            "support/lease_api.py": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa",
+            "support/sqlite_store.py": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2",
+            "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+            "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+            "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20"
+          },
+          "runtime_sha256": "0da7132978d6f0e7b1c369bd5d4e66b433dedd63789063395cd05aa0dd783d3d",
+          "sampling": {
+            "temperature": 0.2
+          }
+        }
+      },
+      {
+        "job": {
+          "id": "lease-public-feedback",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "lease-api",
+          "manifest": "{state}/contracts/suite.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 4096,
+            "attempts": 2,
+            "context_chars": 8000,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "completed",
+        "result": {
+          "case": {
+            "id": "lease-api",
+            "success": false,
+            "failure": "acceptance_failed",
+            "agent_status": "passed",
+            "acceptance": "failed",
+            "regression": "passed",
+            "snapshot_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+            "total_seconds": 94.367474453,
+            "attempts": [
+              {
+                "attempt": 1,
+                "seed": 29,
+                "phase": "edit",
+                "prompt_chars": 3360,
+                "input_tokens": 841,
+                "output_tokens": 261,
+                "reserved_output_tokens": 2048,
+                "request_sha256": "eb4f75eb55c4921d17eb19f19c93299b39296bc8fa3fb7e1498fc61ceaf7bbed",
+                "processed_input_tokens": 841,
+                "prompt_seconds": 15.939841,
+                "inference_seconds": 44.537868128000014,
+                "final_reply_chars": 909,
+                "empty_final_reply": false,
+                "finish_reason": "stop",
+                "edit_applied": true,
+                "validation_seconds": 0.0003496040000072753,
+                "status": "failed",
+                "files_changed": 1,
+                "verification_seconds": 0.11610153999993145,
+                "failure_stage": "public_verifier_failed",
+                "completion_boundary": "reported_stop"
+              },
+              {
+                "attempt": 2,
+                "seed": 30,
+                "phase": "edit",
+                "prompt_chars": 4238,
+                "input_tokens": 1091,
+                "output_tokens": 256,
+                "reserved_output_tokens": 2048,
+                "request_sha256": "c0e4f366112f437d8e16d620c1f78b3f1e85563d55c8ba81d5b690402c68de92",
+                "processed_input_tokens": 1091,
+                "prompt_seconds": 20.793029999999998,
+                "inference_seconds": 49.474340041000005,
+                "final_reply_chars": 874,
+                "empty_final_reply": false,
+                "finish_reason": "stop",
+                "edit_applied": true,
+                "validation_seconds": 0.0002168340000707758,
+                "status": "passed",
+                "files_changed": 1,
+                "verification_seconds": 0.16521801999999752,
+                "completion_boundary": "reported_stop"
+              }
+            ]
+          },
+          "budget": {
+            "attempts": 2,
+            "context_chars": 8000,
+            "output_tokens": 4096,
+            "seconds": 600.0,
+            "check_seconds": 30.0
+          },
+          "summary": {
+            "cases": 1,
+            "successes": 0,
+            "regressions": 0,
+            "regression_evaluated": 1,
+            "total_seconds": 94.367474453,
+            "wall_seconds": 94.367690617,
+            "inference_calls": 2,
+            "judging_seconds": 0.06499946600001749,
+            "input_tokens": 1932,
+            "output_tokens": 517,
+            "processed_input_tokens": 1932,
+            "prompt_seconds": 36.732870999999996,
+            "peak_host_bytes": null,
+            "peak_gpu_bytes": null,
+            "energy_joules": null
+          },
+          "manifest_sha256": "511c5a1c2ea8b02f8c6600eeb3a7f89550ccee8df978d776ee1f400510c988ca",
+          "support_sha256": {
+            "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+            "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+            "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+            "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+            "support/lease_api.py": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa",
+            "support/sqlite_store.py": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2",
+            "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+            "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+            "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20",
+            "support/public_checks.py": "d61521168b3632baa7584b619d16f72c0ad37b7eff41c488cfe3d530a41aed67",
+            "support/contract_checks.py": "4ef5f57684c4303b08d98f2423d2be8f720395926355851043aac5201d7597ac"
+          },
+          "runtime_sha256": "0da7132978d6f0e7b1c369bd5d4e66b433dedd63789063395cd05aa0dd783d3d",
+          "sampling": {
+            "temperature": 0.2
+          }
+        }
+      },
+      {
+        "job": {
+          "id": "lease-context-baseline",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "lease-api",
+          "manifest": "benchmarks/engineering/suite.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 4096,
+            "attempts": 1,
+            "context_chars": 1200,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "completed",
+        "result": {
+          "case": {
+            "id": "lease-api",
+            "success": false,
+            "failure": "exhausted",
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "snapshot_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+            "total_seconds": 48.91746415699993,
+            "attempts": [
+              {
+                "attempt": 1,
+                "seed": 29,
+                "phase": "edit",
+                "prompt_chars": 2267,
+                "input_tokens": 554,
+                "output_tokens": 314,
+                "reserved_output_tokens": 4096,
+                "request_sha256": "2ae2506c2b33681c77b981447162616d66a144e9a6402860383762173bd8c1a0",
+                "processed_input_tokens": 554,
+                "prompt_seconds": 11.605816999999998,
+                "inference_seconds": 48.90938026699996,
+                "final_reply_chars": 1097,
+                "empty_final_reply": false,
+                "finish_reason": "stop",
+                "failure_stage": "invalid_edit_target",
+                "validation_seconds": 0.00013157700004740036,
+                "status": "invalid_edit",
+                "completion_boundary": "reported_stop"
+              }
+            ]
+          },
+          "budget": {
+            "attempts": 1,
+            "context_chars": 1200,
+            "output_tokens": 4096,
+            "seconds": 600.0,
+            "check_seconds": 30.0
+          },
+          "summary": {
+            "cases": 1,
+            "successes": 0,
+            "regressions": 0,
+            "regression_evaluated": 0,
+            "total_seconds": 48.91746415699993,
+            "wall_seconds": 48.91764176400011,
+            "inference_calls": 1,
+            "judging_seconds": 0,
+            "input_tokens": 554,
+            "output_tokens": 314,
+            "processed_input_tokens": 554,
+            "prompt_seconds": 11.605816999999998,
+            "peak_host_bytes": null,
+            "peak_gpu_bytes": null,
+            "energy_joules": null
+          },
+          "manifest_sha256": "49d09b7693ebc5f1e8cb0fc08bc32e7f1220cab30143186e799144045a3c74cc",
+          "support_sha256": {
+            "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+            "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+            "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+            "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+            "support/lease_api.py": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa",
+            "support/sqlite_store.py": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2",
+            "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+            "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+            "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20"
+          },
+          "runtime_sha256": "0da7132978d6f0e7b1c369bd5d4e66b433dedd63789063395cd05aa0dd783d3d",
+          "sampling": {
+            "temperature": 0.2
+          }
+        }
+      },
+      {
+        "job": {
+          "id": "lease-context-hybrid",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "lease-api",
+          "manifest": "benchmarks/engineering/suite.json",
+          "strategy": "hybrid",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 4096,
+            "attempts": 1,
+            "context_chars": 1200,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "completed",
+        "result": {
+          "case": {
+            "id": "lease-api",
+            "success": false,
+            "failure": "exhausted",
+            "agent_status": "exhausted",
+            "acceptance": null,
+            "regression": null,
+            "snapshot_sha256": "78713793b5482ece1e8ab31c07b2db8fb2ce04bcb87aa545d967081150e7e202",
+            "total_seconds": 45.93018993099986,
+            "attempts": [
+              {
+                "attempt": 1,
+                "seed": 29,
+                "phase": "edit",
+                "prompt_chars": 2267,
+                "input_tokens": 554,
+                "output_tokens": 314,
+                "reserved_output_tokens": 4096,
+                "request_sha256": "2ae2506c2b33681c77b981447162616d66a144e9a6402860383762173bd8c1a0",
+                "processed_input_tokens": 554,
+                "prompt_seconds": 11.333251,
+                "inference_seconds": 45.922673037000095,
+                "final_reply_chars": 1097,
+                "empty_final_reply": false,
+                "finish_reason": "stop",
+                "failure_stage": "invalid_edit_target",
+                "validation_seconds": 9.07359999473556e-05,
+                "status": "invalid_edit",
+                "completion_boundary": "reported_stop"
+              }
+            ]
+          },
+          "budget": {
+            "attempts": 1,
+            "context_chars": 1200,
+            "output_tokens": 4096,
+            "seconds": 600.0,
+            "check_seconds": 30.0
+          },
+          "summary": {
+            "cases": 1,
+            "successes": 0,
+            "regressions": 0,
+            "regression_evaluated": 0,
+            "total_seconds": 45.93018993099986,
+            "wall_seconds": 45.93029085300009,
+            "inference_calls": 1,
+            "judging_seconds": 0,
+            "input_tokens": 554,
+            "output_tokens": 314,
+            "processed_input_tokens": 554,
+            "prompt_seconds": 11.333251,
+            "peak_host_bytes": null,
+            "peak_gpu_bytes": null,
+            "energy_joules": null
+          },
+          "manifest_sha256": "49d09b7693ebc5f1e8cb0fc08bc32e7f1220cab30143186e799144045a3c74cc",
+          "support_sha256": {
+            "support/delayed_retry.py": "3162ac38207ca5efce9a2f697edbb42296d2865aac0611bddc962403005dd7ec",
+            "support/port_buckets.py": "aadc188dee0cd0abab8b0673eb135f688184baa2cd898a97ed2cdfa53c8a3f4f",
+            "support/earth_models.py": "2085593f9e873c7d062c16ce2c7f9f170cf32032ab8428cd9d9b78d4576ab4b2",
+            "support/access_policy.py": "08f90a047380153f56b71b8df1819dc35809cb39f0bcb180331e2a5aced26a12",
+            "support/lease_api.py": "11519e27ad637d79cad79f6440459df1edf6836650507f52fa4408d4cfecc4aa",
+            "support/sqlite_store.py": "882fd0c1a8c33b38a00b6081e8e3dcb527b502a9a01ed9381c6d29ce4c0b90c2",
+            "support/release_history.py": "e75408e48b97ee4657f1e42a4eb9671e692877cca8772beff3a6d3f5c1ddec15",
+            "support/partial_refunds.py": "6841b073adc1167545fe820025ed1d576f649eef92fcc614c6aff401ed175218",
+            "support/checkpoint_upgrade.py": "774ef596f9a4c0b01ae92199379284f29735bd83e2c5455660683ee99dd04f20"
+          },
+          "runtime_sha256": "0da7132978d6f0e7b1c369bd5d4e66b433dedd63789063395cd05aa0dd783d3d",
+          "sampling": {
+            "temperature": 0.2
+          }
+        }
+      },
+      {
+        "job": {
+          "id": "binding-spread",
+          "evidence": "fresh_cpu",
+          "kind": "study",
+          "timeout": 1200,
+          "argv": [
+            "research/expanded/call_binding_study.py",
+            "--state",
+            "{job}/analysis",
+            "--profile",
+            "{state}/profile.json",
+            "--weights",
+            "{weights}",
+            "--case",
+            "spread"
+          ]
+        },
+        "status": "completed",
+        "result": {
+          "case": "spread",
+          "arms": {
+            "expressions": {
+              "state": "judged",
+              "success": false,
+              "checks": {
+                "public": "failed",
+                "accept": "passed",
+                "regression": "passed"
+              },
+              "verification_seconds": 0.19624630399994203
+            },
+            "typed_calls": {
+              "state": "judged",
+              "success": true,
+              "checks": {
+                "public": "passed",
+                "accept": "passed",
+                "regression": "passed"
+              },
+              "verification_seconds": 0.19360234999999193
+            }
+          },
+          "attempts": [
+            {
+              "id": "expressions",
+              "reserved_tokens": 1024,
+              "input_tokens": 794,
+              "output_tokens": 28,
+              "request_sha256": "240494f3cae81d17e964a9028ff2e3693ce7852d84b570d208e6ca472cece30e",
+              "seed": 29,
+              "processed_input_tokens": 794,
+              "prompt_seconds": 15.533789,
+              "final_reply_chars": 86,
+              "empty_final_reply": false,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 18.70775761899995,
+              "state": "completed",
+              "completion_boundary": "reported_stop"
+            },
+            {
+              "id": "typed_calls",
+              "reserved_tokens": 1024,
+              "input_tokens": 786,
+              "output_tokens": 71,
+              "request_sha256": "4bcdad5e32e07c0ebcde52638374405621faebde5537cf14323f6787ce6bcfb1",
+              "seed": 29,
+              "processed_input_tokens": 786,
+              "prompt_seconds": 15.202649,
+              "final_reply_chars": 187,
+              "empty_final_reply": false,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 23.190212592999842,
+              "state": "completed",
+              "completion_boundary": "reported_stop"
+            }
+          ]
+        }
+      },
+      {
+        "job": {
+          "id": "binding-relay",
+          "evidence": "fresh_cpu",
+          "kind": "study",
+          "timeout": 1200,
+          "argv": [
+            "research/expanded/call_binding_study.py",
+            "--state",
+            "{job}/analysis",
+            "--profile",
+            "{state}/profile.json",
+            "--weights",
+            "{weights}",
+            "--case",
+            "relay"
+          ]
+        },
+        "status": "completed",
+        "result": {
+          "case": "relay",
+          "arms": {
+            "expressions": {
+              "state": "judged",
+              "success": true,
+              "checks": {
+                "public": "passed",
+                "accept": "passed",
+                "regression": "passed"
+              },
+              "verification_seconds": 1.2270035280000684
+            },
+            "typed_calls": {
+              "state": "judged",
+              "success": true,
+              "checks": {
+                "public": "passed",
+                "accept": "passed",
+                "regression": "passed"
+              },
+              "verification_seconds": 1.037579591000167
+            }
+          },
+          "attempts": [
+            {
+              "id": "expressions",
+              "reserved_tokens": 1024,
+              "input_tokens": 896,
+              "output_tokens": 15,
+              "request_sha256": "57b52098f5d0342e46b384880651fda2e35923f69bc64bb56583df534cc38a35",
+              "seed": 29,
+              "processed_input_tokens": 896,
+              "prompt_seconds": 19.836377,
+              "final_reply_chars": 48,
+              "empty_final_reply": false,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 22.33397029699995,
+              "state": "completed",
+              "completion_boundary": "reported_stop"
+            },
+            {
+              "id": "typed_calls",
+              "reserved_tokens": 1024,
+              "input_tokens": 888,
+              "output_tokens": 37,
+              "request_sha256": "d1fddb9dbd17054f2bdcd11d3931cf2c552a917cb11e28cff03fead52165e2a0",
+              "seed": 29,
+              "processed_input_tokens": 888,
+              "prompt_seconds": 18.19415,
+              "final_reply_chars": 99,
+              "empty_final_reply": false,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 22.394464723999818,
+              "state": "completed",
+              "completion_boundary": "reported_stop"
+            }
+          ]
+        }
+      },
+      {
+        "job": {
+          "id": "causal-lendline",
+          "evidence": "fresh_cpu",
+          "kind": "study",
+          "timeout": 1200,
+          "argv": [
+            "research/expanded/causal_collaboration.py",
+            "--state",
+            "{job}/analysis",
+            "--profile",
+            "{state}/profile.json",
+            "--weights",
+            "{weights}",
+            "--case",
+            "lendline",
+            "--tokens-per-call",
+            "1024"
+          ]
+        },
+        "status": "completed",
+        "result": {
+          "case": "lendline",
+          "initial_correct": false,
+          "arms": {
+            "source_only": {
+              "status": "completed",
+              "correct": false,
+              "corrected_initial": false,
+              "regressed_initial": false
+            },
+            "single_with_evidence": {
+              "status": "completed",
+              "correct": false,
+              "corrected_initial": false,
+              "regressed_initial": false
+            },
+            "independent_investigator": {
+              "status": "completed",
+              "correct": false,
+              "corrected_initial": false,
+              "regressed_initial": false
+            }
+          },
+          "attempts": [
+            {
+              "id": "source_only-review",
+              "reserved_tokens": 1024,
+              "input_tokens": 447,
+              "output_tokens": 49,
+              "request_sha256": "35790ed806f6259b34cc056a0c0ec164e742a225dfd6b7070dc1762e9ffd69e2",
+              "seed": 30,
+              "processed_input_tokens": 447,
+              "prompt_seconds": 8.954929,
+              "final_reply_chars": 124,
+              "empty_final_reply": false,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 14.017147169000054,
+              "state": "completed",
+              "completion_boundary": "reported_stop"
+            },
+            {
+              "id": "source_only-final",
+              "reserved_tokens": 1024,
+              "input_tokens": 486,
+              "output_tokens": 22,
+              "request_sha256": "f256382eacec9e363d7a7d83c83e721007c1e63a895bcb32150225959e9440d2",
+              "seed": 31,
+              "processed_input_tokens": 486,
+              "prompt_seconds": 9.387115,
+              "final_reply_chars": 39,
+              "empty_final_reply": false,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 11.66874402999997,
+              "state": "completed",
+              "completion_boundary": "reported_stop"
+            },
+            {
+              "id": "single_with_evidence-review",
+              "reserved_tokens": 1024,
+              "input_tokens": 482,
+              "output_tokens": 50,
+              "request_sha256": "6a355fb273f63363f55e66dbed8d083f4047f7ca5f94ae778df65a853170597c",
+              "seed": 30,
+              "processed_input_tokens": 482,
+              "prompt_seconds": 9.833855999999999,
+              "final_reply_chars": 124,
+              "empty_final_reply": false,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 15.027778206999983,
+              "state": "completed",
+              "completion_boundary": "reported_stop"
+            },
+            {
+              "id": "single_with_evidence-final",
+              "reserved_tokens": 1024,
+              "input_tokens": 559,
+              "output_tokens": 23,
+              "request_sha256": "7712371e031fa848ce5eacbd78616c5a3959a988393614edc02b0d6ff111e2ca",
+              "seed": 31,
+              "processed_input_tokens": 559,
+              "prompt_seconds": 11.369511000000001,
+              "final_reply_chars": 42,
+              "empty_final_reply": false,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 14.090408870999909,
+              "state": "completed",
+              "completion_boundary": "reported_stop"
+            },
+            {
+              "id": "independent_investigator-review",
+              "reserved_tokens": 1024,
+              "input_tokens": 469,
+              "output_tokens": 56,
+              "request_sha256": "cf9b32b8afc0f82712b48cea141471b04dc416002f06eb5875745ca4bbc6892e",
+              "seed": 30,
+              "processed_input_tokens": 469,
+              "prompt_seconds": 9.616843000000001,
+              "final_reply_chars": 124,
+              "empty_final_reply": false,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 15.881827291000036,
+              "state": "completed",
+              "completion_boundary": "reported_stop"
+            },
+            {
+              "id": "independent_investigator-final",
+              "reserved_tokens": 1024,
+              "input_tokens": 560,
+              "output_tokens": 23,
+              "request_sha256": "65ff73cc0b222e75b16cad64bdc7de4e947cf67809566c8362725622814368b7",
+              "seed": 31,
+              "processed_input_tokens": 560,
+              "prompt_seconds": 11.057879000000002,
+              "final_reply_chars": 42,
+              "empty_final_reply": false,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 13.682473790000131,
+              "state": "completed",
+              "completion_boundary": "reported_stop"
+            },
+            {
+              "id": "initial",
+              "reserved_tokens": 1024,
+              "input_tokens": 402,
+              "output_tokens": 57,
+              "request_sha256": "4633b7e9ab0c841767bdd7471847e414352414234e2b29b26224d9a3172bb5ca",
+              "seed": 29,
+              "processed_input_tokens": 402,
+              "prompt_seconds": 7.891568,
+              "final_reply_chars": 131,
+              "empty_final_reply": false,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 14.114659834999884,
+              "state": "completed",
+              "completion_boundary": "reported_stop"
+            }
+          ]
+        }
+      },
+      {
+        "job": {
+          "id": "causal-quarry",
+          "evidence": "fresh_cpu",
+          "kind": "study",
+          "timeout": 1200,
+          "argv": [
+            "research/expanded/causal_collaboration.py",
+            "--state",
+            "{job}/analysis",
+            "--profile",
+            "{state}/profile.json",
+            "--weights",
+            "{weights}",
+            "--case",
+            "quarry",
+            "--tokens-per-call",
+            "1024"
+          ]
+        },
+        "status": "completed",
+        "result": {
+          "case": "quarry",
+          "initial_correct": true,
+          "arms": {
+            "source_only": {
+              "status": "completed",
+              "correct": true,
+              "corrected_initial": false,
+              "regressed_initial": false
+            },
+            "single_with_evidence": {
+              "status": "completed",
+              "correct": true,
+              "corrected_initial": false,
+              "regressed_initial": false
+            },
+            "independent_investigator": {
+              "status": "completed",
+              "correct": true,
+              "corrected_initial": false,
+              "regressed_initial": false
+            }
+          },
+          "attempts": [
+            {
+              "id": "source_only-review",
+              "reserved_tokens": 1024,
+              "input_tokens": 474,
+              "output_tokens": 52,
+              "request_sha256": "c9326977d931b3ab46dd2f9ff2042692f638f388ab634b7ebc6dc9f601193841",
+              "seed": 30,
+              "processed_input_tokens": 474,
+              "prompt_seconds": 9.322449,
+              "final_reply_chars": 125,
+              "empty_final_reply": false,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 14.781651196999974,
+              "state": "completed",
+              "completion_boundary": "reported_stop"
+            },
+            {
+              "id": "source_only-final",
+              "reserved_tokens": 1024,
+              "input_tokens": 515,
+              "output_tokens": 22,
+              "request_sha256": "f5ff936302176dcab59773134273e0c62faca3303beca8a315969cf3a7a17cba",
+              "seed": 31,
+              "processed_input_tokens": 515,
+              "prompt_seconds": 10.001531000000002,
+              "final_reply_chars": 39,
+              "empty_final_reply": false,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 12.496452873999942,
+              "state": "completed",
+              "completion_boundary": "reported_stop"
+            },
+            {
+              "id": "single_with_evidence-review",
+              "reserved_tokens": 1024,
+              "input_tokens": 518,
+              "output_tokens": 50,
+              "request_sha256": "f190a7628055b6e9c7b9b5e7a6ac15b48c8716b022d02406299bdd0362802128",
+              "seed": 30,
+              "processed_input_tokens": 518,
+              "prompt_seconds": 10.624251000000001,
+              "final_reply_chars": 124,
+              "empty_final_reply": false,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 15.973086599000226,
+              "state": "completed",
+              "completion_boundary": "reported_stop"
+            },
+            {
+              "id": "single_with_evidence-final",
+              "reserved_tokens": 1024,
+              "input_tokens": 606,
+              "output_tokens": 24,
+              "request_sha256": "ace0a008aec6605345019b5f4b7d6cb5528545544175b4ceadc943ae97ac4a98",
+              "seed": 31,
+              "processed_input_tokens": 606,
+              "prompt_seconds": 12.696899,
+              "final_reply_chars": 46,
+              "empty_final_reply": false,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 15.149480934999929,
+              "state": "completed",
+              "completion_boundary": "reported_stop"
+            },
+            {
+              "id": "independent_investigator-review",
+              "reserved_tokens": 1024,
+              "input_tokens": 505,
+              "output_tokens": 57,
+              "request_sha256": "f69f2c5f1bf746e4901c94c4f9a732857e985c859df061f12472d5bbc59dc112",
+              "seed": 30,
+              "processed_input_tokens": 505,
+              "prompt_seconds": 10.177899,
+              "final_reply_chars": 124,
+              "empty_final_reply": false,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 16.998511525999902,
+              "state": "completed",
+              "completion_boundary": "reported_stop"
+            },
+            {
+              "id": "independent_investigator-final",
+              "reserved_tokens": 1024,
+              "input_tokens": 607,
+              "output_tokens": 24,
+              "request_sha256": "1ad8ff0aa0e786fcc3233886908f89211ceb8d909b8d06dc85b79303923caed0",
+              "seed": 31,
+              "processed_input_tokens": 607,
+              "prompt_seconds": 12.162797000000001,
+              "final_reply_chars": 46,
+              "empty_final_reply": false,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 14.734492017000093,
+              "state": "completed",
+              "completion_boundary": "reported_stop"
+            },
+            {
+              "id": "initial",
+              "reserved_tokens": 1024,
+              "input_tokens": 428,
+              "output_tokens": 58,
+              "request_sha256": "ac5b3a0b7d54c7f8169e530da6801924d17faa263933e04cb6d6b3724ce1f59e",
+              "seed": 29,
+              "processed_input_tokens": 428,
+              "prompt_seconds": 8.411729,
+              "final_reply_chars": 123,
+              "empty_final_reply": false,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 14.679423459999953,
+              "state": "completed",
+              "completion_boundary": "reported_stop"
+            }
+          ]
+        }
+      },
+      {
+        "job": {
+          "id": "citation-full-report",
+          "evidence": "fresh_cpu",
+          "kind": "study",
+          "timeout": 1400,
+          "argv": [
+            "research/expanded/swarm_citations.py",
+            "--state",
+            "{job}/analysis",
+            "--profile",
+            "{state}/profile.json",
+            "--weights",
+            "{weights}",
+            "--mode",
+            "live",
+            "--invocation-gate",
+            "--output-tokens",
+            "4096",
+            "--seconds",
+            "600"
+          ]
+        },
+        "status": "completed",
+        "result": {
+          "role_count": 13,
+          "arms": {
+            "floor": {
+              "judge": {
+                "public": "passed",
+                "acceptance": "failed",
+                "regression": "passed",
+                "success": false,
+                "seconds": 1.472029238999994
+              },
+              "accepted_roles": 11
+            },
+            "single": {
+              "judge": {
+                "public": "passed",
+                "acceptance": "failed",
+                "regression": "passed",
+                "success": false,
+                "seconds": 1.479665961000137
+              },
+              "accepted_roles": 11
+            },
+            "swarm": {
+              "judge": {
+                "public": "passed",
+                "acceptance": "failed",
+                "regression": "passed",
+                "success": false,
+                "seconds": 1.478330213000163
+              },
+              "accepted_roles": 10
+            },
+            "single_gated": {
+              "judge": {
+                "public": "passed",
+                "acceptance": "passed",
+                "regression": "passed",
+                "success": true,
+                "seconds": 1.4395607860001292
+              },
+              "accepted_roles": 13
+            },
+            "swarm_gated": {
+              "judge": {
+                "public": "passed",
+                "acceptance": "passed",
+                "regression": "passed",
+                "success": true,
+                "seconds": 1.4860052080000514
+              },
+              "accepted_roles": 13
+            }
+          },
+          "attempts": [
+            {
+              "id": "single",
+              "reserved_tokens": 4096,
+              "input_tokens": 3345,
+              "output_tokens": 119,
+              "request_sha256": "1c6499e5f87abc6e57773b74ef612e0dae4eadea157926b7c693140bae363565",
+              "seed": 29,
+              "processed_input_tokens": 3345,
+              "prompt_seconds": 66.03501399999999,
+              "final_reply_chars": 267,
+              "empty_final_reply": false,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 84.99506061700004,
+              "state": "completed",
+              "completion_boundary": "reported_stop"
+            },
+            {
+              "id": "intake",
+              "reserved_tokens": 896,
+              "input_tokens": 798,
+              "output_tokens": 30,
+              "request_sha256": "d1b520428a20d452681a2b06b1bcdc19f12682d9c4af623731623b54ea40ae61",
+              "seed": 29,
+              "processed_input_tokens": 798,
+              "prompt_seconds": 15.16393,
+              "final_reply_chars": 59,
+              "empty_final_reply": false,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 18.291347488999918,
+              "state": "completed",
+              "completion_boundary": "reported_stop"
+            },
+            {
+              "id": "transactions",
+              "reserved_tokens": 1024,
+              "input_tokens": 1504,
+              "output_tokens": 37,
+              "request_sha256": "db78fed388747629cbdff6adb5f267a66b89384b356ac8e3a9cd5178e570cd46",
+              "seed": 30,
+              "processed_input_tokens": 1504,
+              "prompt_seconds": 28.304727,
+              "final_reply_chars": 82,
+              "empty_final_reply": false,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 32.54908338900009,
+              "state": "completed",
+              "completion_boundary": "reported_stop"
+            },
+            {
+              "id": "state",
+              "reserved_tokens": 1408,
+              "input_tokens": 2384,
+              "output_tokens": 66,
+              "request_sha256": "b5e7b1ff3efdbeaa9ac15610beebe8704809d2dc99665dc5f1404e1fb6f25a38",
+              "seed": 31,
+              "processed_input_tokens": 2384,
+              "prompt_seconds": 48.43974,
+              "final_reply_chars": 147,
+              "empty_final_reply": false,
+              "finish_reason": "stop",
+              "inference_and_decode_seconds": 55.93621076799991,
+              "state": "completed",
+              "completion_boundary": "reported_stop"
+            }
+          ]
+        }
+      },
+      {
+        "job": {
+          "id": "peer-note-calibration",
+          "evidence": "fresh_cpu",
+          "kind": "study",
+          "timeout": 550,
+          "argv": [
+            "research/expanded/swarm_peers.py",
+            "--state",
+            "{job}/analysis",
+            "--profile",
+            "{state}/profile.json",
+            "--weights",
+            "{weights}",
+            "--population",
+            "2",
+            "--rounds",
+            "2",
+            "--mode",
+            "private",
+            "--tokens-per-turn",
+            "512"
+          ]
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "smoke-baseline-clamp",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "clamp",
+          "manifest": "benchmarks/smoke.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 1024,
+            "attempts": 1,
+            "context_chars": 1200,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "smoke-hybrid-clamp",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "clamp",
+          "manifest": "benchmarks/smoke.json",
+          "strategy": "hybrid",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 1024,
+            "attempts": 1,
+            "context_chars": 1200,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "smoke-baseline-cart",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "cart",
+          "manifest": "benchmarks/smoke.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 1024,
+            "attempts": 1,
+            "context_chars": 1200,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "smoke-hybrid-cart",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "cart",
+          "manifest": "benchmarks/smoke.json",
+          "strategy": "hybrid",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 1024,
+            "attempts": 1,
+            "context_chars": 1200,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "smoke-baseline-event",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "event",
+          "manifest": "benchmarks/smoke.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 1024,
+            "attempts": 1,
+            "context_chars": 1200,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "smoke-hybrid-event",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "event",
+          "manifest": "benchmarks/smoke.json",
+          "strategy": "hybrid",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 1024,
+            "attempts": 1,
+            "context_chars": 1200,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "smoke-baseline-labels",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "labels",
+          "manifest": "benchmarks/smoke.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 1024,
+            "attempts": 1,
+            "context_chars": 1200,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "smoke-hybrid-labels",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "labels",
+          "manifest": "benchmarks/smoke.json",
+          "strategy": "hybrid",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 1024,
+            "attempts": 1,
+            "context_chars": 1200,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "smoke-baseline-tally",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "tally",
+          "manifest": "benchmarks/smoke.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 1024,
+            "attempts": 1,
+            "context_chars": 1200,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "smoke-hybrid-tally",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "tally",
+          "manifest": "benchmarks/smoke.json",
+          "strategy": "hybrid",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 1024,
+            "attempts": 1,
+            "context_chars": 1200,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "smoke-baseline-parse",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "parse",
+          "manifest": "benchmarks/smoke.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 1024,
+            "attempts": 1,
+            "context_chars": 1200,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "smoke-hybrid-parse",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "parse",
+          "manifest": "benchmarks/smoke.json",
+          "strategy": "hybrid",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 1024,
+            "attempts": 1,
+            "context_chars": 1200,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "engineering-port-buckets",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "port-buckets",
+          "manifest": "benchmarks/engineering/suite.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 4096,
+            "attempts": 1,
+            "context_chars": 8000,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "engineering-earth-models",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "earth-models",
+          "manifest": "benchmarks/engineering/suite.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 4096,
+            "attempts": 1,
+            "context_chars": 8000,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "engineering-access-policy",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "access-policy",
+          "manifest": "benchmarks/engineering/suite.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 4096,
+            "attempts": 1,
+            "context_chars": 8000,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "engineering-sqlite-store",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "sqlite-store",
+          "manifest": "benchmarks/engineering/suite.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 4096,
+            "attempts": 1,
+            "context_chars": 8000,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "engineering-release-history",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "release-history",
+          "manifest": "benchmarks/engineering/suite.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 4096,
+            "attempts": 1,
+            "context_chars": 8000,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "engineering-partial-refunds",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "partial-refunds",
+          "manifest": "benchmarks/engineering/suite.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 4096,
+            "attempts": 1,
+            "context_chars": 8000,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "engineering-checkpoint-upgrade",
+          "evidence": "fresh_cpu",
+          "kind": "case",
+          "case": "checkpoint-upgrade",
+          "manifest": "benchmarks/engineering/suite.json",
+          "strategy": "baseline",
+          "seed": 29,
+          "timeout": 670,
+          "budget": {
+            "output_tokens": 4096,
+            "attempts": 1,
+            "context_chars": 8000,
+            "seconds": 600,
+            "check_seconds": 30
+          }
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "spread-repair",
+          "evidence": "fresh_cpu",
+          "kind": "study",
+          "timeout": 1450,
+          "argv": [
+            "research/expanded/spread_repair_study.py",
+            "--state",
+            "{job}/analysis",
+            "--profile",
+            "{state}/profile.json",
+            "--weights",
+            "{weights}",
+            "--variant",
+            "rounded_center"
+          ]
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "rules-lendline",
+          "evidence": "fresh_cpu",
+          "kind": "study",
+          "timeout": 1200,
+          "argv": [
+            "research/expanded/rule_prediction_study.py",
+            "--state",
+            "{job}/analysis",
+            "--profile",
+            "{state}/profile.json",
+            "--weights",
+            "{weights}",
+            "--case",
+            "lendline"
+          ]
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "rules-quarry",
+          "evidence": "fresh_cpu",
+          "kind": "study",
+          "timeout": 1200,
+          "argv": [
+            "research/expanded/rule_prediction_study.py",
+            "--state",
+            "{job}/analysis",
+            "--profile",
+            "{state}/profile.json",
+            "--weights",
+            "{weights}",
+            "--case",
+            "quarry"
+          ]
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "peers-eight-private",
+          "evidence": "fresh_cpu",
+          "kind": "study",
+          "timeout": 1550,
+          "argv": [
+            "research/expanded/swarm_peers.py",
+            "--state",
+            "{job}/analysis",
+            "--profile",
+            "{state}/profile.json",
+            "--weights",
+            "{weights}",
+            "--population",
+            "8",
+            "--rounds",
+            "2",
+            "--mode",
+            "private",
+            "--tokens-per-turn",
+            "512"
+          ],
+          "admission": "peer-note-calibration"
+        },
+        "status": "pending"
+      },
+      {
+        "job": {
+          "id": "peers-eight-immediate",
+          "evidence": "fresh_cpu",
+          "kind": "study",
+          "timeout": 1550,
+          "argv": [
+            "research/expanded/swarm_peers.py",
+            "--state",
+            "{job}/analysis",
+            "--profile",
+            "{state}/profile.json",
+            "--weights",
+            "{weights}",
+            "--population",
+            "8",
+            "--rounds",
+            "2",
+            "--mode",
+            "immediate",
+            "--tokens-per-turn",
+            "512"
+          ],
+          "admission": "peer-note-calibration"
+        },
+        "status": "pending"
+      }
+    ],
+    "server_sha256": "b2a258d5aa30eb78174382fce65f3b7eb7248b3f5e5a68458a96b948818978e8"
+  },
+  "primary_case_cohorts": {
+    "completion-cap-512": {
+      "scheduled": 2,
+      "state": {
+        "completed": 2
+      },
+      "accepted": 0,
+      "candidates_judged": 1,
+      "case_ids": [
+        "delayed-retry",
+        "lease-api"
+      ]
+    },
+    "completion-cap-2048": {
+      "scheduled": 2,
+      "state": {
+        "completed": 2
+      },
+      "accepted": 0,
+      "candidates_judged": 1,
+      "case_ids": [
+        "delayed-retry",
+        "lease-api"
+      ]
+    },
+    "engineering-full-completion": {
+      "scheduled": 9,
+      "state": {
+        "completed": 2,
+        "pending": 7
+      },
+      "accepted": 0,
+      "candidates_judged": 1,
+      "case_ids": [
+        "delayed-retry",
+        "lease-api",
+        "port-buckets",
+        "earth-models",
+        "access-policy",
+        "sqlite-store",
+        "release-history",
+        "partial-refunds",
+        "checkpoint-upgrade"
+      ]
+    },
+    "fixed-total-split": {
+      "scheduled": 2,
+      "state": {
+        "completed": 2
+      },
+      "accepted": 0,
+      "candidates_judged": 1,
+      "case_ids": [
+        "delayed-retry",
+        "lease-api"
+      ]
+    },
+    "lease-public-feedback": {
+      "scheduled": 1,
+      "state": {
+        "completed": 1
+      },
+      "accepted": 0,
+      "candidates_judged": 1,
+      "case_ids": [
+        "lease-api"
+      ]
+    },
+    "lease-context-baseline": {
+      "scheduled": 1,
+      "state": {
+        "completed": 1
+      },
+      "accepted": 0,
+      "candidates_judged": 0,
+      "case_ids": [
+        "lease-api"
+      ]
+    },
+    "lease-context-hybrid": {
+      "scheduled": 1,
+      "state": {
+        "completed": 1
+      },
+      "accepted": 0,
+      "candidates_judged": 0,
+      "case_ids": [
+        "lease-api"
+      ]
+    },
+    "smoke-baseline": {
+      "scheduled": 6,
+      "state": {
+        "pending": 6
+      },
+      "accepted": 0,
+      "candidates_judged": 0,
+      "case_ids": [
+        "clamp",
+        "cart",
+        "event",
+        "labels",
+        "tally",
+        "parse"
+      ]
+    },
+    "smoke-hybrid": {
+      "scheduled": 6,
+      "state": {
+        "pending": 6
+      },
+      "accepted": 0,
+      "candidates_judged": 0,
+      "case_ids": [
+        "clamp",
+        "cart",
+        "event",
+        "labels",
+        "tally",
+        "parse"
+      ]
+    }
+  },
+  "corrected_rule_study": null,
+  "lease_operation_followup": null,
+  "verifier_diagnostics": {
+    "lease": {
+      "evidence": "same_candidate_public_verifier_comparison",
+      "new_inference_calls": 0,
+      "original_public": "passed",
+      "operation_boundary_public": "failed",
+      "independent_acceptance": "failed",
+      "candidate_sha256": "033c9c29a89e8ea3bef078c29ac37dc9e1914d3c318bf82d326c645d868fb376",
+      "same_task_acceptance_and_regression_commands": true
+    },
+    "spread": {
+      "evidence": "judge_coverage_diagnostic_on_archived_candidates",
+      "new_inference_calls": 0,
+      "original_judge_preserved": true,
+      "revised_manifest": "benchmarks/expanded/spread-finite-domain.json",
+      "arms": {
+        "expressions": {
+          "original_checks": {
+            "public": "failed",
+            "accept": "passed",
+            "regression": "passed"
+          },
+          "revised_checks": {
+            "accept": "failed",
+            "regression": "passed"
+          },
+          "public_counterexamples": [
+            {
+              "probe": "finite_mean_after_large_sum",
+              "exception": "OverflowError"
+            }
+          ]
+        },
+        "typed_calls": {
+          "original_checks": {
+            "public": "passed",
+            "accept": "passed",
+            "regression": "passed"
+          },
+          "revised_checks": {
+            "accept": "passed",
+            "regression": "passed"
+          },
+          "public_counterexamples": []
+        }
+      }
+    }
+  },
+  "historical_audit": {
+    "files": 165,
+    "allocation_replay": {
+      "evidence": "archived_reply_replay",
+      "new_inference_calls": 0,
+      "original_verdicts_reproduced": true,
+      "comparisons": {
+        "delayed-retry": {
+          "same_request_and_seed": true,
+          "same_snapshot": true,
+          "higher_requested_cap": true,
+          "short_reply_reported_length": true,
+          "wide_first_attempt_verified": true,
+          "short_is_strict_prefix": true,
+          "byte_identical_final_replies": false,
+          "confirmed_loss_from_truncation": true
+        },
+        "lease-api": {
+          "same_request_and_seed": true,
+          "same_snapshot": true,
+          "higher_requested_cap": true,
+          "short_reply_reported_length": false,
+          "wide_first_attempt_verified": false,
+          "short_is_strict_prefix": false,
+          "byte_identical_final_replies": true,
+          "confirmed_loss_from_truncation": false
+        }
+      }
+    }
+  }
+}
