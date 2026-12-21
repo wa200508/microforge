@@ -100,6 +100,7 @@ def live_jobs():
     rows.extend([case(f"split-{task}", task, 4096, attempts=2) for task in (QUEUE, LEASE)])
     rows.extend([
         case("lease-public-feedback", LEASE, 4096, attempts=2, manifest="{state}/contracts/suite.json"),
+        case("lease-operation-feedback", LEASE, 4096, attempts=2, manifest="{state}/lease-contracts/suite.json"),
         case("lease-context-baseline", LEASE, 4096, context=1200),
         case("lease-context-hybrid", LEASE, 4096, context=1200, strategy="hybrid"),
         study("binding-spread", "call_binding_study", "--case", "spread"),
@@ -382,6 +383,9 @@ def run(args):
     if not (state / "contracts/suite.json").exists():
         subprocess.run([sys.executable, "research/engineering-cycle/prepare_feedback.py", str(state / "contracts"),
                         "--contracts"], env=env, cwd=ROOT, check=True)
+    if any(job["id"] == "lease-operation-feedback" for job in jobs) and not (state / "lease-contracts/suite.json").exists():
+        subprocess.run([sys.executable, "research/engineering-cycle/prepare_feedback.py", str(state / "lease-contracts"),
+                        "--contracts", "--lease-operation-checks"], env=env, cwd=ROOT, check=True)
     server = None
     try:
         for job in jobs:

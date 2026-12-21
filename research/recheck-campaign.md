@@ -27,10 +27,21 @@ check retains both original verdicts with zero new inference. A cap stop
 alone does not establish that the unfinished proposal would have passed.
 [Archived audit](expanded/results/recheck-historical-audit.json)
 
+## Verifier gap found during the rerun
+
+On Lease API, feedback from the existing public checks led to an edit
+that passed those checks and still retried an error from acknowledgement.
+The task says retry is specific to delivery. The independent check
+rejected the candidate. The new `--lease-operation-checks` profile covers
+an acknowledgement I/O error and a delivery callback's `StaleLease`.
+It preserves the earlier profile and independent acceptance tests. The
+same archived candidate fails the new public checks, and the nine
+authored references still pass their staged suite. [Verifier control](expanded/results/recheck-lease-verifier.json)
+
 ## Run unattended
 
 Use a checkout of the chosen revision and a private workspace directory.
-The schedule includes 40 apparatus jobs and 41 live jobs covering the
+The initial schedule includes 40 apparatus jobs and 41 live jobs covering the
 original smoke and engineering suites, cap and allocation comparisons,
 context, public feedback, library bindings, Spread repair, causal probes,
 Lendline citation selection, and peer memory. The controls also cover
@@ -65,3 +76,4 @@ claim held-out generalization.
 
 Use `--only JOB_ID` with a fresh state directory to repeat one named job.
 Peer-population jobs also include their declared calibration prerequisite.
+The updated schedule adds `lease-operation-feedback` as a separate treatment.

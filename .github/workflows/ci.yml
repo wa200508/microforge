@@ -33,6 +33,10 @@ jobs:
           --contracts --counterexamples --repair
           --reference earth-models=research/engineering-cycle/references/coordinate-frames.md
       - run: python benchmarks/engineering/check_suite.py "$RUNNER_TEMP/engineering-profile/suite.json"
+      - run: >-
+          python research/engineering-cycle/prepare_feedback.py "$RUNNER_TEMP/lease-operation-profile"
+          --lease-operation-checks
+      - run: python benchmarks/engineering/check_suite.py "$RUNNER_TEMP/lease-operation-profile/suite.json"
   expanded:
     runs-on: ubuntu-latest
     steps:
