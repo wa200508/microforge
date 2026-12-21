@@ -37,7 +37,12 @@ rejected the candidate. The new `--lease-operation-checks` profile covers
 an acknowledgement I/O error and a delivery callback's `StaleLease`.
 It preserves the earlier profile and independent acceptance tests. The
 same archived candidate fails the new public checks, and the nine
-authored references still pass their staged suite. [Verifier control](expanded/results/recheck-lease-verifier.json)
+authored references still pass their staged suite. In a fresh paired
+rerun, the original profile reached independent judging and failed
+acceptance. The strengthened profile caught the same acknowledgement
+error on the second attempt before candidate selection. The first
+replies were byte-identical. Different second-round feedback changed
+the reply without correcting the defect. [Verifier control](expanded/results/recheck-lease-verifier.json)
 
 Spread exposed the other direction. `statistics.fmean` passed the original
 independent check and overflowed on a public case whose correct mean and
@@ -47,6 +52,66 @@ and adds different finite-result batches with an overflowing intermediate
 sum. It rejects the archived `fmean` candidate and accepts the archived
 `statistics.mean` candidate and the authored reference. The two judge
 versions have separate verdicts. [Judge coverage control](expanded/results/recheck-spread-verifier.json)
+
+## Fresh CPU results
+
+All 40 apparatus controls passed, including the Julia translation judge
+and the scheduler control with 100 activated mock agents. Both live
+smoke strategies passed 5 of 6 cases. The conventional live engineering
+run passed 0 of 9. Five candidates reached independent acceptance, all
+failed, and two also failed regression checks. Four cases stopped before
+independent acceptance. The checkpointing task hit its 4,096-token limit
+with no complete edit object. Its outcome with a longer cap remains
+unknown.
+
+For the queue and Lease API, all three caps (512, 2,048, and 4,096)
+produced byte-identical replies within each task. They stopped naturally
+at 114 and 261 generated tokens, respectively. The queue edit called a
+helper absent from the repository. The Lease API edit changed retry
+behavior incorrectly. These fresh reasoning-off runs and the archived
+reasoning-on continuation answer different questions about completion.
+
+For Lendline citation selection, the deterministic floor located 11 of
+13 correct roles. Raw proposals reached 11 for the single reviewer and
+10 for the three specialists. The same invocation gate brought both to
+13 with independent acceptance. The single reviewer used one inference
+call, 119 generated tokens, and 3,345 processed input tokens. The
+specialists used three calls, 133 generated tokens, and 4,686 processed
+input tokens. This comparison isolated the value of the gate on this
+fixture without finding an advantage for the specialist team.
+
+With eight workers and 16 turns per arm, private and immediate sharing
+both admitted all 16 notes, covered 10 of 13 roles, and finished at
+12 of 13 with failed independent acceptance. The first-round requests
+and notes matched. Sharing changed one of eight second-round choices
+from incorrect to correct for a role the deterministic floor already
+covered. The final correct roles were identical. Immediate sharing used
+11,315 processed input and 1,161 generated tokens, compared with 10,998
+and 1,150 for private work. This is one matched population and seed.
+It provides direct evidence of peer influence and no gain in final
+coverage in this run.
+
+Both library-binding representations passed Relay. Only typed calls
+passed all checks on Spread. Neither whole-function Spread repair
+passed independent acceptance or regression, even when given
+counterexamples. The causal probes preserved the correct initial Quarry
+diagnosis and never corrected the initial Lendline error. Quarry's three
+executable rules compiled, with nine of fifteen transfer predictions
+correct and no discriminating probe. Compilation and prediction accuracy
+are recorded separately from the ability to resolve the diagnosis.
+
+The frozen schedule finished 40 live jobs. One entry selected Lendline
+for an executable-rule runner that supports Quarry and Spread, and
+exited before inference. The corrected Spread job finished separately.
+Its direct arm matched four of nine predictions. The rule arm compiled
+zero of three submitted rules and therefore produced no concrete transfer
+predictions. Neither arm found a discriminating probe. The schedule
+error and the model's rule failures have separate records.
+
+Replay reproduced all 31 saved MicroBench patch and verdict pairs from
+the primary batch and the Lease follow-up without new inference. The
+CPU panel is development evidence from one checkpoint and one base seed.
+[Batch results](expanded/results/recheck-cpu-batch.json)
 
 ## Run unattended
 
