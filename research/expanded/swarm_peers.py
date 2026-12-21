@@ -128,13 +128,19 @@ def select(floor, notes, facts):
     return floor | {role: next(iter(refs)) for role, refs in overrides.items() if len(refs) == 1}, conflicts
 
 
-def summarize(notes, selected, correct):
+def summarize(notes, selected, correct, floor):
     by_id = {note["id"]: note for note in notes}
     cited = [note for note in notes if note["cite"] != "none"]
     retained = [note for note in notes if note["source"] == selected[note["topic"]]
                 and note["source"] in correct[note["topic"]]]
+    added = {}
+    for note in retained:
+        topic = note["topic"]
+        if floor[topic] not in correct[topic]:
+            added.setdefault(topic, {"worker": note["worker"], "note_id": note["id"], "peer_cite": note["cite"]})
     return {"publishing_agents": len({note["worker"] for note in notes}),
             "contributing_agents": len({note["worker"] for note in retained}),
+            "first_proposers_of_correct_additions": added,
             "topics_reviewed": len({note["topic"] for note in notes}), "published_notes": len(notes),
             "unique_proposals": len({(note["topic"], note["source"]) for note in notes if note["source"]}),
             "trace_requests": sum(note["observation"] is not None for note in notes),
@@ -217,7 +223,8 @@ def run(state, mode, population, rounds, backend, *, profile=None, tokens=192, s
                          "resources": resources, "outcomes": assessment, "selected_conflicts": conflicts,
                          "peer_note_exposures": visibility_count,
                          "valid_notes": [{key: value for key, value in note.items() if key != "why"} for note in notes],
-                         "cooperation": summarize(notes, selected, correct)}
+                         "cooperation": summarize(notes, selected, correct, floor),
+                         "max_topics_possible": min(rounds * population, len(floor))}
     lendline.write_new(state / "report.json", report)
     return report
 

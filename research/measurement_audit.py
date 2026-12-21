@@ -57,16 +57,21 @@ def check_pair(short, wide, first_short, first_wide):
     right = wide["attempts"][0] if wide["attempts"] else {}
     paired = bool(left.get("request_sha256")) and left["request_sha256"] == right.get("request_sha256") and (
         left.get("seed") is not None and left["seed"] == right.get("seed"))
+    same_snapshot = bool(short.get("snapshot_sha256")) and short["snapshot_sha256"] == wide.get("snapshot_sha256")
+    left_cap, right_cap = left.get("reserved_output_tokens"), right.get("reserved_output_tokens")
+    higher_cap = type(left_cap) is int and type(right_cap) is int and left_cap < right_cap
     texts = isinstance(first_short, str) and isinstance(first_wide, str)
     prefix = bool(texts and first_short and first_short != first_wide and first_wide.startswith(first_short))
     wide_verified = (wide.get("acceptance") == "passed" and wide.get("regression") == "passed"
                      and len(wide["attempts"]) == 1)
     capped = left.get("completion_boundary") == "reported_length"
     no_candidate = short.get("acceptance") is None and left.get("status") == "invalid_edit"
-    return {"same_request_and_seed": paired, "short_reply_reported_length": capped,
+    return {"same_request_and_seed": paired, "same_snapshot": same_snapshot, "higher_requested_cap": higher_cap,
+            "short_reply_reported_length": capped,
             "wide_first_attempt_verified": wide_verified, "short_is_strict_prefix": prefix,
             "byte_identical_final_replies": bool(texts and first_short == first_wide),
-            "confirmed_loss_from_truncation": paired and capped and prefix and no_candidate and wide_verified}
+            "confirmed_loss_from_truncation": (paired and same_snapshot and higher_cap and capped and prefix
+                                              and no_candidate and wide_verified)}
 
 
 def historical(paths, root):

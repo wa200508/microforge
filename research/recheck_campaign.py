@@ -128,9 +128,16 @@ def live_jobs():
 
 def archive_pair(directory):
     results, texts = {}, {}
+    matched = None
     for count, label in ((1, "baseline-29-a1"), (2, "baseline-29-a2")):
         path = directory / label / "report.private.json"
         original = read(path)
+        settings = {key: original[key] for key in ("model", "strategy", "seed", "sampling", "runtime_sha256",
+                                                   "manifest_sha256", "support_sha256")}
+        settings["budget"] = {key: value for key, value in original["budget"].items() if key != "attempts"}
+        if matched is not None and settings != matched:
+            raise ValueError("Archived arms do not use the same runtime, sampling, and total allowance")
+        matched = settings
         case_ids = [row["id"] for row in original["cases"]]
         replay = evaluate(ROOT / ENGINEERING, original["strategy"], Budget(**original["budget"]), original["seed"],
                           None, "replay", original["model"], replay_report=original, case_ids=case_ids)
@@ -166,8 +173,8 @@ def referenced_groups():
 
 
 def audit(state, args):
-    paths = [ROOT / item for item in git("ls-files", "research/results/*.json", "research/expanded/results/*.json")
-             .decode().splitlines()]
+    paths = [ROOT / item for item in git("ls-files", ":(glob)research/**/results/*.json")
+             .decode().splitlines() if not Path(item).name.startswith("recheck-")]
     result = historical(paths, ROOT)
     if args.allocation_archive:
         result["allocation_replay"] = archive_pair(args.allocation_archive)
@@ -225,6 +232,16 @@ def study_summary(report):
     return selected
 
 
+def control_verdict(name, outfile):
+    if name == "smoke-authored":
+        summary = read(outfile)["summary"]
+        return summary["cases"] > 0 and summary["successes"] == summary["cases"]
+    if name == "kernel-100":
+        report = read(outfile)
+        return report["logical_agents"] == report["activated_agents"] == 100 and report["integration_passed"] is True
+    return True
+
+
 def run_job(job, state, args, profile, deadline, env):
     folder = state / "jobs" / job["id"]
     folder.mkdir(parents=True, exist_ok=True)
@@ -249,6 +266,8 @@ def run_job(job, state, args, profile, deadline, env):
     exitcode = run_process([sys.executable, *command], outfile, invocation / "stderr.private.log", limit, env=env)
     if exitcode:
         return {"status": "execution_error", "exit_code": exitcode}
+    if job["evidence"] == "apparatus_control" and not control_verdict(job["id"], outfile):
+        return {"status": "control_failed", "stdout_sha256": sha(outfile)}
     result = {"stdout_sha256": sha(outfile)}
     if is_case:
         report = read(outfile)

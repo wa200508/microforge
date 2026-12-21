@@ -1,0 +1,37 @@
+import unittest
+
+from microforge.agent import Budget, run
+from microforge.backend import Replay
+from research.measurement_audit import check_pair
+
+
+class CompletionMeasurementTests(unittest.TestCase):
+    def test_capped_reply_can_still_produce_an_edit(self):
+        files = {"value.txt": (b"old", 0o644)}
+        reply = '[{"path":"value.txt","old":"old","new":"new"}]'
+        result = run(files, "Update the value", Replay([{"text": reply, "finish_reason": "length"}]),
+                     budget=Budget(attempts=1))
+        event, = result.events
+        self.assertEqual(event["completion_boundary"], "reported_length")
+        self.assertTrue(event["edit_applied"])
+        self.assertEqual(result.changed["value.txt"][0], b"new")
+
+    def test_usage_at_limit_without_stop_reason_is_uncertain(self):
+        files = {"value.txt": (b"old", 0o644)}
+        result = run(files, "Update the value", Replay([{"text": "[", "output_tokens": 8}]),
+                     budget=Budget(attempts=1, output_tokens=8))
+        event, = result.events
+        self.assertEqual(event["completion_boundary"], "possible_limit")
+        self.assertEqual(event["failure_stage"], "invalid_response_syntax")
+
+    def test_only_a_verified_same_request_continuation_confirms_the_loss(self):
+        short = {"snapshot_sha256": "snapshot", "acceptance": None,
+                 "attempts": [{"request_sha256": "request", "seed": 3, "status": "invalid_edit",
+                               "reserved_output_tokens": 8, "completion_boundary": "reported_length"}]}
+        wide = {"snapshot_sha256": "snapshot", "acceptance": "passed", "regression": "passed",
+                "attempts": [{"request_sha256": "request", "seed": 3, "reserved_output_tokens": 16}]}
+        self.assertTrue(check_pair(short, wide, "prefix", "prefix suffix")["confirmed_loss_from_truncation"])
+        for control in (wide | {"acceptance": "failed"}, wide | {"snapshot_sha256": "other"},
+                        wide | {"attempts": [wide["attempts"][0] | {"request_sha256": "different"}]}):
+            self.assertFalse(check_pair(short, control, "prefix", "prefix suffix")["confirmed_loss_from_truncation"])
+        self.assertFalse(check_pair(short, wide, "prefix", "unrelated")["confirmed_loss_from_truncation"])
