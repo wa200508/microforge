@@ -74,6 +74,20 @@ def case_summary(row):
     return summary
 
 
+def case_result(report):
+    """Export one evaluated case, including manifests without support files."""
+    case, = report["cases"]
+    return {
+        "case": case_summary(case),
+        "budget": report["budget"],
+        "summary": report["summary"],
+        "manifest_sha256": report["manifest_sha256"],
+        "runtime_sha256": report["runtime_sha256"],
+        "support_sha256": report.get("support_sha256", {}),
+        "sampling": report.get("sampling"),
+    }
+
+
 def check_pair(short, wide, first_short, first_wide):
     """Require the same actual request and verified continuation before attributing a loss to truncation."""
     left = short["attempts"][0] if short["attempts"] else {}

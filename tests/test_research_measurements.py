@@ -2,10 +2,19 @@ import unittest
 
 from microforge.agent import Budget, run
 from microforge.backend import Replay
-from research.measurement_audit import check_pair
+from research.measurement_audit import case_result, check_pair
 
 
 class CompletionMeasurementTests(unittest.TestCase):
+    def test_smoke_result_without_support_is_exportable(self):
+        report = {"cases": [{"id": "sample", "success": True, "attempts": []}],
+                  "budget": {}, "summary": {"successes": 1},
+                  "runtime_sha256": "runtime", "manifest_sha256": "manifest"}
+        result = case_result(report)
+        self.assertTrue(result["case"]["success"])
+        self.assertEqual(result["support_sha256"], {})
+        self.assertIsNone(result["sampling"])
+
     def test_capped_reply_can_still_produce_an_edit(self):
         files = {"value.txt": (b"old", 0o644)}
         reply = '[{"path":"value.txt","old":"old","new":"new"}]'

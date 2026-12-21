@@ -21,7 +21,7 @@ from microforge.bench import evaluate
 
 from expanded.run_matrix import ENTRY, abandoned_attempts, newest_journal
 from expanded.swarm_lendline import read, write_new
-from measurement_audit import case_summary, check_pair, historical, walked_attempts
+from measurement_audit import case_result, case_summary, check_pair, historical, walked_attempts
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -221,7 +221,10 @@ def study_summary(report):
                                             "role_count", "initial_correct", "selected_conflicts", "runtime_sha256",
                                             "snapshot_sha256", "starting_snapshot_sha256", "manifest_sha256",
                                             "judge_sha256", "source_sha256", "public_evidence_sha256", "catalogue_sha256",
-                                            "token_cap", "seconds_per_arm", "tokens_per_call", "seconds_per_call")
+                                            "token_cap", "seconds_per_arm", "tokens_per_call", "seconds_per_call",
+                                            "seed", "tokens_per_turn", "seconds_per_turn", "setup_seconds",
+                                            "this_invocation_seconds", "serial_dispatch_concurrency",
+                                            "resident_model_instances", "public_packet_sha256", "transfer_inputs_sha256")
                 if key in report}
     selected["arms"] = {name: {key: row[key] for key in ("state", "status", "success", "correct", "corrected_initial",
                                                        "regressed_initial", "checks", "judge", "accepted_roles",
@@ -231,15 +234,20 @@ def study_summary(report):
     if "rules_compiled" in report:
         selected["rules_submitted"] = report["rules_submitted"]
         selected["rules_compiled"] = report["rules_compiled"]
-        selected["prediction_outcomes"] = {name: {key: value for key, value in report[name].items()
-                                                 if key != "resources" and isinstance(value, (bool, int, float))}
+        keys = ("state", "prediction_scores", "case_count", "correct", "evidence_distinguishes_decision",
+                "invalid_rule_results", "new_inference_calls")
+        selected["prediction_outcomes"] = {name: {key: report[name][key] for key in keys if key in report[name]}
                                            for name in ("direct", "rules", "transfer")}
     if "valid_notes" in report:
         selected["valid_notes"] = len(report["valid_notes"])
         selected["scheduled_turns"] = report["population"] * report["rounds"]
         selected["max_topics_possible"] = min(report["role_count"], selected["scheduled_turns"])
-        selected["attempted_agents"] = report["resources"]["attempted_agents"]
-        selected["completed_agents"] = report["resources"]["completed_all_turns_agents"]
+        resources = report["resources"]
+        selected["resources"] = {key: resources[key] for key in (
+            "inference_calls", "generated_tokens", "logical_input_tokens", "processed_input_tokens",
+            "reserved_output_tokens") if key in resources}
+        selected["attempted_agents"] = resources["attempted_agents"]
+        selected["completed_agents"] = resources["completed_all_turns_agents"]
     return selected
 
 
@@ -282,9 +290,8 @@ def run_job(job, state, args, profile, deadline, env):
     result = {"stdout_sha256": sha(outfile)}
     if is_case:
         report = read(outfile)
-        result = {"case": case_summary(report["cases"][0]), "budget": report["budget"], "summary": report["summary"],
-                  **{key: report[key] for key in ("manifest_sha256", "support_sha256", "runtime_sha256", "sampling")}}
         write_new(folder / "report.private.json", report)
+        result = case_result(report)
     elif job.get("kind") == "study":
         result = study_summary(read(outfile))
     return {"status": "completed", "result": result}
