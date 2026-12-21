@@ -217,8 +217,12 @@ def run_process(command, stdout, stderr, deadline, *, env):
 
 
 def study_summary(report):
-    selected = {key: report[key] for key in ("case", "mode", "population", "rounds", "cooperation",
-                                            "outcomes", "role_count", "initial_correct", "selected_conflicts") if key in report}
+    selected = {key: report[key] for key in ("case", "mode", "population", "rounds", "cooperation", "outcomes",
+                                            "role_count", "initial_correct", "selected_conflicts", "runtime_sha256",
+                                            "snapshot_sha256", "starting_snapshot_sha256", "manifest_sha256",
+                                            "judge_sha256", "source_sha256", "public_evidence_sha256", "catalogue_sha256",
+                                            "token_cap", "seconds_per_arm", "tokens_per_call", "seconds_per_call")
+                if key in report}
     selected["arms"] = {name: {key: row[key] for key in ("state", "status", "success", "correct", "corrected_initial",
                                                        "regressed_initial", "checks", "judge", "accepted_roles",
                                                        "verification_seconds") if key in row}
@@ -317,6 +321,27 @@ def summarize(state):
               for kind in ("apparatus_control", "fresh_cpu")}
     return {"source_revision": plan["source_revision"], "profile": plan["profile"], "status": status,
             "completion_comparisons": comparisons, "rows": rows}
+
+
+def replay_completed(state, summary):
+    """Check completed case verdicts with archived replies and no live backend."""
+    rows = []
+    for row in summary["rows"]:
+        job = row["job"]
+        if job.get("kind") != "case" or row["status"] != "completed":
+            continue
+        source = read(state / "jobs" / job["id"] / "report.private.json")
+        original, = source["cases"]
+        if len(original["replay"]) != len(original["attempts"]):
+            rows.append({"job": job["id"], "status": "missing_returned_reply"})
+            continue
+        manifest = ROOT / job["manifest"].replace("{state}", str(state.resolve()))
+        replay = evaluate(manifest, source["strategy"], Budget(**source["budget"]), source["seed"], None,
+                          "replay", source["model"], trace=True, replay_report=source, case_ids=(job["case"],))
+        replacement, = replay["cases"]
+        same = all(original[field] == replacement[field] for field in ("acceptance", "regression", "success", "agent_status", "patch"))
+        rows.append({"job": job["id"], "status": "matched" if same else "diverged"})
+    return {"evidence": "archived_reply_replay", "new_inference_calls": 0, "cases": rows}
 
 
 def serve(args, state, env):
@@ -432,10 +457,12 @@ def main():
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--only", action="append", help="Run a named job in a separate campaign state")
     parser.add_argument("--summarize", action="store_true")
+    parser.add_argument("--replay-completed", action="store_true")
     parser.add_argument("--seconds", type=int, default=4500)
     args = parser.parse_args()
-    if args.summarize:
-        print(json.dumps(summarize(args.state), indent=2))
+    if args.summarize or args.replay_completed:
+        summary = summarize(args.state)
+        print(json.dumps(replay_completed(args.state, summary) if args.replay_completed else summary, indent=2))
         return
     if not args.offline and not (args.weights and args.server):
         parser.error("Supply --server and --weights for live CPU inference, or use --offline")

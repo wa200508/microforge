@@ -24,6 +24,14 @@ class CompletionMeasurementTests(unittest.TestCase):
         self.assertEqual(event["completion_boundary"], "possible_limit")
         self.assertEqual(event["failure_stage"], "invalid_response_syntax")
 
+    def test_length_stop_does_not_explain_an_invalid_opening(self):
+        files = {"value.txt": (b"old", 0o644)}
+        result = run(files, "Update the value", Replay([{"text": "Here is an edit", "finish_reason": "length"}]),
+                     budget=Budget(attempts=1))
+        event, = result.events
+        self.assertEqual(event["completion_boundary"], "reported_length")
+        self.assertEqual(event["failure_stage"], "invalid_response_syntax")
+
     def test_only_a_verified_same_request_continuation_confirms_the_loss(self):
         short = {"snapshot_sha256": "snapshot", "acceptance": None,
                  "attempts": [{"request_sha256": "request", "seed": 3, "status": "invalid_edit",

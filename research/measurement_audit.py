@@ -65,8 +65,13 @@ def case_summary(row):
     replies = iter(row.get("replay", []))
     attempts = [attempt_summary(event, None if event.get("status") == "backend_error" else next(replies, None))
                 for event in row["attempts"]]
-    return {key: row.get(key) for key in ("id", "success", "failure", "agent_status", "acceptance", "regression",
-                                          "snapshot_sha256", "total_seconds")} | {"attempts": attempts}
+    summary = {key: row.get(key) for key in ("id", "success", "failure", "agent_status", "acceptance", "regression",
+                                            "snapshot_sha256", "total_seconds")} | {"attempts": attempts}
+    if "replay" in row:
+        texts = [reply["text"] for reply in row["replay"]]
+        summary["returned_replies"] = len(texts)
+        summary["distinct_final_replies"] = len(set(texts))
+    return summary
 
 
 def check_pair(short, wide, first_short, first_wide):

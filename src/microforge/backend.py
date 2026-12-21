@@ -33,7 +33,7 @@ def completion_boundary(reason, tokens, limit):
         return "reported_stop"
     if reason is not None:
         return "other_reported"
-    return "possible_limit" if tokens is not None and tokens == limit else "unknown"
+    return "possible_limit" if type(limit) is int and limit > 0 and tokens == limit else "unknown"
 
 
 def reply_measurements(reply, limit):

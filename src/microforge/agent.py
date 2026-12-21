@@ -368,7 +368,8 @@ def run(files, task, backend, argv=(), strategy="baseline", budget=Budget(), see
             patch = patch_for(files, changed)
         except (ValueError, TypeError) as exc:
             if isinstance(exc, json.JSONDecodeError):
-                failure_stage = ("incomplete_generation" if event["completion_boundary"] == "reported_length"
+                at_incomplete_value = exc.pos == len(exc.doc) or exc.msg.startswith("Unterminated string")
+                failure_stage = ("incomplete_generation" if at_incomplete_value and event["completion_boundary"] == "reported_length"
                                  else "invalid_response_syntax")
             elif isinstance(exc, range_edits.TargetError):
                 failure_stage = "invalid_edit_target"

@@ -15,6 +15,7 @@ comparison used native reasoning. The reports retain those settings.
 | Treat an invalid edit as a bad idea. | The archived queue reply hit its token ceiling inside a JSON string. The longer reply starts with the exact same final text, finishes the edit, and passes both independent checks. | Record stop reason, final reply size, parse stage, and request fingerprint. Require a verified same-request continuation to confirm that truncation blocked a passing proposal. |
 | Infer how replies stopped from incomplete logs. | Of 165 archived files, 85 contain recognized attempts with an unknown completion boundary. Eleven contain backend-reported length stops. A file can include multiple attempts or overlap another report. | Keep reported length stops, possible cap hits, and unknown termination distinct. Missing usage stays missing. |
 | Use a green public check as a correctness verdict. | Nineteen archive files contain at least one MicroBench case that passed its public check and failed independent acceptance. A workflow that stops at the first public pass can select one of those candidates. | Record both checks and their denominators. Keep the independent judge outside live feedback and candidate selection. |
+| Count a retry as another candidate. | In the fresh reasoning-off queue run, the second attempt returned exactly the same failing edit after public feedback and a new seed. | Count requests and distinct final replies separately. Charge the time and tokens of duplicated work. |
 | Count a worker who repeated a correct source as a new contribution. | The 32-worker immediate-sharing run credited 31 workers with correct retained notes. Its one new correct role came from the first worker before peer exchange. | Report the first proposer of each independently accepted addition over the deterministic floor, alongside citation and reuse counts. |
 | Compare the same number of turns across very different populations as a capability test. | One worker on the prior Lendline note interface can propose at most two roles in two turns out of 13 required. This constrains coverage before reasoning quality matters. | Report the opportunity to cover roles, realized coverage, and protocol admission separately. Use a full-report single-agent control and enough turns on any population arm scored for coverage. |
 | Pool cohorts under a single success rate. | An earlier overnight summary on the larger branch pooled smoke and engineering. The corrected archive identifies these and the finite binding cases with separate evidence. | Keep results grouped by model, task family, workflow, cap, deadline, and evidence type. Verify that a control's assertions passed as well as its exit status. |
@@ -82,6 +83,10 @@ returned usage and reservations for interrupted attempts. Use
 starting inference. Report files, replay, mock, and fresh CPU data have
 separate evidence labels. This campaign does not rerun the GPU campaign or
 claim held-out generalization.
+
+Use `--replay-completed` with the state directory to verify the completed
+MicroBench patches and verdicts from their saved replies. Calls without a
+returned reply remain marked as unavailable for replay.
 
 Use `--only JOB_ID` with a fresh state directory to repeat one named job.
 Peer-population jobs also include their declared calibration prerequisite.
