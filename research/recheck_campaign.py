@@ -117,7 +117,7 @@ def live_jobs():
                 if item["id"] not in (QUEUE, LEASE))
     rows.extend([
         study("spread-repair", "spread_repair_study", "--variant", "rounded_center", seconds=1450),
-        study("rules-lendline", "rule_prediction_study", "--case", "lendline"),
+        study("rules-spread", "rule_prediction_study", "--case", "spread"),
         study("rules-quarry", "rule_prediction_study", "--case", "quarry"),
     ])
     for mode in ("private", "immediate"):
@@ -223,6 +223,12 @@ def study_summary(report):
                                                        "verification_seconds") if key in row}
                         for name, row in report.get("arms", {}).items()}
     selected["attempts"] = list(walked_attempts(report))
+    if "rules_compiled" in report:
+        selected["rules_submitted"] = report["rules_submitted"]
+        selected["rules_compiled"] = report["rules_compiled"]
+        selected["prediction_outcomes"] = {name: {key: value for key, value in report[name].items()
+                                                 if key != "resources" and isinstance(value, (bool, int, float))}
+                                           for name in ("direct", "rules", "transfer")}
     if "valid_notes" in report:
         selected["valid_notes"] = len(report["valid_notes"])
         selected["scheduled_turns"] = report["population"] * report["rounds"]
@@ -271,7 +277,8 @@ def run_job(job, state, args, profile, deadline, env):
     result = {"stdout_sha256": sha(outfile)}
     if is_case:
         report = read(outfile)
-        result = {"case": case_summary(report["cases"][0]), "budget": report["budget"], "summary": report["summary"]}
+        result = {"case": case_summary(report["cases"][0]), "budget": report["budget"], "summary": report["summary"],
+                  **{key: report[key] for key in ("manifest_sha256", "support_sha256", "runtime_sha256", "sampling")}}
         write_new(folder / "report.private.json", report)
     elif job.get("kind") == "study":
         result = study_summary(read(outfile))
@@ -349,6 +356,12 @@ def run(args):
     if not args.offline and sha(args.weights) != profile["weight_sha256"]:
         raise ValueError("Model weights differ from the pinned checkpoint")
     jobs = control_jobs() + ([] if args.offline else live_jobs())
+    if args.only:
+        requested = set(args.only)
+        if not requested <= {job["id"] for job in jobs}:
+            raise ValueError("Requested job is outside the selected campaign")
+        requested.update(job["admission"] for job in jobs if job["id"] in requested and "admission" in job)
+        jobs = [job for job in jobs if job["id"] in requested]
     plan = json.loads(json.dumps({"source_revision": git("rev-parse", "HEAD").decode().strip(), "profile": profile,
                                  "server_sha256": None if args.offline else sha(args.server), "jobs": jobs,
                                  "archive": str(args.allocation_archive), "reference_audit": args.reference_audit}))
@@ -413,6 +426,7 @@ def main():
     parser.add_argument("--allocation-archive", type=Path)
     parser.add_argument("--reference-audit", action="store_true")
     parser.add_argument("--offline", action="store_true")
+    parser.add_argument("--only", action="append", help="Run a named job in a separate campaign state")
     parser.add_argument("--summarize", action="store_true")
     parser.add_argument("--seconds", type=int, default=4500)
     args = parser.parse_args()
