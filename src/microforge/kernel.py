@@ -11,6 +11,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from time import monotonic
 
+from .backend import reply_measurements, request_digest
 from .workspace import parse_json
 
 TERMINAL = {"completed", "cancelled", "failed", "blocked"}
@@ -201,6 +202,7 @@ class Kernel:
                     extra = (schema,)
                 else:
                     complete, extra = self.backend.complete, ()
+                event["request_sha256"] = request_digest(messages, schema)
                 if self.journal_dispatch:
                     event.update(seed=call_seed, schema_requested=schema is not None, inference_requested=True)
                     with closing(self.connect()) as db, db:
@@ -210,6 +212,7 @@ class Kernel:
                 event.update(input_tokens=reply.input_tokens, output_tokens=reply.output_tokens,
                              processed_input_tokens=reply.processed_input_tokens,
                              prompt_seconds=reply.prompt_seconds)
+                event.update(reply_measurements(reply, limit))
                 if getattr(reply, "finish_reason", None) is not None:
                     event["finish_reason"] = reply.finish_reason
                 if reply.output_tokens is not None and reply.output_tokens > limit:

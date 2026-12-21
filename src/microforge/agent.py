@@ -10,6 +10,7 @@ from . import (
     atomic_json, feedback_edits, git_workflow, interfaces, ledger_debit, mutations, observations, range_edits,
     refactor, reporting, retrieval, scaffold, scope_repair, sqlite_accumulator, status_migration, structured_edits,
 )
+from .backend import reply_measurements, request_digest
 from .workspace import Check, parse_edits, patch_for, safe_path, source_context, verify
 
 STRATEGIES = ("baseline", "hybrid", "candidates", "scaffold", "scaffold-candidates", "adaptive", "planned",
@@ -60,6 +61,7 @@ def infer(backend, result, system, prompt, limit, timeout, seed, phase, *, schem
              "output_tokens": None, "reserved_output_tokens": limit}
     result.events.append(event)
     messages = [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
+    event["request_sha256"] = request_digest(messages, schema)
     started = monotonic()
     try:
         if schema is None:
@@ -79,6 +81,7 @@ def infer(backend, result, system, prompt, limit, timeout, seed, phase, *, schem
     event.update(input_tokens=reply.input_tokens, output_tokens=reply.output_tokens,
                  processed_input_tokens=reply.processed_input_tokens,
                  prompt_seconds=reply.prompt_seconds, inference_seconds=monotonic() - started)
+    event.update(reply_measurements(reply, limit))
     recorded = vars(reply).copy()
     if recorded.get("finish_reason") is None:
         recorded.pop("finish_reason", None)
@@ -364,13 +367,12 @@ def run(files, task, backend, argv=(), strategy="baseline", budget=Budget(), see
                 raise ValueError("Candidate makes no changes to the original snapshot")
             patch = patch_for(files, changed)
         except (ValueError, TypeError) as exc:
-            if typed_edits:
-                if isinstance(exc, json.JSONDecodeError):
-                    failure_stage = ("incomplete_generation" if event.get("finish_reason") == "length"
-                                     or ("finish_reason" not in event and used == limit) else "invalid_response_syntax")
-                elif isinstance(exc, range_edits.TargetError):
-                    failure_stage = "invalid_edit_target"
-                event.update(failure_stage=failure_stage, validation_seconds=monotonic() - validation_started)
+            if isinstance(exc, json.JSONDecodeError):
+                failure_stage = ("incomplete_generation" if event["completion_boundary"] == "reported_length"
+                                 else "invalid_response_syntax")
+            elif isinstance(exc, range_edits.TargetError):
+                failure_stage = "invalid_edit_target"
+            event.update(failure_stage=failure_stage, validation_seconds=monotonic() - validation_started)
             detail = str(exc)[:1000]
             repeated_candidate = (adaptive and working is not files and bool(feedback)
                                   and detail == "Candidate makes no changes")
@@ -388,8 +390,7 @@ def run(files, task, backend, argv=(), strategy="baseline", budget=Budget(), see
                 feedback = f"{retained_failure}\nRejected edit: {detail}" if retained_failure else detail
             event.update(status="invalid_edit", detail=detail)
             continue
-        if typed_edits:
-            event.update(edit_applied=True, validation_seconds=monotonic() - validation_started)
+        event.update(edit_applied=True, validation_seconds=monotonic() - validation_started)
         if use_scaffold:
             identity = hashlib.sha256(patch.encode()).digest()
             if identity in seen_patches:
@@ -435,7 +436,7 @@ def run(files, task, backend, argv=(), strategy="baseline", budget=Budget(), see
                     check = repair_check
         event.update(status=check.status, files_changed=len(changed),
                      verification_seconds=monotonic() - check_started)
-        if typed_edits and check.status not in ("passed", "unchecked"):
+        if check.status not in ("passed", "unchecked"):
             event["failure_stage"] = f"public_verifier_{check.status}"
         if check.status in ("passed", "unchecked") and monotonic() <= deadline:
             result.status, result.patch, result.changed = check.status, patch, changed

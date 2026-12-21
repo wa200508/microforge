@@ -2,6 +2,8 @@
 import json
 from time import monotonic
 
+from .backend import reply_measurements, request_digest
+
 
 class RecordedBackend:
     """Checkpoint request reservations and returned usage outside completed case rows."""
@@ -24,7 +26,7 @@ class RecordedBackend:
     def _record(self, complete, messages, limit, timeout, seed, *extra):
         self.attempt += 1
         attempt = {"case": self.case, "attempt": self.attempt, "seed": seed, "reserved_tokens": limit,
-                   "schema_requested": bool(extra)}
+                   "schema_requested": bool(extra), "request_sha256": request_digest(messages, extra[0] if extra else None)}
         self.record(attempt | {"state": "started"})
         started = monotonic()
         try:
@@ -35,6 +37,7 @@ class RecordedBackend:
             raise
         fields = ("input_tokens", "output_tokens", "processed_input_tokens", "finish_reason", "prompt_seconds")
         self.record(attempt | {key: getattr(reply, key, None) for key in fields}
+                    | reply_measurements(reply, limit)
                     | {"state": "returned", "seconds": monotonic() - started})
         return reply
 

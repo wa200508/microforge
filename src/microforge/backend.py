@@ -1,4 +1,5 @@
 """A single inference interface shared by local servers and replay."""
+import hashlib
 import ipaddress
 import json
 import math
@@ -17,6 +18,30 @@ class Reply:
     processed_input_tokens: int | None = None
     prompt_seconds: float | None = None
     finish_reason: str | None = None
+
+
+def request_digest(messages, schema=None):
+    """Identify the input independently of the requested completion limit."""
+    packet = json.dumps({"messages": messages, "schema": schema}, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(packet.encode()).hexdigest()
+
+
+def completion_boundary(reason, tokens, limit):
+    if reason == "length":
+        return "reported_length"
+    if reason == "stop":
+        return "reported_stop"
+    if reason is not None:
+        return "other_reported"
+    return "possible_limit" if tokens is not None and tokens == limit else "unknown"
+
+
+def reply_measurements(reply, limit):
+    reason = getattr(reply, "finish_reason", None)
+    text = getattr(reply, "text", None)
+    return {"completion_boundary": completion_boundary(reason, getattr(reply, "output_tokens", None), limit),
+            "final_reply_chars": len(text) if isinstance(text, str) else None,
+            "empty_final_reply": not text.strip() if isinstance(text, str) else None}
 
 
 class Backend(Protocol):
