@@ -13,7 +13,7 @@ def install(state):
     changed=subprocess.check_output(['git','status','--porcelain','--untracked-files=no'],cwd=ROOT,text=True)
     if changed:raise RuntimeError('Commit source changes before freezing the campaign')
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
-    frozen=state/'source'
+    frozen=state/('source-'+commit[:10])
     if not frozen.exists():operations.command(['git','worktree','add','--detach',str(frozen),commit],cwd=ROOT)
     if subprocess.check_output(['git','rev-parse','HEAD'],cwd=frozen,text=True).strip()!=commit:raise ValueError('FROZEN_CHECKOUT_REVISION_MISMATCH')
     if not (frozen/'.venv').exists():(frozen/'.venv').symlink_to(ROOT/'.venv',target_is_directory=True)

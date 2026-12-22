@@ -35,7 +35,7 @@ MODELS = {
  'qwen8': {'model':'final-qwen3-8b','file':'Qwen3-8B-Q4_K_M.gguf','repo':'Qwen/Qwen3-8B-GGUF',
            'revision':'7c41481f57cb95916b40956ab2f0b139b296d974','sha256':'d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785','gpu_layers':99,'role':'small'},
  'qwen32':{'model':'final-qwen3-32b','file':'Qwen3-32B-Q4_K_M.gguf','repo':'Qwen/Qwen3-32B-GGUF',
-           'revision':'938a7432affaec9157f883a87164e2646ae17555','sha256':'efd971561896866f0e910cce52761ca77b1b138090c7f15fe284676d57d1f689','gpu_layers':28,'role':'reference'},
+           'revision':'938a7432affaec9157f883a87164e2646ae17555','sha256':'efd971561896866f0e910cce52761ca77b1b138090c7f15fe284676d57d1f689','gpu_layers':20,'role':'reference'},
 }
 ARCHITECTURES=('plain','briefing','obligations','candidates','self_review','peer_review',
                'hierarchy','private_team','shared_team','typed_edits')

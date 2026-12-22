@@ -132,7 +132,9 @@ def publish(state):
 def notify(state):
     with (state/'notification.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
-        if (state/'email-sent.json').exists():return
+        if (state/'email-sent.json').exists():
+            if not (state/'published.json').exists():publish(state)
+            return
         status=read(state/'host-status.json')
         if not status.get('simulation_resumed') or status.get('server_override_active'):
             return  # Never claim completion before verified restoration.

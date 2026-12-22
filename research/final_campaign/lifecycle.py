@@ -153,6 +153,9 @@ def run(state,control=False):
                 status['queue_finished']=True;status_write(state,status)
         except BaseException as exc:
             failure=type(exc).__name__+': '+str(exc);status['failure']=failure;status_write(state,status);log(failure)
+            if status.get('server_override_active'):
+                diagnostic=subprocess.run(['docker','logs','--tail','240','llama-cpp'],text=True,capture_output=True,timeout=20)
+                (state/'server-failure.private.log').write_text(diagnostic.stdout+diagnostic.stderr)
         finally:
             if owned:recover(state)
         final=read(state/'host-status.json');final['phase']='control-complete' if control else ('failed' if failure else 'complete')
