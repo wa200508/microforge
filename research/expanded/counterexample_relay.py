@@ -44,9 +44,9 @@ class Limits:
     calls: int
 
 
-DRAFT_LIMIT = Limits(6300, 1500, 10)
-REVIEW_LIMIT = Limits(2600, 660, 6)
-REVISE_LIMIT = Limits(4900, 1170, 9)
+DRAFT_LIMIT = Limits(8192, 1900, 10)
+REVIEW_LIMIT = Limits(3000, 760, 6)
+REVISE_LIMIT = Limits(6400, 1500, 9)
 
 
 @dataclass(frozen=True)
@@ -76,21 +76,26 @@ class ShellBackend(LocalBackend):
 
 
 def command(work, code, seconds):
+    limit = min(25, seconds)
     argv = [*sandbox(work), "--", "/usr/bin/timeout", "--kill-after=1",
-            str(min(25, seconds)), "/bin/bash", "-c", "ulimit -f 4096; " + code]
-    return check_command(work, argv, seconds + 2, output_bytes=5000)
+            str(limit), "/bin/bash", "-c", "ulimit -f 4096; " + code]
+    return check_command(work, argv, limit + 2, output_bytes=5000)
 
 
-def tool(work, call, seconds):
+def validated_commands(calls):
+    commands = {}
     try:
-        fn = call["function"]
-        arguments = json.loads(fn["arguments"])
-        code = arguments["command"]
-        if fn["name"] != "bash" or not isinstance(code, str) or not 1 <= len(code) <= 32000:
-            raise ValueError("Invalid bash call")
+        for call in calls:
+            identity, fn = call["id"], call["function"]
+            arguments = json.loads(fn["arguments"])
+            code = arguments["command"]
+            if (fn["name"] != "bash" or not isinstance(code, str) or not 1 <= len(code) <= 32000
+                    or not isinstance(identity, str) or not identity or identity in commands):
+                return None
+            commands[identity] = code
     except (KeyError, TypeError, ValueError):
-        return {"status": "invalid_tool_call"}
-    return asdict(command(work, code, seconds))
+        return None
+    return commands
 
 
 def durable_record(path, row):
@@ -129,22 +134,29 @@ def phase(directory, files, backend, messages, seed, limits):
         seconds = limits.seconds - (monotonic() - started)
         if remaining <= 0 or seconds <= 2:
             break
-        limit = min(remaining, 4096)
+        limit = remaining
         try:
             reply = tracked.complete(messages, limit, seconds, seed + call_index)
         except (OSError, ValueError, KeyError, IndexError, TypeError):
             interrupted = True
             break
+        write_new(folder / f"reply-{call_index + 1:03d}.private.json", asdict(reply))
         remaining -= reply.output_tokens if reply.output_tokens is not None else limit
+        commands = validated_commands(reply.calls)
+        if commands is None or (not commands and reply.finish_reason == "length"):
+            actions.append({"status": "incomplete_tool_call" if reply.finish_reason == "length" else "invalid_tool_call"})
+            messages = [*messages, {"role": "user", "content":
+                "The last reply was incomplete or invalid. It made no changes. Use a smaller complete bash call."}]
+            continue
         if not reply.calls:
             messages = [*messages, {"role": "assistant", "content": reply.text}]
             break
         messages = [*messages, {"role": "assistant", "content": reply.text, "tool_calls": list(reply.calls)}]
-        for invocation in reply.calls:
+        for identity, code in commands.items():
             left = limits.seconds - (monotonic() - started)
-            outcome = tool(work, invocation, min(25, left - 1)) if left > 2 else {"status": "deadline"}
+            outcome = asdict(command(work, code, left - 1)) if left > 2 else {"status": "deadline"}
             actions.append({"status": outcome["status"], "returncode": outcome.get("returncode")})
-            messages.append({"role": "tool", "tool_call_id": invocation["id"],
+            messages.append({"role": "tool", "tool_call_id": identity,
                              "content": json.dumps(outcome, ensure_ascii=False)})
         write_new(folder / "transcript.private.json", messages)
     write_new(folder / "transcript.private.json", messages)
@@ -176,7 +188,9 @@ def summarize_phase(row):
     attempts = [event for event in events if event["state"] == "started"]
     returned = [event for event in events if event["state"] == "returned"]
     return {"state": row["state"], "seconds": row["seconds"], "calls": len(attempts),
-            "shell_calls": len(row["shell_calls"]), "returned": len(returned),
+            "shell_calls": sum("returncode" in action for action in row["shell_calls"]), "returned": len(returned),
+            "invalid_tool_turns": sum(action["status"] in ("incomplete_tool_call", "invalid_tool_call")
+                                      for action in row["shell_calls"]),
             "tokens": {key: total_known(event.get(key) for event in returned) if len(returned) == len(attempts) else None
                        for key in ("input_tokens", "output_tokens", "processed_input_tokens")},
             "boundaries": [event["completion_boundary"] for event in returned]}
