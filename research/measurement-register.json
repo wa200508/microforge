@@ -199,7 +199,8 @@
         "research/results/daytime-20261220.jsonl",
         "research/results/overnight-20261221.jsonl",
         "research/results/overnight-20261221-review.md",
-        "research/results/overnight-20261221-json-envelope-diagnostic.json"
+        "research/results/overnight-20261221-json-envelope-diagnostic.json",
+        "research/results/overnight-20261221-envelope-replay.json"
       ],
       "claim_level": "observation",
       "scope": "Localized authored targets and live development edits across specified protocol variants.",
@@ -253,7 +254,8 @@
         "research/results/daytime-20261220.jsonl",
         "research/results/overnight-20261221.jsonl",
         "research/results/overnight-20261221-review.md",
-        "research/results/overnight-20261221-json-envelope-diagnostic.json"
+        "research/results/overnight-20261221-json-envelope-diagnostic.json",
+        "research/results/overnight-20261221-envelope-replay.json"
       ],
       "claim_level": "paired_contrast",
       "scope": "Six smoke fixtures with replayed identical replies; JSON repeats at seeds 0-2 and a one-seed block follow-up.",
@@ -813,7 +815,8 @@
         "research/results/daytime-20261220.jsonl",
         "research/results/overnight-20261221.jsonl",
         "research/results/overnight-20261221-review.md",
-        "research/results/overnight-20261221-json-envelope-diagnostic.json"
+        "research/results/overnight-20261221-json-envelope-diagnostic.json",
+        "research/results/overnight-20261221-envelope-replay.json"
       ],
       "claim_level": "observation",
       "scope": "All 310 completed overnight entries, with 298 case trials and 24 binding-arm outcomes, plus existing study records.",

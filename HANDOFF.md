@@ -378,3 +378,15 @@ applied/compiled/judged, and this is not 30 recovered wins. Evidence is
 free-JSON parser; practical advantage over a robust free parser is still
 unmeasured. Resolve that control before interpreting the schema result as
 broader capability or launching more broad parameter sweeps.
+
+The framing-only replay is now complete: extracting the sole code fence
+verbatim recovers 11/30 independently accepted archived repairs, all queue
+cases. Of 21 candidates reaching judging, ten API candidates fail acceptance;
+nine other candidates stop before judging. Original live scores remain
+unchanged. The schema arm had 10/30 passes at these same higher caps.
+`research/results/overnight-20261221-envelope-replay.json` records response
+hashes, the exact intervention and per-case outcomes. This is post-result
+replay evidence, not fresh robust-decoding superiority or 11 new live wins.
+No new inference ran and the simulation was not paused. The research goal
+is to develop a method that closes the smaller-model capability gap;
+the larger-model comparison is a measurement/control, not that method.

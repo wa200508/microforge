@@ -1,0 +1,682 @@
+{
+  "schema": 1,
+  "evidence": "post_result_archived_reply_framing_only_replay",
+  "counts": {
+    "assignments": 30,
+    "diagnostic_passes": 11,
+    "original_passes": 0,
+    "reached_judging": 21,
+    "success": 11,
+    "exhausted": 9,
+    "acceptance_failed": 10
+  },
+  "records": [
+    {
+      "entry_id": "0004-transport-cap-gemma-delayed-retry-s0",
+      "case": "delayed-retry",
+      "seed": 0,
+      "cap": 8192,
+      "original_report_sha256": "5a0a4e2c9162f994efd2fed750a05f2365aaf7879966a297aa0c06ad15f1a85a",
+      "framing_only": [
+        {
+          "before_sha256": "6ca8fe38091d31509e5752da173bd9ee4095eb9a665502c8a0247f6d8f2e389e",
+          "after_sha256": "532c5f4a1f50c49dc79fc3043e8493819ad1446497ba84aa508f69911b238c15"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "failure": null,
+      "attempt_stages": [
+        "passed"
+      ]
+    },
+    {
+      "entry_id": "0012-transport-cap-gemma-delayed-retry-s0",
+      "case": "delayed-retry",
+      "seed": 0,
+      "cap": 4096,
+      "original_report_sha256": "610faa6a48b74443be74e07abcff45bcf9ad37c8e5c6621b06ea15235517f8b2",
+      "framing_only": [
+        {
+          "before_sha256": "6ca8fe38091d31509e5752da173bd9ee4095eb9a665502c8a0247f6d8f2e389e",
+          "after_sha256": "532c5f4a1f50c49dc79fc3043e8493819ad1446497ba84aa508f69911b238c15"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "failure": null,
+      "attempt_stages": [
+        "passed"
+      ]
+    },
+    {
+      "entry_id": "0016-transport-cap-gemma-delayed-retry-s0",
+      "case": "delayed-retry",
+      "seed": 0,
+      "cap": 16384,
+      "original_report_sha256": "23a21831b59ce8d82b8fa8659cb1739da49d53483f101c81f15c18ea2580371f",
+      "framing_only": [
+        {
+          "before_sha256": "4da7b0f84d8365d9553f80af04a4cb799538ef19232516d68d3ae180ca2c4111",
+          "after_sha256": "eb4e5924d57bd0bcbd9547bc585e80ef085f877ec5e24b69f464df7f03860f8d"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "failure": "exhausted",
+      "attempt_stages": [
+        "invalid_implementation_syntax"
+      ]
+    },
+    {
+      "entry_id": "0024-transport-cap-gemma-lease-api-s0",
+      "case": "lease-api",
+      "seed": 0,
+      "cap": 8192,
+      "original_report_sha256": "7ca2ca6b6137434e63e378b87c9795189407d7ff7078e3ee2911ee5e7b0f6a08",
+      "framing_only": [
+        {
+          "before_sha256": "8b968143884da1b7ef232b01306ff1c080712a53bd9e13d84e25bf4d164970d3",
+          "after_sha256": "d4172d3a6ea30f2b5cae465ee6194d75415929352fcb54cb7b74140cbb74e769"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "failure": "exhausted",
+      "attempt_stages": [
+        "invalid_edit_target"
+      ]
+    },
+    {
+      "entry_id": "0028-transport-cap-gemma-lease-api-s0",
+      "case": "lease-api",
+      "seed": 0,
+      "cap": 16384,
+      "original_report_sha256": "6c4408b19c6c72fa94654c2fecfb9e47b5342fa33ca28948728bb376384946e9",
+      "framing_only": [
+        {
+          "before_sha256": "47b84d2347bf6fa104824d43132accf4a26586795ec07f68cd62b7b4d9afa1be",
+          "after_sha256": "a0403a93b662f6e29a63a73b96281d3fb69160b762657be264c5f1eb8c48d6b1"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": false,
+      "agent_status": "unchecked",
+      "acceptance": "failed",
+      "regression": "passed",
+      "failure": "acceptance_failed",
+      "attempt_stages": [
+        "unchecked"
+      ]
+    },
+    {
+      "entry_id": "0045-transport-cap-gemma-lease-api-s0",
+      "case": "lease-api",
+      "seed": 0,
+      "cap": 4096,
+      "original_report_sha256": "85ca4cf827110b3ba5490eae6986461dbd267abaf67d8be171a13d32559dc28b",
+      "framing_only": [
+        {
+          "before_sha256": "54dd5ab67a2f57a004b0d1045d5ad655ddad7b464c42d117595bf65f81d4d3c4",
+          "after_sha256": "4525b2701a48c1b1223d3d86b6449d84dbbc66e2f75effbefe58886110643164"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": false,
+      "agent_status": "unchecked",
+      "acceptance": "failed",
+      "regression": "passed",
+      "failure": "acceptance_failed",
+      "attempt_stages": [
+        "unchecked"
+      ]
+    },
+    {
+      "entry_id": "0060-transport-cap-gemma-delayed-retry-s1",
+      "case": "delayed-retry",
+      "seed": 1,
+      "cap": 8192,
+      "original_report_sha256": "bbe8b1ac3a4c066a470c4257dff6b289a88f4da03c9b9ca22b7e685cfb377325",
+      "framing_only": [
+        {
+          "before_sha256": "66f5a8501b2fef6beff94c8e65e67fea28c0e24d6b951473d7d90cebfedb853a",
+          "after_sha256": "cdb969f17dd61bcadf3c3f782589537b1e2c91b3a2760d1f77943a0559fb4919"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "failure": null,
+      "attempt_stages": [
+        "passed"
+      ]
+    },
+    {
+      "entry_id": "0067-transport-cap-gemma-delayed-retry-s1",
+      "case": "delayed-retry",
+      "seed": 1,
+      "cap": 16384,
+      "original_report_sha256": "3ee28a088ca3f634b97c71bd249c29a37adde8aebefa73f1c52e092565db2f51",
+      "framing_only": [
+        {
+          "before_sha256": "fdca73af800b57f3e059bb520dc653dadf9f11167027078d7c7a96f21b5c59af",
+          "after_sha256": "183da3ee8fb26a0b99e3eef84facfc26bed583c405ef6962eabf210e3a3b605a"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "failure": null,
+      "attempt_stages": [
+        "passed"
+      ]
+    },
+    {
+      "entry_id": "0080-transport-cap-gemma-delayed-retry-s1",
+      "case": "delayed-retry",
+      "seed": 1,
+      "cap": 4096,
+      "original_report_sha256": "dd8d7f089ab3edf5f4d6e1480b0d6240fe4b2880361e6c7fbf556dd043fa49c5",
+      "framing_only": [
+        {
+          "before_sha256": "a0e87eab96c0338a97e562b7766e91b528f8f0831f2716bbb5fd53c7935076b5",
+          "after_sha256": "425d10f325c651e202b8718731590276a55b52d149cefdcb7c4c97ff0e502c91"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "failure": "exhausted",
+      "attempt_stages": [
+        "public_verifier_failed"
+      ]
+    },
+    {
+      "entry_id": "0091-transport-cap-gemma-lease-api-s1",
+      "case": "lease-api",
+      "seed": 1,
+      "cap": 4096,
+      "original_report_sha256": "3953906610f1392ee3f82ee1caa1cbfd4d7ea0fe555d5273662646b37131edd8",
+      "framing_only": [
+        {
+          "before_sha256": "bfbde0b08b8f2de6643c49dbfc7bef889042e388f044e0eef6006163d58dca7e",
+          "after_sha256": "d07086d94186ff657f3de77f97c7a6571ce98928b3404c22f71e92017bd6bebe"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": false,
+      "agent_status": "unchecked",
+      "acceptance": "failed",
+      "regression": "passed",
+      "failure": "acceptance_failed",
+      "attempt_stages": [
+        "unchecked"
+      ]
+    },
+    {
+      "entry_id": "0101-transport-cap-gemma-lease-api-s1",
+      "case": "lease-api",
+      "seed": 1,
+      "cap": 8192,
+      "original_report_sha256": "a4ef260708098dcfeb8aed091657b9629b9fd9519564e475607ce73c4a98b7f5",
+      "framing_only": [
+        {
+          "before_sha256": "c61035de0b561c88ff8d979e8e30c3b62cb64706c32adeb5a149943fc5ccfce7",
+          "after_sha256": "c11618c519097172b7b2f8a363b8cbbadb8b13fce148e8e667f5b74b87857ff6"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": false,
+      "agent_status": "unchecked",
+      "acceptance": "failed",
+      "regression": "passed",
+      "failure": "acceptance_failed",
+      "attempt_stages": [
+        "unchecked"
+      ]
+    },
+    {
+      "entry_id": "0104-transport-cap-gemma-lease-api-s1",
+      "case": "lease-api",
+      "seed": 1,
+      "cap": 16384,
+      "original_report_sha256": "10113d01ed743a076e494417e74284127e491a706a0d8ef93c9bee9197d2a127",
+      "framing_only": [
+        {
+          "before_sha256": "35c423f0cfcdb1fff995e894b3081c15b2bb3c921d0af06daca2172f9dbae40e",
+          "after_sha256": "2cb56f382644ee07b8dd0d0522b83a95cf185c9bfa3dfa6c4cd47f2fe9b67a0c"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": false,
+      "agent_status": "unchecked",
+      "acceptance": "failed",
+      "regression": "passed",
+      "failure": "acceptance_failed",
+      "attempt_stages": [
+        "unchecked"
+      ]
+    },
+    {
+      "entry_id": "0254-transport-cap-gemma-delayed-retry-s2",
+      "case": "delayed-retry",
+      "seed": 2,
+      "cap": 4096,
+      "original_report_sha256": "00035ca5f480fd3e5f1a44e0e9b73b0014caf156cfd4a70d54169995745441e3",
+      "framing_only": [
+        {
+          "before_sha256": "6ca8fe38091d31509e5752da173bd9ee4095eb9a665502c8a0247f6d8f2e389e",
+          "after_sha256": "532c5f4a1f50c49dc79fc3043e8493819ad1446497ba84aa508f69911b238c15"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "failure": null,
+      "attempt_stages": [
+        "passed"
+      ]
+    },
+    {
+      "entry_id": "0266-transport-cap-gemma-delayed-retry-s2",
+      "case": "delayed-retry",
+      "seed": 2,
+      "cap": 8192,
+      "original_report_sha256": "c9ab09fcc90afe0745a7d0d4e22d2a0887099b5d6a1a859ae7583ac07d3d391c",
+      "framing_only": [
+        {
+          "before_sha256": "6ca8fe38091d31509e5752da173bd9ee4095eb9a665502c8a0247f6d8f2e389e",
+          "after_sha256": "532c5f4a1f50c49dc79fc3043e8493819ad1446497ba84aa508f69911b238c15"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "failure": null,
+      "attempt_stages": [
+        "passed"
+      ]
+    },
+    {
+      "entry_id": "0272-transport-cap-gemma-delayed-retry-s2",
+      "case": "delayed-retry",
+      "seed": 2,
+      "cap": 16384,
+      "original_report_sha256": "e2128a9ff486b8e21ae559c2ce4dbab2bf8ee7b26f619f109d8b5420e720e39c",
+      "framing_only": [
+        {
+          "before_sha256": "6ca8fe38091d31509e5752da173bd9ee4095eb9a665502c8a0247f6d8f2e389e",
+          "after_sha256": "532c5f4a1f50c49dc79fc3043e8493819ad1446497ba84aa508f69911b238c15"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "failure": null,
+      "attempt_stages": [
+        "passed"
+      ]
+    },
+    {
+      "entry_id": "0277-transport-cap-gemma-lease-api-s2",
+      "case": "lease-api",
+      "seed": 2,
+      "cap": 16384,
+      "original_report_sha256": "a08c5a6ed905088b0fd178fb84a3b006b86d90fa84029e26f9db79f7a61c1086",
+      "framing_only": [
+        {
+          "before_sha256": "79fa942ccf2dbd31c339158379cb1cf1136b568e5d3db6b948dc821fcceba27a",
+          "after_sha256": "a6d6a69a0a4836092675fd690208c482f12af02b32dc36d21a35eb8fca6fde58"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "failure": "exhausted",
+      "attempt_stages": [
+        "invalid_edit_target"
+      ]
+    },
+    {
+      "entry_id": "0287-transport-cap-gemma-lease-api-s2",
+      "case": "lease-api",
+      "seed": 2,
+      "cap": 8192,
+      "original_report_sha256": "29e757d1c9e25ccb56db6fa1fa2679cfad73de3d57aa6376bce50362ac960113",
+      "framing_only": [
+        {
+          "before_sha256": "bb43950245da04820eb1b9fe7fc7b3cf35efc8d731e1b119588d0a16d8b56633",
+          "after_sha256": "bb25cb73d823ab68b1e770f3a15faf456c393958932ffcd93ddcf0934b01ca20"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "failure": "exhausted",
+      "attempt_stages": [
+        "invalid_operation"
+      ]
+    },
+    {
+      "entry_id": "0290-transport-cap-gemma-lease-api-s2",
+      "case": "lease-api",
+      "seed": 2,
+      "cap": 4096,
+      "original_report_sha256": "b1ddf0dd8dba7b329ef9fd12cc22779d89e94372d43a3b06abbb3ef3ebdcf923",
+      "framing_only": [
+        {
+          "before_sha256": "f48115242e0ab341cfb2fb9e4f3d958e34bf033e178bded1afe49cd0545e33de",
+          "after_sha256": "7f1a26bbc70e9710626ad7aee7bc23bad2736e42f7db768a1037a0229e86e50b"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": false,
+      "agent_status": "unchecked",
+      "acceptance": "failed",
+      "regression": "passed",
+      "failure": "acceptance_failed",
+      "attempt_stages": [
+        "unchecked"
+      ]
+    },
+    {
+      "entry_id": "0298-transport-cap-gemma-delayed-retry-s3",
+      "case": "delayed-retry",
+      "seed": 3,
+      "cap": 16384,
+      "original_report_sha256": "8c703ec9f836ee7a006df1e302c78ea9de31d492eaa8faad06d16b7f89bbf350",
+      "framing_only": [
+        {
+          "before_sha256": "6ca8fe38091d31509e5752da173bd9ee4095eb9a665502c8a0247f6d8f2e389e",
+          "after_sha256": "532c5f4a1f50c49dc79fc3043e8493819ad1446497ba84aa508f69911b238c15"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "failure": null,
+      "attempt_stages": [
+        "passed"
+      ]
+    },
+    {
+      "entry_id": "0310-transport-cap-gemma-delayed-retry-s3",
+      "case": "delayed-retry",
+      "seed": 3,
+      "cap": 8192,
+      "original_report_sha256": "dd5a0376418383b8ea2bbf51ab3ecbf205577bfdcd0f4a5c5040b9789530a9e1",
+      "framing_only": [
+        {
+          "before_sha256": "bcec229969e58ca61f2b70fb10efca7ed1146585907ba20fd6d2a10b0b6dff29",
+          "after_sha256": "639ac4e9322b942afb739fd58f0165963fab7bc9d25c492c0442e13d129cea16"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "failure": null,
+      "attempt_stages": [
+        "passed"
+      ]
+    },
+    {
+      "entry_id": "0316-transport-cap-gemma-delayed-retry-s3",
+      "case": "delayed-retry",
+      "seed": 3,
+      "cap": 4096,
+      "original_report_sha256": "c09be131493a4368207bb0da542c32fdaa0b6e6f46a13fa7262a24c63095d9bb",
+      "framing_only": [
+        {
+          "before_sha256": "6ca8fe38091d31509e5752da173bd9ee4095eb9a665502c8a0247f6d8f2e389e",
+          "after_sha256": "532c5f4a1f50c49dc79fc3043e8493819ad1446497ba84aa508f69911b238c15"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "failure": null,
+      "attempt_stages": [
+        "passed"
+      ]
+    },
+    {
+      "entry_id": "0322-transport-cap-gemma-lease-api-s3",
+      "case": "lease-api",
+      "seed": 3,
+      "cap": 16384,
+      "original_report_sha256": "2a015e2c50f6200979156e10e118f4a6e7fcbbccc7bacaf05f2326bc006b9b66",
+      "framing_only": [
+        {
+          "before_sha256": "c5693ea3673d6469f6294f9a63f574be6e975422993610dee1ab9783eb2af833",
+          "after_sha256": "6b656883bef946fe659593a2803e4e9a1501182258193a14d40757f12f47710f"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": false,
+      "agent_status": "unchecked",
+      "acceptance": "failed",
+      "regression": "passed",
+      "failure": "acceptance_failed",
+      "attempt_stages": [
+        "unchecked"
+      ]
+    },
+    {
+      "entry_id": "0331-transport-cap-gemma-lease-api-s3",
+      "case": "lease-api",
+      "seed": 3,
+      "cap": 8192,
+      "original_report_sha256": "3ca37f4a944679c641f9e23e4fe143a6f9ba86b47c1e3a7d38ba987508113169",
+      "framing_only": [
+        {
+          "before_sha256": "ecda268a98148893843f392b0be37ccdb647e6a359cd82f50ea8d36ef31a3343",
+          "after_sha256": "516dce175453be41c68d91df8cd790841146e5b0a8e1fc74dda4ec1edc9df507"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": false,
+      "agent_status": "unchecked",
+      "acceptance": "failed",
+      "regression": "passed",
+      "failure": "acceptance_failed",
+      "attempt_stages": [
+        "unchecked"
+      ]
+    },
+    {
+      "entry_id": "0344-transport-cap-gemma-lease-api-s3",
+      "case": "lease-api",
+      "seed": 3,
+      "cap": 4096,
+      "original_report_sha256": "2f55718e6557c65698f78a37877935dc2eac71d8eebd844f927ba59d43bcd86a",
+      "framing_only": [
+        {
+          "before_sha256": "b3b635d689d078dcbb18425b724ea60cf3727ffee427c21e4cfb13c7c05e50c9",
+          "after_sha256": "0a0e08eb77379c40c9497401273ad0fb21afbd4099e7ce3429d8d9f8815992ca"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "failure": "exhausted",
+      "attempt_stages": [
+        "invalid_edit_target"
+      ]
+    },
+    {
+      "entry_id": "0346-transport-cap-gemma-delayed-retry-s4",
+      "case": "delayed-retry",
+      "seed": 4,
+      "cap": 16384,
+      "original_report_sha256": "0037b78eb4bc25441b140497e41d607fa033935640fa53e23cfaddb320949462",
+      "framing_only": [
+        {
+          "before_sha256": "ea805529bf80c5e40412267e0979503058dc6f2b9f5c9a60e47eae020b0a15e7",
+          "after_sha256": "4c74e94d555e49af3d5ea05ca983b0110f21578ab67372c873e58b10eb641048"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "failure": "exhausted",
+      "attempt_stages": [
+        "invalid_operation"
+      ]
+    },
+    {
+      "entry_id": "0354-transport-cap-gemma-delayed-retry-s4",
+      "case": "delayed-retry",
+      "seed": 4,
+      "cap": 8192,
+      "original_report_sha256": "7a1ef3768c62d35edf464ae180975fa55c43a2eba8954402aab8043ab2a8becc",
+      "framing_only": [
+        {
+          "before_sha256": "6ca8fe38091d31509e5752da173bd9ee4095eb9a665502c8a0247f6d8f2e389e",
+          "after_sha256": "532c5f4a1f50c49dc79fc3043e8493819ad1446497ba84aa508f69911b238c15"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": true,
+      "agent_status": "passed",
+      "acceptance": "passed",
+      "regression": "passed",
+      "failure": null,
+      "attempt_stages": [
+        "passed"
+      ]
+    },
+    {
+      "entry_id": "0369-transport-cap-gemma-delayed-retry-s4",
+      "case": "delayed-retry",
+      "seed": 4,
+      "cap": 4096,
+      "original_report_sha256": "1663cde79b253edff07762aea492af803b0a17130ab47bc0ec3ef025e76756c7",
+      "framing_only": [
+        {
+          "before_sha256": "ea805529bf80c5e40412267e0979503058dc6f2b9f5c9a60e47eae020b0a15e7",
+          "after_sha256": "4c74e94d555e49af3d5ea05ca983b0110f21578ab67372c873e58b10eb641048"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "failure": "exhausted",
+      "attempt_stages": [
+        "invalid_operation"
+      ]
+    },
+    {
+      "entry_id": "0370-transport-cap-gemma-lease-api-s4",
+      "case": "lease-api",
+      "seed": 4,
+      "cap": 8192,
+      "original_report_sha256": "da3692a0827a2bebb6b1e11acafdd76c749b9fe64cec95907f652d5b9f4d925d",
+      "framing_only": [
+        {
+          "before_sha256": "79fdf16a9f24043a18b1eac33a0d5db27a8a9ff54fa4ac0c892a2b90b32d87db",
+          "after_sha256": "92e243ae6bf6c5035a8e8dafd366b73977ad6908b1e604578135c40da51d1656"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": false,
+      "agent_status": "unchecked",
+      "acceptance": "failed",
+      "regression": "passed",
+      "failure": "acceptance_failed",
+      "attempt_stages": [
+        "unchecked"
+      ]
+    },
+    {
+      "entry_id": "0378-transport-cap-gemma-lease-api-s4",
+      "case": "lease-api",
+      "seed": 4,
+      "cap": 16384,
+      "original_report_sha256": "06d06928719c81e2c39084835f21056b61d79962b56fd1dcf969e147db141465",
+      "framing_only": [
+        {
+          "before_sha256": "d7886014f6c2631a691b0cae06c38dd45bc8c57ff0ed1b873baa3138e4be1731",
+          "after_sha256": "dca0d099babda6985239916b6d77fc8b14a701fd5d357aa0ddd125482cdab7f6"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": false,
+      "agent_status": "unchecked",
+      "acceptance": "failed",
+      "regression": "passed",
+      "failure": "acceptance_failed",
+      "attempt_stages": [
+        "unchecked"
+      ]
+    },
+    {
+      "entry_id": "0384-transport-cap-gemma-lease-api-s4",
+      "case": "lease-api",
+      "seed": 4,
+      "cap": 4096,
+      "original_report_sha256": "9567ae2d1792662a83abfbd289fa4c82d15eee529126f27231f6133e84771d2a",
+      "framing_only": [
+        {
+          "before_sha256": "dce842a6c3298b137a04f158ed611356bb280363ef9808764bd8e5f870b8a189",
+          "after_sha256": "13c89cd52c19e952d2ead6e215c6239e432db18697c4606523462f66d80bb90d"
+        }
+      ],
+      "original_success": false,
+      "diagnostic_success": false,
+      "agent_status": "exhausted",
+      "acceptance": null,
+      "regression": null,
+      "failure": "exhausted",
+      "attempt_stages": [
+        "invalid_edit_target"
+      ]
+    }
+  ],
+  "method": "Extract the sole fenced block verbatim; preserve JSON bytes, generated edit contents and original usage. Replay with original task, strategy, budget, seed, parser flags and independent checks.",
+  "limits": [
+    "No new inference. Original live verdicts are unchanged.",
+    "Diagnostic passes are recovered archived candidates, not fresh successful model trials.",
+    "This control does not compare fresh robust-decoding performance with native schema decoding.",
+    "Only the 30 completed higher-budget free-JSON cap assignments are included."
+  ]
+}

@@ -51,6 +51,17 @@ was changed. This does not establish any recovered repair. The measured
 schema advantage is relative to the existing strict structured-edit parser;
 an advantage over a robust free-decoding baseline remains unmeasured.
 
+The subsequent [framing-only replay](results/overnight-20261221-envelope-replay.json)
+extracts each sole fenced block verbatim and runs the original editor and
+independent checks, preserving generated JSON/edit contents and original live
+verdicts. It recovers **11/30 accepted repairs**, all on the queue task.
+Twenty-one candidates reach judging; ten fail acceptance, all on the API
+task. Nine stop before judging. The original schema-constrained arm passed
+10 of these 30 higher-cap assignments. This post-result replay shows that
+fence handling materially explains the apparent schema advantage on this
+panel; it is not fresh inference, a demonstration that robust free decoding
+is superior, or a new set of live wins. The API semantic failures remain.
+
 The observed cap responses are not a universal threshold, optimum or
 plateau. Baseline scored 4/10 at each of the three larger caps; range blocks
 scored 5/10, then 4/10 and 4/10. Configured caps do not force additional
@@ -99,10 +110,9 @@ child checks are implemented in code; its log retains only the final
 confirmation, rather than three separately timestamped observations.
 The earlier daytime recovery failure remains documented below.
 
-The next discriminating work is to validate and judge the syntax diagnostic's
-recovered archived edits while preserving original live verdicts, then compare
-native schemas with a robust free-decoding baseline on independent repository
-groups. The current
+The framing replay closes the cheap syntax diagnostic. Next, use a robust
+free-decoding control and investigate a concrete semantic failure mechanism,
+then test the resulting procedure on independent tasks. The current
 results support a local transport benefit; they do not establish broad
 repair reliability. No further campaign was launched for this publication.
 
