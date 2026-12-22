@@ -41,6 +41,7 @@ def write_server(state):
                     'jinja = 1\nreasoning-format = deepseek\nreasoning-budget = 1536\n')
     (state/'server-models.ini').write_text('\n'.join(text)+'\n')
     override={'services':{'llama-cpp':{'image':plan['server_image'],
+              'environment':{'GGML_CUDA_DISABLE_FUSION':'1'},
               'command':['--models-preset','/campaign/models.ini','--models-max','1','--host','0.0.0.0','--port','8080','--jinja'],
               'volumes':[f'{state}/server-models.ini:/campaign/models.ini:ro',f'{MODEL_ROOT}:/campaign-models:ro']}}}
     save(state/'compose.override.json',override)
@@ -66,6 +67,8 @@ def server(state,restore=False):
         api(plan,'/v1/chat/completions',{'model':wanted,'messages':[{'role':'user','content':'OK'}],'max_tokens':1,'temperature':0},timeout=240)
         actual=json.loads(command(['docker','inspect','llama-cpp','--format','{{json .Config.Cmd}}']).stdout)
         if actual!=plan['original_server']:raise RuntimeError('ORIGINAL_SERVER_ARGUMENTS_NOT_RESTORED')
+        environment=command(['docker','inspect','llama-cpp','--format','{{json .Config.Env}}']).stdout.encode()
+        if sha(environment)!=plan['original_environment_sha256']:raise RuntimeError('ORIGINAL_SERVER_ENVIRONMENT_NOT_RESTORED')
 
 
 def load_mail():
@@ -97,7 +100,8 @@ def public_export(state):
             'source_inputs':plan['source_inputs'],'asset_inputs':plan['asset_inputs'],
             'queued':summary['queued'],'completed':summary['completed'],'errors':summary['errors'],'pending':summary['pending'],
             'runs':[{'entry':d['entry'],'result':{k:v for k,v in d['result'].items() if k in allowed}} for d in summary['completed_runs']],
-            'failed_runs':[{'entry':d['entry'],'error_type':d['error']['type']} for d in summary['failed_runs']],
+            'failed_runs':[{'entry':d['entry'],'error_type':d['error']['type'],'resources':d['resources']} for d in summary['failed_runs']],
+            'incomplete_runs':summary['incomplete_runs'],
             'groups':summary['groups'],'paired':summary.get('paired',[])}
     text=json.dumps(export,indent=2)+'\n';report=(state/'report.md').read_text()
     _,cfg=load_mail()

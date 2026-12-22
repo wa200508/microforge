@@ -99,6 +99,7 @@ def prepare(state):
           'compose':str(compose),'compose_sha256':sha(compose.read_bytes()),
           'server_image':subprocess.check_output(['docker','inspect','llama-cpp','--format','{{.Image}}'],text=True).strip(),
           'original_server':json.loads(subprocess.check_output(['docker','inspect','llama-cpp','--format','{{json .Config.Cmd}}'],text=True)),
+          'original_environment_sha256':sha(subprocess.check_output(['docker','inspect','llama-cpp','--format','{{json .Config.Env}}'])),
           'worker_script':str(ROOT/'research/final_campaign/study.py')}
     save(state/'plan.json',plan)
     print(json.dumps({'state':str(state),'assignments':len(entries),'cases':list(cases),'controls':'passed'}))

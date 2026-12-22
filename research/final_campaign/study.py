@@ -35,7 +35,7 @@ MODELS = {
  'qwen8': {'model':'final-qwen3-8b','file':'Qwen3-8B-Q4_K_M.gguf','repo':'Qwen/Qwen3-8B-GGUF',
            'revision':'7c41481f57cb95916b40956ab2f0b139b296d974','sha256':'d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785','gpu_layers':99,'role':'small'},
  'qwen32':{'model':'final-qwen3-32b','file':'Qwen3-32B-Q4_K_M.gguf','repo':'Qwen/Qwen3-32B-GGUF',
-           'revision':'938a7432affaec9157f883a87164e2646ae17555','sha256':'efd971561896866f0e910cce52761ca77b1b138090c7f15fe284676d57d1f689','gpu_layers':20,'role':'reference'},
+           'revision':'938a7432affaec9157f883a87164e2646ae17555','sha256':'efd971561896866f0e910cce52761ca77b1b138090c7f15fe284676d57d1f689','gpu_layers':28,'role':'reference'},
 }
 ARCHITECTURES=('plain','briefing','obligations','candidates','self_review','peer_review',
                'hierarchy','private_team','shared_team','typed_edits')
@@ -338,8 +338,17 @@ def asset_inputs(state):
             if p.is_file() and '__pycache__' not in p.parts}
 
 
+def partial_resources(state,e,folder):
+    ledger=Ledger(folder/'requests.private.jsonl',e.get('tokens',65536));totals=Counter(ledger.totals())
+    if e.get('architecture') in ('self_review','peer_review'):
+        identity=f'{e["model_key"]}-{e["case"]}-{e["seed"]}-{e["tokens"]}'
+        if not any(r.get('shared_id')==identity for r in lines(ledger.path)):
+            totals.update(Ledger(state/'shared-drafts'/identity/'requests.private.jsonl',e['tokens']//2).totals())
+    return dict(totals)
+
+
 def summarize(state):
-    plan=read(state/'plan.json');records=[];errors=[];pending=[];groups=defaultdict(Counter)
+    plan=read(state/'plan.json');records=[];errors=[];pending=[];incomplete=[];groups=defaultdict(Counter)
     for e in plan['entries']:
         folder=state/'runs'/e['id']
         if (folder/'done.json').exists():
@@ -347,8 +356,11 @@ def summarize(state):
             key=(e['cohort'],e['model_key'],e.get('architecture',e.get('mode')),e.get('tokens',e.get('population')))
             g=groups[key];g['completed']+=1;g['passed']+=bool(r['success']);g['calls']+=r.get('inference_calls',0)
             g['known_tokens']+=r.get('output_tokens') or 0;g['unknown_token_rows']+=r.get('output_tokens') is None
-        elif (folder/'terminal-error.json').exists():errors.append({'entry':e,'error':read(folder/'terminal-error.json')})
-        else:pending.append(e['id'])
+        elif (folder/'terminal-error.json').exists():
+            errors.append({'entry':e,'error':read(folder/'terminal-error.json'),'resources':partial_resources(state,e,folder)})
+        else:
+            pending.append(e['id']);resources=partial_resources(state,e,folder)
+            if resources.get('calls'):incomplete.append({'entry':e,'resources':resources})
     by_key={(d['entry']['model_key'],d['entry']['architecture'],d['entry']['case'],d['entry']['seed'],d['entry']['tokens']):d
             for d in records if d['entry']['kind']=='repair'}
     paired=[]
@@ -376,7 +388,7 @@ def summarize(state):
                                'exploratory_family_bootstrap_95':interval})
     summary={'schema':1,'queued':len(plan['entries']),'completed':len(records),'errors':len(errors),'pending':len(pending),
              'completed_runs':records,'failed_runs':errors,'pending_ids':pending,
-             'groups':[{'key':k,**v} for k,v in groups.items()],'paired':paired}
+             'groups':[{'key':k,**v} for k,v in groups.items()],'paired':paired,'incomplete_runs':incomplete}
     save(state/'summary.json',summary)
     text=['# Final architecture campaign','',f'{len(records)}/{len(plan["entries"])} completed; {len(errors)} execution errors; {len(pending)} pending.','',
           'Exploratory architecture validation; repeated seeds and task variants do not establish held-out parity. Costs include failed attempts; unknown usage remains unknown.','',
@@ -399,6 +411,12 @@ def summarize(state):
            'Completion rule: execute the frozen finite queue; never continue until a favorable result. '
            'Report budget responses as observed points with per-family outcomes. A highest-budget failure does not establish that no larger budget can work. '
            'These workflow bundles do not isolate every mechanism. Distillation, learned routing, training new weights, different quantizations and frontier-model parity remain untested.']
+    incomplete_costs=Counter()
+    for row in [*errors,*incomplete]:incomplete_costs.update(row['resources'])
+    text+=['',f'Execution-error/incomplete assignments: {len(errors)+len(incomplete)} with logged work; '
+           f'{incomplete_costs["calls"]} logical calls, {incomplete_costs["known_output_tokens"]} known output tokens, '
+           f'{incomplete_costs["unknown_requests"]} unknown requests, {incomplete_costs["charged_tokens"]} conservatively charged tokens. '
+           'These costs remain in the export even though the assignments cannot establish a correctness contrast.']
     (state/'report.md').write_text('\n'.join(text)+'\n')
     return summary
 

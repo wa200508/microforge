@@ -75,7 +75,7 @@ def calibration(state):
         metadata=next(m for m in ops.api(plan,'/v1/models')['data'] if m['id']==model)
         count=metadata.get('meta',{}).get('n_params')
         if not count or (key!='qwen32' and count>12_000_000_000):raise RuntimeError('MODEL_SIZE_CONTROL_FAILED:'+key)
-        rows[key]={'n_params':count,'metadata':metadata,'seconds_including_load':time.monotonic()-started,
+        rows[key]={'n_params':count,'metadata':metadata,'runtime_environment':{'GGML_CUDA_DISABLE_FUSION':'1'},'seconds_including_load':time.monotonic()-started,
                    'tool_usage':tool.get('usage'),'schema_usage':structured.get('usage'),'timings':tool.get('timings')}
         save(state/'calibration.partial.json',rows);log('Protocol and parameter controls passed: '+key)
     save(marker,rows);return rows
