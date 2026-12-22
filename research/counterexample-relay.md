@@ -1,0 +1,85 @@
+# Executable counterexample handoffs
+
+A second agent earns its place by producing a reproducible counterexample
+that helps the engineer ship a verified repair. This experiment compares
+independent review with self-review on the same initial candidate. Both
+use the same conventional shell tool, editable checkout, local model, and
+independent judge. The task is a working code change.
+
+## Comparison
+
+1. A common engineer inspects the repository and implements an initial
+   candidate. Charge this draft to both comparison arms.
+2. The original engineer reviews its candidate in one arm. The other
+   arm gives a separate reviewer the task and identical candidate, with
+   a fresh context. It can inspect the code and run distinguishing tests.
+3. Both reviewers work in private copies. The only admissible handoff is
+   a Python assertion script that fails in a clean copy of the draft.
+   The engineer sees its actual failure output. Review changes to the
+   application do not enter the revision workspace.
+4. The original engineer's conversation and candidate seed both revisions.
+   Rerun the same admitted script on the revision. Independently judge the
+   draft and both final candidates with the pre-existing acceptance and
+   regression commands. The judge files are inaccessible to the model.
+
+The shared draft reserves 6,300 generated tokens and 10 calls. Each arm
+reserves 2,600 tokens and six calls for review and 4,900 tokens and nine
+calls for revision. These are caps, with unused tokens available across
+calls within the phase. Each completion has a ceiling of 4,096 tokens.
+Deadlines also match within each phase. The
+journal stores prompt, uncached prompt, and generated token measurements
+where the server returns them. The shell runs in a restricted Linux
+workspace using bubblewrap. The candidate workspace and transcript of
+each finished phase allow restarting the same trial.
+
+Advance this approach if peer review rescues a failed draft and beats
+self-review on two repositories without regression. A rescued repair
+with a failing-then-passing probe is a mechanism signal. To establish
+whether the probe caused the rescue, repeat the revision from the same
+draft with the probe withheld. An admitted probe or successful public
+smoke check alone carries no credit for an independently solved task.
+
+## Repositories
+
+| Case | Change | Provenance |
+| --- | --- | --- |
+| Quarry | Recover SQLite imports and receipt publication across interrupted stages | [Development manifest](../benchmarks/expanded/quarry-recovery.json) |
+| Relay | Implement the plugin lifecycle and integrate it with the existing CLI | [Development manifest](../benchmarks/expanded/relay-plugins.json) |
+| attrs | Repair recursive conversion of weak-reference proxies | [Upstream issue and change](https://github.com/python-attrs/attrs/pull/1678) |
+| Click | Add invocation-scoped context settings alongside terminal color behavior | [Upstream issue and change](https://github.com/pallets/click/pull/3896) |
+
+The two upstream cases use pinned package sources, tests, and documentation
+with the project's license. They use dependency-free adaptations of the
+maintainers' tests as independent judges. The stock source fails each
+acceptance check and passes regression. The corresponding upstream reference
+passes both. Only the starting snapshot and the ordinary regression smoke
+test are visible to the model. The public upstream tasks are architecture
+validation, with formal held-out evaluation reserved for an owner-controlled
+suite. [Upstream notices](transfer/NOTICE)
+
+## Run
+
+Use Linux with bubblewrap, Python 3.11 or later, and a local llama.cpp
+endpoint providing OpenAI-style function calls. Use a single model and
+slot for a run. For example, start a quantized checkpoint with native
+tool calling and reasoning enabled.
+
+```sh
+llama-server -m /path/to/model.gguf --alias local-coder \
+  --host 127.0.0.1 --port 18094 -ngl 0 -t 2 -c 16384 -np 1 \
+  --no-repack --cache-ram 0 --jinja --reasoning on \
+  --reasoning-format deepseek --reasoning-budget 512
+```
+
+Provide a profile with `model`, `weight_sha256`, `temperature`, and
+`endpoint`, plus the exact checkpoint, quantization, and backend details.
+Use the same seed and a fresh state directory for each checkpoint. Keep
+these directories private because they contain code and model traces.
+
+```sh
+python research/transfer/stage.py /private/transfer --archives /private/archives
+PYTHONPATH=src python research/expanded/counterexample_relay.py \
+  --state /private/results --profile /private/model.json \
+  --weights /path/to/model.gguf --seed 29 \
+  /private/transfer/attrs/manifest.json /private/transfer/click/manifest.json
+```

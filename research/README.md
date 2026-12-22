@@ -19,6 +19,8 @@ The [swarm scaling review](swarm-scaling.md) audits live populations,
 reviews published scaling curves, and specifies peer-interaction controls.
 The [capability campaign](capability-campaign.md) starts with permissive
 local references and fresh generation under the frozen evidence gate.
+The [executable handoff study](counterexample-relay.md) compares
+self-review with a fresh investigator on independently judged repairs.
 The [causal collaboration study](causal-collaboration.md) compares an
 independent investigator with single-reviewer evidence controls.
 The [prediction study](prediction-study.md) evaluates model predictions
