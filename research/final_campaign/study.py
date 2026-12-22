@@ -166,7 +166,7 @@ def run_architecture(plan,e,directory,manifest):
     phases=[]
     def work(name,files,messages,allocation=None,seed_offset=0,keep_probe=False):
         row,candidate=phase(directory/name,files,backend,messages,e['seed']+seed_offset,
-                            Limits(max(1,min(allocation or ledger.remaining,ledger.remaining)),7200,48))
+                            Limits(max(1,min(allocation or ledger.remaining,ledger.remaining)),21600,48))
         phases.append({'name':name,'state':row['state'],'candidate_sha256':digest(candidate)})
         return row,protect(candidate,original,keep_probe)
     def public(files):
@@ -184,7 +184,7 @@ def run_architecture(plan,e,directory,manifest):
         if planner_path.exists():proposal=read(planner_path)
         else:
             reply=backend.complete_structured(task_packet('Derive checkable obligations and at most three implementation steps from the public task and source. '
-                   'Name files for each step. Do not invent facts.\n'+briefing(original,case['task'])),min(4096,e['tokens']//4),7200,e['seed'],PLAN_SCHEMA)
+                   'Name files for each step. Do not invent facts.\n'+briefing(original,case['task'])),min(4096,e['tokens']//4),21600,e['seed'],PLAN_SCHEMA)
             proposal=parse_json(reply.text,permissive=False)
             if not isinstance(proposal,dict) or not isinstance(proposal.get('steps'),list) or not isinstance(proposal.get('obligations'),list):
                 raise ValueError('INVALID_MANAGER_CONTRACT')
@@ -216,7 +216,7 @@ def run_architecture(plan,e,directory,manifest):
         shared_ledger=Ledger(shared/'requests.private.jsonl',e['tokens']//2)
         shared_backend=Backend(plan,e,shared_ledger)
         draft,first=phase(shared/'draft',original,shared_backend,task_packet('Implement the complete task.'),
-                           e['seed'],Limits(e['tokens']//2,7200,24))
+                           e['seed'],Limits(e['tokens']//2,21600,24))
         ledger.shared(key,shared_ledger.totals());first=protect(first,original)
         history=draft['transcript'] if arm=='self_review' else base
         review,reviewed=work('review',first,[*history,{'role':'user','content':
@@ -259,7 +259,7 @@ def run_architecture(plan,e,directory,manifest):
                 return Check(r.status,r.output)
         with patch('microforge.agent.verify',checked):
             r=agent_run(original,case['task'],typed_backend,['python3','_microforge_verify.py'],'constrained-edit',
-                        Budget(attempts=4,context_chars=16000,output_tokens=e['tokens'],seconds=7200,check_seconds=60),
+                        Budget(attempts=4,context_chars=16000,output_tokens=e['tokens'],seconds=21600,check_seconds=60),
                         e['seed'],permissive_json=True,permissive_blocks=True)
         candidate=protect(original|r.changed,original)
         phases.append({'name':'typed_edits','state':r.status,'events':r.events})
@@ -281,7 +281,7 @@ def schedule(cases):
                     random.Random(seed+budget+len(result)).shuffle(methods)
                     for arm in methods:
                         result.append({'kind':'repair','cohort':'architecture','case':case,'model_key':model,
-                                       'architecture':arm,'seed':seed,'tokens':budget,'worker_seconds':7600})
+                                       'architecture':arm,'seed':seed,'tokens':budget,'worker_seconds':22000})
     # Separate fixed-work population study; enough turns to inspect every role even at N=1.
     for model in ('qwen4','qwen8'):
         for seed in SEEDS:
