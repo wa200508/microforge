@@ -90,3 +90,15 @@ PYTHONPATH=src python research/expanded/counterexample_relay.py \
   --weights /path/to/model.gguf --seed 29 \
   /private/transfer/attrs/manifest.json /private/transfer/click/manifest.json
 ```
+
+## Deterministic repository briefing
+
+The first attrs draft consumed its ten calls on repository inspection,
+generated 675 tokens, and changed no files. The existing section index
+retrieved the relevant asdict declaration from the same snapshot without
+inference. This motivated an exploratory comparison that gives the model
+up to 6,000 characters of ranked source before its first tool call. The
+same model, shell, task, seed, draft budgets, and independent judge apply.
+Use `research/expanded/briefed_repair.py` with the same arguments as the
+handoff runner and a separate state directory. Compare the briefed result
+to the original draft, including all prompt processing and tool calls.
