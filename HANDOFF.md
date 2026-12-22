@@ -367,3 +367,14 @@ Gemma/Relay only. Preserve these boundaries before any broader claim.
 
 The run is finished and the simulation is restored. Future live work needs
 a new frozen campaign and the same fully scripted recovery safeguards.
+
+Heading-check qualification: a syntax-only archived-response diagnostic
+found all 30 higher-budget free-JSON cap replies wrapped in Markdown fences.
+Strict JSON decoding rejects every reply; the existing permissive extractor
+recovers an edits object with the requested fields in all 30. No edits were
+applied/compiled/judged, and this is not 30 recovered wins. Evidence is
+`research/results/overnight-20261221-json-envelope-diagnostic.json`. The
+10/60 schema advantage remains the original live result against a strict
+free-JSON parser; practical advantage over a robust free parser is still
+unmeasured. Resolve that control before interpreting the schema result as
+broader capability or launching more broad parameter sweeps.

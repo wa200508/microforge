@@ -41,6 +41,16 @@ targets, invalid implementation syntax and behaviorally incorrect edits.
 Baseline and range comparisons change the edit interface and, for baseline,
 source presentation; they do not isolate native schema enforcement.
 
+A subsequent [syntax-only archived-response diagnostic](results/overnight-20261221-json-envelope-diagnostic.json)
+qualifies the practical interpretation: all 30 free-JSON replies at caps
+4096/8192/16384 start with Markdown fences. Strict `json.loads` rejects them;
+the existing permissive JSON extractor recovers a nonempty `edits` object
+with the requested field names from every reply. No recovered edit was
+applied, compiled, executed or independently judged, and no original verdict
+was changed. This does not establish any recovered repair. The measured
+schema advantage is relative to the existing strict structured-edit parser;
+an advantage over a robust free-decoding baseline remains unmeasured.
+
 The observed cap responses are not a universal threshold, optimum or
 plateau. Baseline scored 4/10 at each of the three larger caps; range blocks
 scored 5/10, then 4/10 and 4/10. Configured caps do not force additional
@@ -89,9 +99,10 @@ child checks are implemented in code; its log retains only the final
 confirmation, rather than three separately timestamped observations.
 The earlier daytime recovery failure remains documented below.
 
-The next discriminating work is an archived-response diagnostic of free
-JSON syntax failures, preserving original live verdicts, followed by a
-predeclared schema comparison on independent repository groups. The current
+The next discriminating work is to validate and judge the syntax diagnostic's
+recovered archived edits while preserving original live verdicts, then compare
+native schemas with a robust free-decoding baseline on independent repository
+groups. The current
 results support a local transport benefit; they do not establish broad
 repair reliability. No further campaign was launched for this publication.
 
