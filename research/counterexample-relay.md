@@ -102,3 +102,19 @@ same model, shell, task, seed, draft budgets, and independent judge apply.
 Use `research/expanded/briefed_repair.py` with the same arguments as the
 handoff runner and a separate state directory. Compare the briefed result
 to the original draft, including all prompt processing and tool calls.
+
+The first self-review probe printed failures and exited successfully, so
+the gate withheld it. A separate diagnostic ran it against the upstream
+fix. It printed failures there too, including a disagreement with the
+specified conversion of proxied collection elements. The self revision
+then used nine calls and again left the application unchanged. Its
+public and regression checks passed and independent acceptance failed.
+
+The fresh peer used its six review calls without producing a probe.
+Without an admitted handoff, both revisions started with the same
+request, seed, and completion cap. The backend returned different first
+tool replies. Preserve the separate runs, and attribute any difference
+in these revisions to the repeat until an intervention has supplied
+different evidence. The briefing arm was moved ahead of the remaining
+development tasks because the unassisted drafts spent their tool calls
+on inspection.
