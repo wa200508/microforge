@@ -124,3 +124,19 @@ produced an independently usable patch. [First live result](expanded/results/cou
 
 The briefing arm was moved ahead of the remaining tasks because the
 unassisted drafts and revisions spent their tool calls on inspection.
+
+The first briefing run retrieved the relevant implementation file before
+the first call. The model spent all ten tool calls inspecting code and
+again left the application unchanged. Public smoke and regression passed
+and acceptance failed. Including the briefing, it processed 6,636 input
+tokens versus 5,441 for the unassisted draft and generated 823 versus
+675. This single trial showed earlier navigation to the right file with
+no improvement in the independently judged result.
+[Briefing result](expanded/results/briefed-repair-attrs-cpu.json)
+
+The next capability comparison gives the 4B and 8B checkpoints the same
+ordinary shell tools, 24 tool turns, 8,192 generated tokens, and 3,000
+seconds per task. Run `briefed_repair.py --chars 0 --max-calls 24
+--seconds 3000` on both upstream manifests with separate states. This arm
+allows longer independent work before spending inference on a peer
+review. Its outcomes will determine whether to expand the handoff trials.
