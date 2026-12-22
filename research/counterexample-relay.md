@@ -22,15 +22,22 @@ independent judge. The task is a working code change.
    draft and both final candidates with the pre-existing acceptance and
    regression commands. The judge files are inaccessible to the model.
 
-The shared draft reserves 6,300 generated tokens and 10 calls. Each arm
-reserves 2,600 tokens and six calls for review and 4,900 tokens and nine
-calls for revision. These are caps, with unused tokens available across
-calls within the phase. Each completion has a ceiling of 4,096 tokens.
-Deadlines also match within each phase. The
+The shared draft reserves 8,192 generated tokens and 10 calls. Each arm
+reserves 3,000 tokens and six calls for review and 6,400 tokens and nine
+calls for revision. A completion can use the phase's entire remaining
+allowance. Deadlines also match within each phase. The
 journal stores prompt, uncached prompt, and generated token measurements
 where the server returns them. The shell runs in a restricted Linux
 workspace using bubblewrap. The candidate workspace and transcript of
 each finished phase allow restarting the same trial.
+
+In the initial Quarry transport pilot at revision `36125bf`, the draft
+hit a 4,096-token ceiling partway through a file-writing tool call. The
+backend returned an incomplete argument that it then rejected when
+the harness carried it forward in chat history. The abort and returned
+usage are retained as a transport failure. The next trial starts from the
+same fixture with the corrected harness and larger completion allowance.
+Malformed calls are now recorded privately and kept out of later requests.
 
 Advance this approach if peer review rescues a failed draft and beats
 self-review on two repositories without regression. A rescued repair

@@ -75,6 +75,7 @@ jobs:
       - run: python research/expanded/swarm_lendline.py
       - run: python research/expanded/swarm_peers.py --check-controls
       - run: python research/expanded/swarm_peer_branch.py --check-controls
+      - run: python research/expanded/check_counterexample_transport.py
       - run: python research/expanded/swarm_citations.py --mode scripted --state "$RUNNER_TEMP/lendline-citation-controls" --invocation-gate --output-tokens 4096 --seconds 960
       - run: python research/expanded/lendline_causal_control.py
       - run: python research/expanded/causal_collaboration.py --case lendline --check-probes --state "$RUNNER_TEMP/lendline-collaboration-control"
