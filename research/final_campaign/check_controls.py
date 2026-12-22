@@ -53,7 +53,12 @@ def checks(state=None):
         save(folder/'host-status.json',{'simulation_resumed':False,'server_override_active':True})
         with patch.object(operations,'load_mail',side_effect=AssertionError('Premature email')):operations.notify(folder)
         save(folder/'email-sent.json',{'status':'accepted_by_smtp'})
-        with patch.object(operations,'load_mail',side_effect=AssertionError('Duplicate email')):operations.notify(folder)
+        with (patch.object(operations,'load_mail',side_effect=AssertionError('Duplicate email')),
+              patch.object(operations,'publish',return_value={}) as publish):
+            operations.notify(folder);publish.assert_called_once()
+        save(folder/'published.json',{'commit':'control'})
+        with (patch.object(operations,'load_mail',side_effect=AssertionError('Duplicate email')),
+              patch.object(operations,'publish',side_effect=AssertionError('Duplicate publication'))):operations.notify(folder)
         if state:
             plan=read(state/'plan.json');manifest=Path(plan['cases']['delayed-retry']['manifest'])
             original=study.snapshot(manifest.parent/'repo');old='if job.key not in self.scheduled:';new='if self.scheduled.get(job.key) is not entry:'

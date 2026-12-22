@@ -52,7 +52,7 @@ if __name__=='__main__':
         operations.command(['systemctl','--user','is-active','--quiet',read(state/'service.json')['guard_timer']])
         operations.command(['systemctl','--user','start',read(state/'service.json')['unit']+'.service'])
     if a.control:
-        plan=read(state/'plan.json');source=Path(plan['frozen_checkout']);unit=read(state/'service.json')['unit']+'-control'
-        operations.command(['systemd-run','--user','--unit='+unit,'--property=KillMode=mixed','--property=TimeoutStopSec=900',
+        plan=read(state/'plan.json');source=Path(plan['frozen_checkout']);unit=read(state/'service.json')['unit']+'-control-'+plan['source_base'][:8]
+        operations.command(['systemd-run','--user','--collect','--unit='+unit,'--property=KillMode=mixed','--property=TimeoutStopSec=900',
           '--setenv=PYTHONPATH='+str(source/'src'),str(source/'.venv/bin/python'),str(source/'research/final_campaign/lifecycle.py'),'--state',str(state),'--control'])
         print('Control running; independent guard is armed:',unit)
