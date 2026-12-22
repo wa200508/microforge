@@ -1,0 +1,193 @@
+{
+  "evidence": "fresh_cpu_development",
+  "case": "upstream-attrs-1678",
+  "seed": 29,
+  "profile": {
+    "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+    "quantization": "Q4_K_M",
+    "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+    "model": "qwen35-4b",
+    "endpoint": "http://127.0.0.1:18094/v1",
+    "temperature": 0.2,
+    "backend_revision": "llama.cpp b13146 ade310008; CPU two threads; 16384 context; one slot; native tool calls and reasoning capped at 512 tokens; slot prompt reuse enabled",
+    "backend_command_sha256": "b2a258d5aa30eb78174382fce65f3b7eb7248b3f5e5a68458a96b948818978e8"
+  },
+  "source_revision": "4e3a6e02207a46a4a9b319739b302bd91835c410",
+  "snapshot_sha256": "5110cda39881e62ce83613556bb542397d6b0b1eab463557e0b236a4f564b330",
+  "manifest_sha256": "bce8247aff9c4a8cc6ca7c707e6bcfc6e248bf96b353dab553bfc482ce5db526",
+  "support_sha256": {
+    "support/attrs_weakref.py": "5170842aa3a00d17fbf66ac2b7d18028713100464ed33eba57829819fd18d50b"
+  },
+  "study_sha256": "278b2960f3efc40faece3e6b57760b0db2ed9a1f90724756a60a8ed99d5ec974",
+  "runtime_sha256": "33ae3e6a76adf5b03e0933177ac195af132574836be92a5222aa101b2dace48d",
+  "limits": {
+    "draft": {
+      "tokens": 8192,
+      "seconds": 1900,
+      "calls": 10
+    },
+    "review": {
+      "tokens": 3000,
+      "seconds": 760,
+      "calls": 6
+    },
+    "revise": {
+      "tokens": 6400,
+      "seconds": 1500,
+      "calls": 9
+    }
+  },
+  "draft": {
+    "state": "finished",
+    "seconds": 199.6206978370003,
+    "calls": 10,
+    "shell_calls": 10,
+    "returned": 10,
+    "invalid_tool_turns": 0,
+    "tokens": {
+      "input_tokens": 24562,
+      "output_tokens": 675,
+      "processed_input_tokens": 5441
+    },
+    "boundaries": [
+      "other_reported",
+      "other_reported",
+      "other_reported",
+      "other_reported",
+      "other_reported",
+      "other_reported",
+      "other_reported",
+      "other_reported",
+      "other_reported",
+      "other_reported"
+    ],
+    "candidate_sha256": "5110cda39881e62ce83613556bb542397d6b0b1eab463557e0b236a4f564b330",
+    "changed_files": [],
+    "checks": {
+      "verify": "passed",
+      "accept": "failed",
+      "regression": "passed"
+    },
+    "success": false
+  },
+  "arms": {
+    "self": {
+      "review": {
+        "state": "finished",
+        "seconds": 539.6618028750004,
+        "calls": 6,
+        "shell_calls": 6,
+        "returned": 6,
+        "invalid_tool_turns": 0,
+        "tokens": {
+          "input_tokens": 44957,
+          "output_tokens": 2103,
+          "processed_input_tokens": 8475
+        },
+        "boundaries": [
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported"
+        ]
+      },
+      "revision": {
+        "state": "finished",
+        "seconds": 270.3406470780001,
+        "calls": 9,
+        "shell_calls": 9,
+        "returned": 9,
+        "invalid_tool_turns": 0,
+        "tokens": {
+          "input_tokens": 78390,
+          "output_tokens": 503,
+          "processed_input_tokens": 5631
+        },
+        "boundaries": [
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported"
+        ]
+      },
+      "probe_admitted": false,
+      "probe_status": "passed",
+      "same_probe_passes_revision": null,
+      "probe_sha256": null,
+      "candidate_sha256": "5110cda39881e62ce83613556bb542397d6b0b1eab463557e0b236a4f564b330",
+      "changed_files": [],
+      "checks": {
+        "verify": "passed",
+        "accept": "failed",
+        "regression": "passed"
+      },
+      "success": false
+    },
+    "peer": {
+      "review": {
+        "state": "finished",
+        "seconds": 77.85875321799995,
+        "calls": 6,
+        "shell_calls": 6,
+        "returned": 6,
+        "invalid_tool_turns": 0,
+        "tokens": {
+          "input_tokens": 6741,
+          "output_tokens": 379,
+          "processed_input_tokens": 1554
+        },
+        "boundaries": [
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported"
+        ]
+      },
+      "revision": {
+        "state": "finished",
+        "seconds": 359.6225097870001,
+        "calls": 9,
+        "shell_calls": 9,
+        "returned": 9,
+        "invalid_tool_turns": 0,
+        "tokens": {
+          "input_tokens": 74848,
+          "output_tokens": 572,
+          "processed_input_tokens": 9762
+        },
+        "boundaries": [
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported"
+        ]
+      },
+      "probe_admitted": false,
+      "probe_status": null,
+      "same_probe_passes_revision": null,
+      "probe_sha256": null,
+      "candidate_sha256": "5110cda39881e62ce83613556bb542397d6b0b1eab463557e0b236a4f564b330",
+      "changed_files": [],
+      "checks": {
+        "verify": "passed",
+        "accept": "failed",
+        "regression": "passed"
+      },
+      "success": false
+    }
+  }
+}

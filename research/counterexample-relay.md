@@ -113,8 +113,14 @@ public and regression checks passed and independent acceptance failed.
 The fresh peer used its six review calls without producing a probe.
 Without an admitted handoff, both revisions started with the same
 request, seed, and completion cap. The backend returned different first
-tool replies. Preserve the separate runs, and attribute any difference
-in these revisions to the repeat until an intervention has supplied
-different evidence. The briefing arm was moved ahead of the remaining
-development tasks because the unassisted drafts spent their tool calls
-on inspection.
+tool replies. Neither revision changed any repository files. Both passed
+public smoke and regression, and both failed independent acceptance. The
+fresh review used 1,554 processed input tokens versus 8,475 in the
+history-retaining review. The eventual revision also consumed resources.
+With the common draft charged to both arms, the totals were 16,757
+processed input and 1,626 generated tokens for peer review, and 19,547
+processed input and 3,281 generated tokens for self-review. Neither arm
+produced an independently usable patch. [First live result](expanded/results/counterexample-relay-attrs-cpu.json)
+
+The briefing arm was moved ahead of the remaining tasks because the
+unassisted drafts and revisions spent their tool calls on inspection.
