@@ -116,3 +116,5 @@ They do not establish a matched CPU/GPU speedup, a model-size response
 curve, or the proposed held-out comparison.
 
 The [held-out protocol](evaluation-protocol.md) states the proposed comparison and success criteria. The initial experiments do not establish an advantage from broader hierarchical decomposition, adaptive selection, additional concurrent inference slots, or retained per-agent KV caches.
+
+The [final architecture campaign](final-campaign.md) defines the finite paired small-model/reference comparison and the independently recoverable execution and notification path. Live campaign state remains outside Git; authored controls are not live-model evidence.

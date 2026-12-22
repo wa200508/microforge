@@ -845,6 +845,75 @@
         "decision_rule": "Run the coverage checker, manually audit conclusions against evidence, and repair measurement gaps before adding a larger empirical claim.",
         "execution_status": "proposal_not_launched"
       }
+    },
+    {
+      "id": "final-architecture-validation",
+      "documents": [
+        "research/counterexample-relay.md",
+        "research/final-campaign.md",
+        "research/larger-branch-review.md",
+        "research/overnight-cpu.md",
+        "research/recheck-campaign.md"
+      ],
+      "evidence": [
+        "research/final_campaign/study.py",
+        "research/final_campaign/prepare.py",
+        "research/final_campaign/check_controls.py",
+        "research/final_campaign/lifecycle.py",
+        "research/final_campaign/operations.py"
+      ],
+      "claim_level": "observation",
+      "scope": "Finite exploratory architecture comparison designed after integration with main; task controls are separate from fresh model outcomes.",
+      "observation": "A larger same-family reference, matched aggregate budgets, broader approaches, and source-family uncertainty are required to answer the stated small-model objective. The executable design supplies these measurements without promising parity.",
+      "not_established": [
+        "A successful architecture, held-out parity, a scaling law, or completion of every proposed research axis.",
+        "Live status and results belong in campaign state and result exports, not this proposal register."
+      ],
+      "next_measurement": {
+        "execution_status": "proposal_not_launched",
+        "axes": [
+          {
+            "name": "aggregate_output_budget",
+            "kind": "quantitative",
+            "levels": [
+              8192,
+              16384,
+              32768
+            ]
+          },
+          {
+            "name": "checkpoint_parameters_billions",
+            "kind": "quantitative",
+            "levels": [
+              4,
+              8,
+              32
+            ]
+          },
+          {
+            "name": "workflow",
+            "kind": "categorical",
+            "levels": [
+              "plain",
+              "briefing",
+              "obligations",
+              "candidates",
+              "self_review",
+              "peer_review",
+              "hierarchy",
+              "private_team",
+              "shared_team",
+              "typed_edits"
+            ]
+          }
+        ],
+        "controls": [
+          "Freeze source, checkpoints, task assets, budgets, schedule, and judges before inference.",
+          "Stock fails acceptance; authored reference passes. Separate cohorts, execution errors, unknown costs, and repeated seeds.",
+          "Verify independent server/simulation recovery and reuse Thea private mail configuration without publishing addresses."
+        ],
+        "decision_rule": "Complete the finite authorized queue or stop explicitly for persistent infrastructure failure. Report paired per-family outcomes and costs at every budget; no continuation until a favorable result and no generalization claim without owner-held evidence."
+      }
     }
   ]
 }
