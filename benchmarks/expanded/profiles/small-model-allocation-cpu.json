@@ -1,0 +1,20 @@
+{
+  "role": "development",
+  "evidence": "cpu",
+  "api": "openai",
+  "endpoint": "http://127.0.0.1:18082/v1",
+  "backend_revision": "llama.cpp b13146 ade310008, CPU two threads, 16384 context, one slot, reasoning budget 1536, prompt caching and repacking off",
+  "temperature": 0.2,
+  "workers": 1,
+  "private_trace": true,
+  "case_ids": ["delayed-retry", "lease-api"],
+  "budget": {"attempts": 1, "context_chars": 8000, "output_tokens": 4096, "seconds": 900, "check_seconds": 30},
+  "arms": [
+    {"strategy": "baseline", "seed": 29, "attempts": 1},
+    {"strategy": "baseline", "seed": 29, "attempts": 2}
+  ],
+  "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+  "model": "qwen35-4b",
+  "quantization": "Q4_K_M",
+  "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+}

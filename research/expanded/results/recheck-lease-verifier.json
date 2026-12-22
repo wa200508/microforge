@@ -1,0 +1,9 @@
+{
+  "evidence": "same_candidate_public_verifier_comparison",
+  "new_inference_calls": 0,
+  "original_public": "passed",
+  "operation_boundary_public": "failed",
+  "independent_acceptance": "failed",
+  "candidate_sha256": "033c9c29a89e8ea3bef078c29ac37dc9e1914d3c318bf82d326c645d868fb376",
+  "same_task_acceptance_and_regression_commands": true
+}

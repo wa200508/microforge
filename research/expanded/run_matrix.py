@@ -40,7 +40,16 @@ def runtime():
 
 
 def arm_budget(plan, arm):
-    return plan["budget"] | {key: arm[key] for key in ("output_tokens",) if key in arm}
+    return plan["budget"] | {key: arm[key] for key in ("output_tokens", "attempts") if key in arm}
+
+
+def arm_directory(arm):
+    name = f"{arm['strategy']}-{arm['seed']}"
+    if "output_tokens" in arm:
+        name += f"-{arm['output_tokens']}t"
+    if "attempts" in arm:
+        name += f"-a{arm['attempts']}"
+    return name
 
 
 def validate(plan):
@@ -53,11 +62,17 @@ def validate(plan):
             or len(set(case_ids)) != len(case_ids)):
         raise ValueError("Case selection must be a list of unique IDs")
     LocalBackend(plan["endpoint"], plan["model"], plan["api"], plan["temperature"])
-    arms = [(arm["strategy"], arm["seed"], arm_budget(plan, arm)["output_tokens"]) for arm in plan["arms"]]
-    if (not arms or len(set(arms)) != len(arms)
-            or any(strategy not in STRATEGIES or type(seed) is not int or seed < 0
-                   or type(tokens) is not int or tokens <= 0 for strategy, seed, tokens in arms)):
-        raise ValueError("Expected unique supported strategy, seed, and output-budget combinations")
+    arms = []
+    for arm in plan["arms"]:
+        budget = Budget(**arm_budget(plan, arm))
+        strategy, seed = arm["strategy"], arm["seed"]
+        if (strategy not in STRATEGIES or type(seed) is not int or seed < 0 or
+                type(budget.output_tokens) is not int or budget.output_tokens <= 0 or
+                type(budget.attempts) is not int or budget.attempts <= 0):
+            raise ValueError("Expected a supported strategy, nonnegative seed, and positive token and attempt budgets")
+        arms.append((strategy, seed, budget.output_tokens, budget.attempts))
+    if not arms or len(set(arms)) != len(arms):
+        raise ValueError("Expected unique strategy, seed, and budget combinations")
     for key in ("checkpoint", "weight_sha256", "backend_revision", "quantization"):
         if not isinstance(plan[key], str) or not plan[key]:
             raise ValueError(f"Missing model or backend metadata: {key}")
@@ -139,8 +154,7 @@ def abandoned_attempts(folder):
 
 def run_arm(manifest, plan, arm, out):
     strategy, seed = arm["strategy"], arm["seed"]
-    suffix = f"-{arm['output_tokens']}t" if "output_tokens" in arm else ""
-    folder = out / f"{strategy}-{seed}{suffix}"
+    folder = out / arm_directory(arm)
     folder.mkdir(mode=0o700, exist_ok=True)
     report = folder / "report.private.json"
     if report.exists():
@@ -205,8 +219,9 @@ def execute(lock_file, manifest, out):
         if suite_identity(manifest, plan["role"], case_ids) != suite:
             raise ValueError("Suite content changed during the run")
         result = run_arm(manifest, plan, arm, out)
+        budget = Budget(**arm_budget(plan, arm))
         rows.append({"strategy": arm["strategy"], "seed": arm["seed"],
-                     "output_budget": arm_budget(plan, arm)["output_tokens"], **result["summary"]})
+                     "output_budget": budget.output_tokens, "attempt_budget": budget.attempts, **result["summary"]})
         if "abandoned_inference" in result:
             rows[-1]["abandoned_inference"] = result["abandoned_inference"]
         print(json.dumps(rows[-1]), flush=True)

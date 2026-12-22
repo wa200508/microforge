@@ -1,0 +1,2470 @@
+{
+  "kind": "historical_metadata_audit",
+  "new_inference_calls": 0,
+  "reports": [
+    {
+      "path": "research/engineering-cycle/results/cpu-qwen3-adaptive-feedback.json",
+      "sha256": "d5bdb8167d1902e6e2606c01c79dbed3c16d8ecb1b9afd46e5b62a5a00327771",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 13,
+      "completion_boundaries": {
+        "unknown": 13
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 5,
+      "public_pass_independent_failure": 3
+    },
+    {
+      "path": "research/engineering-cycle/results/cpu-qwen3-baseline.json",
+      "sha256": "948bc65312157694e1a8d6ab0980c013c90ecab1d1125e32a33702481229f3fc",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 9,
+      "completion_boundaries": {
+        "unknown": 9
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 7,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/cpu-qwen35-adaptive-contracts.json",
+      "sha256": "649dc602dedde320e99366c395242a1340bc17430a47021f5af2f46e1b0fc444",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 14,
+      "completion_boundaries": {
+        "unknown": 14
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 1,
+      "microbench_cases_without_independent_judging": 4,
+      "public_pass_independent_failure": 1
+    },
+    {
+      "path": "research/engineering-cycle/results/cpu-qwen35-adaptive-seed29.json",
+      "sha256": "183b3f6d881a0f6d564d90397b0e3a9fa9e5d7b1b366c610e3b68212a96f8f7c",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 18,
+      "completion_boundaries": {
+        "unknown": 17,
+        "possible_limit": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 1,
+      "microbench_cases_without_independent_judging": 5,
+      "public_pass_independent_failure": 1
+    },
+    {
+      "path": "research/engineering-cycle/results/cpu-qwen35-binding-fix-seed29.json",
+      "sha256": "0b90c29b4fa818d6df5c58e83351301880afcbb6ad1cc6f8671b046b5e4ebb30",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 12,
+      "completion_boundaries": {
+        "unknown": 12
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/cpu-qwen35-binding-fix-seed47.json",
+      "sha256": "059e8d63195ec9b1283ce350f2cacbdce41e24cb1940dc809603d3e1043ff6c6",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 9,
+      "completion_boundaries": {
+        "unknown": 9
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/cpu-qwen35-declarative-full-seed29.json",
+      "sha256": "486984042dd144af0c40a73a0016b9009003f7ad843381ab7a62294ad47fed15",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 15,
+      "completion_boundaries": {
+        "unknown": 15
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 3,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/cpu-qwen35-declarative-json-seed29.json",
+      "sha256": "82e78989f484813635f0323abcb996543150ec0355363e0a51c3879b36210ed6",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 7,
+      "completion_boundaries": {
+        "unknown": 7
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/cpu-qwen35-declarative-seed29.json",
+      "sha256": "5b85f10ad81aaad32aa0c14740a8d1fd90c09bbe7f81254852789195f8ae71bd",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 7,
+      "completion_boundaries": {
+        "unknown": 7
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 1,
+      "microbench_cases_without_independent_judging": 2,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/cpu-qwen35-frozen-seed29.json",
+      "sha256": "5b6ffe6d3575ea8cf3e30fa73376ee816d887284ab0767c68a9196f25b16c831",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 8,
+      "completion_boundaries": {
+        "unknown": 8
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/cpu-qwen35-frozen-seed47.json",
+      "sha256": "5e3d1104953c95ea4c23f75358bf38a3b8aa0b457dca6d9744a424f26f198844",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 9,
+      "completion_boundaries": {
+        "unknown": 9
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/cpu-qwen35-independent-sqlite.json",
+      "sha256": "72f06ff4710eeac1cd433cc7a15479fe721016cb9f76fe23593d716bf84425af",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 3,
+      "completion_boundaries": {
+        "unknown": 3
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 1,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/cpu-qwen35-reference-and-sqlite-seed29.json",
+      "sha256": "81c9821dbcf7e6fb18ed74634b8d5910e533275ffe65d2b6cdcd964d4b3cc523",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 4,
+      "completion_boundaries": {
+        "unknown": 4
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/cpu-qwen35-reliability-seed29.json",
+      "sha256": "25727c216c148d28dd70ea947fba298f3012a6c1a12c73f1d2221d724a8ab2b7",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 9,
+      "completion_boundaries": {
+        "unknown": 9
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/cpu-qwen35-reliability-seed47.json",
+      "sha256": "c3ef3921b63084324714096e24521083a0274a95a576c1bb8a7df6393a70ae6a",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 10,
+      "completion_boundaries": {
+        "unknown": 10
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/cpu-qwen35-seed11-segmented.json",
+      "sha256": "3db4c62c52a0949c643e9490592d7693544491d739b562ab77a0eaf3a82b6514",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 16,
+      "completion_boundaries": {
+        "unknown": 15,
+        "possible_limit": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 2,
+      "microbench_cases_without_independent_judging": 5,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/cpu-qwen35-sqlite-recipes-seed29.json",
+      "sha256": "1a0d380784db2fac389c5df272f599c74f806bcb105b4c51f4b6d7436ac8efab",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/cpu-qwen35-sqlite-recipes-seed47.json",
+      "sha256": "36a1154789a4778adae9e410fea850b7da08a067518b0592c0a90d8ce7b4448b",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 3,
+      "completion_boundaries": {
+        "unknown": 3
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/cpu-qwen35-transport-probe.json",
+      "sha256": "53f0b7ba8b657d9bb538fa19f81793b8aa3d541edcd4cfb89abca32fbbcdd0da",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 6,
+      "completion_boundaries": {
+        "unknown": 6
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 2,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/deterministic-only-engineering.json",
+      "sha256": "afb79f3fc384c1c16ca525511ce37b33f316d279d7ce6200844eed8f518f558d",
+      "declared_evidence": "deterministic",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 7,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/deterministic-queue-seed-0.json",
+      "sha256": "e6dddd3728f978006ed8799f1efc7873207876bcf08578e3bcc5fda4c1a6d153",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/deterministic-queue-seed-1.json",
+      "sha256": "9e4a959aae63c008784a90a36cfb9043faf5faac11b8b27e98167a387589e732",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/deterministic-queue-seed-2.json",
+      "sha256": "20b308c45780dc6fd723e4346f58e4a8478017d7a92fb4ea7e69d51fcd23b95f",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/deterministic-refactor-seed-0.json",
+      "sha256": "08ed93b1b8ca7224f25c38a48048871e0cf7ecde44320e8cb4e7bff4ea3e2a82",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/deterministic-refactor-seed-11.json",
+      "sha256": "460b3873dd259478821521bfe6a80606d1d176ee710059eccc3939688514cbc5",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/replay-qwen35-binding-fix-seed29.json",
+      "sha256": "d2923540989522e3d6d29eeafe7a0868e8c9b14768423076b5adceba4cca839f",
+      "declared_evidence": "replay",
+      "visible_attempt_records": 10,
+      "completion_boundaries": {
+        "unknown": 10
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/replay-qwen35-binding-fix-seed47.json",
+      "sha256": "65585f701d910e1adfd4937561d001aed5f0ba45a4e2dac98718ef8af8f96d0b",
+      "declared_evidence": "replay",
+      "visible_attempt_records": 7,
+      "completion_boundaries": {
+        "unknown": 7
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/replay-qwen35-compact-sqlite.json",
+      "sha256": "143665e4b6f7969694f3e8b4b3af08171d786fc09e76b662823cef4418ed4d97",
+      "declared_evidence": "replay",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/replay-qwen35-declarative-service-binding.json",
+      "sha256": "88743465ff1b40b03d19fb7a00dd4f435d63f6ef61ee716ce04b27d3c2bffb3e",
+      "declared_evidence": "replay",
+      "visible_attempt_records": 7,
+      "completion_boundaries": {
+        "unknown": 7
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/replay-qwen35-declarative-strict-seed29.json",
+      "sha256": "5ba38296e69459f849fd259e4e91f6ea689023bcf383637716da560b349ea13d",
+      "declared_evidence": "replay",
+      "visible_attempt_records": 11,
+      "completion_boundaries": {
+        "unknown": 11
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/replay-qwen35-edit-envelope.json",
+      "sha256": "f26d45ca26fb0dacf403214a6d8e35a931757d2a6112f7aebe432951770e0635",
+      "declared_evidence": "replay",
+      "visible_attempt_records": 3,
+      "completion_boundaries": {
+        "unknown": 3
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 1
+    },
+    {
+      "path": "research/engineering-cycle/results/replay-qwen35-git-and-bound-repair.json",
+      "sha256": "06c784f38dd8d46df6c6398967d2e8cb36e6a466f58f3235e1010675b5acd31a",
+      "declared_evidence": "replay",
+      "visible_attempt_records": 3,
+      "completion_boundaries": {
+        "unknown": 3
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/replay-qwen35-git-lease-repair.json",
+      "sha256": "a57297e0aeaf0b0d3a7f01eac427915f471f2d6d7310171526b717952b99a7f1",
+      "declared_evidence": "replay",
+      "visible_attempt_records": 2,
+      "completion_boundaries": {
+        "unknown": 2
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/replay-qwen35-lease-constructor.json",
+      "sha256": "611d49b748f6f93f98fe393d746dab3e65388dded058d3365e167fc2cefa9396",
+      "declared_evidence": "replay",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/replay-qwen35-port-columns-and-type.json",
+      "sha256": "7b4613a454d338c744ea11382a558fd992dbc2b0ec70428a53690c60b97ed787",
+      "declared_evidence": "replay",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/replay-qwen35-port-inner-order.json",
+      "sha256": "3451b0d7b3f6995b95088314df47138456f6c052c2e36e274917eafbe918a299",
+      "declared_evidence": "replay",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/replay-qwen35-seed11-continued.json",
+      "sha256": "e688924a0568a716e0c60f3c147acac687cce8eb1e947f9caa14b8b368444886",
+      "declared_evidence": "replay",
+      "visible_attempt_records": 12,
+      "completion_boundaries": {
+        "unknown": 11,
+        "possible_limit": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 2,
+      "microbench_cases_without_independent_judging": 3,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/replay-qwen35-seed11-stricter-judges.json",
+      "sha256": "b17267198b33ecd6be5875cdf4bd7baca498a2f4bcc65ad461c1e136ed6cc9ff",
+      "declared_evidence": "replay",
+      "visible_attempt_records": 12,
+      "completion_boundaries": {
+        "unknown": 11,
+        "possible_limit": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 2,
+      "microbench_cases_without_independent_judging": 3,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/replay-qwen35-seed29-composed-repairs.json",
+      "sha256": "61aeef7e311a973c9b02d245ccb3eddbfcae0c61f388033837c5af09854e76e6",
+      "declared_evidence": "replay",
+      "visible_attempt_records": 14,
+      "completion_boundaries": {
+        "unknown": 13,
+        "possible_limit": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 1,
+      "microbench_cases_without_independent_judging": 3,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/replay-qwen35-seed29-stricter-judges.json",
+      "sha256": "43d953feaefebea8ec72aafca645a0a4fca94c9ecd38eb9c7ba063e2d5b6a4a5",
+      "declared_evidence": "replay",
+      "visible_attempt_records": 14,
+      "completion_boundaries": {
+        "unknown": 13,
+        "possible_limit": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 1,
+      "microbench_cases_without_independent_judging": 3,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/replay-qwen35-translation-pair-and-bound.json",
+      "sha256": "70fd73a7177be8de220ca7908dcb997da7da4cb4395585b026e0c1ef0346c1ae",
+      "declared_evidence": "replay",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/engineering-cycle/results/rescore-qwen35-independent-judge-coverage.json",
+      "sha256": "be97e5c00430c91dc3a0dc8c9074e8fe2d65163274101759e5bc66f6977c3841",
+      "declared_evidence": "fixed_patch_rescore",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/adaptive-symbols-authored.json",
+      "sha256": "115a91848077653039549c292954b82b909acee52fa7297955c38dbe8d74aee5",
+      "declared_evidence": "authored_fault_replay",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/authored-module-encodings.json",
+      "sha256": "05985356b8f073df678a0705662cea462b9b9448cb28dc18f972ccce501ddbbd",
+      "declared_evidence": "authored_candidate_replay",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/authored-range-encodings.json",
+      "sha256": "2fc33134a7987a824be246b1c919dcf37f212174fe299c1581c94d9175a52348",
+      "declared_evidence": "authored_candidate_replay",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/authored-symbol-encodings.json",
+      "sha256": "330c4d3633d49f2dc95f54d4a1a46a3c024551f0dfdfecfb8325760f7971a505",
+      "declared_evidence": "authored_candidate_replay",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/call-binding-cpu.json",
+      "sha256": "6bfa127b4690da09cadfde2b95d1e4f58d3631f7663e9c626e4ebc3a78d443ac",
+      "declared_evidence": null,
+      "visible_attempt_records": 8,
+      "completion_boundaries": {
+        "reported_stop": 8
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/capability-screen-fresh-gate-cpu.json",
+      "sha256": "8bdafc70862381ef6ed611953680f1b5da57797af9f610a2fcd5138d985c3e9b",
+      "declared_evidence": null,
+      "visible_attempt_records": 14,
+      "completion_boundaries": {
+        "unknown": 5,
+        "reported_stop": 9
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 5,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/capability-screen-gate-diagnostics.json",
+      "sha256": "b16836c6609836123457e7759af7cdfc83b94d039b66e01a6442d2b2ae661197",
+      "declared_evidence": "post_run_diagnostic",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/capability-screen-reference-cpu.json",
+      "sha256": "340bb240b8623870e16d9018f377c78fd37fc61220848b977553514a81ce0b2f",
+      "declared_evidence": null,
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/causal-collaboration-cpu.json",
+      "sha256": "07579a98df21560373da4dff4da13fae3e02dc37b0a1bf6a817b30e1331bc218",
+      "declared_evidence": null,
+      "visible_attempt_records": 42,
+      "completion_boundaries": {
+        "unknown": 14,
+        "reported_stop": 28
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 14,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/edit-decoding-cpu.json",
+      "sha256": "4f0dc8166b9ff85613c8e34a53d54b1266b4176f0fbb59feed544dd27a0a6260",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 4,
+      "completion_boundaries": {
+        "reported_length": 1,
+        "reported_stop": 3
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 1,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/engineering-transfer-cpu.json",
+      "sha256": "3a9b4e13a55b16d5952a2aa3a44a46912e85ac285dc3ae706ac091b933daac5e",
+      "declared_evidence": null,
+      "visible_attempt_records": 32,
+      "completion_boundaries": {
+        "reported_stop": 30,
+        "reported_length": 2
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 2,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/evidence-authored-controls.json",
+      "sha256": "978900ade2bcfbc3f4ed17e90bd0564aefcfd74f0d54ece7fd29bbe8a4e99221",
+      "declared_evidence": "authored_controls",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/fluxgrid-qwen35-baseline.json",
+      "sha256": "4e380420c112ae69f8e97ab865d9c7d6255d63063427f7dd18513ccd7e22473c",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 1,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/fluxgrid-qwen35-cpu.json",
+      "sha256": "aea78084d97692abe49a29cb1e66b5d166fa11a87ca49e2515438a976dd99359",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/fluxgrid-qwen35-scaffold.json",
+      "sha256": "5c7099e7d7540b51b415fb85fe6ab32bb7e467ce02d44b123004eb8590d1fd52",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/fluxgrid-reference-profile.json",
+      "sha256": "0c5abd3dcc3224e8702ab5c96f5925b2eedfdf6b00454d0c33c6080637da4335",
+      "declared_evidence": "authored_reference",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/fluxgrid-reference-rss.json",
+      "sha256": "a7477d15ce9f2b077c979ec6360f84f76259bf11fe9455f8ce868c1077540897",
+      "declared_evidence": "authored_reference",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/focused-manual-coverage.json",
+      "sha256": "2ca6433768298392c1ce1b71d6c058f449f9460b9bc0f0a2a8fbc17488595305",
+      "declared_evidence": "deterministic_document_retrieval",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-104k-cpu-indexed.json",
+      "sha256": "b39988ca25d6f3c0138001c78f804606d5ae4fa677f501e2f5cbd5ec1f831eef",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 1
+    },
+    {
+      "path": "research/expanded/results/lendline-104k-cpu-scaffold.json",
+      "sha256": "b249deb885921b1c860779b472ad23aadbc0cb683bdf1f47ed06d9cbff4feacc",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-104k-cpu.json",
+      "sha256": "c7fc4027d79d6d8240338e201f7d18fdfa92384ac00d46260b62da5f53588ea3",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-104k-prompt-coverage.json",
+      "sha256": "419f398e0a7d2c7ae73da752ff1ed1f1bc7cbe4e771757344144393f736b2815",
+      "declared_evidence": "deterministic_prompt_coverage",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-bound-cpu.json",
+      "sha256": "0344ebaf950184b679904b26bb942322637d316b825cf04006f73cd54c10bf9a",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 3,
+      "completion_boundaries": {
+        "unknown": 3
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 1
+    },
+    {
+      "path": "research/expanded/results/lendline-boundary-continuation-cpu.json",
+      "sha256": "edff47ea3f8a6123d7432029c27df613643723fdb13747b5dd0a62fe4d231a0b",
+      "declared_evidence": "cpu_diagnostic_continuation",
+      "visible_attempt_records": 10,
+      "completion_boundaries": {
+        "reported_stop": 9,
+        "reported_length": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 1,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-causal-control.json",
+      "sha256": "eeb303e23a53a287217466d3b6edd9195925899d063dc8e2eee7ef539fee03f3",
+      "declared_evidence": "authored_controlled_interventions",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-expiry-cpu-indexed.json",
+      "sha256": "26b4dbff609f2d2c2b5a9ef7a969ecef42524e88d1651d18372da2e12a19ec66",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 2,
+      "completion_boundaries": {
+        "possible_limit": 1,
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 1,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-expiry-cpu-scaffold.json",
+      "sha256": "55365e592fe8f8b66af2db5f60f72840cdfe0ff7d0e4a52f344844a2b2c3fca8",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 2,
+      "completion_boundaries": {
+        "possible_limit": 2
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-expiry-cpu.json",
+      "sha256": "dcda7451f9191a63b0103d03b5249056143432ae7aa956dfa2e31743522f76c6",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-expiry-regression-first-cpu.json",
+      "sha256": "9111cb96d34ca4fe48c8559b3fb334104fdc54e45f860c8efcb714b68c02dee5",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "possible_limit": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-focused-coverage.json",
+      "sha256": "e9322238e88b9d6f3605d94070bf2b0f1e7a596f2add9a14f6cbf9d1a62a533a",
+      "declared_evidence": "deterministic_prompt_coverage",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-focused-cpu.json",
+      "sha256": "20c9b273a9f678ce49277461b5781b0f3206cd1fb172e43b9f740ad816c2715c",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 1
+    },
+    {
+      "path": "research/expanded/results/lendline-index-costs.json",
+      "sha256": "4bf355c14458c521b42bd3a71597a2510568e00fa39657b3f8934c593282cd21",
+      "declared_evidence": "deterministic_retrieval_profile",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-observed-boundaries.json",
+      "sha256": "47d79c23560562de86ad3e3afbc3171941b6fd92620877a8ed5e84a103e6f2a0",
+      "declared_evidence": null,
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-observed-cpu.json",
+      "sha256": "558f39206802a97c5911b451132bd57dda5e37fb2d66a1d8aec11c5c06daae06",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 1
+    },
+    {
+      "path": "research/expanded/results/lendline-qwen35-cpu.json",
+      "sha256": "c5c1630431d1084cdae77e78983a4a6ece39ee711861d9831d0b33f3f20e692b",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-qwen35-indexed.json",
+      "sha256": "e0615acb9dde0d0a7db1cec41fb4fa6b874cd3aa8646b6c343c81a187f8f5055",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 1
+    },
+    {
+      "path": "research/expanded/results/lendline-qwen35-scaffold.json",
+      "sha256": "4da6b76f4321c5501b292b6c7568a3f2628fe252648274c9f127c81838cbaa3b",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-report-binding-replay.json",
+      "sha256": "1bff3ceaf5677a2119942023864fd913f6925ab47a50fd03440e2fc37a415e8e",
+      "declared_evidence": "replay_with_deterministic_binding",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-retrieval.json",
+      "sha256": "3136771dcca6e2544c1cf2301c4086c99ff6c012443af9204a746c6f36ec728b",
+      "declared_evidence": "deterministic_retrieval",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-scale-retrieval.json",
+      "sha256": "f6a5d69700111fa7084fc4d9febad512044449c733b97ac8adf64267506619c4",
+      "declared_evidence": "deterministic_retrieval",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-structural-citations-cpu.json",
+      "sha256": "19baacca84bf26d7d20bae10b2b8ba7aee61a94a25e451e8568d7f0c1b767141",
+      "declared_evidence": "cpu_saved_report_continuation",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-structured-report-cpu.json",
+      "sha256": "a1199ec5387eae77542f1880cee746dbf28e9bc97100d91d544cac1e991347d9",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 4,
+      "completion_boundaries": {
+        "unknown": 4
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 1
+    },
+    {
+      "path": "research/expanded/results/lendline-swarm-citations-cpu.json",
+      "sha256": "e8fdcf9dcc1fc27267562d81937c1e954f5dd0ec513b44b3e4f7091a44bde7ab",
+      "declared_evidence": null,
+      "visible_attempt_records": 13,
+      "completion_boundaries": {
+        "unknown": 5,
+        "reported_stop": 8
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 5,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-swarm-cpu.json",
+      "sha256": "6125bfad0e1726fbdb83d27a6c1bee1d5e4795c8147498cb1e2597d0d0669a27",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 8,
+      "completion_boundaries": {
+        "reported_stop": 7,
+        "reported_length": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 1,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-swarm-evidence-review-cpu.json",
+      "sha256": "6355367ff0ba63f606eef68a6152691d6c93035fa4f9e4a3f8cee089686c2931",
+      "declared_evidence": null,
+      "visible_attempt_records": 4,
+      "completion_boundaries": {
+        "reported_stop": 4
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-swarm-invocation-audit.json",
+      "sha256": "d320b492c72bc60d3636a74ac964984b18decac32834895a24306296c53949b6",
+      "declared_evidence": null,
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/lendline-swarm-mock.json",
+      "sha256": "ea5ed2d164b161ac6caf14babb7688ad62cf3171db07d1aee1fdb49273337497",
+      "declared_evidence": null,
+      "visible_attempt_records": 6,
+      "completion_boundaries": {
+        "unknown": 6
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 6,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/localized-repairs-cpu.json",
+      "sha256": "54e2f4fd6a91f0f002288aeaab7e387d82231e69002707de8b0f91288a52e1f5",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 4,
+      "completion_boundaries": {
+        "possible_limit": 2,
+        "unknown": 2
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/organization-authored-diagnosis-cpu.json",
+      "sha256": "da2b953db93941742b77d353f230c190107f3a15f3ae53921fe899754485e47c",
+      "declared_evidence": "live_worker_with_authored_diagnosis",
+      "visible_attempt_records": 3,
+      "completion_boundaries": {
+        "reported_stop": 3
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/organization-authored-diagnosis-text-cpu.json",
+      "sha256": "12832d2111ee3524acaff1c726e9b293cc9d02cce5567ba86500d9b41d9e4db3",
+      "declared_evidence": "live_worker_with_authored_diagnosis",
+      "visible_attempt_records": 3,
+      "completion_boundaries": {
+        "reported_stop": 3
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/organization-compact-executive-cpu.json",
+      "sha256": "92737729382a7225c0b2e2bbc4b61fdb4f21809158491d16ec6d9937035e40ee",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "reported_stop": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/organization-deterministic-control.json",
+      "sha256": "e9fd894f1b011cf8609e630a8a59f0389478e3a77210e1a5173407bdd07b5b2d",
+      "declared_evidence": "deterministic_only",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/organization-diagnosis-cpu.json",
+      "sha256": "6591bee5cc642f066a0de841823b12e6f154e156108145c31e886e8b680c9f92",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 11,
+      "completion_boundaries": {
+        "reported_stop": 10,
+        "reported_length": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 1,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/organization-diagnosis-scripted.json",
+      "sha256": "e006393dd6b7872d8436be73b4f072efe21affcf5a2bfcf557ed0c35facdefa9",
+      "declared_evidence": "scripted_controls",
+      "visible_attempt_records": 16,
+      "completion_boundaries": {
+        "unknown": 16
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/organization-expression-cpu.json",
+      "sha256": "d3039d354c40ea3923f3f788046c71afa3a09bc55e8533e8466b1a8577a01df0",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 8,
+      "completion_boundaries": {
+        "reported_stop": 8
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/organization-expression-scripted.json",
+      "sha256": "d5af39d87c5ac9e839e112bb67aead02e35a1623f444b821797ce6b427f8762c",
+      "declared_evidence": "scripted_controls",
+      "visible_attempt_records": 12,
+      "completion_boundaries": {
+        "unknown": 12
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/organization-formation-cpu.json",
+      "sha256": "d71632f3cdb644ae3e9ef361bac1c71aa6d4ef815cb0ed80f509b78797fdf0fb",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 11,
+      "completion_boundaries": {
+        "reported_length": 11
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 11,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/organization-line-cpu.json",
+      "sha256": "e36b3a374b0c8ee2295b5a8f967edb9cc448adf6dfdbb5a05ce98fb0115bd5cc",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 10,
+      "completion_boundaries": {
+        "reported_length": 10
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 10,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/organization-scripted.json",
+      "sha256": "53fcad6e97cfa78be57db54c26d4701b6e7d54b65488b1d5ab505763b7199651",
+      "declared_evidence": "scripted_controls",
+      "visible_attempt_records": 24,
+      "completion_boundaries": {
+        "unknown": 24
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/organization-validated-192-cpu.json",
+      "sha256": "aee0593d257dd1c05aa4fc8b31bcbb4d774b61b68d5c251ccda00176aa4b3ade",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 5,
+      "completion_boundaries": {
+        "reported_stop": 4,
+        "reported_length": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 1,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/organization-validated-512-cpu.json",
+      "sha256": "638fdd9fdd3327598b0c59bb6ee7ad425ee3258b3dcfb7a632478535100d6027",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 8,
+      "completion_boundaries": {
+        "reported_length": 3,
+        "reported_stop": 5
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 3,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/organization-validated-scripted.json",
+      "sha256": "4d13795d047262959b26b46d227ebeac7a68c61b4cc0155d67c221f226f9504f",
+      "declared_evidence": "scripted_controls",
+      "visible_attempt_records": 12,
+      "completion_boundaries": {
+        "unknown": 12
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/prediction-study-coverage.json",
+      "sha256": "d7558eedba44533b1bdf624e5980d79e7e3d0596ece35e834420e35de0e3f5d2",
+      "declared_evidence": "post_run_audit_of_fixed_prediction_tables",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/prediction-study-cpu.json",
+      "sha256": "1340da796c7960f1a12f9e72323d61f1d4cc6b88e4b02d7fbb900d7a245ba897",
+      "declared_evidence": null,
+      "visible_attempt_records": 30,
+      "completion_boundaries": {
+        "reported_stop": 30
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/public-verifier-fault-coverage.json",
+      "sha256": "42eedc3703b41f5dc7019b1541e87c48a15158559a5237144f489207d8fd61cb",
+      "declared_evidence": "authored_fault_control",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/relay-adaptive-symbols-cpu.json",
+      "sha256": "013fcdffb231e46113024d57c4f0d9537b7e8199ceef33f509ea0b74c8b89ea2",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 2,
+      "completion_boundaries": {
+        "unknown": 1,
+        "possible_limit": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/relay-continuation-cpu.json",
+      "sha256": "d3cc0fecc031c2fe235c4cda58f7efee1f18dc1aafffb7a7bd77db69cfa6545d",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "possible_limit": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/relay-continuation-ranges-cpu.json",
+      "sha256": "dc0700cd78eb4e43f65b78a59c50e5fe13884580f05a60b39bee6b1e6dde1128",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/relay-continuation-traceback-cpu.json",
+      "sha256": "81ccb7710158127ab5800a1158b5c25250a9863ddb46f7851e57a8e42bc9297c",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/relay-cpu.json",
+      "sha256": "8c55eb89383a314944f0f725135db26dceb47148d3d482dd6e8137d315bc460b",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 1
+    },
+    {
+      "path": "research/expanded/results/relay-localized-range-replay.json",
+      "sha256": "f536e99fe27156b672b39541af6fd53f19db46e6afa6397d413ff19bd06d50ae",
+      "declared_evidence": "fixed_response_replay",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/relay-localized-symbol-replay.json",
+      "sha256": "daf7f2ed08ec8fe25113e7e2a26fdd60d959a7076797fd9751372b6c590d061f",
+      "declared_evidence": "fixed_response_replay",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/relay-module-cpu.json",
+      "sha256": "5be83f3fdb494b4e053b2ada5bf696bd50ef083464568be834be4aef48a1c4f5",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/relay-module-envelope-replay.json",
+      "sha256": "cb57104e551b9124866dc52c5a03ad7ef421232a37dcf74e1154d1e65f174070",
+      "declared_evidence": "recorded_inference_replay",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/relay-public-feedback-authored.json",
+      "sha256": "611a86c462888892d0fb842da94a036c8afdac49787e90b6d81d69c054e4cfa4",
+      "declared_evidence": "authored_fault_control",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/relay-reference-cpu.json",
+      "sha256": "1cc1a653421fbc0380e3a8742d81591faf10cbedc6632be17c92ef6063a400ed",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "possible_limit": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/relay-symbols-cpu.json",
+      "sha256": "af921e30160d3e910b645861ba30a96506708f47a6a422fd9a0c4c422000591e",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/rill-authored-reference-profile.json",
+      "sha256": "5d084b30c0092f29dc64cf8f6a55ec6db54d07ad919001e6f8cc3bbd8a863dd8",
+      "declared_evidence": "authored_reference",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/rill-closure-repair-candidate-profile.json",
+      "sha256": "079a11bec3a8f52a26490c570241f915b3358c1cbde2f9b30ce18b26a453b851",
+      "declared_evidence": "fresh_cpu_generated_candidate",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/rill-closure-repair-cpu.json",
+      "sha256": "d29571749365ca3f3e7ec790c3ad7fbbed4c6bdec7b23493bac6ea843fa94b48",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/rill-closure-repair-replay.json",
+      "sha256": "338f7e425573e3faa017369a0dacc6d04247ce88dac479af12dac5a5bc867ef8",
+      "declared_evidence": "replay",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/rill-cpu-indexed.json",
+      "sha256": "f3fb8822355c957e18fdde65f3c4d678e7c0a3d9601be9a7d56dbd8c9c478dbf",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 1
+    },
+    {
+      "path": "research/expanded/results/rill-cpu-scaffold.json",
+      "sha256": "e46f0a90f46bbd89a1c4f5924e3363bbdd0d8e7e233073f973bb03c29f746106",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/rill-cpu.json",
+      "sha256": "9aa5f8e5d2e393f143daf4b624c33c259f185c575616fdce6a93c3f24be4e978",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/rill-module-cpu.json",
+      "sha256": "d6afb40be9646daf6afee89b7d304c0b78194d42b7c3775636e16098af1f2b38",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/rill-module-envelope-replay.json",
+      "sha256": "4302ca7a4ed022d172b9f7142a67e1a1eb09231a2c4af8e186a487882f387e78",
+      "declared_evidence": "recorded_inference_replay",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/rill-module-normalized-cpu.json",
+      "sha256": "10e04d1cace5842c887d869091464b7a065a18f552068092b430c6bb9c7e0f48",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/rill-qwen15-envelope-replay.json",
+      "sha256": "8e23a3b2445771154b0d06d22a26e4f557de10e31070ea9fc199dccb8e66eaca",
+      "declared_evidence": "recorded_inference_replay",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/rill-reference-cpu.json",
+      "sha256": "fb530ee7ccf2162d221a88b48cabd77f76f0668bdce77da56db33994c41cb3d1",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/rill-symbols-cpu.json",
+      "sha256": "e02dbe64cc1dbcfc588ccce35ea0ad08bf29048ceb1e341f7c5a6c85a630016e",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/rill-symbols-qwen15-cpu.json",
+      "sha256": "789b08bf0ca20d306d672bbb50de2385483d88b7257a04d9ef697d1c6cfe0468",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/rule-predictions-cpu.json",
+      "sha256": "a30b82b22b3c2eb7946bbc73e19b3a944f6c5b78fc858ccbeab9c767b4495d38",
+      "declared_evidence": null,
+      "visible_attempt_records": 8,
+      "completion_boundaries": {
+        "reported_stop": 8
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/rule-predictions-numeric.json",
+      "sha256": "5a65f7c4e892467167ea8e6f66e263c812b2be5f881bd5c54a182f032e0f4215",
+      "declared_evidence": null,
+      "visible_attempt_records": 2,
+      "completion_boundaries": {
+        "reported_stop": 2
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/semantic-expressions-authored.json",
+      "sha256": "93cdbc71d30110023075199e2cef53cf920cbd8fb2437763853b8eb875ce8067",
+      "declared_evidence": "authored_expression_control",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/semantic-expressions-cpu.json",
+      "sha256": "846f49b15f24b55f5d423195393282efa0841945981b7c84e248bc2f62be1ce2",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/small-model-allocation-cpu.json",
+      "sha256": "1ae7e2114d78966d61395b21426f510be7e0b8872a408a7dc3d2b1717cd29af2",
+      "declared_evidence": "fresh_cpu_with_archived_verdict_replay",
+      "visible_attempt_records": 5,
+      "completion_boundaries": {
+        "reported_stop": 3,
+        "reported_length": 2
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/spread-base-cpu-adaptive.json",
+      "sha256": "4876dc6610bb8fa479ac4013ddcd97802df168dd6b0244ca9f546dced18de325",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 2,
+      "completion_boundaries": {
+        "unknown": 2
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 1
+    },
+    {
+      "path": "research/expanded/results/spread-base-cpu-scaffold.json",
+      "sha256": "cad353c25fcaed9f5673d6c6a15cb675fe1843b2fbac878446cdb14981f73807",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 1
+    },
+    {
+      "path": "research/expanded/results/spread-base-cpu.json",
+      "sha256": "9319a048c1dbe12a0865b741d27370cc59f33e54514d19104d7743e21626685b",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/spread-knowledge-cpu.json",
+      "sha256": "167431f92452abd53a251abf8bb13942e81cfde93ff74d770dd892b5809dd6b4",
+      "declared_evidence": null,
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/spread-reference-cpu-scaffold.json",
+      "sha256": "bfeda39ed93300ba249458813fb4ce40a6f791f56e9754068496ba2a5d68a592",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 2,
+      "completion_boundaries": {
+        "unknown": 2
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 1
+    },
+    {
+      "path": "research/expanded/results/spread-reference-cpu.json",
+      "sha256": "d3a7769caac30dac48b71f658a6336ae64ca6f0aacd6d3d1d1ff536178902a18",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/spread-repair-cpu.json",
+      "sha256": "d6e959027b92b8bf83dc3c9ecde632371c7a122cbe793a2c1bc1b9d13caeb5bb",
+      "declared_evidence": null,
+      "visible_attempt_records": 8,
+      "completion_boundaries": {
+        "reported_stop": 8
+      },
+      "paired_check_disagreements": {
+        "public_pass_acceptance_fail": 5
+      },
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/swarm-peers-cpu.json",
+      "sha256": "28aab27b3944858a6c0d7fb97e6dacad6c86bcee8104d3f40662d1c9926e2999",
+      "declared_evidence": null,
+      "visible_attempt_records": 192,
+      "completion_boundaries": {
+        "reported_stop": 192
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/workshop-swarm-cpu-blocks.json",
+      "sha256": "5993a145c1cc2c8de1fe65a6c857200630b7537083e42dca541c379aad4ac94b",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 1,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/workshop-swarm-cpu-json.json",
+      "sha256": "d7f1e376e34df081f74dbdccccfc8b3bdbbdfe41a9b0bdf8537e05f1d61f632e",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 1,
+      "completion_boundaries": {
+        "unknown": 1
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 1,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/workshop-swarm-mock-100.json",
+      "sha256": "7f5977a6122702742fffc451617ed7b044fd7d550ef0dd2d10155bd959c2ac13",
+      "declared_evidence": "mock_authored_reference",
+      "visible_attempt_records": 3,
+      "completion_boundaries": {
+        "unknown": 3
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 3,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/workshop-swarm-mock-3.json",
+      "sha256": "a0bfdb3567ca15d23b8a2b86ae3354f4b2e5a30fbdb82d6a72913a41b7f4352f",
+      "declared_evidence": "mock_authored_reference",
+      "visible_attempt_records": 3,
+      "completion_boundaries": {
+        "unknown": 3
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 3,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/yard-adaptive-symbols-cpu.json",
+      "sha256": "ba1dadb5228a8d38185a29881643d2785781d14d6ba2249ea50f5a5bbceaa9ac",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 2,
+      "completion_boundaries": {
+        "possible_limit": 2
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/yard-authored-scope-transfer.json",
+      "sha256": "edbf277ef0909f39a3c8047cdd7ece6142f9cc5ba538e8f9e2484410796522d0",
+      "declared_evidence": "authored_fault_replay",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/yard-decoding-budget-cpu.json",
+      "sha256": "fa1842770729900d644bbbee159cdd070c784d9c91087cd6b0d25f9fbac0e6ff",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 2,
+      "completion_boundaries": {
+        "reported_length": 2
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 2,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/yard-function-body-cpu.json",
+      "sha256": "a9388f55f0c7a5a9064e2bb5dc8d261adde0883f81616a108d5345ed67aad36a",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/yard-ranges-cpu.json",
+      "sha256": "1398bfacbc8305495c79150d69802a2dbc6b87061bc717302923527805dbc10a",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 2,
+      "completion_boundaries": {
+        "possible_limit": 2
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/expanded/results/yard-report-binding.json",
+      "sha256": "a1e043bd16744b4b0c730c62b125094f31e731ef9ba557be6635aff176310d5d",
+      "declared_evidence": "deterministic_authored_fixture",
+      "visible_attempt_records": 0,
+      "completion_boundaries": {},
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/results/cpu-qwen15-baseline.json",
+      "sha256": "fd8d3e1901becec1a0c1cb8615d72dc90a231bab9cb76e690a209c7ade079e34",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 6,
+      "completion_boundaries": {
+        "unknown": 6
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 3,
+      "public_pass_independent_failure": 2
+    },
+    {
+      "path": "research/results/cpu-qwen15-hybrid.json",
+      "sha256": "cb9314bf8b9f4d20e17213afac237f85bde117445f5beef16e55210062c0af8b",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 6,
+      "completion_boundaries": {
+        "unknown": 6
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 3,
+      "public_pass_independent_failure": 2
+    },
+    {
+      "path": "research/results/cpu-qwen4-baseline.json",
+      "sha256": "2369ab5a7f1ff29d2f73543ca82e99ce8a48be8bd1f33c4ea787ab838fbd6ccc",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 6,
+      "completion_boundaries": {
+        "unknown": 6
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 1,
+      "public_pass_independent_failure": 1
+    },
+    {
+      "path": "research/results/cpu-qwen4-hybrid.json",
+      "sha256": "d81b9f0e37135c4d0e2ec77266f76a512c829c234064ebd1880b66cd85ec4c84",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 6,
+      "completion_boundaries": {
+        "unknown": 6
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 1
+    },
+    {
+      "path": "research/results/kernel-cpu-qwen15.json",
+      "sha256": "bf35c3fc197f91fbf4e042b1f059b474faf1cff828d2766948f1589172d88fc3",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 2,
+      "completion_boundaries": {
+        "unknown": 2
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/results/kernel-cpu-qwen4.json",
+      "sha256": "7e207262affa615de04b9dd9ffa27368e2f0590523dea0be11cc85f410066dde",
+      "declared_evidence": "cpu",
+      "visible_attempt_records": 2,
+      "completion_boundaries": {
+        "unknown": 2
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 0,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/results/kernel-mock-100-active.json",
+      "sha256": "6e113419fa4ff726d4933f9350de1a5d03ee87e9b15bcb113a6aa67b12aa2a20",
+      "declared_evidence": "mock",
+      "visible_attempt_records": 100,
+      "completion_boundaries": {
+        "unknown": 100
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 100,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/results/kernel-mock.json",
+      "sha256": "0bddcc7ddd7a1e82feac689bbbc65f3dd1050433d1ce86d8ad26371cba4439d4",
+      "declared_evidence": "mock",
+      "visible_attempt_records": 2,
+      "completion_boundaries": {
+        "unknown": 2
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 2,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    },
+    {
+      "path": "research/results/microbench-mock.json",
+      "sha256": "9b06ee4af3aa3004d6bc8f6ac3c86626e2de0c3a77a1dcad7978b844e24d912a",
+      "declared_evidence": "mock",
+      "visible_attempt_records": 6,
+      "completion_boundaries": {
+        "unknown": 6
+      },
+      "paired_check_disagreements": {},
+      "length_with_no_model_output_measurement": 0,
+      "attempts_exact_usage_unknown": 6,
+      "microbench_cases_without_independent_judging": 0,
+      "public_pass_independent_failure": 0
+    }
+  ],
+  "denominator": "Files may overlap, so attempt records are kept per source file.",
+  "allocation_replay": {
+    "evidence": "archived_reply_replay",
+    "new_inference_calls": 0,
+    "original_verdicts_reproduced": true,
+    "comparisons": {
+      "delayed-retry": {
+        "same_request_and_seed": true,
+        "same_snapshot": true,
+        "higher_requested_cap": true,
+        "short_reply_reported_length": true,
+        "wide_first_attempt_verified": true,
+        "short_is_strict_prefix": true,
+        "byte_identical_final_replies": false,
+        "confirmed_loss_from_truncation": true
+      },
+      "lease-api": {
+        "same_request_and_seed": true,
+        "same_snapshot": true,
+        "higher_requested_cap": true,
+        "short_reply_reported_length": false,
+        "wide_first_attempt_verified": false,
+        "short_is_strict_prefix": false,
+        "byte_identical_final_replies": true,
+        "confirmed_loss_from_truncation": false
+      }
+    }
+  },
+  "larger_branch": {
+    "source_revision": "45fffd92f11d4e3015cd5039e69ed00e7f74bbae",
+    "hardware": "Tesla P100-PCIE-16GB",
+    "evidence": "archived_deployment_observations",
+    "new_inference_calls": 0,
+    "groups": [
+      {
+        "model": "gemma",
+        "suite": "engineering",
+        "workflow_or_case": "scaffold",
+        "cap": 4096,
+        "attempts_or_encoding": 1,
+        "seconds": 300,
+        "observations": 35,
+        "passed": 4
+      },
+      {
+        "model": "gemma",
+        "suite": "engineering",
+        "workflow_or_case": "baseline",
+        "cap": 4096,
+        "attempts_or_encoding": 1,
+        "seconds": 300,
+        "observations": 35,
+        "passed": 8
+      },
+      {
+        "model": "gemma",
+        "suite": "engineering",
+        "workflow_or_case": "symbols",
+        "cap": 4096,
+        "attempts_or_encoding": 1,
+        "seconds": 300,
+        "observations": 35,
+        "passed": 0
+      },
+      {
+        "model": "gemma",
+        "suite": "engineering",
+        "workflow_or_case": "scaffold",
+        "cap": 8192,
+        "attempts_or_encoding": 1,
+        "seconds": 480,
+        "observations": 35,
+        "passed": 5
+      },
+      {
+        "model": "gemma",
+        "suite": "engineering",
+        "workflow_or_case": "baseline",
+        "cap": 8192,
+        "attempts_or_encoding": 1,
+        "seconds": 480,
+        "observations": 35,
+        "passed": 8
+      },
+      {
+        "model": "gemma",
+        "suite": "engineering",
+        "workflow_or_case": "symbols",
+        "cap": 8192,
+        "attempts_or_encoding": 1,
+        "seconds": 480,
+        "observations": 35,
+        "passed": 0
+      },
+      {
+        "model": "gemma",
+        "suite": "binding",
+        "workflow_or_case": "spread",
+        "cap": 4096,
+        "attempts_or_encoding": "expressions",
+        "seconds": 420,
+        "observations": 5,
+        "passed": 3
+      },
+      {
+        "model": "gemma",
+        "suite": "binding",
+        "workflow_or_case": "spread",
+        "cap": 4096,
+        "attempts_or_encoding": "typed_calls",
+        "seconds": 420,
+        "observations": 5,
+        "passed": 3
+      },
+      {
+        "model": "gemma",
+        "suite": "binding",
+        "workflow_or_case": "relay",
+        "cap": 4096,
+        "attempts_or_encoding": "expressions",
+        "seconds": 420,
+        "observations": 5,
+        "passed": 5
+      },
+      {
+        "model": "gemma",
+        "suite": "binding",
+        "workflow_or_case": "relay",
+        "cap": 4096,
+        "attempts_or_encoding": "typed_calls",
+        "seconds": 420,
+        "observations": 5,
+        "passed": 5
+      },
+      {
+        "model": "mistral",
+        "suite": "binding",
+        "workflow_or_case": "spread",
+        "cap": 4096,
+        "attempts_or_encoding": "expressions",
+        "seconds": 420,
+        "observations": 1,
+        "passed": 0
+      },
+      {
+        "model": "mistral",
+        "suite": "binding",
+        "workflow_or_case": "spread",
+        "cap": 4096,
+        "attempts_or_encoding": "typed_calls",
+        "seconds": 420,
+        "observations": 1,
+        "passed": 0
+      },
+      {
+        "model": "mistral",
+        "suite": "binding",
+        "workflow_or_case": "relay",
+        "cap": 4096,
+        "attempts_or_encoding": "expressions",
+        "seconds": 420,
+        "observations": 1,
+        "passed": 0
+      },
+      {
+        "model": "mistral",
+        "suite": "binding",
+        "workflow_or_case": "relay",
+        "cap": 4096,
+        "attempts_or_encoding": "typed_calls",
+        "seconds": 420,
+        "observations": 1,
+        "passed": 0
+      },
+      {
+        "model": "mistral",
+        "suite": "engineering",
+        "workflow_or_case": "baseline",
+        "cap": 4096,
+        "attempts_or_encoding": 1,
+        "seconds": 300,
+        "observations": 4,
+        "passed": 0
+      },
+      {
+        "model": "mistral",
+        "suite": "engineering",
+        "workflow_or_case": "scaffold",
+        "cap": 4096,
+        "attempts_or_encoding": 1,
+        "seconds": 300,
+        "observations": 4,
+        "passed": 0
+      },
+      {
+        "model": "gemma",
+        "suite": "engineering",
+        "workflow_or_case": "scaffold",
+        "cap": 8192,
+        "attempts_or_encoding": 2,
+        "seconds": 480,
+        "observations": 10,
+        "passed": 5
+      },
+      {
+        "model": "gemma",
+        "suite": "engineering",
+        "workflow_or_case": "adaptive",
+        "cap": 8192,
+        "attempts_or_encoding": 2,
+        "seconds": 480,
+        "observations": 10,
+        "passed": 5
+      },
+      {
+        "model": "gemma",
+        "suite": "smoke",
+        "workflow_or_case": "scaffold",
+        "cap": 4096,
+        "attempts_or_encoding": 1,
+        "seconds": 300,
+        "observations": 30,
+        "passed": 23
+      },
+      {
+        "model": "gemma",
+        "suite": "smoke",
+        "workflow_or_case": "baseline",
+        "cap": 4096,
+        "attempts_or_encoding": 1,
+        "seconds": 300,
+        "observations": 30,
+        "passed": 30
+      }
+    ]
+  }
+}
