@@ -1,0 +1,2051 @@
+{
+  "schema": 1,
+  "method": "Read-only GGUF directory inspection; tensor payloads were not loaded. File hashes, if supplied separately, are not reverified by this tool.",
+  "models": [
+    {
+      "file": "Qwen3-4B-Q4_K_M.gguf",
+      "file_bytes": 2497280256,
+      "gguf_version": 3,
+      "directory_bytes": 5956328,
+      "directory_sha256": "010db535323935faf825f305d0b633592f97d90f56f719cfe19838c60534940c",
+      "data_start": 5956352,
+      "tensor_count": 398,
+      "stored_parameters": 4022468096,
+      "effective_file_bits_per_stored_parameter": 4.966662648702336,
+      "metadata": {
+        "general.architecture": "qwen3",
+        "general.name": "Qwen3 4B Instruct Awq",
+        "qwen3.block_count": 36,
+        "qwen3.context_length": 40960,
+        "qwen3.embedding_length": 2560,
+        "qwen3.feed_forward_length": 9728,
+        "qwen3.attention.head_count": 32,
+        "qwen3.attention.head_count_kv": 8,
+        "qwen3.rope.freq_base": 1000000.0,
+        "qwen3.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+        "qwen3.attention.key_length": 128,
+        "qwen3.attention.value_length": 128,
+        "general.quantization_version": 2,
+        "general.file_type": 15
+      },
+      "parameter_groups": {
+        "other": {
+          "tensors": 145,
+          "parameters": 196096,
+          "storage_bytes": 784384
+        },
+        "token_embedding": {
+          "tensors": 1,
+          "parameters": 388956160,
+          "storage_bytes": 319065600
+        },
+        "attention_matrices": {
+          "tensors": 144,
+          "parameters": 943718400,
+          "storage_bytes": 543006720
+        },
+        "mlp_matrices": {
+          "tensors": 108,
+          "parameters": 2689597440,
+          "storage_bytes": 1628467200
+        }
+      },
+      "tensor_types": {
+        "F32": 145,
+        "Q6_K": 37,
+        "Q4_K": 216
+      },
+      "tensors": [
+        {
+          "name": "token_embd.weight",
+          "gguf_dimensions": [
+            2560,
+            151936
+          ],
+          "logical_shape": [
+            151936,
+            2560
+          ],
+          "elements": 388956160,
+          "ggml_type_id": 14,
+          "ggml_type": "Q6_K",
+          "offset": 10240,
+          "category": "token_embedding",
+          "storage_bytes_including_following_padding": 319065600
+        },
+        {
+          "name": "blk.0.attn_k.weight",
+          "gguf_dimensions": [
+            2560,
+            1024
+          ],
+          "logical_shape": [
+            1024,
+            2560
+          ],
+          "elements": 2621440,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 319075840,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 1474560
+        },
+        {
+          "name": "blk.0.attn_k_norm.weight",
+          "gguf_dimensions": [
+            128
+          ],
+          "logical_shape": [
+            128
+          ],
+          "elements": 128,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 320550400,
+          "category": "other",
+          "storage_bytes_including_following_padding": 512
+        },
+        {
+          "name": "blk.0.attn_norm.weight",
+          "gguf_dimensions": [
+            2560
+          ],
+          "logical_shape": [
+            2560
+          ],
+          "elements": 2560,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 320550912,
+          "category": "other",
+          "storage_bytes_including_following_padding": 10240
+        },
+        {
+          "name": "blk.0.attn_output.weight",
+          "gguf_dimensions": [
+            4096,
+            2560
+          ],
+          "logical_shape": [
+            2560,
+            4096
+          ],
+          "elements": 10485760,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 320561152,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 5898240
+        },
+        {
+          "name": "blk.0.attn_q.weight",
+          "gguf_dimensions": [
+            2560,
+            4096
+          ],
+          "logical_shape": [
+            4096,
+            2560
+          ],
+          "elements": 10485760,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 326459392,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 5898240
+        },
+        {
+          "name": "blk.0.attn_q_norm.weight",
+          "gguf_dimensions": [
+            128
+          ],
+          "logical_shape": [
+            128
+          ],
+          "elements": 128,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 332357632,
+          "category": "other",
+          "storage_bytes_including_following_padding": 512
+        },
+        {
+          "name": "blk.0.attn_v.weight",
+          "gguf_dimensions": [
+            2560,
+            1024
+          ],
+          "logical_shape": [
+            1024,
+            2560
+          ],
+          "elements": 2621440,
+          "ggml_type_id": 14,
+          "ggml_type": "Q6_K",
+          "offset": 332358144,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 2150400
+        },
+        {
+          "name": "blk.0.ffn_down.weight",
+          "gguf_dimensions": [
+            9728,
+            2560
+          ],
+          "logical_shape": [
+            2560,
+            9728
+          ],
+          "elements": 24903680,
+          "ggml_type_id": 14,
+          "ggml_type": "Q6_K",
+          "offset": 334508544,
+          "category": "mlp_matrices",
+          "storage_bytes_including_following_padding": 20428800
+        },
+        {
+          "name": "blk.0.ffn_gate.weight",
+          "gguf_dimensions": [
+            2560,
+            9728
+          ],
+          "logical_shape": [
+            9728,
+            2560
+          ],
+          "elements": 24903680,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 354937344,
+          "category": "mlp_matrices",
+          "storage_bytes_including_following_padding": 14008320
+        },
+        {
+          "name": "blk.0.ffn_norm.weight",
+          "gguf_dimensions": [
+            2560
+          ],
+          "logical_shape": [
+            2560
+          ],
+          "elements": 2560,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 368945664,
+          "category": "other",
+          "storage_bytes_including_following_padding": 10240
+        },
+        {
+          "name": "blk.0.ffn_up.weight",
+          "gguf_dimensions": [
+            2560,
+            9728
+          ],
+          "logical_shape": [
+            9728,
+            2560
+          ],
+          "elements": 24903680,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 368955904,
+          "category": "mlp_matrices",
+          "storage_bytes_including_following_padding": 14008320
+        }
+      ],
+      "embedding_tied_in_file": true,
+      "theoretical_f16_kv_bytes_at_32768_tokens": 4831838208,
+      "full_tensor_directory_sha256": "0489080c9dc085da27d4fe5a58f81274ebbe578970305e399006a81fd785f5ca",
+      "tensor_index_scope": "Representative tensors; use --full-index for every tensor."
+    },
+    {
+      "file": "Qwen3-8B-Q4_K_M.gguf",
+      "file_bytes": 5027783488,
+      "gguf_version": 3,
+      "directory_bytes": 5956403,
+      "directory_sha256": "4cb90edb0fddb280feb0bccedc8805a5052a55bd28a0411f012a20142432dc0b",
+      "data_start": 5956416,
+      "tensor_count": 399,
+      "stored_parameters": 8190735360,
+      "effective_file_bits_per_stored_parameter": 4.910702902260536,
+      "metadata": {
+        "general.architecture": "qwen3",
+        "general.name": "Qwen3 8B Awq Compatible Instruct",
+        "qwen3.block_count": 36,
+        "qwen3.context_length": 40960,
+        "qwen3.embedding_length": 4096,
+        "qwen3.feed_forward_length": 12288,
+        "qwen3.attention.head_count": 32,
+        "qwen3.attention.head_count_kv": 8,
+        "qwen3.rope.freq_base": 1000000.0,
+        "qwen3.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+        "qwen3.attention.key_length": 128,
+        "qwen3.attention.value_length": 128,
+        "general.quantization_version": 2,
+        "general.file_type": 15
+      },
+      "parameter_groups": {
+        "output_projection": {
+          "tensors": 1,
+          "parameters": 622329856,
+          "storage_bytes": 510504960
+        },
+        "other": {
+          "tensors": 145,
+          "parameters": 308224,
+          "storage_bytes": 1232896
+        },
+        "token_embedding": {
+          "tensors": 1,
+          "parameters": 622329856,
+          "storage_bytes": 350060544
+        },
+        "attention_matrices": {
+          "tensors": 144,
+          "parameters": 1509949440,
+          "storage_bytes": 868810752
+        },
+        "mlp_matrices": {
+          "tensors": 108,
+          "parameters": 5435817984,
+          "storage_bytes": 3291217920
+        }
+      },
+      "tensor_types": {
+        "Q6_K": 37,
+        "F32": 145,
+        "Q4_K": 217
+      },
+      "tensors": [
+        {
+          "name": "output.weight",
+          "gguf_dimensions": [
+            4096,
+            151936
+          ],
+          "logical_shape": [
+            151936,
+            4096
+          ],
+          "elements": 622329856,
+          "ggml_type_id": 14,
+          "ggml_type": "Q6_K",
+          "offset": 0,
+          "category": "output_projection",
+          "storage_bytes_including_following_padding": 510504960
+        },
+        {
+          "name": "token_embd.weight",
+          "gguf_dimensions": [
+            4096,
+            151936
+          ],
+          "logical_shape": [
+            151936,
+            4096
+          ],
+          "elements": 622329856,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 510521344,
+          "category": "token_embedding",
+          "storage_bytes_including_following_padding": 350060544
+        },
+        {
+          "name": "blk.0.attn_k.weight",
+          "gguf_dimensions": [
+            4096,
+            1024
+          ],
+          "logical_shape": [
+            1024,
+            4096
+          ],
+          "elements": 4194304,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 860581888,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 2359296
+        },
+        {
+          "name": "blk.0.attn_k_norm.weight",
+          "gguf_dimensions": [
+            128
+          ],
+          "logical_shape": [
+            128
+          ],
+          "elements": 128,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 862941184,
+          "category": "other",
+          "storage_bytes_including_following_padding": 512
+        },
+        {
+          "name": "blk.0.attn_norm.weight",
+          "gguf_dimensions": [
+            4096
+          ],
+          "logical_shape": [
+            4096
+          ],
+          "elements": 4096,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 862941696,
+          "category": "other",
+          "storage_bytes_including_following_padding": 16384
+        },
+        {
+          "name": "blk.0.attn_output.weight",
+          "gguf_dimensions": [
+            4096,
+            4096
+          ],
+          "logical_shape": [
+            4096,
+            4096
+          ],
+          "elements": 16777216,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 862958080,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 9437184
+        },
+        {
+          "name": "blk.0.attn_q.weight",
+          "gguf_dimensions": [
+            4096,
+            4096
+          ],
+          "logical_shape": [
+            4096,
+            4096
+          ],
+          "elements": 16777216,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 872395264,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 9437184
+        },
+        {
+          "name": "blk.0.attn_q_norm.weight",
+          "gguf_dimensions": [
+            128
+          ],
+          "logical_shape": [
+            128
+          ],
+          "elements": 128,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 881832448,
+          "category": "other",
+          "storage_bytes_including_following_padding": 512
+        },
+        {
+          "name": "blk.0.attn_v.weight",
+          "gguf_dimensions": [
+            4096,
+            1024
+          ],
+          "logical_shape": [
+            1024,
+            4096
+          ],
+          "elements": 4194304,
+          "ggml_type_id": 14,
+          "ggml_type": "Q6_K",
+          "offset": 881832960,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 3440640
+        },
+        {
+          "name": "blk.0.ffn_down.weight",
+          "gguf_dimensions": [
+            12288,
+            4096
+          ],
+          "logical_shape": [
+            4096,
+            12288
+          ],
+          "elements": 50331648,
+          "ggml_type_id": 14,
+          "ggml_type": "Q6_K",
+          "offset": 885273600,
+          "category": "mlp_matrices",
+          "storage_bytes_including_following_padding": 41287680
+        },
+        {
+          "name": "blk.0.ffn_gate.weight",
+          "gguf_dimensions": [
+            4096,
+            12288
+          ],
+          "logical_shape": [
+            12288,
+            4096
+          ],
+          "elements": 50331648,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 926561280,
+          "category": "mlp_matrices",
+          "storage_bytes_including_following_padding": 28311552
+        },
+        {
+          "name": "blk.0.ffn_norm.weight",
+          "gguf_dimensions": [
+            4096
+          ],
+          "logical_shape": [
+            4096
+          ],
+          "elements": 4096,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 954872832,
+          "category": "other",
+          "storage_bytes_including_following_padding": 16384
+        },
+        {
+          "name": "blk.0.ffn_up.weight",
+          "gguf_dimensions": [
+            4096,
+            12288
+          ],
+          "logical_shape": [
+            12288,
+            4096
+          ],
+          "elements": 50331648,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 954889216,
+          "category": "mlp_matrices",
+          "storage_bytes_including_following_padding": 28311552
+        }
+      ],
+      "embedding_tied_in_file": false,
+      "theoretical_f16_kv_bytes_at_32768_tokens": 4831838208,
+      "full_tensor_directory_sha256": "35903895c48f5c557abd1c1edbf9a5954620da951437b7c46882287c051ab7d8",
+      "tensor_index_scope": "Representative tensors; use --full-index for every tensor."
+    },
+    {
+      "file": "Qwen3-32B-Q4_K_M.gguf",
+      "file_bytes": 19762149024,
+      "gguf_version": 3,
+      "directory_bytes": 5974661,
+      "directory_sha256": "cc85ea96c8d230ddd537311eb678dc1869d5129bcb3281898855e1160af094d7",
+      "data_start": 5974688,
+      "tensor_count": 707,
+      "stored_parameters": 32762123264,
+      "effective_file_bits_per_stored_parameter": 4.825608856850921,
+      "metadata": {
+        "general.architecture": "qwen3",
+        "general.name": "Qwen3 32B Awq Compatible Instruct",
+        "qwen3.block_count": 64,
+        "qwen3.context_length": 40960,
+        "qwen3.embedding_length": 5120,
+        "qwen3.feed_forward_length": 25600,
+        "qwen3.attention.head_count": 64,
+        "qwen3.attention.head_count_kv": 8,
+        "qwen3.rope.freq_base": 1000000.0,
+        "qwen3.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+        "qwen3.attention.key_length": 128,
+        "qwen3.attention.value_length": 128,
+        "general.quantization_version": 2,
+        "general.file_type": 15
+      },
+      "parameter_groups": {
+        "output_projection": {
+          "tensors": 1,
+          "parameters": 777912320,
+          "storage_bytes": 638131200
+        },
+        "other": {
+          "tensors": 257,
+          "parameters": 676864,
+          "storage_bytes": 2707456
+        },
+        "token_embedding": {
+          "tensors": 1,
+          "parameters": 777912320,
+          "storage_bytes": 437575680
+        },
+        "attention_matrices": {
+          "tensors": 256,
+          "parameters": 6039797760,
+          "storage_bytes": 3440640000
+        },
+        "mlp_matrices": {
+          "tensors": 192,
+          "parameters": 25165824000,
+          "storage_bytes": 15237120000
+        }
+      },
+      "tensor_types": {
+        "Q6_K": 65,
+        "F32": 257,
+        "Q4_K": 385
+      },
+      "tensors": [
+        {
+          "name": "output.weight",
+          "gguf_dimensions": [
+            5120,
+            151936
+          ],
+          "logical_shape": [
+            151936,
+            5120
+          ],
+          "elements": 777912320,
+          "ggml_type_id": 14,
+          "ggml_type": "Q6_K",
+          "offset": 0,
+          "category": "output_projection",
+          "storage_bytes_including_following_padding": 638131200
+        },
+        {
+          "name": "token_embd.weight",
+          "gguf_dimensions": [
+            5120,
+            151936
+          ],
+          "logical_shape": [
+            151936,
+            5120
+          ],
+          "elements": 777912320,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 638151680,
+          "category": "token_embedding",
+          "storage_bytes_including_following_padding": 437575680
+        },
+        {
+          "name": "blk.0.attn_k.weight",
+          "gguf_dimensions": [
+            5120,
+            1024
+          ],
+          "logical_shape": [
+            1024,
+            5120
+          ],
+          "elements": 5242880,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 1075727360,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 2949120
+        },
+        {
+          "name": "blk.0.attn_k_norm.weight",
+          "gguf_dimensions": [
+            128
+          ],
+          "logical_shape": [
+            128
+          ],
+          "elements": 128,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 1078676480,
+          "category": "other",
+          "storage_bytes_including_following_padding": 512
+        },
+        {
+          "name": "blk.0.attn_norm.weight",
+          "gguf_dimensions": [
+            5120
+          ],
+          "logical_shape": [
+            5120
+          ],
+          "elements": 5120,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 1078676992,
+          "category": "other",
+          "storage_bytes_including_following_padding": 20480
+        },
+        {
+          "name": "blk.0.attn_output.weight",
+          "gguf_dimensions": [
+            8192,
+            5120
+          ],
+          "logical_shape": [
+            5120,
+            8192
+          ],
+          "elements": 41943040,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 1078697472,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 23592960
+        },
+        {
+          "name": "blk.0.attn_q.weight",
+          "gguf_dimensions": [
+            5120,
+            8192
+          ],
+          "logical_shape": [
+            8192,
+            5120
+          ],
+          "elements": 41943040,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 1102290432,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 23592960
+        },
+        {
+          "name": "blk.0.attn_q_norm.weight",
+          "gguf_dimensions": [
+            128
+          ],
+          "logical_shape": [
+            128
+          ],
+          "elements": 128,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 1125883392,
+          "category": "other",
+          "storage_bytes_including_following_padding": 512
+        },
+        {
+          "name": "blk.0.attn_v.weight",
+          "gguf_dimensions": [
+            5120,
+            1024
+          ],
+          "logical_shape": [
+            1024,
+            5120
+          ],
+          "elements": 5242880,
+          "ggml_type_id": 14,
+          "ggml_type": "Q6_K",
+          "offset": 1125883904,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 4300800
+        },
+        {
+          "name": "blk.0.ffn_down.weight",
+          "gguf_dimensions": [
+            25600,
+            5120
+          ],
+          "logical_shape": [
+            5120,
+            25600
+          ],
+          "elements": 131072000,
+          "ggml_type_id": 14,
+          "ggml_type": "Q6_K",
+          "offset": 1130184704,
+          "category": "mlp_matrices",
+          "storage_bytes_including_following_padding": 107520000
+        },
+        {
+          "name": "blk.0.ffn_gate.weight",
+          "gguf_dimensions": [
+            5120,
+            25600
+          ],
+          "logical_shape": [
+            25600,
+            5120
+          ],
+          "elements": 131072000,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 1237704704,
+          "category": "mlp_matrices",
+          "storage_bytes_including_following_padding": 73728000
+        },
+        {
+          "name": "blk.0.ffn_norm.weight",
+          "gguf_dimensions": [
+            5120
+          ],
+          "logical_shape": [
+            5120
+          ],
+          "elements": 5120,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 1311432704,
+          "category": "other",
+          "storage_bytes_including_following_padding": 20480
+        },
+        {
+          "name": "blk.0.ffn_up.weight",
+          "gguf_dimensions": [
+            5120,
+            25600
+          ],
+          "logical_shape": [
+            25600,
+            5120
+          ],
+          "elements": 131072000,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 1311453184,
+          "category": "mlp_matrices",
+          "storage_bytes_including_following_padding": 73728000
+        }
+      ],
+      "embedding_tied_in_file": false,
+      "theoretical_f16_kv_bytes_at_32768_tokens": 8589934592,
+      "full_tensor_directory_sha256": "06c6892fe1153ea09762c7f1bf63a7a3d5a35d925b25669a35b705ecc6265011",
+      "tensor_index_scope": "Representative tensors; use --full-index for every tensor."
+    },
+    {
+      "file": "Mistral-7B-Instruct-v0.3-Q4_K_M.gguf",
+      "file_bytes": 4372812000,
+      "gguf_version": 3,
+      "directory_bytes": 757971,
+      "directory_sha256": "2894fefa89355cb36fde9a58e9bfcad284e2743f587d5d3d9d331146413973bf",
+      "data_start": 757984,
+      "tensor_count": 291,
+      "stored_parameters": 7248023552,
+      "effective_file_bits_per_stored_parameter": 4.826487627837112,
+      "metadata": {
+        "general.architecture": "llama",
+        "general.name": "Mistral-7B-Instruct-v0.3",
+        "llama.block_count": 32,
+        "llama.context_length": 32768,
+        "llama.embedding_length": 4096,
+        "llama.feed_forward_length": 14336,
+        "llama.attention.head_count": 32,
+        "llama.attention.head_count_kv": 8,
+        "llama.rope.freq_base": 1000000.0,
+        "llama.attention.layer_norm_rms_epsilon": 9.999999747378752e-06,
+        "general.file_type": 15,
+        "llama.vocab_size": 32768,
+        "llama.rope.dimension_count": 128,
+        "general.quantization_version": 2
+      },
+      "parameter_groups": {
+        "token_embedding": {
+          "tensors": 1,
+          "parameters": 134217728,
+          "storage_bytes": 75497472
+        },
+        "other": {
+          "tensors": 65,
+          "parameters": 266240,
+          "storage_bytes": 1064960
+        },
+        "mlp_matrices": {
+          "tensors": 96,
+          "parameters": 5637144576,
+          "storage_bytes": 3413114880
+        },
+        "attention_matrices": {
+          "tensors": 128,
+          "parameters": 1342177280,
+          "storage_bytes": 772276224
+        },
+        "output_projection": {
+          "tensors": 1,
+          "parameters": 134217728,
+          "storage_bytes": 110100480
+        }
+      },
+      "tensor_types": {
+        "Q4_K": 193,
+        "F32": 65,
+        "Q6_K": 33
+      },
+      "tensors": [
+        {
+          "name": "token_embd.weight",
+          "gguf_dimensions": [
+            4096,
+            32768
+          ],
+          "logical_shape": [
+            32768,
+            4096
+          ],
+          "elements": 134217728,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 0,
+          "category": "token_embedding",
+          "storage_bytes_including_following_padding": 75497472
+        },
+        {
+          "name": "blk.0.attn_norm.weight",
+          "gguf_dimensions": [
+            4096
+          ],
+          "logical_shape": [
+            4096
+          ],
+          "elements": 4096,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 75497472,
+          "category": "other",
+          "storage_bytes_including_following_padding": 16384
+        },
+        {
+          "name": "blk.0.ffn_down.weight",
+          "gguf_dimensions": [
+            14336,
+            4096
+          ],
+          "logical_shape": [
+            4096,
+            14336
+          ],
+          "elements": 58720256,
+          "ggml_type_id": 14,
+          "ggml_type": "Q6_K",
+          "offset": 75513856,
+          "category": "mlp_matrices",
+          "storage_bytes_including_following_padding": 48168960
+        },
+        {
+          "name": "blk.0.ffn_gate.weight",
+          "gguf_dimensions": [
+            4096,
+            14336
+          ],
+          "logical_shape": [
+            14336,
+            4096
+          ],
+          "elements": 58720256,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 123682816,
+          "category": "mlp_matrices",
+          "storage_bytes_including_following_padding": 33030144
+        },
+        {
+          "name": "blk.0.ffn_up.weight",
+          "gguf_dimensions": [
+            4096,
+            14336
+          ],
+          "logical_shape": [
+            14336,
+            4096
+          ],
+          "elements": 58720256,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 156712960,
+          "category": "mlp_matrices",
+          "storage_bytes_including_following_padding": 33030144
+        },
+        {
+          "name": "blk.0.ffn_norm.weight",
+          "gguf_dimensions": [
+            4096
+          ],
+          "logical_shape": [
+            4096
+          ],
+          "elements": 4096,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 189743104,
+          "category": "other",
+          "storage_bytes_including_following_padding": 16384
+        },
+        {
+          "name": "blk.0.attn_k.weight",
+          "gguf_dimensions": [
+            4096,
+            1024
+          ],
+          "logical_shape": [
+            1024,
+            4096
+          ],
+          "elements": 4194304,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 189759488,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 2359296
+        },
+        {
+          "name": "blk.0.attn_output.weight",
+          "gguf_dimensions": [
+            4096,
+            4096
+          ],
+          "logical_shape": [
+            4096,
+            4096
+          ],
+          "elements": 16777216,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 192118784,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 9437184
+        },
+        {
+          "name": "blk.0.attn_q.weight",
+          "gguf_dimensions": [
+            4096,
+            4096
+          ],
+          "logical_shape": [
+            4096,
+            4096
+          ],
+          "elements": 16777216,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 201555968,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 9437184
+        },
+        {
+          "name": "blk.0.attn_v.weight",
+          "gguf_dimensions": [
+            4096,
+            1024
+          ],
+          "logical_shape": [
+            1024,
+            4096
+          ],
+          "elements": 4194304,
+          "ggml_type_id": 14,
+          "ggml_type": "Q6_K",
+          "offset": 210993152,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 3440640
+        },
+        {
+          "name": "output.weight",
+          "gguf_dimensions": [
+            4096,
+            32768
+          ],
+          "logical_shape": [
+            32768,
+            4096
+          ],
+          "elements": 134217728,
+          "ggml_type_id": 14,
+          "ggml_type": "Q6_K",
+          "offset": 2961047552,
+          "category": "output_projection",
+          "storage_bytes_including_following_padding": 110100480
+        }
+      ],
+      "embedding_tied_in_file": false,
+      "full_tensor_directory_sha256": "2756f5d74e9b590cc8fbd26ac630546b5ad191015fa7fc6ff1dbb577762cdf76",
+      "tensor_index_scope": "Representative tensors; use --full-index for every tensor."
+    },
+    {
+      "file": "gemma-4-E4B-it-Q4_K_M.gguf",
+      "file_bytes": 4977171584,
+      "gguf_version": 3,
+      "directory_bytes": 15826723,
+      "directory_sha256": "5b853e77ce867da84d0d7ee6f1748eadd3633e29564212cac5241fd14217ea31",
+      "data_start": 15826752,
+      "tensor_count": 720,
+      "stored_parameters": 7518069290,
+      "effective_file_bits_per_stored_parameter": 5.296223157315434,
+      "metadata": {
+        "general.architecture": "gemma4",
+        "general.name": "Gemma-4-E4B-It",
+        "gemma4.block_count": 42,
+        "gemma4.context_length": 131072,
+        "gemma4.embedding_length": 2560,
+        "gemma4.feed_forward_length": 10240,
+        "gemma4.attention.head_count": 8,
+        "gemma4.attention.head_count_kv": 2,
+        "gemma4.rope.freq_base": 1000000.0,
+        "gemma4.rope.freq_base_swa": 10000.0,
+        "gemma4.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+        "gemma4.attention.key_length": 512,
+        "gemma4.attention.value_length": 512,
+        "gemma4.final_logit_softcapping": 30.0,
+        "gemma4.attention.sliding_window": 512,
+        "gemma4.attention.shared_kv_layers": 18,
+        "gemma4.embedding_length_per_layer_input": 256,
+        "gemma4.attention.sliding_window_pattern": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "gemma4.attention.key_length_swa": 256,
+        "gemma4.attention.value_length_swa": 256,
+        "gemma4.rope.dimension_count": 512,
+        "gemma4.rope.dimension_count_swa": 256,
+        "general.quantization_version": 2,
+        "general.file_type": 15
+      },
+      "parameter_groups": {
+        "other": {
+          "tensors": 296,
+          "parameters": 458026,
+          "storage_bytes": 1833280
+        },
+        "per_layer_embeddings_and_projections": {
+          "tensors": 129,
+          "parameters": 2901255424,
+          "storage_bytes": 2213450752
+        },
+        "token_embedding": {
+          "tensors": 1,
+          "parameters": 671088640,
+          "storage_bytes": 377487360
+        },
+        "attention_matrices": {
+          "tensors": 168,
+          "parameters": 642252800,
+          "storage_bytes": 368701440
+        },
+        "mlp_matrices": {
+          "tensors": 126,
+          "parameters": 3303014400,
+          "storage_bytes": 1999872000
+        }
+      },
+      "tensor_types": {
+        "F32": 423,
+        "BF16": 1,
+        "Q5_K": 1,
+        "Q4_K": 253,
+        "Q6_K": 42
+      },
+      "tensors": [
+        {
+          "name": "per_layer_model_proj.weight",
+          "gguf_dimensions": [
+            2560,
+            10752
+          ],
+          "logical_shape": [
+            10752,
+            2560
+          ],
+          "elements": 27525120,
+          "ggml_type_id": 30,
+          "ggml_type": "BF16",
+          "offset": 10240,
+          "category": "per_layer_embeddings_and_projections",
+          "storage_bytes_including_following_padding": 55050240
+        },
+        {
+          "name": "per_layer_proj_norm.weight",
+          "gguf_dimensions": [
+            256
+          ],
+          "logical_shape": [
+            256
+          ],
+          "elements": 256,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 55060480,
+          "category": "per_layer_embeddings_and_projections",
+          "storage_bytes_including_following_padding": 1024
+        },
+        {
+          "name": "per_layer_token_embd.weight",
+          "gguf_dimensions": [
+            10752,
+            262144
+          ],
+          "logical_shape": [
+            262144,
+            10752
+          ],
+          "elements": 2818572288,
+          "ggml_type_id": 13,
+          "ggml_type": "Q5_K",
+          "offset": 55061504,
+          "category": "per_layer_embeddings_and_projections",
+          "storage_bytes_including_following_padding": 1937768448
+        },
+        {
+          "name": "token_embd.weight",
+          "gguf_dimensions": [
+            2560,
+            262144
+          ],
+          "logical_shape": [
+            262144,
+            2560
+          ],
+          "elements": 671088640,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 1992830976,
+          "category": "token_embedding",
+          "storage_bytes_including_following_padding": 377487360
+        },
+        {
+          "name": "blk.0.attn_k.weight",
+          "gguf_dimensions": [
+            2560,
+            512
+          ],
+          "logical_shape": [
+            512,
+            2560
+          ],
+          "elements": 1310720,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 2370318336,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 737280
+        },
+        {
+          "name": "blk.0.attn_k_norm.weight",
+          "gguf_dimensions": [
+            256
+          ],
+          "logical_shape": [
+            256
+          ],
+          "elements": 256,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 2371055616,
+          "category": "other",
+          "storage_bytes_including_following_padding": 1024
+        },
+        {
+          "name": "blk.0.attn_norm.weight",
+          "gguf_dimensions": [
+            2560
+          ],
+          "logical_shape": [
+            2560
+          ],
+          "elements": 2560,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 2371056640,
+          "category": "other",
+          "storage_bytes_including_following_padding": 10240
+        },
+        {
+          "name": "blk.0.attn_output.weight",
+          "gguf_dimensions": [
+            2048,
+            2560
+          ],
+          "logical_shape": [
+            2560,
+            2048
+          ],
+          "elements": 5242880,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 2371066880,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 2949120
+        },
+        {
+          "name": "blk.0.attn_q.weight",
+          "gguf_dimensions": [
+            2560,
+            2048
+          ],
+          "logical_shape": [
+            2048,
+            2560
+          ],
+          "elements": 5242880,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 2374016000,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 2949120
+        },
+        {
+          "name": "blk.0.attn_q_norm.weight",
+          "gguf_dimensions": [
+            256
+          ],
+          "logical_shape": [
+            256
+          ],
+          "elements": 256,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 2376965120,
+          "category": "other",
+          "storage_bytes_including_following_padding": 1024
+        },
+        {
+          "name": "blk.0.attn_v.weight",
+          "gguf_dimensions": [
+            2560,
+            512
+          ],
+          "logical_shape": [
+            512,
+            2560
+          ],
+          "elements": 1310720,
+          "ggml_type_id": 14,
+          "ggml_type": "Q6_K",
+          "offset": 2376966144,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 1075200
+        },
+        {
+          "name": "blk.0.ffn_down.weight",
+          "gguf_dimensions": [
+            10240,
+            2560
+          ],
+          "logical_shape": [
+            2560,
+            10240
+          ],
+          "elements": 26214400,
+          "ggml_type_id": 14,
+          "ggml_type": "Q6_K",
+          "offset": 2378041344,
+          "category": "mlp_matrices",
+          "storage_bytes_including_following_padding": 21504000
+        },
+        {
+          "name": "blk.0.ffn_gate.weight",
+          "gguf_dimensions": [
+            2560,
+            10240
+          ],
+          "logical_shape": [
+            10240,
+            2560
+          ],
+          "elements": 26214400,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 2399545344,
+          "category": "mlp_matrices",
+          "storage_bytes_including_following_padding": 14745600
+        },
+        {
+          "name": "blk.0.ffn_norm.weight",
+          "gguf_dimensions": [
+            2560
+          ],
+          "logical_shape": [
+            2560
+          ],
+          "elements": 2560,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 2414290944,
+          "category": "other",
+          "storage_bytes_including_following_padding": 10240
+        },
+        {
+          "name": "blk.0.ffn_up.weight",
+          "gguf_dimensions": [
+            2560,
+            10240
+          ],
+          "logical_shape": [
+            10240,
+            2560
+          ],
+          "elements": 26214400,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 2414301184,
+          "category": "mlp_matrices",
+          "storage_bytes_including_following_padding": 14745600
+        },
+        {
+          "name": "blk.0.inp_gate.weight",
+          "gguf_dimensions": [
+            2560,
+            256
+          ],
+          "logical_shape": [
+            256,
+            2560
+          ],
+          "elements": 655360,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 2429046784,
+          "category": "per_layer_embeddings_and_projections",
+          "storage_bytes_including_following_padding": 2621440
+        },
+        {
+          "name": "blk.0.layer_output_scale.weight",
+          "gguf_dimensions": [
+            1
+          ],
+          "logical_shape": [
+            1
+          ],
+          "elements": 1,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 2431668224,
+          "category": "other",
+          "storage_bytes_including_following_padding": 32
+        },
+        {
+          "name": "blk.0.post_attention_norm.weight",
+          "gguf_dimensions": [
+            2560
+          ],
+          "logical_shape": [
+            2560
+          ],
+          "elements": 2560,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 2431668256,
+          "category": "other",
+          "storage_bytes_including_following_padding": 10240
+        },
+        {
+          "name": "blk.0.post_ffw_norm.weight",
+          "gguf_dimensions": [
+            2560
+          ],
+          "logical_shape": [
+            2560
+          ],
+          "elements": 2560,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 2431678496,
+          "category": "other",
+          "storage_bytes_including_following_padding": 10240
+        },
+        {
+          "name": "blk.0.post_norm.weight",
+          "gguf_dimensions": [
+            2560
+          ],
+          "logical_shape": [
+            2560
+          ],
+          "elements": 2560,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 2431688736,
+          "category": "per_layer_embeddings_and_projections",
+          "storage_bytes_including_following_padding": 10240
+        },
+        {
+          "name": "blk.0.proj.weight",
+          "gguf_dimensions": [
+            256,
+            2560
+          ],
+          "logical_shape": [
+            2560,
+            256
+          ],
+          "elements": 655360,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 2431698976,
+          "category": "per_layer_embeddings_and_projections",
+          "storage_bytes_including_following_padding": 2621440
+        },
+        {
+          "name": "blk.5.attn_k.weight",
+          "gguf_dimensions": [
+            2560,
+            1024
+          ],
+          "logical_shape": [
+            1024,
+            2560
+          ],
+          "elements": 2621440,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 2690328736,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 1474560
+        },
+        {
+          "name": "blk.5.attn_k_norm.weight",
+          "gguf_dimensions": [
+            512
+          ],
+          "logical_shape": [
+            512
+          ],
+          "elements": 512,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 2691803296,
+          "category": "other",
+          "storage_bytes_including_following_padding": 2048
+        },
+        {
+          "name": "blk.5.attn_norm.weight",
+          "gguf_dimensions": [
+            2560
+          ],
+          "logical_shape": [
+            2560
+          ],
+          "elements": 2560,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 2691805344,
+          "category": "other",
+          "storage_bytes_including_following_padding": 10240
+        },
+        {
+          "name": "blk.5.attn_output.weight",
+          "gguf_dimensions": [
+            4096,
+            2560
+          ],
+          "logical_shape": [
+            2560,
+            4096
+          ],
+          "elements": 10485760,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 2691815584,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 5898240
+        },
+        {
+          "name": "blk.5.attn_q.weight",
+          "gguf_dimensions": [
+            2560,
+            4096
+          ],
+          "logical_shape": [
+            4096,
+            2560
+          ],
+          "elements": 10485760,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 2697713824,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 5898240
+        },
+        {
+          "name": "blk.5.attn_q_norm.weight",
+          "gguf_dimensions": [
+            512
+          ],
+          "logical_shape": [
+            512
+          ],
+          "elements": 512,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 2703612064,
+          "category": "other",
+          "storage_bytes_including_following_padding": 2048
+        },
+        {
+          "name": "blk.5.attn_v.weight",
+          "gguf_dimensions": [
+            2560,
+            1024
+          ],
+          "logical_shape": [
+            1024,
+            2560
+          ],
+          "elements": 2621440,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 2703614112,
+          "category": "attention_matrices",
+          "storage_bytes_including_following_padding": 1474560
+        },
+        {
+          "name": "blk.5.ffn_down.weight",
+          "gguf_dimensions": [
+            10240,
+            2560
+          ],
+          "logical_shape": [
+            2560,
+            10240
+          ],
+          "elements": 26214400,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 2705088672,
+          "category": "mlp_matrices",
+          "storage_bytes_including_following_padding": 14745600
+        },
+        {
+          "name": "blk.5.ffn_gate.weight",
+          "gguf_dimensions": [
+            2560,
+            10240
+          ],
+          "logical_shape": [
+            10240,
+            2560
+          ],
+          "elements": 26214400,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 2719834272,
+          "category": "mlp_matrices",
+          "storage_bytes_including_following_padding": 14745600
+        },
+        {
+          "name": "blk.5.ffn_norm.weight",
+          "gguf_dimensions": [
+            2560
+          ],
+          "logical_shape": [
+            2560
+          ],
+          "elements": 2560,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 2734579872,
+          "category": "other",
+          "storage_bytes_including_following_padding": 10240
+        },
+        {
+          "name": "blk.5.ffn_up.weight",
+          "gguf_dimensions": [
+            2560,
+            10240
+          ],
+          "logical_shape": [
+            10240,
+            2560
+          ],
+          "elements": 26214400,
+          "ggml_type_id": 12,
+          "ggml_type": "Q4_K",
+          "offset": 2734590112,
+          "category": "mlp_matrices",
+          "storage_bytes_including_following_padding": 14745600
+        },
+        {
+          "name": "blk.5.inp_gate.weight",
+          "gguf_dimensions": [
+            2560,
+            256
+          ],
+          "logical_shape": [
+            256,
+            2560
+          ],
+          "elements": 655360,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 2749335712,
+          "category": "per_layer_embeddings_and_projections",
+          "storage_bytes_including_following_padding": 2621440
+        },
+        {
+          "name": "blk.5.layer_output_scale.weight",
+          "gguf_dimensions": [
+            1
+          ],
+          "logical_shape": [
+            1
+          ],
+          "elements": 1,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 2751957152,
+          "category": "other",
+          "storage_bytes_including_following_padding": 32
+        },
+        {
+          "name": "blk.5.post_attention_norm.weight",
+          "gguf_dimensions": [
+            2560
+          ],
+          "logical_shape": [
+            2560
+          ],
+          "elements": 2560,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 2751957184,
+          "category": "other",
+          "storage_bytes_including_following_padding": 10240
+        },
+        {
+          "name": "blk.5.post_ffw_norm.weight",
+          "gguf_dimensions": [
+            2560
+          ],
+          "logical_shape": [
+            2560
+          ],
+          "elements": 2560,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 2751967424,
+          "category": "other",
+          "storage_bytes_including_following_padding": 10240
+        },
+        {
+          "name": "blk.5.post_norm.weight",
+          "gguf_dimensions": [
+            2560
+          ],
+          "logical_shape": [
+            2560
+          ],
+          "elements": 2560,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 2751977664,
+          "category": "per_layer_embeddings_and_projections",
+          "storage_bytes_including_following_padding": 10240
+        },
+        {
+          "name": "blk.5.proj.weight",
+          "gguf_dimensions": [
+            256,
+            2560
+          ],
+          "logical_shape": [
+            2560,
+            256
+          ],
+          "elements": 655360,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 2751987904,
+          "category": "per_layer_embeddings_and_projections",
+          "storage_bytes_including_following_padding": 2621440
+        }
+      ],
+      "embedding_tied_in_file": true,
+      "full_tensor_directory_sha256": "d043d249910d08368afe37df75196fc2025783ec47dd00060133056f93cfcb94",
+      "tensor_index_scope": "Representative tensors; use --full-index for every tensor."
+    },
+    {
+      "file": "mmproj-F16.gguf",
+      "file_bytes": 990372672,
+      "gguf_version": 3,
+      "directory_bytes": 84667,
+      "directory_sha256": "ae55e8b984a330ddaad930adc83302d875c653503179a2552be3560e244148d5",
+      "data_start": 84672,
+      "tensor_count": 1411,
+      "stored_parameters": 478088384,
+      "effective_file_bits_per_stored_parameter": 16.572210581046036,
+      "metadata": {
+        "general.architecture": "clip",
+        "general.name": "Gemma-4-E4B-It",
+        "general.file_type": 1,
+        "clip.has_vision_encoder": true,
+        "clip.vision.projection_dim": 2560,
+        "clip.vision.image_size": 224,
+        "clip.vision.patch_size": 16,
+        "clip.vision.embedding_length": 768,
+        "clip.vision.feed_forward_length": 3072,
+        "clip.vision.block_count": 16,
+        "clip.vision.attention.head_count": 12,
+        "clip.vision.image_mean": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "clip.vision.image_std": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "clip.has_audio_encoder": true,
+        "clip.audio.projection_dim": 2560,
+        "clip.audio.embedding_length": 1024,
+        "clip.audio.feed_forward_length": 4096,
+        "clip.audio.block_count": 12,
+        "clip.audio.attention.head_count": 8,
+        "clip.vision.projector_type": "gemma4v",
+        "clip.vision.attention.layer_norm_epsilon": 9.999999974752427e-07,
+        "clip.audio.projector_type": "gemma4a",
+        "clip.audio.num_mel_bins": 128,
+        "clip.audio.attention.layer_norm_epsilon": 9.999999747378752e-06,
+        "general.quantization_version": 2
+      },
+      "parameter_groups": {
+        "other": {
+          "tensors": 1255,
+          "parameters": 198118592,
+          "storage_bytes": 430348416
+        },
+        "mlp_matrices": {
+          "tensors": 72,
+          "parameters": 213909504,
+          "storage_bytes": 427819008
+        },
+        "attention_matrices": {
+          "tensors": 84,
+          "parameters": 66060288,
+          "storage_bytes": 132120576
+        }
+      },
+      "tensor_types": {
+        "F32": 1163,
+        "F16": 248
+      },
+      "tensors": [
+        {
+          "name": "a.blk.0.ffn_up.input_max",
+          "gguf_dimensions": [
+            1
+          ],
+          "logical_shape": [
+            1
+          ],
+          "elements": 1,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 0,
+          "category": "other",
+          "storage_bytes_including_following_padding": 32
+        },
+        {
+          "name": "a.blk.0.ffn_up.input_min",
+          "gguf_dimensions": [
+            1
+          ],
+          "logical_shape": [
+            1
+          ],
+          "elements": 1,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 32,
+          "category": "other",
+          "storage_bytes_including_following_padding": 32
+        },
+        {
+          "name": "a.blk.0.ffn_up.weight",
+          "gguf_dimensions": [
+            1024,
+            4096
+          ],
+          "logical_shape": [
+            4096,
+            1024
+          ],
+          "elements": 4194304,
+          "ggml_type_id": 1,
+          "ggml_type": "F16",
+          "offset": 64,
+          "category": "mlp_matrices",
+          "storage_bytes_including_following_padding": 8388608
+        },
+        {
+          "name": "a.blk.0.ffn_up.output_max",
+          "gguf_dimensions": [
+            1
+          ],
+          "logical_shape": [
+            1
+          ],
+          "elements": 1,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 8388672,
+          "category": "other",
+          "storage_bytes_including_following_padding": 32
+        },
+        {
+          "name": "a.blk.0.ffn_up.output_min",
+          "gguf_dimensions": [
+            1
+          ],
+          "logical_shape": [
+            1
+          ],
+          "elements": 1,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 8388704,
+          "category": "other",
+          "storage_bytes_including_following_padding": 32
+        },
+        {
+          "name": "a.blk.0.ffn_down.input_max",
+          "gguf_dimensions": [
+            1
+          ],
+          "logical_shape": [
+            1
+          ],
+          "elements": 1,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 8388736,
+          "category": "other",
+          "storage_bytes_including_following_padding": 32
+        },
+        {
+          "name": "a.blk.0.ffn_down.input_min",
+          "gguf_dimensions": [
+            1
+          ],
+          "logical_shape": [
+            1
+          ],
+          "elements": 1,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 8388768,
+          "category": "other",
+          "storage_bytes_including_following_padding": 32
+        },
+        {
+          "name": "a.blk.0.ffn_down.weight",
+          "gguf_dimensions": [
+            4096,
+            1024
+          ],
+          "logical_shape": [
+            1024,
+            4096
+          ],
+          "elements": 4194304,
+          "ggml_type_id": 1,
+          "ggml_type": "F16",
+          "offset": 8388800,
+          "category": "mlp_matrices",
+          "storage_bytes_including_following_padding": 8388608
+        },
+        {
+          "name": "a.blk.0.ffn_down.output_max",
+          "gguf_dimensions": [
+            1
+          ],
+          "logical_shape": [
+            1
+          ],
+          "elements": 1,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 16777408,
+          "category": "other",
+          "storage_bytes_including_following_padding": 32
+        },
+        {
+          "name": "a.blk.0.ffn_down.output_min",
+          "gguf_dimensions": [
+            1
+          ],
+          "logical_shape": [
+            1
+          ],
+          "elements": 1,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 16777440,
+          "category": "other",
+          "storage_bytes_including_following_padding": 32
+        },
+        {
+          "name": "a.blk.0.ffn_post_norm.weight",
+          "gguf_dimensions": [
+            1024
+          ],
+          "logical_shape": [
+            1024
+          ],
+          "elements": 1024,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 16777472,
+          "category": "other",
+          "storage_bytes_including_following_padding": 4096
+        },
+        {
+          "name": "a.blk.0.ffn_norm.weight",
+          "gguf_dimensions": [
+            1024
+          ],
+          "logical_shape": [
+            1024
+          ],
+          "elements": 1024,
+          "ggml_type_id": 0,
+          "ggml_type": "F32",
+          "offset": 16781568,
+          "category": "other",
+          "storage_bytes_including_following_padding": 4096
+        }
+      ],
+      "full_tensor_directory_sha256": "7786c51b40274a5aaa34bf7051ce3975ef0fdd26e932304870eb0da64b57a671",
+      "tensor_index_scope": "Representative tensors; use --full-index for every tensor."
+    }
+  ]
+}

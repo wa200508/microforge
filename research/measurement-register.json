@@ -914,6 +914,64 @@
         ],
         "decision_rule": "Complete the finite authorized queue or stop explicitly for persistent infrastructure failure. Report paired per-family outcomes and costs at every budget; no continuation until a favorable result and no generalization claim without owner-held evidence."
       }
+    },
+    {
+      "id": "internal-structure-and-compaction",
+      "documents": [
+        "research/model-structure-and-compression.md"
+      ],
+      "evidence": [
+        "research/model_structure/local-model-structure.json",
+        "research/model_structure/serving-audit.json",
+        "research/model_structure/inspect_gguf.py",
+        "research/model_structure/check_controls.py"
+      ],
+      "claim_level": "observation",
+      "scope": "Read-only directory inspection of six deployed GGUF artifacts, pinned serving implementation and upstream configurations, and a cited structural-compression literature review. No new inference, training, compression, or live-run intervention.",
+      "observation": "The active Qwen checkpoints are dense GQA/SwiGLU decoders; MLP matrices account for about 66-77% of their stored tensor elements. The theoretical 32K F16 KV capacity is 4.5 GiB for both smaller models and 8 GiB for 32B. The Gemma decoder and multimodal sidecar together store about 8B scalar entries, with a large per-layer embedding table.",
+      "not_established": [
+        "Low numerical rank, dispensable channels or layers, retained coding quality after compression, or a deployment speedup.",
+        "A compressed/retrained student or successful conversion of a reviewed paper into this serving backend.",
+        "That existing agent/workflow outcomes test internal model compression or establish a capacity limit."
+      ],
+      "next_measurement": {
+        "execution_status": "proposal_not_launched",
+        "axes": [
+          {
+            "name": "MLP_intermediate_channels_removed_percent",
+            "kind": "quantitative",
+            "levels": [
+              0,
+              12.5,
+              25,
+              37.5
+            ]
+          },
+          {
+            "name": "compact_representation",
+            "kind": "categorical",
+            "levels": [
+              "dense_channel_pruning",
+              "activation_aware_low_rank"
+            ]
+          },
+          {
+            "name": "recovery",
+            "kind": "categorical",
+            "levels": [
+              "none",
+              "matched_distillation"
+            ]
+          }
+        ],
+        "controls": [
+          "Establish a useful parent and independently checked conversion/precision/template baseline before compression.",
+          "Keep calibration and recovery data disjoint from independently judged and owner-held tasks; match quality and compute comparisons.",
+          "Verify export/graph consistency, factorized execution, actual weight bytes and peak RAM/VRAM including KV/sidecars/offload, and inference costs.",
+          "Report all points and repeated-seed paired outcomes across repositories; preserve failures and unknown costs."
+        ],
+        "decision_rule": "A proposed finite pilot first requires a useful-parent quality gate. Evaluate the predeclared shape/representation/recovery contrasts and quality-memory-latency trade-offs; do not assume a scaling law, continue until a positive result, or add these experiments to the active frozen campaign."
+      }
     }
   ]
 }

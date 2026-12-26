@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "inspected_at_utc": "2026-12-26T13:02:10.698767+00:00",
+  "scope": "Architecture/source audit only; no inference or weight changes.",
+  "server": {
+    "reported_version": "1.2.0-dev, build 13449, commit 0e66caddc",
+    "image_id": "sha256:f332d5c5c4e4372fdd5c9fa44e8de2f8fc26a238e0ac6129c4d1080a8cfeccc4",
+    "interface": "OpenAI-compatible HTTP /v1/chat/completions",
+    "host_port": 11434,
+    "container_port": 8080,
+    "models_max": 1,
+    "campaign_context_tokens": 32768,
+    "parallel_slots": 1,
+    "reasoning_budget_per_request": 1536,
+    "cache_default": "F16 K and V, from common/common.h; theoretical allocation, not a live buffer measurement",
+    "compatibility_environment": {
+      "GGML_CUDA_DISABLE_FUSION": "1"
+    }
+  },
+  "campaign_source_commit": "2fbbdf6491f0d46d45c7f6af4775efab6aae2de2",
+  "campaign_models": {
+    "qwen4": {
+      "model": "final-qwen3-4b",
+      "file": "Qwen3-4B-Q4_K_M.gguf",
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "gpu_layers": 99,
+      "role": "small"
+    },
+    "qwen8": {
+      "model": "final-qwen3-8b",
+      "file": "Qwen3-8B-Q4_K_M.gguf",
+      "repo": "Qwen/Qwen3-8B-GGUF",
+      "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+      "sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+      "gpu_layers": 99,
+      "role": "small"
+    },
+    "qwen32": {
+      "model": "final-qwen3-32b",
+      "file": "Qwen3-32B-Q4_K_M.gguf",
+      "repo": "Qwen/Qwen3-32B-GGUF",
+      "revision": "938a7432affaec9157f883a87164e2646ae17555",
+      "sha256": "efd971561896866f0e910cce52761ca77b1b138090c7f15fe284676d57d1f689",
+      "gpu_layers": 28,
+      "role": "reference"
+    }
+  },
+  "hash_scope": "Campaign weight SHA-256 values come from the existing validated freeze. This audit freshly fingerprints GGUF directories and pinned source/config files, without rereading all weight payloads.",
+  "source_files": [
+    {
+      "path": "src/models/qwen3.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/0e66caddc/src/models/qwen3.cpp",
+      "sha256": "1eed7db44605edbc672391086ee4036a37bc36b421c10733fa32ebabd78c4541"
+    },
+    {
+      "path": "src/models/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/0e66caddc/src/models/llama.cpp",
+      "sha256": "55915a644b48b06654ca809e7e7da1bdf014db2aafd1c40d58b525bd86742b32"
+    },
+    {
+      "path": "src/models/gemma4.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/0e66caddc/src/models/gemma4.cpp",
+      "sha256": "8f996d2d14be15a6c0e04347e576e0b2e29ae5a8f495e1d197dd89e4398c664f"
+    },
+    {
+      "path": "src/llama-model-loader.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/0e66caddc/src/llama-model-loader.cpp",
+      "sha256": "89920177ad6131afa162162f97aa9a431a2b5398e4bc97abf46c685e99c7582a"
+    },
+    {
+      "path": "src/llama-model.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/0e66caddc/src/llama-model.cpp",
+      "sha256": "01a1d996570e6eeac5162f2f6ecf603c778a9eed07af1b6605789925155d8829"
+    },
+    {
+      "path": "src/llama-kv-cache.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/0e66caddc/src/llama-kv-cache.cpp",
+      "sha256": "dccd25e5831c14c8b025f97eab078a1b558f4a74af1b8de1701fab93d74ecce9"
+    },
+    {
+      "path": "src/llama-context.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/0e66caddc/src/llama-context.cpp",
+      "sha256": "f4337367486bd057b113f23294093af2217bb67914f1ecd0cb420116e6baff30"
+    },
+    {
+      "path": "src/llama-graph.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/0e66caddc/src/llama-graph.cpp",
+      "sha256": "38c8763ce17fceecc2b534e425507fc0b7ba4c80d44654600afe86261c2acb4c"
+    },
+    {
+      "path": "common/common.h",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/0e66caddc/common/common.h",
+      "sha256": "0369c592b01ac3685978e26ab2fb2ffd0a96a22e4223e4244e3cd53ff35bbc0b"
+    },
+    {
+      "path": "common/arg.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/0e66caddc/common/arg.cpp",
+      "sha256": "1dc844233ce664b39333aac4637a9df7fd95368cc5c2263f4bca5d43041528e0"
+    },
+    {
+      "path": "ggml/include/ggml.h",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/0e66caddc/ggml/include/ggml.h",
+      "sha256": "08e576b8622d7b44f1c790ff0b64caa986c557e977c350a9e9df999ecd1ac159"
+    },
+    {
+      "path": "ggml/src/ggml-common.h",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/0e66caddc/ggml/src/ggml-common.h",
+      "sha256": "91f31037bd196c40f650beec541435f4c2ab3612804f6662350e29069891c7dd"
+    },
+    {
+      "path": "tools/server/README.md",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/0e66caddc/tools/server/README.md",
+      "sha256": "1e118404662f0a8707125c4a3ef4393f478e2123bdf5493c56fda0dd9889df19"
+    }
+  ],
+  "upstream_configs": [
+    {
+      "repository": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "url": "https://huggingface.co/Qwen/Qwen3-4B/blob/1cfa9a7208912126459214e8b04321603b3df60c/config.json",
+      "sha256": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a",
+      "config": {
+        "architectures": [
+          "Qwen3ForCausalLM"
+        ],
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "bos_token_id": 151643,
+        "eos_token_id": 151645,
+        "head_dim": 128,
+        "hidden_act": "silu",
+        "hidden_size": 2560,
+        "initializer_range": 0.02,
+        "intermediate_size": 9728,
+        "max_position_embeddings": 40960,
+        "max_window_layers": 36,
+        "model_type": "qwen3",
+        "num_attention_heads": 32,
+        "num_hidden_layers": 36,
+        "num_key_value_heads": 8,
+        "rms_norm_eps": 1e-06,
+        "rope_scaling": null,
+        "rope_theta": 1000000,
+        "sliding_window": null,
+        "tie_word_embeddings": true,
+        "torch_dtype": "bfloat16",
+        "transformers_version": "4.51.0",
+        "use_cache": true,
+        "use_sliding_window": false,
+        "vocab_size": 151936
+      }
+    },
+    {
+      "repository": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "url": "https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/config.json",
+      "sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+      "config": {
+        "architectures": [
+          "Qwen3ForCausalLM"
+        ],
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "bos_token_id": 151643,
+        "eos_token_id": 151645,
+        "head_dim": 128,
+        "hidden_act": "silu",
+        "hidden_size": 4096,
+        "initializer_range": 0.02,
+        "intermediate_size": 12288,
+        "max_position_embeddings": 40960,
+        "max_window_layers": 36,
+        "model_type": "qwen3",
+        "num_attention_heads": 32,
+        "num_hidden_layers": 36,
+        "num_key_value_heads": 8,
+        "rms_norm_eps": 1e-06,
+        "rope_scaling": null,
+        "rope_theta": 1000000,
+        "sliding_window": null,
+        "tie_word_embeddings": false,
+        "torch_dtype": "bfloat16",
+        "transformers_version": "4.51.0",
+        "use_cache": true,
+        "use_sliding_window": false,
+        "vocab_size": 151936
+      }
+    },
+    {
+      "repository": "Qwen/Qwen3-32B",
+      "revision": "9216db5781bf21249d130ec9da846c4624c16137",
+      "url": "https://huggingface.co/Qwen/Qwen3-32B/blob/9216db5781bf21249d130ec9da846c4624c16137/config.json",
+      "sha256": "97e295b63283935788fac5e4f8860862a56d4089538cafc93f0431f2ebe483bb",
+      "config": {
+        "architectures": [
+          "Qwen3ForCausalLM"
+        ],
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "bos_token_id": 151643,
+        "eos_token_id": 151645,
+        "head_dim": 128,
+        "hidden_act": "silu",
+        "hidden_size": 5120,
+        "initializer_range": 0.02,
+        "intermediate_size": 25600,
+        "max_position_embeddings": 40960,
+        "max_window_layers": 64,
+        "model_type": "qwen3",
+        "num_attention_heads": 64,
+        "num_hidden_layers": 64,
+        "num_key_value_heads": 8,
+        "rms_norm_eps": 1e-06,
+        "rope_scaling": null,
+        "rope_theta": 1000000,
+        "sliding_window": null,
+        "tie_word_embeddings": false,
+        "torch_dtype": "bfloat16",
+        "transformers_version": "4.51.0",
+        "use_cache": true,
+        "use_sliding_window": false,
+        "vocab_size": 151936
+      }
+    },
+    {
+      "repository": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "url": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3/blob/c170c708c41dac9275d15a8fff4eca08d52bab71/config.json",
+      "sha256": "affafc6478ec0fd07a32f0ca57aa2fc57743f4d17d6730f86a96ac24d1507f99",
+      "config": {
+        "architectures": [
+          "MistralForCausalLM"
+        ],
+        "attention_dropout": 0.0,
+        "bos_token_id": 1,
+        "eos_token_id": 2,
+        "hidden_act": "silu",
+        "hidden_size": 4096,
+        "initializer_range": 0.02,
+        "intermediate_size": 14336,
+        "max_position_embeddings": 32768,
+        "model_type": "mistral",
+        "num_attention_heads": 32,
+        "num_hidden_layers": 32,
+        "num_key_value_heads": 8,
+        "rms_norm_eps": 1e-05,
+        "rope_theta": 1000000.0,
+        "sliding_window": null,
+        "tie_word_embeddings": false,
+        "torch_dtype": "bfloat16",
+        "transformers_version": "4.42.0.dev0",
+        "use_cache": true,
+        "vocab_size": 32768
+      }
+    }
+  ]
+}
