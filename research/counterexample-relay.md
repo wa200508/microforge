@@ -134,9 +134,14 @@ tokens versus 5,441 for the unassisted draft and generated 823 versus
 no improvement in the independently judged result.
 [Briefing result](expanded/results/briefed-repair-attrs-cpu.json)
 
-The next capability comparison gives the 4B and 8B checkpoints the same
+The capability comparison gave the 4B and 8B checkpoints the same
 ordinary shell tools, 24 tool turns, 8,192 generated tokens, and 3,000
 seconds per task. Run `briefed_repair.py --chars 0 --max-calls 24
---seconds 3000` on both upstream manifests with separate states. This arm
-allows longer independent work before spending inference on a peer
-review. Its outcomes will determine whether to expand the handoff trials.
+--seconds 3000` on both upstream manifests with separate states.
+
+Both models failed independent acceptance on attrs and Click. The 4B
+Click trial ended when a request exceeded the server context. The 8B
+attrs trial exhausted its generation allowance after writing two virtual
+environment metadata files. The 8B Click trial stopped normally with the
+source unchanged. The completed Click briefing trial also failed
+acceptance after ten inspection calls. [CPU results](expanded/results/upstream-shell-capability-cpu.json) · [External comparisons](architecture-research-survey.md)

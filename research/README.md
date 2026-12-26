@@ -2,6 +2,10 @@
 
 The [model structure and compression review](model-structure-and-compression.md) traces the deployed server, inspects local tensor layouts, and maps matrix, embedding, attention-cache, and distillation research to concrete compression experiments.
 
+The [architecture research survey](architecture-research-survey.md) reviews
+the five original agent designs, compares them with published projects,
+and links workflow and compression proposals through a shared evaluation plan.
+
 The [expanded benchmark research](expanded/README.md) covers scientific
 translation and the workflow for owner-controlled held-out evaluation.
 The [adaptive organization study](adaptive-organization.md) compares

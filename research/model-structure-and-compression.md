@@ -154,6 +154,11 @@ Quantization can improve deployment size while leaving parameter count unchanged
 
 ## A concrete next research design
 
+The workflow and compression proposals share a checkpoint qualification
+step and independently judged repair tasks. The companion survey
+connects the serving audit to published results on small coding
+checkpoints, tool interfaces, and peer evidence. [Joint evaluation plan](architecture-research-survey.md#shared-evaluation-plan)
+
 This is a proposal, not an addition to the current queue.
 
 1. **Establish a trustworthy parent.** Verify checkpoint/conversion provenance and a floating-point or higher-precision control on a small disjoint development panel. Verify chat templates, thinking mode, and native-tool behavior. A file hash establishes identity, not capability. Predeclare a useful parent quality target before trying to preserve it through compression.
