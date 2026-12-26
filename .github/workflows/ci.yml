@@ -14,6 +14,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install .
       - run: python -m unittest discover -s tests -v
+      - run: python research/model_structure/check_controls.py
       - run: microbench benchmarks/smoke.json --evidence mock
       - run: python research/kernel_experiment.py
   engineering:

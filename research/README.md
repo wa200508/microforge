@@ -1,5 +1,7 @@
 # Smoke experiments
 
+The [model structure and compression review](model-structure-and-compression.md) traces the deployed server, inspects local tensor layouts, and maps matrix, embedding, attention-cache, and distillation research to concrete compression experiments.
+
 The [expanded benchmark research](expanded/README.md) covers scientific
 translation and the workflow for owner-controlled held-out evaluation.
 The [adaptive organization study](adaptive-organization.md) compares
