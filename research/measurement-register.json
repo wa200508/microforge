@@ -972,6 +972,61 @@
         ],
         "decision_rule": "A proposed finite pilot first requires a useful-parent quality gate. Evaluate the predeclared shape/representation/recovery contrasts and quality-memory-latency trade-offs; do not assume a scaling law, continue until a positive result, or add these experiments to the active frozen campaign."
       }
+    },
+    {
+      "id": "workflow-and-compression-extension",
+      "documents": [
+        "research/architecture-research-survey.md"
+      ],
+      "evidence": [
+        "research/expanded/results/upstream-shell-capability-cpu.json",
+        "research/model_structure/serving-audit.json",
+        "research/model_structure/local-model-structure.json"
+      ],
+      "claim_level": "observation",
+      "scope": "Architecture/literature synthesis through main fd83daf, linking six archived CPU task records to checkpoint qualification, workflow, and structural compression proposals. This does not include new inference or active-campaign results.",
+      "observation": "The normalized records report zero accepted repairs in four matched direct CPU runs and two differently budgeted briefing drafts on attrs/Click. One direct run exceeded server context and has unknown total usage, with returned-response usage reported separately. The extension identifies checkpoint-and-harness qualification as the shared prerequisite for subsequent workflow and compression comparisons.",
+      "not_established": [
+        "A general small-model capability bound or an incremental gain from delegation, briefing, or compression.",
+        "Comparability of external published scores to local aggregate-token/context budgets, task sets, training, and harnesses.",
+        "Transfer of dense Qwen3 tensor/cache assumptions to Qwen3.5/OpenFrogNano or other hybrid architectures."
+      ],
+      "next_measurement": {
+        "execution_status": "proposal_not_launched",
+        "axes": [
+          {
+            "name": "checkpoint_configuration",
+            "kind": "categorical",
+            "levels": [
+              "base_checkpoint",
+              "coding_posttrained_checkpoint"
+            ]
+          },
+          {
+            "name": "tool_interface",
+            "kind": "categorical",
+            "levels": [
+              "ordinary_shell",
+              "bounded_search_read_edit_tools"
+            ]
+          },
+          {
+            "name": "history_policy",
+            "kind": "categorical",
+            "levels": [
+              "accumulated_history",
+              "bounded_recent_observations"
+            ]
+          }
+        ],
+        "controls": [
+          "Qualify a useful checkpoint and complete harness on predeclared independently judged tasks before escalating collaboration or compression.",
+          "Keep architecture families, quantization, native templates, context, per-call versus aggregate caps, and training/selection overlap explicit.",
+          "Give hybrid candidates their own structure/cache/export audit; preserve failed/context-rejected outcomes and unknown usage.",
+          "Compare workflow effects with fixed weights; compare compression and recovery with a frozen qualified workflow and disjoint calibration/evaluation data."
+        ],
+        "decision_rule": "A future bounded qualification panel must pass its predeclared usefulness gate before a larger workflow or compression grid. Freeze tasks, checkpoints, budgets, and stopping rules before execution. The currently active finite campaign remains unchanged."
+      }
     }
   ]
 }

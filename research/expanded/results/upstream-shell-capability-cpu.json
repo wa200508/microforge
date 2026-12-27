@@ -1,0 +1,431 @@
+{
+  "schema": 1,
+  "evidence": "fresh_cpu_architecture_validation",
+  "scope": "Two public upstream repositories, seed 29. Briefing and direct runs use different turn and time limits.",
+  "runner_reference_revision": "598ae4487a61143dbaa58362133b7f43a1621ddd",
+  "records": [
+    {
+      "evidence": "fresh_cpu_architecture_validation",
+      "case": "upstream-attrs-1678",
+      "profile": {
+        "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+        "quantization": "Q4_K_M",
+        "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "model": "qwen35-4b",
+        "temperature": 0.2,
+        "backend_revision": "llama.cpp b13146 ade310008; CPU two threads; 16384 context; one slot; native tool calls and reasoning capped at 512 tokens; slot prompt reuse enabled",
+        "backend_command_sha256": "b2a258d5aa30eb78174382fce65f3b7eb7248b3f5e5a68458a96b948818978e8"
+      },
+      "seed": 29,
+      "briefing_chars": 6000,
+      "briefing_sha256": "6a8e9f144ef4eb4568fbb368944f0fd9fc37e4ddbf625853cc411fb7a41a3c8d",
+      "snapshot_sha256": "5110cda39881e62ce83613556bb542397d6b0b1eab463557e0b236a4f564b330",
+      "manifest_sha256": "bce8247aff9c4a8cc6ca7c707e6bcfc6e248bf96b353dab553bfc482ce5db526",
+      "judge_sha256": {
+        "support/attrs_weakref.py": "5170842aa3a00d17fbf66ac2b7d18028713100464ed33eba57829819fd18d50b"
+      },
+      "runner_sha256": "bb8f7ce881e8d4892f60d0caf7e279540fd26e49cc10979e167dcb342c821ea9",
+      "paired_harness_sha256": "278b2960f3efc40faece3e6b57760b0db2ed9a1f90724756a60a8ed99d5ec974",
+      "draft": {
+        "state": "finished",
+        "seconds": 259.47266411500004,
+        "calls": 10,
+        "shell_calls": 10,
+        "returned": 10,
+        "invalid_tool_turns": 0,
+        "tokens": {
+          "input_tokens": 52172,
+          "output_tokens": 823,
+          "processed_input_tokens": 6636
+        },
+        "boundaries": [
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported"
+        ],
+        "candidate_sha256": "5110cda39881e62ce83613556bb542397d6b0b1eab463557e0b236a4f564b330",
+        "changed_files": [],
+        "checks": {
+          "verify": "passed",
+          "accept": "failed",
+          "regression": "passed"
+        },
+        "success": false
+      },
+      "arm": "briefing",
+      "termination": {
+        "kind": "tool_turn_limit"
+      },
+      "limits": {
+        "tokens": 8192,
+        "seconds": 1900,
+        "calls": 10
+      }
+    },
+    {
+      "evidence": "fresh_cpu_architecture_validation",
+      "case": "upstream-click-3896",
+      "profile": {
+        "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+        "quantization": "Q4_K_M",
+        "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "model": "qwen35-4b",
+        "temperature": 0.2,
+        "backend_revision": "llama.cpp b13146 ade310008; CPU two threads; 16384 context; one slot; native tool calls and reasoning capped at 512 tokens; slot prompt reuse enabled",
+        "backend_command_sha256": "b2a258d5aa30eb78174382fce65f3b7eb7248b3f5e5a68458a96b948818978e8"
+      },
+      "seed": 29,
+      "briefing_chars": 6000,
+      "briefing_sha256": "5a42e0721ab42805452271373f593e489a3d229cca900eb29306a3cfd7c5533f",
+      "snapshot_sha256": "1a0644925941bb37ecae4a09d8134e0c2c83d903bd36c26c0c53738f831302ac",
+      "manifest_sha256": "a78b3f88c331cc91930916b3bdcce999d5233e5f9228e8525b20c15ec2c8ccc5",
+      "judge_sha256": {
+        "support/click_context.py": "e171c9a7f9fc2207d1175daac7d81cd878e91bca33478f2f469227e2d38ab640"
+      },
+      "runner_sha256": "bb8f7ce881e8d4892f60d0caf7e279540fd26e49cc10979e167dcb342c821ea9",
+      "paired_harness_sha256": "278b2960f3efc40faece3e6b57760b0db2ed9a1f90724756a60a8ed99d5ec974",
+      "draft": {
+        "state": "finished",
+        "seconds": 459.32014191699955,
+        "calls": 10,
+        "shell_calls": 10,
+        "returned": 10,
+        "invalid_tool_turns": 0,
+        "tokens": {
+          "input_tokens": 79043,
+          "output_tokens": 844,
+          "processed_input_tokens": 12351
+        },
+        "boundaries": [
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported"
+        ],
+        "candidate_sha256": "1a0644925941bb37ecae4a09d8134e0c2c83d903bd36c26c0c53738f831302ac",
+        "changed_files": [],
+        "checks": {
+          "verify": "passed",
+          "accept": "failed",
+          "regression": "passed"
+        },
+        "success": false
+      },
+      "arm": "briefing",
+      "termination": {
+        "kind": "tool_turn_limit"
+      },
+      "limits": {
+        "tokens": 8192,
+        "seconds": 1900,
+        "calls": 10
+      }
+    },
+    {
+      "evidence": "fresh_cpu_architecture_validation",
+      "case": "upstream-attrs-1678",
+      "profile": {
+        "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+        "quantization": "Q4_K_M",
+        "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "model": "qwen35-4b",
+        "temperature": 0.2,
+        "backend_revision": "llama.cpp b13146 ade310008; CPU two threads; 16384 context; one slot; native tool calls and reasoning capped at 512 tokens; slot prompt reuse enabled",
+        "backend_command_sha256": "b2a258d5aa30eb78174382fce65f3b7eb7248b3f5e5a68458a96b948818978e8"
+      },
+      "seed": 29,
+      "briefing_chars": 0,
+      "briefing_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot_sha256": "5110cda39881e62ce83613556bb542397d6b0b1eab463557e0b236a4f564b330",
+      "manifest_sha256": "bce8247aff9c4a8cc6ca7c707e6bcfc6e248bf96b353dab553bfc482ce5db526",
+      "judge_sha256": {
+        "support/attrs_weakref.py": "5170842aa3a00d17fbf66ac2b7d18028713100464ed33eba57829819fd18d50b"
+      },
+      "runner_sha256": "18b26a5f433bb1016089f40062c646a453e7a5b36ffdd67f923ca2443422565d",
+      "paired_harness_sha256": "278b2960f3efc40faece3e6b57760b0db2ed9a1f90724756a60a8ed99d5ec974",
+      "limits": {
+        "tokens": 8192,
+        "seconds": 3000,
+        "calls": 24
+      },
+      "draft": {
+        "state": "finished",
+        "seconds": 794.413678896999,
+        "calls": 24,
+        "shell_calls": 24,
+        "returned": 24,
+        "invalid_tool_turns": 0,
+        "tokens": {
+          "input_tokens": 123488,
+          "output_tokens": 3809,
+          "processed_input_tokens": 9263
+        },
+        "boundaries": [
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported"
+        ],
+        "candidate_sha256": "5110cda39881e62ce83613556bb542397d6b0b1eab463557e0b236a4f564b330",
+        "changed_files": [],
+        "checks": {
+          "verify": "passed",
+          "accept": "failed",
+          "regression": "passed"
+        },
+        "success": false
+      },
+      "arm": "direct",
+      "termination": {
+        "kind": "tool_turn_limit"
+      }
+    },
+    {
+      "evidence": "fresh_cpu_architecture_validation",
+      "case": "upstream-click-3896",
+      "profile": {
+        "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+        "quantization": "Q4_K_M",
+        "weight_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "model": "qwen35-4b",
+        "temperature": 0.2,
+        "backend_revision": "llama.cpp b13146 ade310008; CPU two threads; 16384 context; one slot; native tool calls and reasoning capped at 512 tokens; slot prompt reuse enabled",
+        "backend_command_sha256": "b2a258d5aa30eb78174382fce65f3b7eb7248b3f5e5a68458a96b948818978e8"
+      },
+      "seed": 29,
+      "briefing_chars": 0,
+      "briefing_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot_sha256": "1a0644925941bb37ecae4a09d8134e0c2c83d903bd36c26c0c53738f831302ac",
+      "manifest_sha256": "a78b3f88c331cc91930916b3bdcce999d5233e5f9228e8525b20c15ec2c8ccc5",
+      "judge_sha256": {
+        "support/click_context.py": "e171c9a7f9fc2207d1175daac7d81cd878e91bca33478f2f469227e2d38ab640"
+      },
+      "runner_sha256": "18b26a5f433bb1016089f40062c646a453e7a5b36ffdd67f923ca2443422565d",
+      "paired_harness_sha256": "278b2960f3efc40faece3e6b57760b0db2ed9a1f90724756a60a8ed99d5ec974",
+      "limits": {
+        "tokens": 8192,
+        "seconds": 3000,
+        "calls": 24
+      },
+      "draft": {
+        "state": "backend_error",
+        "seconds": 603.6584259719984,
+        "calls": 18,
+        "shell_calls": 17,
+        "returned": 17,
+        "invalid_tool_turns": 0,
+        "tokens": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "processed_input_tokens": null
+        },
+        "boundaries": [
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported"
+        ],
+        "candidate_sha256": "1a0644925941bb37ecae4a09d8134e0c2c83d903bd36c26c0c53738f831302ac",
+        "changed_files": [],
+        "checks": {
+          "verify": "passed",
+          "accept": "failed",
+          "regression": "passed"
+        },
+        "success": false
+      },
+      "arm": "direct",
+      "termination": {
+        "kind": "backend_context_limit",
+        "request_tokens": 16999,
+        "available_context_tokens": 16384
+      },
+      "usage_from_returned_responses": {
+        "input_tokens": 111872,
+        "output_tokens": 1011,
+        "processed_input_tokens": 14979
+      }
+    },
+    {
+      "evidence": "fresh_cpu_architecture_validation",
+      "case": "upstream-attrs-1678",
+      "profile": {
+        "checkpoint": "Qwen/Qwen3-8B-GGUF@7c41481f57cb95916b40956ab2f0b139b296d974",
+        "quantization": "Q4_K_M",
+        "weight_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+        "model": "qwen3-8b",
+        "temperature": 0.2,
+        "backend_revision": "llama.cpp b13146 ade310008; CPU two threads; 16384 context; one slot; native tool calls and reasoning capped at 512 tokens; slot prompt reuse enabled",
+        "backend_command_sha256": "b2a258d5aa30eb78174382fce65f3b7eb7248b3f5e5a68458a96b948818978e8"
+      },
+      "seed": 29,
+      "briefing_chars": 0,
+      "briefing_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot_sha256": "5110cda39881e62ce83613556bb542397d6b0b1eab463557e0b236a4f564b330",
+      "manifest_sha256": "bce8247aff9c4a8cc6ca7c707e6bcfc6e248bf96b353dab553bfc482ce5db526",
+      "judge_sha256": {
+        "support/attrs_weakref.py": "5170842aa3a00d17fbf66ac2b7d18028713100464ed33eba57829819fd18d50b"
+      },
+      "runner_sha256": "18b26a5f433bb1016089f40062c646a453e7a5b36ffdd67f923ca2443422565d",
+      "paired_harness_sha256": "278b2960f3efc40faece3e6b57760b0db2ed9a1f90724756a60a8ed99d5ec974",
+      "limits": {
+        "tokens": 8192,
+        "seconds": 3000,
+        "calls": 24
+      },
+      "draft": {
+        "state": "finished",
+        "seconds": 2056.8465989039996,
+        "calls": 15,
+        "shell_calls": 14,
+        "returned": 15,
+        "invalid_tool_turns": 1,
+        "tokens": {
+          "input_tokens": 19617,
+          "output_tokens": 8192,
+          "processed_input_tokens": 2222
+        },
+        "boundaries": [
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "reported_length"
+        ],
+        "candidate_sha256": "47a3e8219507bf6a127839144dcb7ff3e806549c4892ce3e05adea9939d0613e",
+        "changed_files": [
+          "venv/.gitignore",
+          "venv/pyvenv.cfg"
+        ],
+        "checks": {
+          "verify": "passed",
+          "accept": "failed",
+          "regression": "passed"
+        },
+        "success": false
+      },
+      "arm": "direct",
+      "termination": {
+        "kind": "generation_limit"
+      }
+    },
+    {
+      "evidence": "fresh_cpu_architecture_validation",
+      "case": "upstream-click-3896",
+      "profile": {
+        "checkpoint": "Qwen/Qwen3-8B-GGUF@7c41481f57cb95916b40956ab2f0b139b296d974",
+        "quantization": "Q4_K_M",
+        "weight_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+        "model": "qwen3-8b",
+        "temperature": 0.2,
+        "backend_revision": "llama.cpp b13146 ade310008; CPU two threads; 16384 context; one slot; native tool calls and reasoning capped at 512 tokens; slot prompt reuse enabled",
+        "backend_command_sha256": "b2a258d5aa30eb78174382fce65f3b7eb7248b3f5e5a68458a96b948818978e8"
+      },
+      "seed": 29,
+      "briefing_chars": 0,
+      "briefing_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot_sha256": "1a0644925941bb37ecae4a09d8134e0c2c83d903bd36c26c0c53738f831302ac",
+      "manifest_sha256": "a78b3f88c331cc91930916b3bdcce999d5233e5f9228e8525b20c15ec2c8ccc5",
+      "judge_sha256": {
+        "support/click_context.py": "e171c9a7f9fc2207d1175daac7d81cd878e91bca33478f2f469227e2d38ab640"
+      },
+      "runner_sha256": "18b26a5f433bb1016089f40062c646a453e7a5b36ffdd67f923ca2443422565d",
+      "paired_harness_sha256": "278b2960f3efc40faece3e6b57760b0db2ed9a1f90724756a60a8ed99d5ec974",
+      "limits": {
+        "tokens": 8192,
+        "seconds": 3000,
+        "calls": 24
+      },
+      "draft": {
+        "state": "finished",
+        "seconds": 961.6274017280002,
+        "calls": 7,
+        "shell_calls": 6,
+        "returned": 7,
+        "invalid_tool_turns": 0,
+        "tokens": {
+          "input_tokens": 5450,
+          "output_tokens": 4073,
+          "processed_input_tokens": 1015
+        },
+        "boundaries": [
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "other_reported",
+          "reported_stop"
+        ],
+        "candidate_sha256": "1a0644925941bb37ecae4a09d8134e0c2c83d903bd36c26c0c53738f831302ac",
+        "changed_files": [],
+        "checks": {
+          "verify": "passed",
+          "accept": "failed",
+          "regression": "passed"
+        },
+        "success": false
+      },
+      "arm": "direct",
+      "termination": {
+        "kind": "reported_stop"
+      }
+    }
+  ]
+}
