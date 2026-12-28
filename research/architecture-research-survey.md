@@ -77,6 +77,9 @@ alongside any change to stored weights. [Tensor audit and KV calculation](model-
    processed input, and context failures. This can expose a workflow
    gain that applies to both the parent and a future compressed model.
    [SWE-agent interface ablations](https://arxiv.org/html/2405.15793#S5.SS1) · [Local CPU records](expanded/results/upstream-shell-capability-cpu.json)
+   The [tool-training extension](tool-training-and-evaluation.md) then
+   separates interface effects from learned familiarity using matched
+   adaptation controls, training-dose sweeps, and transfer across tool sets.
 3. **Test compression with a frozen workflow.** From a parent that meets
    the agreed quality gate, compare the original, the compressed model
    before and after recovery training, and a native smaller model at

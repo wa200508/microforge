@@ -6,6 +6,11 @@ The [architecture research survey](architecture-research-survey.md) reviews
 the five original agent designs, compares them with published projects,
 and links workflow and compression proposals through a shared evaluation plan.
 
+The [tool training and challenge evaluation extension](tool-training-and-evaluation.md)
+compares input/output tool sets before and after adaptation, specifies
+training-dose and transfer controls, and maps the OxCoder-9B challenge list
+to a staged checkpoint evaluation plan.
+
 The [expanded benchmark research](expanded/README.md) covers scientific
 translation and the workflow for owner-controlled held-out evaluation.
 The [adaptive organization study](adaptive-organization.md) compares
