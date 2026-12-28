@@ -1027,6 +1027,90 @@
         ],
         "decision_rule": "A future bounded qualification panel must pass its predeclared usefulness gate before a larger workflow or compression grid. Freeze tasks, checkpoints, budgets, and stopping rules before execution. The currently active finite campaign remains unchanged."
       }
+    },
+    {
+      "id": "tool-training-and-challenge-evaluation",
+      "documents": [
+        "research/tool-training-and-evaluation.md"
+      ],
+      "evidence": [
+        "research/expanded/results/upstream-shell-capability-cpu.json",
+        "research/model_structure/serving-audit.json",
+        "src/microforge/retrieval.py",
+        "src/microforge/structured_edits.py"
+      ],
+      "claim_level": "observation",
+      "scope": "Design extension linking existing fixed-weight workflow evidence and tool implementations to a cited tool-adaptation study and the OxCoder-9B challenge slate. No new training, checkpoint conversion, challenge score, or intervention in the active campaign.",
+      "observation": "Existing local components implement retrieval and typed edits, while the archived CPU evidence concerns fixed-weight agent workflows. The cited model card describes agent-trajectory training and lists nine challenge suites; neither source identifies the benefit of training specifically for MicroForge tools.",
+      "not_established": [
+        "That unfamiliarity explains previous failures, that familiar tools are always better, or that models cannot use new tools without weight training.",
+        "Any quality improvement from tool-specific SFT, a training-dose threshold or plateau, reliable transfer, or successful training/export on the P100.",
+        "Reproduction of the model-card scores, comparability across native harnesses or benchmark versions, or the project noninferiority objective."
+      ],
+      "next_measurement": {
+        "execution_status": "proposal_not_launched",
+        "axes": [
+          {
+            "name": "adaptation",
+            "kind": "categorical",
+            "levels": [
+              "frozen_definitions",
+              "prompt_demonstrations",
+              "generic_coding_sft",
+              "sft_ordinary_tools",
+              "sft_typed_tools",
+              "sft_structural_tools",
+              "mixed_tool_sft"
+            ]
+          },
+          {
+            "name": "evaluation_tool_set",
+            "kind": "categorical",
+            "levels": [
+              "ordinary_coding_tools",
+              "typed_repository_tools",
+              "structural_repository_tools"
+            ]
+          },
+          {
+            "name": "loss_bearing_assistant_training_tokens",
+            "kind": "quantitative",
+            "purpose": "response_shape",
+            "levels": [
+              0,
+              500000,
+              2000000,
+              8000000
+            ]
+          },
+          {
+            "name": "observation_serialization",
+            "kind": "categorical",
+            "levels": [
+              "text",
+              "json"
+            ]
+          },
+          {
+            "name": "exact_edit_serialization",
+            "kind": "categorical",
+            "levels": [
+              "text",
+              "json"
+            ]
+          }
+        ],
+        "controls": [
+          "Qualify a working positive control and native templates/tool execution; explicitly allow a weaker starting checkpoint as a labeled adaptation/rescue arm.",
+          "Separate capability-changing workflow bundles from evidence- and action-equivalent serialization contrasts; hold decoding constraints fixed in the adaptation matrix.",
+          "Evaluate every training row on all three tool sets, with generic SFT and prompt-only controls and a fresh transfer panel.",
+          "Split training, calibration, selection, transfer, and final tasks by repository and task family; validate loss masks and keep hidden answers out of training and model feedback.",
+          "Report configured and actual training/inference exposure, compute, unique episodes, repetitions, teacher costs, three training seeds in the dose phase, and clustered paired uncertainty.",
+          "Pin challenge/harness/image versions, judges, task manifests, deployment artifacts, and native versus resource-matched conditions; retain blocked suites and failure denominators.",
+          "Profile hardware and conversion before GPU allocation. The extension does not launch jobs or alter the active campaign and its independent simulation recovery."
+        ],
+        "decision_rule": "Follow the finite control/qualification, representation, adaptation pilot, replicated dose, and external-evaluation stages specified in the extension. Freeze tasks, versions, budgets, cost ceilings, and the primary contrast before execution. Select on independent acceptance with a declared cost tie-breaker; treat unresolved dose ranges or negative findings as bounded observations. Use the powered owner-held protocol for the final small-versus-large claim."
+      }
     }
   ]
 }
