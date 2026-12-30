@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "status": "pending_analysis",
+  "campaign_id": "4822e90b-6349-4605-8add-2c04e0011c3c",
+  "campaign_plan_sha256": null,
+  "summary_sha256": null,
+  "publication_commit": null,
+  "analysis_code_revision": null,
+  "analysis_report": {
+    "path": null,
+    "sha256": null
+  },
+  "decisions": {
+    "carry_forward": [],
+    "retire_or_defer": [],
+    "training_data_exclusions": [],
+    "primary_task_stratum": "coding",
+    "budget_review": null
+  },
+  "execution_errors_disposition": null
+}

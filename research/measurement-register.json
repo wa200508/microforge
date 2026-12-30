@@ -1031,21 +1031,27 @@
     {
       "id": "tool-training-and-challenge-evaluation",
       "documents": [
-        "research/tool-training-and-evaluation.md"
+        "research/tool-training-and-evaluation.md",
+        "research/tool-model-research-plan.md"
       ],
       "evidence": [
         "research/expanded/results/upstream-shell-capability-cpu.json",
         "research/model_structure/serving-audit.json",
         "src/microforge/retrieval.py",
-        "src/microforge/structured_edits.py"
+        "src/microforge/structured_edits.py",
+        "research/tool_model_program/plan.json",
+        "research/tool_model_program/check_plan.py",
+        "research/tool_model_program/analysis-receipt.template.json"
       ],
       "claim_level": "observation",
-      "scope": "Design extension linking existing fixed-weight workflow evidence and tool implementations to a cited tool-adaptation study and the OxCoder-9B challenge slate. No new training, checkpoint conversion, challenge score, or intervention in the active campaign.",
-      "observation": "Existing local components implement retrieval and typed edits, while the archived CPU evidence concerns fixed-weight agent workflows. The cited model card describes agent-trajectory training and lists nine challenge suites; neither source identifies the benefit of training specifically for MicroForge tools.",
+      "scope": "Cited tool-adaptation program and dependency-ordered experiment backlog, superseding the December 28 preliminary allocations. Covers six tool families, four practical profiles, equivalent encodings, training dose and transfer, external operations, inference allocation, and conditional analog deployment. No new model inference or training and no modification of the active campaign.",
+      "observation": "Existing components implement retrieval, observations, edits, declarative operations, reporting and verification. The new design/checker records a 43-training-job and 10,596-evaluation core ceiling before reuse, requires closure/restoration/publication plus an analysis artifact tied to the current campaign, and passes authored positive and negative structural controls. This is apparatus/design evidence, not a model performance result.",
       "not_established": [
         "That unfamiliarity explains previous failures, that familiar tools are always better, or that models cannot use new tools without weight training.",
         "Any quality improvement from tool-specific SFT, a training-dose threshold or plateau, reliable transfer, or successful training/export on the P100.",
-        "Reproduction of the model-card scores, comparability across native harnesses or benchmark versions, or the project noninferiority objective."
+        "Reproduction of the model-card scores, comparability across native harnesses or benchmark versions, or the project noninferiority objective.",
+        "That the planned task manifests, verified trajectory corpus, eligible <=8.0B checkpoint, training backend, analog hardware, or fully measured phase budgets already exist.",
+        "That structural validation of an analysis receipt establishes the scientific adequacy of the analysis, or that this design checker launches or schedules GPU jobs."
       ],
       "next_measurement": {
         "execution_status": "proposal_not_launched",
@@ -1057,27 +1063,30 @@
               "frozen_definitions",
               "prompt_demonstrations",
               "generic_coding_sft",
+              "syntax_only_sft",
               "sft_ordinary_tools",
               "sft_typed_tools",
               "sft_structural_tools",
+              "sft_declarative_tools",
               "mixed_tool_sft"
             ]
           },
           {
-            "name": "evaluation_tool_set",
+            "name": "evaluation_tool_profile",
             "kind": "categorical",
             "levels": [
               "ordinary_coding_tools",
               "typed_repository_tools",
-              "structural_repository_tools"
+              "structural_repository_tools",
+              "declarative_operations_and_reports"
             ]
           },
           {
             "name": "loss_bearing_assistant_training_tokens",
             "kind": "quantitative",
-            "purpose": "response_shape",
             "levels": [
               0,
+              125000,
               500000,
               2000000,
               8000000
@@ -1098,18 +1107,47 @@
               "text",
               "json"
             ]
+          },
+          {
+            "name": "helper_availability",
+            "kind": "categorical",
+            "levels": [
+              "absent",
+              "present"
+            ]
+          },
+          {
+            "name": "aggregate_inference_tokens",
+            "kind": "quantitative",
+            "levels": [
+              4096,
+              16384,
+              65536
+            ]
+          },
+          {
+            "name": "proposal_count",
+            "kind": "quantitative",
+            "levels": [
+              1,
+              2,
+              4,
+              8
+            ]
           }
         ],
         "controls": [
-          "Qualify a working positive control and native templates/tool execution; explicitly allow a weaker starting checkpoint as a labeled adaptation/rescue arm.",
-          "Separate capability-changing workflow bundles from evidence- and action-equivalent serialization contrasts; hold decoding constraints fixed in the adaptation matrix.",
-          "Evaluate every training row on all three tool sets, with generic SFT and prompt-only controls and a fresh transfer panel.",
-          "Split training, calibration, selection, transfer, and final tasks by repository and task family; validate loss masks and keep hidden answers out of training and model feedback.",
-          "Report configured and actual training/inference exposure, compute, unique episodes, repetitions, teacher costs, three training seeds in the dose phase, and clustered paired uncertainty.",
-          "Pin challenge/harness/image versions, judges, task manifests, deployment artifacts, and native versus resource-matched conditions; retain blocked suites and failure denominators.",
-          "Profile hardware and conversion before GPU allocation. The extension does not launch jobs or alter the active campaign and its independent simulation recovery."
+          "Complete G0 coverage, paired costs/quality, resource curves, peer-memory and causal-findings audits before live follow-up; verify closure, restoration, publication and hashed analysis inputs.",
+          "Keep deployment within a provisionally strict 8.0B resident-parameter ceiling; qualify a useful external positive control and allow an explicitly labeled weaker adaptation/rescue parent.",
+          "Separate information-equivalent input/output encodings, capability-changing workflow bundles, and identical high-level helpers invoked via CLI or typed calls; include deterministic-only and tool-free controls.",
+          "Cross all nine adaptation rows with four tool profiles in the pilot; replicate generic, specialist and mixed curricula across four positive training doses and three training seeds.",
+          "Keep training, calibration, pilot selection, dose, transfer, native challenges and final evaluation disjoint by overlap group; verify masks and keep independent answers outside model context, feedback and candidate selection.",
+          "Preserve unknowns and failures; report actual exposures, unique tasks, repetitions, teacher cost, all model/tool/export revisions, and task-family clustered paired uncertainty.",
+          "Measure deployable public-feedback selection separately from oracle coverage. Test fixed-total versus fixed-per-proposal resource regimes and charge review/self-repair work.",
+          "Keep conditional curriculum, size and calibrated analog branches outside the first omnibus. Label emulation, arithmetic speed projections and measured hardware results separately.",
+          "Freeze actual tasks, software, stage costs and an autonomous runner before GPU allocation; own pause/test/resume, independently recover, restore between gated stages, and notify via private Thea configuration."
         ],
-        "decision_rule": "Follow the finite control/qualification, representation, adaptation pilot, replicated dose, and external-evaluation stages specified in the extension. Freeze tasks, versions, budgets, cost ceilings, and the primary contrast before execution. Select on independent acceptance with a declared cost tie-breaker; treat unresolved dose ranges or negative findings as bounded observations. Use the powered owner-held protocol for the final small-versus-large claim."
+        "decision_rule": "Follow the controlling December 30 program. Keep live stages blocked until the current campaign is properly analyzed and all phase-specific receipts and finite budgets exist. The core ceiling is 43 training jobs and 10,596 evaluation assignments before exact-match reuse; optional branches and native/final task counts require separate freezes. Carry the predeclared dose contrasts even after a flat pilot, preserve negative and inconclusive results, select on independent acceptance with a frozen cost tie-breaker, and require fresh transfer before practical promotion. Apply the powered owner-held protocol to the final parity claim."
       }
     }
   ]

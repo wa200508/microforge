@@ -147,6 +147,7 @@ operating points, not an acceleration estimate.
 | Executable predictions | Public and changed-input batteries | Representation controls and input-scale/overflow transfer |
 | Repair feedback | One numerical fixture and selected notes | Counterexample quantity/quality controls on more repair families |
 | Library choices | Finite supplied sites and catalogues | Catalogue/site complexity, enumeration cost and unsupplied sites |
+| Learned tool use | Fixed-weight workflows and cited adaptation proposals | Matched training controls, cross-tool transfer, dose curves, and fresh acceptance after the current campaign's analysis |
 | Verification and selection | Archived diagnostics and fresh gates | Held-out false admission/rejection and matched selection budgets |
 | Hardware and caching | Different CPU/GPU configurations | Matched loads, concurrency 1/2/4 and cold/warm controls |
 | Task generalization | Reused development fixtures and variants | Freeze selection, add independent task groups and confirm held out |

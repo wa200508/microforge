@@ -1,0 +1,647 @@
+{
+  "schema": 1,
+  "program_id": "tool-model-20261230",
+  "status": "blocked_on_current_campaign_analysis",
+  "document": "research/tool-model-research-plan.md",
+  "supersedes_run_allocations": "research/tool-training-and-evaluation.md",
+  "is_launcher": false,
+  "automatic_start": false,
+  "source_campaign": {
+    "id": "4822e90b-6349-4605-8add-2c04e0011c3c",
+    "frozen_commit": "2fbbdf6491f0d46d45c7f6af4775efab6aae2de2"
+  },
+  "deployment": {
+    "maximum_resident_parameters": 8000000000,
+    "limit_interpretation": "strict_provisional",
+    "resident_checkpoints": 1,
+    "analog_device_profile": null,
+    "qualified_deployment_checkpoint": null,
+    "larger_reference_is_deployable": false
+  },
+  "tool_profiles": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "tool_inventory": [
+    {
+      "family": "navigation_retrieval",
+      "components": [
+        "src/microforge/retrieval.py",
+        "src/microforge/symbol_edits.py"
+      ],
+      "callable_api_status": "requires_standardization"
+    },
+    {
+      "family": "structured_observations",
+      "components": [
+        "src/microforge/observations.py",
+        "src/microforge/source_facts.py"
+      ],
+      "callable_api_status": "requires_standardization"
+    },
+    {
+      "family": "precise_edits",
+      "components": [
+        "src/microforge/range_edits.py",
+        "src/microforge/structured_edits.py"
+      ],
+      "callable_api_status": "requires_standardization"
+    },
+    {
+      "family": "declarative_operations",
+      "components": [
+        "src/microforge/refactor.py",
+        "src/microforge/git_workflow.py",
+        "src/microforge/status_migration.py",
+        "src/microforge/ledger_debit.py",
+        "src/microforge/sqlite_accumulator.py"
+      ],
+      "callable_api_status": "requires_generalization_and_controls"
+    },
+    {
+      "family": "structured_artifacts",
+      "components": [
+        "src/microforge/reporting.py"
+      ],
+      "callable_api_status": "requires_standardization"
+    },
+    {
+      "family": "execution_feedback",
+      "components": [
+        "src/microforge/workspace.py",
+        "src/microforge/observations.py"
+      ],
+      "callable_api_status": "requires_standardization"
+    }
+  ],
+  "adaptation_rows": [
+    "frozen",
+    "prompt_demonstrations",
+    "generic_coding_sft",
+    "syntax_only_sft",
+    "sft_A",
+    "sft_B",
+    "sft_C",
+    "sft_D",
+    "mixed_sft"
+  ],
+  "trained_rows": [
+    "generic_coding_sft",
+    "syntax_only_sft",
+    "sft_A",
+    "sft_B",
+    "sft_C",
+    "sft_D",
+    "mixed_sft"
+  ],
+  "primary_contrast": {
+    "treatment": "selected_tool_sft",
+    "control": "generic_coding_sft",
+    "endpoint": "independent_acceptance_by_task_stratum",
+    "primary_project_stratum": "coding",
+    "selection_panel": "pilot",
+    "dose_panel": "dose",
+    "final_panel": "final"
+  },
+  "training": {
+    "assistant_token_doses": [
+      0,
+      125000,
+      500000,
+      2000000,
+      8000000
+    ],
+    "training_seeds": [
+      11,
+      29,
+      47
+    ],
+    "pilot_training_seed": 11,
+    "pilot_assistant_tokens": 2000000,
+    "minimum_candidate_training_episodes": 1000,
+    "minimum_training_task_families": 60,
+    "loss_mask": "assistant_actions_and_final_outputs_only",
+    "curriculum_targets": {
+      "straight_success": 0.7,
+      "successful_recovery": 0.2,
+      "correct_no_call": 0.1
+    },
+    "backend_revision": null,
+    "optimizer_configuration": null,
+    "validated_memory_profile": null
+  },
+  "inference": {
+    "allocation_budgets": [
+      4096,
+      16384,
+      65536
+    ],
+    "proposal_counts": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "proposal_fixed_total_tokens": 16384,
+    "proposal_fixed_each_tokens": 4096,
+    "selection_feedback": "public_only",
+    "final_acceptance_feedback": "independent_not_model_visible",
+    "provisional_per_completion_tokens": 8192,
+    "context_tokens": null,
+    "stage_deadline_seconds": null
+  },
+  "panels": {
+    "qualification": {
+      "tasks": 6,
+      "minimum_task_families": 6,
+      "manifest": null
+    },
+    "pilot": {
+      "tasks": 24,
+      "minimum_task_families": 12,
+      "manifest": null
+    },
+    "dose": {
+      "tasks": 24,
+      "minimum_task_families": 12,
+      "manifest": null
+    },
+    "transfer": {
+      "tasks": 96,
+      "minimum_task_families": 96,
+      "manifest": null
+    },
+    "externalization": {
+      "tasks": 12,
+      "minimum_task_families": 12,
+      "manifest": null
+    },
+    "allocation": {
+      "tasks": 24,
+      "minimum_task_families": 12,
+      "manifest": null
+    },
+    "hardware": {
+      "tasks": 12,
+      "minimum_task_families": 12,
+      "manifest": null
+    },
+    "public_challenges": {
+      "tasks": null,
+      "manifest": null,
+      "native_protocols_required": true
+    },
+    "final": {
+      "tasks": null,
+      "manifest": null,
+      "power": 0.8,
+      "noninferiority_margin": 0.05,
+      "one_sided_confidence": 0.95
+    }
+  },
+  "gates": {
+    "required_analysis_sections": [
+      "Coverage and failures",
+      "Paired quality and cost",
+      "Resource response curves",
+      "Peer memory controls",
+      "Causal findings audit",
+      "Limitations and next decisions"
+    ],
+    "required_decisions": [
+      "carry_forward",
+      "retire_or_defer",
+      "training_data_exclusions",
+      "primary_task_stratum",
+      "budget_review"
+    ],
+    "production_receipts": [
+      "current_campaign_analysis",
+      "episode_and_data_controls",
+      "qualified_harness_and_hardware",
+      "stage_freeze",
+      "live_recovery_drill"
+    ],
+    "report_structure_is_not_scientific_certification": true
+  },
+  "operations": {
+    "exclusive_gpu_lease": true,
+    "owned_pause_only": true,
+    "independent_recovery_required": true,
+    "restore_simulation_between_gated_stages": true,
+    "notification": "existing_thea_private_configuration_after_verified_restoration",
+    "runner_implementation": null,
+    "email_configuration_in_repository": false
+  },
+  "experiments": [
+    {
+      "id": "G0",
+      "title": "Close, restore, publish and analyze the current campaign",
+      "status": "planned_not_launched",
+      "depends_on": [],
+      "requires_analysis": false,
+      "optional": false,
+      "additional_gate": "current_campaign_analysis",
+      "panel": null,
+      "workloads": {}
+    },
+    {
+      "id": "G1",
+      "title": "Episode, overlap and evidence/action controls",
+      "status": "planned_not_launched",
+      "depends_on": [
+        "G0"
+      ],
+      "requires_analysis": true,
+      "optional": false,
+      "additional_gate": "episode_and_data_controls",
+      "panel": null,
+      "workloads": {}
+    },
+    {
+      "id": "G2",
+      "title": "Qualify checkpoints and profile training/export",
+      "status": "planned_not_launched",
+      "depends_on": [
+        "G1"
+      ],
+      "requires_analysis": true,
+      "optional": false,
+      "additional_gate": "qualified_harness_and_hardware",
+      "panel": "qualification",
+      "workloads": {
+        "evaluations": {
+          "factors": {
+            "checkpoints": 3,
+            "tasks": 6,
+            "inference_seeds": 2
+          },
+          "ceiling": 36
+        }
+      }
+    },
+    {
+      "id": "E1",
+      "title": "Frozen representation factorial",
+      "status": "planned_not_launched",
+      "depends_on": [
+        "G2"
+      ],
+      "requires_analysis": true,
+      "optional": false,
+      "additional_gate": "stage_freeze",
+      "panel": "pilot",
+      "workloads": {
+        "evaluations": {
+          "factors": {
+            "input_formats": 2,
+            "output_formats": 2,
+            "tasks": 24,
+            "inference_seeds": 3
+          },
+          "ceiling": 288
+        }
+      }
+    },
+    {
+      "id": "E2",
+      "title": "Frozen practical tool profiles",
+      "status": "planned_not_launched",
+      "depends_on": [
+        "G2"
+      ],
+      "requires_analysis": true,
+      "optional": false,
+      "additional_gate": "stage_freeze",
+      "panel": "pilot",
+      "workloads": {
+        "evaluations": {
+          "factors": {
+            "tool_profiles": 4,
+            "tasks": 24,
+            "inference_seeds": 3
+          },
+          "ceiling": 288
+        }
+      }
+    },
+    {
+      "id": "E3",
+      "title": "Adaptation and cross-tool pilot",
+      "status": "planned_not_launched",
+      "depends_on": [
+        "E1",
+        "E2"
+      ],
+      "requires_analysis": true,
+      "optional": false,
+      "additional_gate": "stage_freeze",
+      "panel": "pilot",
+      "workloads": {
+        "evaluations": {
+          "factors": {
+            "adaptation_rows": 9,
+            "tool_profiles": 4,
+            "tasks": 24,
+            "inference_seeds": 3
+          },
+          "ceiling": 2592
+        },
+        "training_jobs": {
+          "factors": {
+            "trained_rows": 7,
+            "doses": 1,
+            "training_seeds": 1
+          },
+          "ceiling": 7
+        }
+      }
+    },
+    {
+      "id": "E4",
+      "title": "Replicated dose curves",
+      "status": "planned_not_launched",
+      "depends_on": [
+        "E3"
+      ],
+      "requires_analysis": true,
+      "optional": false,
+      "additional_gate": "stage_freeze",
+      "panel": "dose",
+      "workloads": {
+        "evaluations": {
+          "factors": {
+            "trained_and_frozen_checkpoint_instances": 37,
+            "tasks": 24,
+            "inference_seeds": 3
+          },
+          "ceiling": 2664
+        },
+        "training_jobs": {
+          "factors": {
+            "curricula": 3,
+            "nonzero_doses": 4,
+            "training_seeds": 3
+          },
+          "ceiling": 36
+        }
+      }
+    },
+    {
+      "id": "E5",
+      "title": "Representation by adaptation interaction and tool-free controls",
+      "status": "planned_not_launched",
+      "depends_on": [
+        "E3"
+      ],
+      "requires_analysis": true,
+      "optional": false,
+      "additional_gate": "stage_freeze",
+      "panel": "pilot",
+      "workloads": {
+        "evaluations": {
+          "factors": {
+            "factorial_and_tool_free_conditions": 15,
+            "tasks": 24,
+            "inference_seeds": 3
+          },
+          "ceiling": 1080
+        }
+      }
+    },
+    {
+      "id": "E6",
+      "title": "Frozen fresh transfer panel",
+      "status": "planned_not_launched",
+      "depends_on": [
+        "E4"
+      ],
+      "requires_analysis": true,
+      "optional": false,
+      "additional_gate": "transfer_selection_freeze",
+      "panel": "transfer",
+      "workloads": {
+        "evaluations": {
+          "factors": {
+            "task_families": 96,
+            "checkpoint_instances": 10,
+            "inference_seeds": 2
+          },
+          "ceiling": 1920
+        }
+      }
+    },
+    {
+      "id": "E7",
+      "title": "Helper power versus invocation syntax",
+      "status": "planned_not_launched",
+      "depends_on": [
+        "E4"
+      ],
+      "requires_analysis": true,
+      "optional": false,
+      "additional_gate": "stage_freeze",
+      "panel": "externalization",
+      "workloads": {
+        "evaluations": {
+          "factors": {
+            "adaptation_states": 2,
+            "helper_availability": 2,
+            "invocation_surfaces": 2,
+            "tasks": 12,
+            "inference_seeds": 3
+          },
+          "ceiling": 288
+        }
+      }
+    },
+    {
+      "id": "E8",
+      "title": "Post-training inference allocation",
+      "status": "planned_not_launched",
+      "depends_on": [
+        "E6",
+        "E7"
+      ],
+      "requires_analysis": true,
+      "optional": false,
+      "additional_gate": "stage_freeze",
+      "panel": "allocation",
+      "workloads": {
+        "evaluations": {
+          "factors": {
+            "policies": 4,
+            "aggregate_budgets": 3,
+            "tasks": 24,
+            "inference_seeds": 3
+          },
+          "ceiling": 864
+        }
+      }
+    },
+    {
+      "id": "E9",
+      "title": "Proposal count and deployable selection",
+      "status": "planned_not_launched",
+      "depends_on": [
+        "E8"
+      ],
+      "requires_analysis": true,
+      "optional": false,
+      "additional_gate": "stage_freeze",
+      "panel": "allocation",
+      "workloads": {
+        "evaluations": {
+          "factors": {
+            "proposal_counts": 4,
+            "budget_regimes": 2,
+            "tasks": 24,
+            "inference_seeds": 3
+          },
+          "ceiling": 576
+        }
+      }
+    },
+    {
+      "id": "E10",
+      "title": "Conditional curriculum and tool-diversity study",
+      "status": "planned_not_launched",
+      "depends_on": [
+        "E6"
+      ],
+      "requires_analysis": true,
+      "optional": true,
+      "additional_gate": "documented_data_bottleneck",
+      "panel": "dose",
+      "workloads": {
+        "evaluations": {
+          "factors": {
+            "curricula": 3,
+            "diversity_levels": 3,
+            "training_seeds": 3,
+            "tasks": 24,
+            "inference_seeds": 3
+          },
+          "ceiling": 1944
+        },
+        "training_jobs": {
+          "factors": {
+            "curricula": 3,
+            "diversity_levels": 3,
+            "training_seeds": 3
+          },
+          "ceiling": 27
+        }
+      }
+    },
+    {
+      "id": "E11",
+      "title": "Conditional analog robustness and hardware study",
+      "status": "planned_not_launched",
+      "depends_on": [
+        "E6"
+      ],
+      "requires_analysis": true,
+      "optional": true,
+      "additional_gate": "calibrated_analog_profile",
+      "panel": "hardware",
+      "workloads": {
+        "evaluations": {
+          "factors": {
+            "continuation_treatments": 2,
+            "training_seeds": 3,
+            "noise_levels": 4,
+            "device_seeds": 5,
+            "tasks": 12,
+            "inference_seeds": 1
+          },
+          "ceiling": 1440
+        },
+        "training_jobs": {
+          "factors": {
+            "continuation_treatments": 2,
+            "training_seeds": 3
+          },
+          "ceiling": 6
+        }
+      }
+    },
+    {
+      "id": "E12",
+      "title": "Native public challenges",
+      "status": "planned_not_launched",
+      "depends_on": [
+        "E5",
+        "E6",
+        "E7",
+        "E9"
+      ],
+      "requires_analysis": true,
+      "optional": false,
+      "additional_gate": "pinned_native_protocols",
+      "panel": "public_challenges",
+      "workloads": {}
+    },
+    {
+      "id": "E13",
+      "title": "Powered final small versus large comparison",
+      "status": "planned_not_launched",
+      "depends_on": [
+        "E12"
+      ],
+      "requires_analysis": true,
+      "optional": false,
+      "additional_gate": "powered_owner_held_protocol",
+      "panel": "final",
+      "workloads": {}
+    },
+    {
+      "id": "E14",
+      "title": "Conditional same-family deployment sizes",
+      "status": "planned_not_launched",
+      "depends_on": [
+        "E6"
+      ],
+      "requires_analysis": true,
+      "optional": true,
+      "additional_gate": "size_and_training_feasibility",
+      "panel": "dose",
+      "workloads": {
+        "evaluations": {
+          "factors": {
+            "eligible_sizes": 3,
+            "checkpoint_instances_per_size": 4,
+            "tasks": 24,
+            "inference_seeds": 3
+          },
+          "ceiling": 864
+        },
+        "training_jobs": {
+          "factors": {
+            "eligible_sizes": 3,
+            "training_seeds": 3
+          },
+          "ceiling": 9
+        }
+      }
+    }
+  ],
+  "core_ceilings": {
+    "training_jobs": 43,
+    "evaluations": 10596,
+    "scope": "G2 through E9; before exact-match reuse; excludes dataset generation, native and powered-final protocols, and conditional branches"
+  },
+  "unresolved_before_execution": [
+    "current_campaign_analysis",
+    "operation_contracts_and_task_manifests",
+    "checkpoint_and_actual_parameter_audit",
+    "training_and_export_feasibility",
+    "teacher_and_data_provenance",
+    "measured_stage_cost_and_wall_cap",
+    "native_challenge_versions_and_access",
+    "powered_final_task_collection",
+    "autonomous_stage_runner_and_recovery_drill"
+  ]
+}
