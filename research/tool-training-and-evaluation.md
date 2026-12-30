@@ -4,6 +4,12 @@ Status: research design, 2026-12-28. No training or new inference batch has
 been launched by this extension. The existing final campaign retains its
 frozen queue, simulation recovery, and completion notification.
 
+The [December 30 research program](tool-model-research-plan.md) now controls
+the next experiments, dependency gates, broader tool inventory, and resource
+allocations. Its schedule supersedes the preliminary numbered sequence
+below; do not launch both grids. In particular, the strict 8B deployment
+track treats 9B checkpoints as external controls.
+
 The objective is still a useful system built around a model of at most 12B
 parameters that approaches a strong, tool-equipped 30–32B reference. This
 extension tests whether learning an interface makes a small model more

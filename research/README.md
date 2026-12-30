@@ -11,6 +11,13 @@ compares input/output tool sets before and after adaptation, specifies
 training-dose and transfer controls, and maps the OxCoder-9B challenge list
 to a staged checkpoint evaluation plan.
 
+The [tool–model research program](tool-model-research-plan.md) is the
+controlling next-phase plan: analyze the current campaign first, then test
+tool representations, learned familiarity, external operations, training
+doses, transfer, inference allocation, and conditional analog deployment.
+Its dependency plan and read-only checker keep future live work behind
+the analysis and recovery prerequisites.
+
 The [expanded benchmark research](expanded/README.md) covers scientific
 translation and the workflow for owner-controlled held-out evaluation.
 The [adaptive organization study](adaptive-organization.md) compares
