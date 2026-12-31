@@ -3,6 +3,7 @@ import argparse
 import base64
 from collections import Counter, defaultdict
 from dataclasses import asdict
+from functools import partial
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -17,16 +18,22 @@ from urllib.request import Request, urlopen
 import uuid
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT/'research/expanded'), str(ROOT/'research/overnight')]
-from campaign import read, save, sha
-from counterexample_relay import (Limits, ToolReply, phase, challenge, probe_result, PROBE)
-from permissive_reference import judge, sandbox
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+from research.runtime.jsonio import read, save, sha
+from research.runtime.native_tools import Limits, ToolReply, PROBE
+from research.runtime import native_tools, isolation
 from microforge.agent import Budget
 from microforge.bench import digest, evaluate, read_support
 from microforge.retrieval import section_context
 from microforge.workspace import snapshot, parse_json
-import isolate
-isolate.install()
+from research.final_campaign import isolate
+
+command = partial(native_tools.command, sandbox_factory=isolate.sandbox)
+phase = partial(native_tools.phase, command_runner=command)
+challenge = partial(native_tools.challenge, command_runner=command)
+probe_result = partial(native_tools.probe_result, command_runner=command)
+judge = partial(isolation.judge, sandbox_factory=isolate.sandbox)
 
 MODEL_ROOT = Path.home()/'.cache/microforge/models'
 MODELS = {
@@ -170,7 +177,6 @@ def run_architecture(plan,e,directory,manifest):
         phases.append({'name':name,'state':row['state'],'candidate_sha256':digest(candidate)})
         return row,protect(candidate,original,keep_probe)
     def public(files):
-        from counterexample_relay import command
         from microforge.workspace import staged
         with staged(files) as folder:return command(folder,'python3 _microforge_verify.py',60)
     def task_packet(text):return [*base,{'role':'user','content':text}]
@@ -313,7 +319,7 @@ def run_one(state,index):
     ledger=Ledger(directory/'requests.private.jsonl',e.get('tokens',e.get('tokens_per_turn',1024)*64))
     if e['kind']=='repair':result=run_architecture(plan,e,directory,Path(plan['cases'][e['case']]['manifest']))
     else:
-        import swarm_peers
+        from research.expanded import swarm_peers
         profile={'model':plan['models'][e['model_key']]['model'],'seed':e['seed'],'evidence':'deployment',
                  'weight_sha256':plan['models'][e['model_key']]['sha256'],'endpoint':plan['endpoint'],'api':'openai'}
         report=swarm_peers.run(directory/'peers',e['mode'],e['population'],e['rounds'],

@@ -1,11 +1,18 @@
 """Smoke-passing candidates and public quantitative feedback for Spread."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import json
 import math
 import sys
 from fractions import Fraction
 
-from spread_repair_check import candidate_command
+from research.expanded.spread_repair_check import candidate_command
 
 
 START = '''"""Summarize one finite batch of instrument readings."""

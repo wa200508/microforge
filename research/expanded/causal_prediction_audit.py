@@ -1,10 +1,16 @@
 """Check whether the cited observation logically separates the stated hypotheses."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import argparse
 import json
-from pathlib import Path
 
-from causal_cases import CASES
+from research.expanded.causal_cases import CASES
 
 
 # Deductions from each public hypothesis. None means that the hypothesis makes

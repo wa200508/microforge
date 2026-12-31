@@ -1,12 +1,18 @@
 """Recheck a saved Lendline report using public observations and declared source choices."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import argparse
 import ast
 import hashlib
 import json
 import sys
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 
 from microforge import retrieval, source_facts
 from microforge.agent import Run, infer
@@ -15,7 +21,7 @@ from microforge.bench import command_args, digest, read_support, runtime_fingerp
 from microforge.symbol_edits import entry_call
 from microforge.workspace import check_command, snapshot, staged
 
-from swarm_lendline import CONTRACT, MANIFEST, ROOT, object_schema, qualified_symbols, verify_report, write_new
+from research.expanded.swarm_lendline import CONTRACT, MANIFEST, ROOT, object_schema, qualified_symbols, verify_report, write_new
 
 
 def sha(data):

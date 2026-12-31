@@ -1,4 +1,11 @@
 """Measure Lendline source retrieval while the surrounding application grows."""
+
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
 import argparse
 import hashlib
 import json
@@ -7,12 +14,11 @@ import platform
 import runpy
 import subprocess
 import sys
-from pathlib import Path
 from time import process_time_ns
 
 from microforge.bench import runtime_fingerprint
 
-from retrieval_probe import compare
+from research.expanded.retrieval_probe import compare
 
 
 HERE = Path(__file__).resolve().parent

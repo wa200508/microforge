@@ -1,12 +1,18 @@
 """Keep the independent Spread judge outside the candidate's Linux sandbox."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import json
 import runpy
 import subprocess
 import sys
 from decimal import Decimal
 from fractions import Fraction
-from pathlib import Path
 from types import ModuleType
 
 
@@ -97,7 +103,7 @@ def isolated_test(command, worker_command):
 def candidate_command(files, command, *, isolate):
     from microforge.workspace import check_command, staged
 
-    from permissive_reference import PYTHON, sandbox
+    from research.expanded.permissive_reference import PYTHON, sandbox
 
     with staged(files) as work:
         argv = command

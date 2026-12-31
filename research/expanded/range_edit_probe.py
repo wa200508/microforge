@@ -1,9 +1,15 @@
 """Compare edit encodings of authored solutions with independent checks."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import argparse
 import difflib
 import json
-from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from microforge.agent import Budget, run
@@ -11,8 +17,8 @@ from microforge.backend import LocalBackend, Replay
 from microforge.bench import command_args, digest, read_support, runtime_fingerprint
 from microforge.workspace import snapshot, verify
 
-from stage_localized_faults import FAULTS, stage
-from symbol_edit_probe import CASES, ROOT, count_tokens, sha, symbolic_response
+from research.expanded.stage_localized_faults import FAULTS, stage
+from research.expanded.symbol_edit_probe import CASES, ROOT, count_tokens, sha, symbolic_response
 
 
 def line_response(path, starting, authored):

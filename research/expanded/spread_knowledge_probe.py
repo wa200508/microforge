@@ -1,10 +1,16 @@
 """Test plain Python repairs with and without offline library documentation."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import argparse
 import ast
 import hashlib
 import json
-from pathlib import Path
 from time import monotonic
 
 from microforge.agent import Run, infer
@@ -13,11 +19,11 @@ from microforge.bench import digest, runtime_fingerprint
 from microforge.journal import RecordedBackend
 from microforge.workspace import snapshot
 
-from causal_cases import ROOT
-from spread_repair_cases import feedback, initial_candidate
-from spread_repair_check import check
-from spread_repair_study import MANIFEST, MAX_SECONDS, MAX_TOKENS, diagnose, grade, load
-from swarm_lendline import read, sha, write_new
+from research.expanded.causal_cases import ROOT
+from research.expanded.spread_repair_cases import feedback, initial_candidate
+from research.expanded.spread_repair_check import check
+from research.expanded.spread_repair_study import MANIFEST, MAX_SECONDS, MAX_TOKENS, diagnose, grade, load
+from research.expanded.swarm_lendline import read, sha, write_new
 
 
 VARIANT = "rounded_center"

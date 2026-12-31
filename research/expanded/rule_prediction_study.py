@@ -1,9 +1,15 @@
 """Compare direct predictions and reusable rules with the same probe selector."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import argparse
 import hashlib
 import json
-from pathlib import Path
 from time import monotonic
 
 from microforge.backend import LocalBackend
@@ -11,13 +17,13 @@ from microforge.bench import digest, runtime_fingerprint
 from microforge.kernel import Agent, Kernel
 from microforge.workspace import snapshot, staged
 
-from causal_cases import ROOT
-from causal_collaboration import account, ask, choices
-from prediction_cases import DIAGNOSES, PANEL
-from prediction_rules import compile_rule, evaluate
-from prediction_study import UNKNOWN, assess, resolve, survivors
-from rule_cases import NAMES, PARAMETERS, labels, observe, probes, public_packet, reference
-from swarm_lendline import object_schema, read, sha, write_new
+from research.expanded.causal_cases import ROOT
+from research.expanded.causal_collaboration import account, ask, choices
+from research.expanded.prediction_cases import DIAGNOSES, PANEL
+from research.expanded.prediction_rules import compile_rule, evaluate
+from research.expanded.prediction_study import UNKNOWN, assess, resolve, survivors
+from research.expanded.rule_cases import NAMES, PARAMETERS, labels, observe, probes, public_packet, reference
+from research.expanded.swarm_lendline import object_schema, read, sha, write_new
 
 
 MAX_TOKENS = 1536

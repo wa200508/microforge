@@ -10,11 +10,18 @@ import subprocess
 import sys
 import time
 
-from study import ROOT, SHELL, source_inputs, asset_inputs, summarize
-from campaign import read, save, sha
-import host
-import operations as ops
-import isolate
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from research.final_campaign.study import ROOT, SHELL, source_inputs, asset_inputs, summarize
+from research.runtime.jsonio import read, save, sha
+from research.runtime import simulation as host
+from research.runtime import processes as workers
+from research.final_campaign import operations as ops
+from research.final_campaign import isolate
+
 
 PYTHON=ROOT/'.venv/bin/python'
 
@@ -36,7 +43,7 @@ def recover(state):
         fcntl.flock(lock,fcntl.LOCK_EX)
         status=read(state/'host-status.json');errors=[]
         active=status.get('active_worker')
-        if active:host.terminate_tree(active['pid'],active['start'])
+        if active:workers.terminate_tree(active['pid'],active['start'])
         cleanup_containers()
         if status.get('server_override_active'):
             try:
@@ -99,7 +106,7 @@ def run(state,control=False):
             if sha((host.SIM/name).read_bytes())!=expected:raise ValueError('SIMULATION_CONTROL_CHANGED')
         if sha(Path(plan['compose']).read_bytes())!=plan['compose_sha256']:raise ValueError('ORIGINAL_COMPOSE_CHANGED')
         ops.mail_preflight()
-        status={'runner_pid':os.getpid(),'runner_start':host.process_start(os.getpid()),'phase':'ready',
+        status={'runner_pid':os.getpid(),'runner_start':workers.process_start(os.getpid()),'phase':'ready',
                 'simulation_resumed':False,'server_override_active':False,'active_worker':None,'control':control}
         status_write(state,status)
         failure=None
@@ -129,7 +136,7 @@ def run(state,control=False):
                             worker=subprocess.Popen([str(PYTHON),plan['worker_script'],'--state',str(state),'--run-one',str(index)],
                                     stdin=subprocess.DEVNULL,stdout=stream,stderr=subprocess.STDOUT,start_new_session=True,
                                     env=os.environ|{'PYTHONPATH':str(ROOT/'src')})
-                            identity={'pid':worker.pid,'start':host.process_start(worker.pid),'deadline':time.time()+e['worker_seconds']}
+                            identity={'pid':worker.pid,'start':workers.process_start(worker.pid),'deadline':time.time()+e['worker_seconds']}
                             status['active_worker']=identity;status_write(state,status)
                             try:
                                 code=worker.wait(timeout=e['worker_seconds'])
@@ -137,7 +144,7 @@ def run(state,control=False):
                                 if not (directory/'done.json').exists():raise RuntimeError('WORKER_MISSING_RESULT')
                                 error=None;break
                             except (subprocess.TimeoutExpired,RuntimeError) as exc:
-                                host.terminate_tree(worker.pid,identity['start']);worker.wait();cleanup_containers()
+                                workers.terminate_tree(worker.pid,identity['start']);worker.wait();cleanup_containers()
                                 error={'type':type(exc).__name__,'attempt':attempt+1,'partial_journals_retained':True}
                                 save(directory/'error.json',error);log('Worker error: '+e['id']+' '+error['type'])
                                 if isinstance(exc,subprocess.TimeoutExpired):break  # bounded outcome; do not double the wall ceiling
@@ -171,11 +178,11 @@ def run(state,control=False):
 def guard(state):
     if not (state/'host-status.json').exists():return
     status=read(state/'host-status.json');pid=status.get('runner_pid');start=status.get('runner_start')
-    alive=bool(pid and start and host.process_start(pid)==start)
+    alive=bool(pid and start and workers.process_start(pid)==start)
     active=status.get('active_worker')
     overdue=bool(active and time.time()>active['deadline']+600)
     if alive and not overdue:return
-    if overdue:host.terminate_tree(pid,start)
+    if overdue:workers.terminate_tree(pid,start)
     own_pause=host.PAUSE.exists() and host.PAUSE.read_text()==host.token(state)
     if own_pause or status.get('server_override_active') or not status.get('simulation_resumed'):
         log('Independent guard restoring campaign resources');recover(state)

@@ -1,9 +1,15 @@
 """Evaluate a supplied Python function target with an optional public algorithm outline."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import argparse
 import hashlib
 import json
-from pathlib import Path
 from time import monotonic
 
 from microforge import retrieval, scaffold
@@ -14,7 +20,7 @@ from microforge.structured_edits import unique_fields
 from microforge.symbol_edits import function_body_span, replace_function_body
 from microforge.workspace import safe_path, snapshot, verify
 
-from swarm_lendline import write_new
+from research.expanded.swarm_lendline import write_new
 
 
 SYSTEM = r"""Implement the requested Python function body. The runtime supplies its signature.

@@ -1,11 +1,17 @@
 """Compare private, immediate, and intermittent peer memory on Lendline."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import argparse
 from collections import Counter
 from dataclasses import replace
 import hashlib
 import json
-from pathlib import Path
 import random
 import sys
 from tempfile import TemporaryDirectory
@@ -18,11 +24,11 @@ from microforge.kernel import Agent, Kernel
 from microforge.symbol_edits import entry_call
 from microforge.workspace import snapshot
 
-from causal_collaboration import account, choices
-from lendline_evidence_probe import judge_options, observe_boundaries, source_options
-from public_python_trace import collect, distinguishes, evidence_for
-from swarm_evidence_review import workload
-import swarm_lendline as lendline
+from research.expanded.causal_collaboration import account, choices
+from research.expanded.lendline_evidence_probe import judge_options, observe_boundaries, source_options
+from research.expanded.public_python_trace import collect, distinguishes, evidence_for
+from research.expanded.swarm_evidence_review import workload
+from research.expanded import swarm_lendline as lendline
 
 
 MODES = ("private", "immediate", "intermittent")

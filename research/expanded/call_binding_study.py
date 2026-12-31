@@ -1,9 +1,15 @@
 """Compare expression and typed call bindings with public-test-guided enumeration."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import argparse
 import hashlib
 import json
-from pathlib import Path
 from time import monotonic
 
 from microforge.backend import LocalBackend
@@ -11,10 +17,10 @@ from microforge.bench import digest, runtime_fingerprint
 from microforge.kernel import Agent, Kernel
 from microforge.workspace import verify
 
-from call_binding import Bindings
-from call_binding_cases import AUTHORED_CHOICES, NAMES, load
-from causal_collaboration import account, choices
-from swarm_lendline import object_schema, read, sha, write_new
+from research.expanded.call_binding import Bindings
+from research.expanded.call_binding_cases import AUTHORED_CHOICES, NAMES, load
+from research.expanded.causal_collaboration import account, choices
+from research.expanded.swarm_lendline import object_schema, read, sha, write_new
 
 
 MAX_TOKENS = 1024

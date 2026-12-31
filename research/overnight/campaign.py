@@ -12,6 +12,8 @@ import tempfile
 import uuid
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from research.runtime.jsonio import read, save, sha
 sys.path.insert(0, str(ROOT / 'research/expanded'))
 from microforge.agent import Budget
 from microforge.backend import LocalBackend, Reply
@@ -27,28 +29,6 @@ MODELS = {
     'mistral': {'model': 'Mistral-7B-Instruct-v0.3-Q4_K_M', 'weights': '/home/gus/stacks/ollama/models/Mistral-7B-Instruct-v0.3-Q4_K_M.gguf',
                 'weight_sha256': '1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6'},
 }
-
-
-def read(path):
-    return json.loads(path.read_text())
-
-
-def save(path, data):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, temp = tempfile.mkstemp(dir=path.parent)
-    try:
-        with os.fdopen(fd, 'w') as stream:
-            json.dump(data, stream, indent=2)
-            stream.write('\n')
-            stream.flush()
-            os.fsync(stream.fileno())
-        os.replace(temp, path)
-    finally:
-        Path(temp).unlink(missing_ok=True)
-
-
-def sha(data):
-    return hashlib.sha256(data).hexdigest()
 
 
 def schedule():

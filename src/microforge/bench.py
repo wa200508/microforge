@@ -9,6 +9,7 @@ from threading import Lock
 from time import monotonic
 
 from .agent import run
+from .strategies import resolve
 from .backend import Replay
 from .bundle import finish_bundle, write_case
 from .journal import RecordedBackend
@@ -154,9 +155,10 @@ def evaluate(manifest, strategy, budget, seed, make_backend, evidence, model,
         if on_inference is not None:
             backend = RecordedBackend(backend, identity, on_inference)
         artifacts = case.get("artifacts", []) if check_artifacts else ()
-        focus = case.get("retrieval_focus", ()) if strategy in ("focused", "observed") else ()
-        plan = case.get("public_observations") if strategy in ("observed", "structured-report") else None
-        contract = case.get("report_contract") if strategy == "structured-report" else None
+        profile = resolve(strategy)
+        focus = case.get("retrieval_focus", ()) if profile.focus else ()
+        plan = case.get("public_observations") if profile.observations else None
+        contract = case.get("report_contract") if profile.flow == "report" else None
         result = run(files, case["task"], backend, public, strategy, budget, seed, artifacts=artifacts, focus=focus,
                      observation_plan=plan, report_contract=contract, permissive_json=permissive_json,
                      permissive_blocks=permissive_blocks)

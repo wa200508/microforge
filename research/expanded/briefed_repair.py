@@ -1,19 +1,25 @@
 """Test whether deterministic source orientation improves ordinary shell-based repair."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import argparse
 from dataclasses import asdict, replace
 import json
-from pathlib import Path
 
 from microforge.bench import digest, read_support
 from microforge.retrieval import section_context
 from microforge.workspace import snapshot
 
-from counterexample_relay import (
+from research.expanded.counterexample_relay import (
     DRAFT, DRAFT_LIMIT, PROBE, SYSTEM, ShellBackend, assessed, phase, summarize_phase,
 )
-from permissive_reference import checksum
-from swarm_lendline import read, sha, write_new
+from research.expanded.permissive_reference import checksum
+from research.expanded.swarm_lendline import read, sha, write_new
 
 
 def experiment(manifest, state, backend, profile, seed, chars, limits=DRAFT_LIMIT):

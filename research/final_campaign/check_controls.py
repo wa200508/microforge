@@ -6,10 +6,16 @@ import tempfile
 from types import SimpleNamespace
 from unittest.mock import patch
 
-import study
-from study import Ledger, append, read, save, ARCHITECTURES, ToolReply, run_architecture
-import lifecycle
-import operations
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from research.final_campaign import study
+from research.final_campaign.study import Ledger, append, read, save, ARCHITECTURES, ToolReply, run_architecture
+from research.final_campaign import lifecycle
+from research.final_campaign import operations
+
 
 
 def checks(state=None):

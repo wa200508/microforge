@@ -1,19 +1,25 @@
 """Re-evaluate recorded predictions against all declared probes."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import argparse
 import json
 import sqlite3
 from contextlib import closing
-from pathlib import Path
 from time import monotonic
 
 from microforge.bench import digest
 from microforge.workspace import snapshot, staged
 
-from causal_cases import ROOT
-from prediction_cases import DIAGNOSES, PANEL, observe_probe
-from prediction_study import consensus, survivors, table
-from swarm_lendline import read, sha
+from research.expanded.causal_cases import ROOT
+from research.expanded.prediction_cases import DIAGNOSES, PANEL, observe_probe
+from research.expanded.prediction_study import consensus, survivors, table
+from research.expanded.swarm_lendline import read, sha
 
 
 def evaluate(predictions, hypotheses, observations):

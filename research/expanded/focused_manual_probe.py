@@ -1,15 +1,21 @@
 """Score full handbook section coverage for focused and single-query retrieval."""
+
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
 import argparse
 import hashlib
 import json
-from pathlib import Path
 
 from microforge.bench import digest, runtime_fingerprint
 from microforge.retrieval import SectionIndex, focused_sections
 from microforge.workspace import snapshot
 
-from lendline_prompt_probe import round_robin
-from retrieval_probe import hit
+from research.expanded.lendline_prompt_probe import round_robin
+from research.expanded.retrieval_probe import hit
 
 
 HERE = Path(__file__).resolve().parent

@@ -1,17 +1,23 @@
 """Localized library-call choices on existing Spread and Relay fixtures."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import ast
 import sys
 from dataclasses import dataclass
-from pathlib import Path
 
 from microforge.bench import command_args, read_support
 from microforge.workspace import snapshot, verify
 
-from call_binding import Bindings, Routine, Site
-from causal_cases import ROOT
-from spread_repair_cases import feedback, initial_candidate
-from swarm_lendline import read, sha
+from research.expanded.call_binding import Bindings, Routine, Site
+from research.expanded.causal_cases import ROOT
+from research.expanded.spread_repair_cases import feedback, initial_candidate
+from research.expanded.swarm_lendline import read, sha
 
 
 NAMES = ("spread", "relay")

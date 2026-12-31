@@ -1,21 +1,26 @@
 """Compare self-review with independent executable challenges on live repairs."""
 
 import argparse
-from dataclasses import asdict, dataclass
+from dataclasses import asdict
 import json
-import os
 from pathlib import Path
 import subprocess
-from time import monotonic
 from urllib.request import Request
 
-from microforge.backend import LocalBackend, Reply
+from microforge.backend import LocalBackend
 from microforge.bench import digest, read_support, runtime_fingerprint, total_known
-from microforge.journal import RecordedBackend
-from microforge.workspace import check_command, snapshot, staged
+from microforge.workspace import snapshot
 
-from permissive_reference import checksum, judge, sandbox
-from swarm_lendline import read, sha, write_new
+
+# Compatibility with direct-file commands; new code uses qualified package imports.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from research.expanded.permissive_reference import checksum, judge, sandbox
+from research.runtime.jsonio import read, sha, write_new
+from research.runtime import native_tools as _native
+from research.runtime.native_tools import Limits, ToolReply, validated_commands, durable_record, populate
 
 
 SHELL = {"type": "function", "function": {
@@ -37,21 +42,9 @@ REVISE = ("Finish the requested implementation starting with the current candida
 PROBE = "relay_probe.py"
 
 
-@dataclass(frozen=True)
-class Limits:
-    tokens: int
-    seconds: int
-    calls: int
-
-
 DRAFT_LIMIT = Limits(8192, 1900, 10)
 REVIEW_LIMIT = Limits(3000, 760, 6)
 REVISE_LIMIT = Limits(6400, 1500, 9)
-
-
-@dataclass(frozen=True)
-class ToolReply(Reply):
-    calls: tuple[dict, ...] = ()
 
 
 class ShellBackend(LocalBackend):
@@ -76,111 +69,19 @@ class ShellBackend(LocalBackend):
 
 
 def command(work, code, seconds):
-    limit = min(25, seconds)
-    argv = [*sandbox(work), "--", "/usr/bin/timeout", "--kill-after=1",
-            str(limit), "/bin/bash", "-c", "ulimit -f 4096; " + code]
-    return check_command(work, argv, limit + 2, output_bytes=5000)
-
-
-def validated_commands(calls):
-    commands = {}
-    try:
-        for call in calls:
-            identity, fn = call["id"], call["function"]
-            arguments = json.loads(fn["arguments"])
-            code = arguments["command"]
-            if (fn["name"] != "bash" or not isinstance(code, str) or not 1 <= len(code) <= 32000
-                    or not isinstance(identity, str) or not identity or identity in commands):
-                return None
-            commands[identity] = code
-    except (KeyError, TypeError, ValueError):
-        return None
-    return commands
-
-
-def durable_record(path, row):
-    with path.open("a", encoding="utf-8") as stream:
-        stream.write(json.dumps(row) + "\n")
-        stream.flush()
-        os.fsync(stream.fileno())
-
-
-def populate(folder, files):
-    folder.mkdir()
-    for name, (data, mode) in files.items():
-        destination = folder / name
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_bytes(data)
-        destination.chmod(mode)
+    return _native.command(work, code, seconds, sandbox_factory=sandbox)
 
 
 def phase(directory, files, backend, messages, seed, limits):
-    directory.mkdir(parents=True, exist_ok=True)
-    final = directory / "finished.private.json"
-    if final.exists():
-        result = read(final)
-        return result, snapshot(directory / result["invocation"] / "work")
-    folder = directory / f"invocation-{len(list(directory.glob('invocation-*'))):03d}"
-    folder.mkdir()
-    work = folder / "work"
-    populate(work, files)
-    journal = folder / "inference.private.jsonl"
-    tracked = RecordedBackend(backend, directory.name, lambda row: durable_record(journal, row))
-    started = monotonic()
-    remaining = limits.tokens
-    actions = []
-    interrupted = False
-    for call_index in range(limits.calls):
-        seconds = limits.seconds - (monotonic() - started)
-        if remaining <= 0 or seconds <= 2:
-            break
-        limit = remaining
-        try:
-            reply = tracked.complete(messages, limit, seconds, seed + call_index)
-        except (OSError, ValueError, KeyError, IndexError, TypeError):
-            interrupted = True
-            break
-        write_new(folder / f"reply-{call_index + 1:03d}.private.json", asdict(reply))
-        remaining -= reply.output_tokens if reply.output_tokens is not None else limit
-        commands = validated_commands(reply.calls)
-        if commands is None or (not commands and reply.finish_reason == "length"):
-            actions.append({"status": "incomplete_tool_call" if reply.finish_reason == "length" else "invalid_tool_call"})
-            messages = [*messages, {"role": "user", "content":
-                "The last reply was incomplete or invalid. It made no changes. Use a smaller complete bash call."}]
-            continue
-        if not reply.calls:
-            messages = [*messages, {"role": "assistant", "content": reply.text}]
-            break
-        messages = [*messages, {"role": "assistant", "content": reply.text, "tool_calls": list(reply.calls)}]
-        for identity, code in commands.items():
-            left = limits.seconds - (monotonic() - started)
-            outcome = asdict(command(work, code, left - 1)) if left > 2 else {"status": "deadline"}
-            actions.append({"status": outcome["status"], "returncode": outcome.get("returncode")})
-            messages.append({"role": "tool", "tool_call_id": identity,
-                             "content": json.dumps(outcome, ensure_ascii=False)})
-        write_new(folder / "transcript.private.json", messages)
-    write_new(folder / "transcript.private.json", messages)
-    evidence = [json.loads(line) for line in journal.read_text().splitlines()] if journal.exists() else []
-    result = {"invocation": folder.name, "state": "backend_error" if interrupted else "finished",
-              "seconds": monotonic() - started, "journal": evidence, "shell_calls": actions,
-              "transcript": messages}
-    write_new(final, result)
-    return result, snapshot(work)
+    return _native.phase(directory, files, backend, messages, seed, limits, command_runner=command)
 
 
 def probe_result(files, script):
-    with staged(files | {PROBE: script}) as work:
-        return asdict(command(work, f"python3 {PROBE}", 25))
+    return _native.probe_result(files, script, command_runner=command)
 
 
 def challenge(candidate, reviewed):
-    script = reviewed.get(PROBE)
-    if script is None or len(script[0]) > 32000:
-        return None, None
-    outcome = probe_result(candidate, script)
-    if outcome["returncode"] != 1 or "AssertionError" not in outcome["output"]:
-        return None, outcome
-    return script, outcome
+    return _native.challenge(candidate, reviewed, command_runner=command)
 
 
 def summarize_phase(row):

@@ -1,16 +1,22 @@
 """Stage an intermittent-memory run from the private arm's identical first round."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import argparse
 from contextlib import closing
 import json
-from pathlib import Path
 from shutil import copyfile
 import sqlite3
 from tempfile import TemporaryDirectory
 
 from microforge.kernel import Kernel, TERMINAL
 
-from swarm_lendline import read, sha, write_new
+from research.expanded.swarm_lendline import read, sha, write_new
 
 
 def branch(private, destination):
@@ -58,7 +64,7 @@ def branch(private, destination):
 
 
 def check_controls():
-    from swarm_peers import Scripted, run
+    from research.expanded.swarm_peers import Scripted, run
 
     with TemporaryDirectory(prefix="microforge-peer-branch-") as directory:
         root = Path(directory)

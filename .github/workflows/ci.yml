@@ -1,4 +1,4 @@
-name: CPU tests
+name: Offline checks
 on: [push, pull_request]
 jobs:
   test:
@@ -13,12 +13,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install .
-      - run: python -m unittest discover -s tests -v
-      - run: python research/run_checkpoint_screen.py --check-controls
-      - run: python research/model_structure/check_controls.py
-      - run: python research/tool_model_program/check_plan.py --check-controls
-      - run: microbench benchmarks/smoke.json --evidence mock
-      - run: python research/kernel_experiment.py
+      - run: python tools/check.py --suite unit --suite docs
   engineering:
     runs-on: ubuntu-latest
     steps:
@@ -30,16 +25,7 @@ jobs:
         with:
           node-version: '22'
       - run: python -m pip install .
-      - run: python benchmarks/engineering/check_suite.py
-      - run: >-
-          python research/engineering-cycle/prepare_feedback.py "$RUNNER_TEMP/engineering-profile"
-          --contracts --counterexamples --repair
-          --reference earth-models=research/engineering-cycle/references/coordinate-frames.md
-      - run: python benchmarks/engineering/check_suite.py "$RUNNER_TEMP/engineering-profile/suite.json"
-      - run: >-
-          python research/engineering-cycle/prepare_feedback.py "$RUNNER_TEMP/lease-operation-profile"
-          --lease-operation-checks
-      - run: python benchmarks/engineering/check_suite.py "$RUNNER_TEMP/lease-operation-profile/suite.json"
+      - run: python tools/check.py --suite engineering
   expanded:
     runs-on: ubuntu-latest
     steps:
@@ -47,63 +33,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: julia-actions/setup-julia@v2
         with:
           version: '1.11.7'
       - run: python -m pip install .
-      - run: python research/overnight/campaign.py --check-controls
-      - run: python research/overnight/host.py --check-controls
-      - run: python research/overnight/daytime.py --check-controls
-      - run: python research/overnight/night.py --check-controls
-      - run: python research/check_measurement_register.py --check-controls
-      - run: python research/final_campaign/check_controls.py
-      - run: python benchmarks/expanded/check_suite.py
-      - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/ribbon-binary.json
-      - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/lendline-architecture.json
-      - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/mf2400-integration.json
-      - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/workshop-mrp.json
-      - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/spread-stability.json
-      - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/spread-finite-domain.json
-      - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/crew-scheduler.json
-      - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/aster-api.json
-      - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/plate-interoperability.json
-      - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/quarry-recovery.json
-      - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/rill-optimization.json
-      - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/relay-plugins.json
-      - run: >-
-          python research/expanded/stage_reference.py benchmarks/expanded/relay-plugins.json
-          research/expanded/references/python-plugin-lifecycle.md "$RUNNER_TEMP/relay-public"
-          --public-check research/expanded/public_checks/relay_lifecycle_public.py
-      - run: python benchmarks/expanded/check_suite.py "$RUNNER_TEMP/relay-public/relay-plugins.json"
-      - run: python benchmarks/expanded/check_suite.py benchmarks/expanded/yard-simulation.json
-      - run: python research/expanded/yard_scope_probe.py
-      - run: python research/expanded/yard_binding_probe.py
-      - run: python research/expanded/symbol_edit_probe.py
-      - run: python research/expanded/adaptive_symbols_probe.py
-      - run: python research/expanded/range_edit_probe.py
-      - run: python research/expanded/swarm_lendline.py
-      - run: python research/expanded/swarm_peers.py --check-controls
-      - run: python research/expanded/swarm_peer_branch.py --check-controls
-      - run: python research/expanded/check_counterexample_transport.py
-      - run: python research/expanded/swarm_citations.py --mode scripted --state "$RUNNER_TEMP/lendline-citation-controls" --invocation-gate --output-tokens 4096 --seconds 960
-      - run: python research/expanded/lendline_causal_control.py
-      - run: python research/expanded/causal_collaboration.py --case lendline --check-probes --state "$RUNNER_TEMP/lendline-collaboration-control"
-      - run: python research/expanded/causal_collaboration.py --case quarry --check-probes --state "$RUNNER_TEMP/quarry-collaboration-control"
-      - run: python research/expanded/prediction_study.py --check-controls
-      - run: python research/expanded/rule_prediction_study.py --check-controls
-      - run: python research/expanded/numeric_rule_diagnostic.py --check-controls
-      - run: python research/expanded/spread_repair_study.py --check-controls
-      - run: python research/expanded/spread_knowledge_probe.py --check-controls
-      - run: python research/expanded/call_binding_study.py --check-controls
-      - run: python research/expanded/evidence_controls.py
-      - run: python research/expanded/organization_probe.py --output "$RUNNER_TEMP/organization-study"
-      - run: python research/expanded/organization_probe.py --output "$RUNNER_TEMP/organization-staffing" --line-contract --staffing-choices --arm single --arm executive --require-pass
-      - run: python research/expanded/organization_probe.py --output "$RUNNER_TEMP/organization-expressions" --expression-contract --staffing-choices --arm single --arm executive --require-pass
-      - run: python research/expanded/organization_probe.py --output "$RUNNER_TEMP/organization-diagnosis" --diagnosis-trial --target-format text --require-pass
-      - run: python research/expanded/stage_localized_faults.py "$RUNNER_TEMP/localized-faults"
-      - run: python research/expanded/semantic_edit_probe.py "$RUNNER_TEMP/localized-faults/localized-faults.json"
-      - run: python research/expanded/lendline_scale_probe.py "$RUNNER_TEMP/lendline-scale" --sites 8 --budget 2400 > "$RUNNER_TEMP/lendline-scale.json"
-      - run: python benchmarks/expanded/variants/materialize_lendline.py "$RUNNER_TEMP/lendline-validation"
-      - run: python benchmarks/expanded/check_suite.py "$RUNNER_TEMP/lendline-validation/architecture-validation.json"
-      - run: python research/expanded/swarm_workshop.py --evidence mock --artifact-format blocks --population 3
-      - run: python research/expanded/swarm_workshop.py --evidence mock --population 100
+      - run: python tools/check.py --suite research

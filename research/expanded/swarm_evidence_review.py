@@ -1,9 +1,15 @@
 """Review archived citation overrides with and without executable evidence."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import argparse
 import hashlib
 import json
-from pathlib import Path
 
 from microforge import observations, retrieval
 from microforge.backend import LocalBackend
@@ -11,9 +17,9 @@ from microforge.bench import command_args, digest, read_support, total_known
 from microforge.kernel import Agent, Kernel
 from microforge.workspace import snapshot
 
-import lendline_evidence_probe as evaluate
-import public_python_trace as trace
-import swarm_lendline as study
+from research.expanded import lendline_evidence_probe as evaluate
+from research.expanded import public_python_trace as trace
+from research.expanded import swarm_lendline as study
 
 
 TOKENS = 384

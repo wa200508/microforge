@@ -7,7 +7,8 @@ from pathlib import Path
 from threading import Lock
 from zipfile import BadZipFile
 
-from .agent import STRATEGIES, Budget, run
+from .agent import Budget, run
+from .strategies import STRATEGIES, describe, resolve
 from .backend import LocalBackend, Replay
 from .bench import evaluate
 from .bundle import create_bundle, json_bytes, private_open, unpack_bundle
@@ -15,8 +16,16 @@ from .journal import read_journal
 from .workspace import snapshot
 
 
+class ListStrategies(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):
+        print(describe())
+        parser.exit()
+
+
 def common(parser):
     parser.add_argument("--strategy", choices=STRATEGIES, default="baseline")
+    parser.add_argument("--list-strategies", action=ListStrategies, nargs=0,
+                        help="Show workflow profiles and their purposes")
     parser.add_argument("--api", choices=("ollama", "openai"), default="ollama")
     parser.add_argument("--endpoint", help="HTTP loopback address, including /v1 for OpenAI")
     parser.add_argument("--model", help="Model name configured on the local server")
@@ -60,7 +69,7 @@ def main():
     parser.add_argument("--verify", nargs=argparse.REMAINDER, help="Trusted verifier argv, must appear last")
     args = parser.parse_args()
     try:
-        if args.focus and args.strategy not in ("focused", "observed"):
+        if args.focus and not resolve(args.strategy).focus:
             raise ValueError("--focus requires the focused or observed strategy")
         plan = json.loads(args.observations.read_bytes()) if args.observations else None
         contract = json.loads(args.report_contract.read_bytes()) if args.report_contract else None

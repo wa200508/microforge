@@ -1,14 +1,20 @@
 """Materialize a private first proposal as the input to a separate repair run."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import argparse
 import json
-from pathlib import Path
 
 from microforge import retrieval, scaffold
 from microforge.bench import command_args, digest, read_support, runtime_fingerprint
 from microforge.workspace import parse_edits, snapshot, verify
 
-from symbol_edit_probe import sha
+from research.expanded.symbol_edit_probe import sha
 
 
 def load(manifest):

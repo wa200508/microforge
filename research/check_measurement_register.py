@@ -98,8 +98,11 @@ def validate(register):
                     fail(f'{identity}: categorical contrast needs at least two named levels')
             else:
                 fail(f'{identity}: unknown axis kind')
-    required = {str(p.relative_to(ROOT)) for p in (ROOT / 'research').glob('*.md')}
-    required.update({'research/expanded/README.md', 'research/engineering-cycle/README.md', 'research/overnight/README.md'})
+    required = {'research/measurement-policy.md', 'research/evaluation-protocol.md'}
+    for directory in ('studies', 'plans', 'campaigns', 'archive'):
+        required.update(path.relative_to(ROOT).as_posix()
+                        for path in (ROOT / 'research' / directory).rglob('*.md')
+                        if path.name != 'README.md')
     uncovered = required - docs - {'research/README.md'}
     if uncovered:
         fail('Research notes missing from register: ' + ', '.join(sorted(uncovered)))

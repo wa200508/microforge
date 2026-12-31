@@ -21,11 +21,11 @@
     {
       "id": "generation-and-allocation",
       "documents": [
-        "research/token-budget-curves.md",
-        "research/gemma-engineering-screen.md",
-        "research/overnight/README.md",
-        "research/daytime-omnibus.md",
-        "research/overnight-followup.md"
+        "research/plans/token-budget-curves.md",
+        "research/archive/studies/gemma-engineering-screen.md",
+        "research/archive/campaigns/overnight-20261219.md",
+        "research/archive/campaigns/daytime-20261220.md",
+        "research/archive/campaigns/overnight-20261221.md"
       ],
       "evidence": [
         "research/results/overnight-measurement-audit.json",
@@ -92,8 +92,8 @@
     {
       "id": "model-transfer",
       "documents": [
-        "research/model-transfer.md",
-        "research/larger-smoke-transfer.md"
+        "research/studies/model-transfer.md",
+        "research/archive/studies/larger-smoke-transfer.md"
       ],
       "evidence": [
         "research/expanded/results/engineering-transfer-cpu.json",
@@ -139,8 +139,8 @@
     {
       "id": "context-and-retrieval",
       "documents": [
-        "research/expanded/README.md",
-        "research/daytime-omnibus.md"
+        "research/studies/generalization-fixtures.md",
+        "research/archive/campaigns/daytime-20261220.md"
       ],
       "evidence": [
         "research/expanded/results/lendline-scale-retrieval.json",
@@ -189,9 +189,9 @@
     {
       "id": "edit-representations",
       "documents": [
-        "research/architecture-interventions.md",
-        "research/engineering-cycle/README.md",
-        "research/overnight-followup.md"
+        "research/studies/architecture-interventions.md",
+        "research/studies/engineering-cycle.md",
+        "research/archive/campaigns/overnight-20261221.md"
       ],
       "evidence": [
         "research/expanded/results/edit-decoding-cpu.json",
@@ -245,8 +245,8 @@
     {
       "id": "reply-parser-recovery",
       "documents": [
-        "research/larger-smoke-transfer.md",
-        "research/overnight-followup.md"
+        "research/archive/studies/larger-smoke-transfer.md",
+        "research/archive/campaigns/overnight-20261221.md"
       ],
       "evidence": [
         "research/results/cpu-mistral7b-baseline-permissive.json",
@@ -298,11 +298,11 @@
     {
       "id": "population-and-rounds",
       "documents": [
-        "research/swarm-scaling.md",
-        "research/swarm-peers.md",
-        "research/swarm-citations.md",
-        "research/daytime-omnibus.md",
-        "research/overnight-followup.md"
+        "research/studies/swarm-scaling.md",
+        "research/studies/swarm-peers.md",
+        "research/studies/swarm-citations.md",
+        "research/archive/campaigns/daytime-20261220.md",
+        "research/archive/campaigns/overnight-20261221.md"
       ],
       "evidence": [
         "research/expanded/results/swarm-peers-cpu.json",
@@ -356,9 +356,9 @@
     {
       "id": "communication-and-memory",
       "documents": [
-        "research/swarm-peers.md",
-        "research/daytime-omnibus.md",
-        "research/overnight-followup.md"
+        "research/studies/swarm-peers.md",
+        "research/archive/campaigns/daytime-20261220.md",
+        "research/archive/campaigns/overnight-20261221.md"
       ],
       "evidence": [
         "research/expanded/results/swarm-peers-cpu.json",
@@ -418,7 +418,7 @@
     {
       "id": "adaptive-organization",
       "documents": [
-        "research/adaptive-organization.md"
+        "research/studies/adaptive-organization.md"
       ],
       "evidence": [
         "research/expanded/results/organization-formation-cpu.json",
@@ -465,8 +465,8 @@
     {
       "id": "evidence-and-causal-diagnosis",
       "documents": [
-        "research/causal-collaboration.md",
-        "research/prediction-study.md"
+        "research/studies/causal-collaboration.md",
+        "research/studies/prediction-study.md"
       ],
       "evidence": [
         "research/expanded/results/causal-collaboration-cpu.json",
@@ -512,7 +512,7 @@
     {
       "id": "executable-predictions",
       "documents": [
-        "research/rule-predictions.md"
+        "research/studies/rule-predictions.md"
       ],
       "evidence": [
         "research/expanded/results/rule-predictions-cpu.json",
@@ -560,7 +560,7 @@
     {
       "id": "repair-feedback-and-knowledge",
       "documents": [
-        "research/spread-repair-study.md"
+        "research/studies/spread-repair-study.md"
       ],
       "evidence": [
         "research/expanded/results/spread-repair-cpu.json",
@@ -606,7 +606,7 @@
     {
       "id": "library-call-selection",
       "documents": [
-        "research/call-binding-study.md"
+        "research/studies/call-binding-study.md"
       ],
       "evidence": [
         "research/expanded/results/call-binding-cpu.json",
@@ -656,10 +656,10 @@
     {
       "id": "verification-and-selection",
       "documents": [
-        "research/capability-campaign.md",
-        "research/swarm-citations.md",
-        "research/daytime-omnibus.md",
-        "research/overnight-followup.md"
+        "research/studies/capability-campaign.md",
+        "research/studies/swarm-citations.md",
+        "research/archive/campaigns/daytime-20261220.md",
+        "research/archive/campaigns/overnight-20261221.md"
       ],
       "evidence": [
         "research/expanded/results/capability-screen-gate-diagnostics.json",
@@ -710,9 +710,9 @@
     {
       "id": "hardware-cache-and-concurrency",
       "documents": [
-        "research/model-transfer.md",
-        "research/README.md",
-        "research/overnight/README.md"
+        "research/studies/model-transfer.md",
+        "research/archive/studies/initial-cpu-smoke.md",
+        "research/archive/campaigns/overnight-20261219.md"
       ],
       "evidence": [
         "research/results/cpu-qwen4-baseline.json",
@@ -758,9 +758,9 @@
     {
       "id": "task-transfer-and-milestones",
       "documents": [
-        "research/capability-campaign.md",
+        "research/studies/capability-campaign.md",
         "research/evaluation-protocol.md",
-        "research/gemma-engineering-screen.md"
+        "research/archive/studies/gemma-engineering-screen.md"
       ],
       "evidence": [
         "research/results/gemma-engineering-summary.json",
@@ -806,9 +806,9 @@
       "id": "measurement-and-reporting",
       "documents": [
         "research/measurement-policy.md",
-        "research/overnight/README.md",
-        "research/daytime-omnibus.md",
-        "research/overnight-followup.md"
+        "research/archive/campaigns/overnight-20261219.md",
+        "research/archive/campaigns/daytime-20261220.md",
+        "research/archive/campaigns/overnight-20261221.md"
       ],
       "evidence": [
         "research/results/overnight-measurement-audit.json",
@@ -849,11 +849,11 @@
     {
       "id": "final-architecture-validation",
       "documents": [
-        "research/counterexample-relay.md",
-        "research/final-campaign.md",
-        "research/larger-branch-review.md",
-        "research/overnight-cpu.md",
-        "research/recheck-campaign.md"
+        "research/studies/counterexample-relay.md",
+        "research/campaigns/final-architecture.md",
+        "research/archive/studies/larger-branch-review.md",
+        "research/archive/studies/early-overnight-cpu.md",
+        "research/archive/campaigns/recheck.md"
       ],
       "evidence": [
         "research/final_campaign/study.py",
@@ -918,7 +918,7 @@
     {
       "id": "internal-structure-and-compaction",
       "documents": [
-        "research/model-structure-and-compression.md"
+        "research/studies/model-structure-and-compression.md"
       ],
       "evidence": [
         "research/model_structure/local-model-structure.json",
@@ -976,7 +976,7 @@
     {
       "id": "workflow-and-compression-extension",
       "documents": [
-        "research/architecture-research-survey.md"
+        "research/studies/architecture-research-survey.md"
       ],
       "evidence": [
         "research/expanded/results/upstream-shell-capability-cpu.json",
@@ -1031,8 +1031,8 @@
     {
       "id": "tool-training-and-challenge-evaluation",
       "documents": [
-        "research/tool-training-and-evaluation.md",
-        "research/tool-model-research-plan.md"
+        "research/plans/tool-training-extension.md",
+        "research/plans/tool-model-program.md"
       ],
       "evidence": [
         "research/expanded/results/upstream-shell-capability-cpu.json",

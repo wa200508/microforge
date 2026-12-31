@@ -1,11 +1,17 @@
 """Separate Lendline's deterministic apparatus from live source-role judgment."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import argparse
 import hashlib
 import json
 import random
 from dataclasses import replace
-from pathlib import Path
 from time import monotonic
 
 from microforge import observations, reporting
@@ -15,8 +21,8 @@ from microforge.kernel import Agent, Kernel
 from microforge.symbol_edits import entry_call
 from microforge.workspace import snapshot
 
-import lendline_evidence_probe as evidence
-import swarm_lendline as study
+from research.expanded import lendline_evidence_probe as evidence
+from research.expanded import swarm_lendline as study
 
 
 TOKEN_CAP = 512
@@ -137,8 +143,8 @@ def run_study(state, mode, profile, *, token_cap=TOKEN_CAP, seconds=SECONDS, inv
                 "judge_sha256": {name: study.sha(value) for name, value in support.items()},
                 "catalogue_sha256": study.sha(json.dumps([questions, options, excerpts], sort_keys=True).encode())}
     if invocation_gate:
-        from public_python_trace import __file__ as trace_source
-        from swarm_evidence_review import __file__ as workload_source
+        from research.expanded.public_python_trace import __file__ as trace_source
+        from research.expanded.swarm_evidence_review import __file__ as workload_source
 
         identity["invocation_gate"] = {Path(file).name: study.sha(Path(file).read_bytes())
                                        for file in (trace_source, workload_source)}
@@ -186,8 +192,8 @@ def run_study(state, mode, profile, *, token_cap=TOKEN_CAP, seconds=SECONDS, inv
 
     gating = {}
     if invocation_gate:
-        from public_python_trace import collect, distinguishes, evidence_for
-        from swarm_evidence_review import workload
+        from research.expanded.public_python_trace import collect, distinguishes, evidence_for
+        from research.expanded.swarm_evidence_review import workload
 
         gate_started = monotonic()
         trace_path = state / "invocation.private.json"

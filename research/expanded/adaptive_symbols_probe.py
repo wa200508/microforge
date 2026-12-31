@@ -1,14 +1,20 @@
 """Replay same declaration proposals with and without candidate retention."""
 
-import json
 from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
+import json
 
 from microforge.agent import Budget, run
 from microforge.backend import Replay
 from microforge.bench import command_args, digest, read_support, runtime_fingerprint
 from microforge.workspace import snapshot, verify
 
-from symbol_edit_probe import ROOT, sha, symbolic_response
+from research.expanded.symbol_edit_probe import ROOT, sha, symbolic_response
 
 
 CASES = (

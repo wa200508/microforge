@@ -1,12 +1,18 @@
 """Compare source review with revision after quantitative counterexamples."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import argparse
 import ast
 import hashlib
 import json
 import sqlite3
 from contextlib import closing
-from pathlib import Path
 from time import monotonic
 
 from microforge.backend import LocalBackend
@@ -14,11 +20,11 @@ from microforge.bench import command_args, digest, read_support, runtime_fingerp
 from microforge.kernel import Agent, Kernel
 from microforge.workspace import snapshot
 
-from causal_cases import ROOT
-from causal_collaboration import account
-from spread_repair_cases import VARIANTS, feedback, initial_candidate
-from spread_repair_check import check
-from swarm_lendline import object_schema, read, sha, write_new
+from research.expanded.causal_cases import ROOT
+from research.expanded.causal_collaboration import account
+from research.expanded.spread_repair_cases import VARIANTS, feedback, initial_candidate
+from research.expanded.spread_repair_check import check
+from research.expanded.swarm_lendline import object_schema, read, sha, write_new
 
 
 MANIFEST = ROOT / "spread-stability.json"

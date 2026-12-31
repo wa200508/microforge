@@ -1,16 +1,22 @@
 """Compare single-task and supplied-question contexts at the same total budget."""
+
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
 import argparse
 import ast
 import hashlib
 import json
 from itertools import zip_longest
-from pathlib import Path
 
 from microforge.bench import digest, runtime_fingerprint
 from microforge.retrieval import SectionIndex, focused_sections
 from microforge.workspace import snapshot
 
-from retrieval_probe import expected_ranges, hit, whole_files
+from research.expanded.retrieval_probe import expected_ranges, hit, whole_files
 
 
 def round_robin(index, questions, budget):

@@ -11,6 +11,14 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 from time import monotonic
 
+
+# Compatibility with direct-file commands; new code uses qualified package imports.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from research.runtime.jsonio import read, sha, write_new
+
 from microforge import observations, reporting, retrieval
 from microforge.agent import Budget, run
 from microforge.backend import LocalBackend, Replay
@@ -37,27 +45,6 @@ BOUNDARY_OPTIONS = {
     "failed_projection": ("partial-write", "rolled-back", "committed"),
     "lease_expiry": ("before-action", "after-action"),
 }
-
-
-def sha(data):
-    return hashlib.sha256(data).hexdigest()
-
-
-def read(path):
-    return json.loads(path.read_bytes())
-
-
-def write_new(path, data):
-    with NamedTemporaryFile(dir=path.parent, delete=False) as stream:
-        temporary = Path(stream.name)
-        try:
-            stream.write((json.dumps(data, indent=2) + "\n").encode())
-            stream.flush()
-            os.fsync(stream.fileno())
-            stream.close()
-            os.replace(temporary, path)
-        finally:
-            temporary.unlink(missing_ok=True)
 
 
 def object_schema(fields):

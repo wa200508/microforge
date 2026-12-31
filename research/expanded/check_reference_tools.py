@@ -1,9 +1,15 @@
 """Exercise Pi's tool transport against authored streaming replies."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import argparse
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
-from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
@@ -58,7 +64,7 @@ done
 
 def check(pi):
     from microforge.workspace import staged
-    from permissive_reference import sandbox, summarize
+    from research.expanded.permissive_reference import sandbox, summarize
 
     with staged({}) as work, TemporaryDirectory() as private:
         state = Path(private)

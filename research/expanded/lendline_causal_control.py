@@ -1,19 +1,25 @@
 """Check the observable consequences of two source claims on the public Lendline fixture."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import hashlib
 import io
 import json
 import sqlite3
 import sys
 from contextlib import closing, redirect_stdout
-from pathlib import Path
 from time import monotonic
 from unittest.mock import patch
 
 from microforge.bench import digest
 from microforge.workspace import snapshot, staged
 
-from swarm_lendline import MANIFEST, ROOT, read
+from research.expanded.swarm_lendline import MANIFEST, ROOT, read
 
 
 PREDICTIONS = {

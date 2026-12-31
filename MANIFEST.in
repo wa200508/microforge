@@ -1,6 +1,9 @@
 include .github/workflows/ci.yml
-include CONTRIBUTING.md RELEASE.md SECURITY.md
+include README.md HANDOFF.md CONTRIBUTING.md RELEASE.md SECURITY.md
+recursive-include docs *.md *.json
+recursive-include tools *.py *.json
 recursive-include benchmarks *.py *.md *.json *.jsonl *.cjs *.jl *.toml *.rbl
-recursive-include research *.py *.md *.json
+recursive-include research *.py *.md *.json *.jsonl
+prune research/overnight-runs
 recursive-include tests *.py
 global-exclude *.private.json *.private.jsonl *.private.zip

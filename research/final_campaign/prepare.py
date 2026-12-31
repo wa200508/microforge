@@ -11,11 +11,21 @@ import uuid
 from datetime import datetime, timedelta, timezone
 import subprocess
 
-from study import ROOT, MODELS, MODEL_ROOT, schedule, source_inputs, asset_inputs
-from campaign import CASES, read, save, sha
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from research.final_campaign.study import ROOT, MODELS, MODEL_ROOT, schedule, source_inputs, asset_inputs
+from research.runtime.jsonio import read, save, sha
+from research.runtime.local import SIMULATION_DIR, LLAMA_COMPOSE
+
 from microforge.workspace import snapshot, parse_edits
 from microforge.bench import digest, read_support
-from permissive_reference import judge
+from research.final_campaign.study import judge
+
+CASES = ('delayed-retry', 'lease-api', 'access-policy', 'checkpoint-upgrade',
+         'partial-refunds', 'release-history', 'earth-models')
 
 
 def module(name,path):
@@ -89,8 +99,8 @@ def prepare(state):
         models[key]=dict(spec,weights=str(path))
     entries=schedule(cases);now=datetime.now(timezone.utc)
     hard_stop=now+timedelta(seconds=sum(e['worker_seconds']*2 for e in entries)+86400)
-    sim=Path('/home/gus/software/thea_gaia/workspace/simulations/denton_2026/reconstruction/runs/production_collision_cold400k_v1')
-    compose=Path('/home/gus/stacks/ollama/docker-compose.yaml')
+    sim=SIMULATION_DIR
+    compose=LLAMA_COMPOSE
     plan={'schema':1,'campaign_type':'final_architectures','campaign_id':str(uuid.uuid4()),'created_at':now.isoformat(),
           'state':str(state),'source_base':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
           'source_inputs':source_inputs(),'asset_inputs':asset_inputs(state),'cases':cases,'models':models,

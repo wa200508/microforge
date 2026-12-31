@@ -10,7 +10,15 @@ from time import monotonic
 from microforge.bench import digest, read_support
 from microforge.workspace import snapshot, staged
 
-from swarm_lendline import write_new
+
+# Compatibility with direct-file commands; new code uses qualified package imports.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from research.runtime.jsonio import write_new
+from research.runtime.isolation import sandbox, checksum
+from research.runtime import isolation as _isolation
 
 
 PI_RELEASE = "v1.10.0"
@@ -43,20 +51,6 @@ timeout --kill-after=5 "$seconds" /pi/pi --agent-dir /agent --mode json --no-ses
   --offline --no-extensions --no-mcp --no-skills --no-context-files --no-prompt-templates --no-themes \
   --tools read,bash,edit,write --model "local/$alias" --thinking "$thinking" -- "$1"
 '''
-
-
-def sandbox(work):
-    return ["bwrap", "--unshare-all", "--die-with-parent", "--new-session", "--clearenv",
-            "--ro-bind", "/usr", "/usr", "--ro-bind", "/bin", "/bin", "--ro-bind-try", "/lib", "/lib",
-            "--ro-bind-try", "/lib64", "/lib64", "--dir", "/etc", "--ro-bind-try", "/etc/ld.so.cache", "/etc/ld.so.cache",
-            "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--dir", "/home",
-            "--setenv", "HOME", "/home", "--setenv", "PATH", "/usr/bin:/bin", "--setenv", "LC_ALL", "C.UTF-8",
-            "--bind", str(work), "/work", "--chdir", "/work"]
-
-
-def checksum(path):
-    with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def summarize(log):
@@ -95,28 +89,7 @@ def summarize(log):
 
 
 def judge(candidate, root, case, support):
-    results = {}
-    for phase in ("verify", "accept", "regression"):
-        argv = case.get(phase, [])
-        if not argv:
-            results[phase] = None
-            continue
-        command = []
-        for arg in argv:
-            if arg == "{python}":
-                arg = PYTHON
-            elif arg.startswith("{support}/"):
-                name = "support/" + arg.removeprefix("{support}/")
-                if name not in support:
-                    raise ValueError(f"Undeclared support file: {name}")
-                arg = "/judge/" + name.removeprefix("support/")
-            command.append(arg)
-        with staged(candidate) as work:
-            mounts = ["--ro-bind", str(root / "support"), "/judge"] if support else []
-            finished = subprocess.run(sandbox(work) + mounts + ["--", "/usr/bin/timeout", "--kill-after=2", "60", *command],
-                                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=70)
-        results[phase] = "passed" if finished.returncode == 0 else "timeout" if finished.returncode == 124 else "failed"
-    return results
+    return _isolation.judge(candidate, root, case, support, sandbox_factory=sandbox)
 
 
 def experiment(args):

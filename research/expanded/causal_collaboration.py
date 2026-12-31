@@ -1,9 +1,15 @@
 """Compare a blinded investigator with matched single-reviewer controls."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import argparse
 import hashlib
 import json
-from pathlib import Path
 from time import monotonic
 
 from microforge.backend import LocalBackend, Replay
@@ -11,8 +17,8 @@ from microforge.bench import digest, runtime_fingerprint, total_known
 from microforge.kernel import Agent, Kernel
 from microforge.workspace import snapshot, staged
 
-from causal_cases import ANSWERS, CASES, EXPECTED, ROOT, observe
-from swarm_lendline import object_schema, read, sha, write_new
+from research.expanded.causal_cases import ANSWERS, CASES, EXPECTED, ROOT, observe
+from research.expanded.swarm_lendline import object_schema, read, sha, write_new
 
 
 ARMS = ("source_only", "single_with_evidence", "independent_investigator")

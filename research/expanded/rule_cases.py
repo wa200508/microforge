@@ -1,5 +1,12 @@
 """Matched public and withheld probe inputs for executable predictions."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import json
 import math
 import sys
@@ -7,8 +14,8 @@ from fractions import Fraction
 
 from microforge.workspace import check_command
 
-from causal_cases import count, run
-from prediction_cases import PANEL, SPREAD_READINGS
+from research.expanded.causal_cases import count, run
+from research.expanded.prediction_cases import PANEL, SPREAD_READINGS
 
 
 NAMES = ("quarry", "spread")

@@ -1,5 +1,12 @@
 """Separate arithmetic expression and label-projection errors on Spread."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import argparse
 import hashlib
 import json
@@ -7,20 +14,19 @@ import math
 import sqlite3
 from collections import Counter
 from contextlib import closing
-from pathlib import Path
 
 from microforge.backend import LocalBackend
 from microforge.bench import digest, runtime_fingerprint
 from microforge.kernel import Kernel
 from microforge.workspace import snapshot
 
-from causal_cases import ROOT
-from causal_collaboration import account
-from prediction_rules import compile_rule, evaluate
-from prediction_study import UNKNOWN, assess
-from rule_cases import PARAMETERS, observe, probes, public_packet, reference
-from rule_prediction_study import MAX_SECONDS, MAX_TOKENS, get_rules, score
-from swarm_lendline import read, sha, write_new
+from research.expanded.causal_cases import ROOT
+from research.expanded.causal_collaboration import account
+from research.expanded.prediction_rules import compile_rule, evaluate
+from research.expanded.prediction_study import UNKNOWN, assess
+from research.expanded.rule_cases import PARAMETERS, observe, probes, public_packet, reference
+from research.expanded.rule_prediction_study import MAX_SECONDS, MAX_TOKENS, get_rules, score
+from research.expanded.swarm_lendline import read, sha, write_new
 
 
 NAME = "spread"

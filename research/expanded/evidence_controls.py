@@ -1,11 +1,17 @@
 """Verify authored body edits and public Lendline boundary observations."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import argparse
 import ast
 import json
 import sys
 import textwrap
-from pathlib import Path
 
 from microforge.backend import LocalBackend
 from microforge.bench import command_args, digest, read_support, runtime_fingerprint
@@ -13,11 +19,11 @@ from microforge.observations import Step
 from microforge.symbol_edits import entry_call, function_body_span
 from microforge.workspace import snapshot, verify
 
-from declaration_edit_probe import apply
-from lendline_evidence_probe import observe_boundaries
-from public_python_trace import collect, distinguishes, evidence_for
-from swarm_lendline import MANIFEST, ROOT
-from symbol_edit_probe import count_tokens
+from research.expanded.declaration_edit_probe import apply
+from research.expanded.lendline_evidence_probe import observe_boundaries
+from research.expanded.public_python_trace import collect, distinguishes, evidence_for
+from research.expanded.swarm_lendline import MANIFEST, ROOT
+from research.expanded.symbol_edit_probe import count_tokens
 
 
 def check_declaration(manifest, module, target, *, dependencies=(), tokenizer=None):

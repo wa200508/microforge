@@ -9,10 +9,16 @@ import time
 from unittest.mock import patch
 from urllib.request import Request, urlopen
 
-from study import ROOT, MODEL_ROOT, summarize
-from campaign import read, save, sha
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-MAIL_HELPER=Path('/home/gus/software/thea_gaia/garage/status_report.py')
+from research.final_campaign.study import ROOT, MODEL_ROOT, summarize
+from research.runtime.jsonio import read, save, sha
+
+
+from research.runtime.local import THEA_MAIL_HELPER as MAIL_HELPER
 BRANCH='larger-model-benchmarks'
 SSH=['git','-c','core.sshCommand=ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=10',
      '-c','url.git@github.com:wa200508/.insteadOf=https://github.com/wa200508/']

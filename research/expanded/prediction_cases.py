@@ -1,5 +1,12 @@
 """Public probes and offline reference predictions for the prediction study."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import json
 import math
 import sys
@@ -7,8 +14,8 @@ from fractions import Fraction
 
 from microforge.workspace import check_command
 
-from causal_cases import ANSWERS, CASES, EXPECTED, Case, observe
-from causal_prediction_audit import IMPLICATIONS
+from research.expanded.causal_cases import ANSWERS, CASES, EXPECTED, Case, observe
+from research.expanded.causal_prediction_audit import IMPLICATIONS
 
 
 SPREAD_READINGS = {

@@ -2,8 +2,8 @@
   "schema": 1,
   "program_id": "tool-model-20261230",
   "status": "blocked_on_current_campaign_analysis",
-  "document": "research/tool-model-research-plan.md",
-  "supersedes_run_allocations": "research/tool-training-and-evaluation.md",
+  "document": "research/plans/tool-model-program.md",
+  "supersedes_run_allocations": "research/plans/tool-training-extension.md",
   "is_launcher": false,
   "automatic_start": false,
   "source_campaign": {

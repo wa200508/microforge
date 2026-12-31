@@ -1,0 +1,606 @@
+{
+  "schema": 1,
+  "python_versions": {
+    "research": "3.12.14"
+  },
+  "requirements": {
+    "unit": [
+      "git"
+    ],
+    "docs": [],
+    "engineering": [
+      "git",
+      "node"
+    ],
+    "research": [
+      "git",
+      "node",
+      "julia"
+    ]
+  },
+  "suites": {
+    "unit": [
+      {
+        "name": "-m unittest discover",
+        "argv": [
+          "{python}",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ]
+      },
+      {
+        "name": "run_checkpoint_screen.py",
+        "argv": [
+          "{python}",
+          "research/run_checkpoint_screen.py",
+          "--check-controls"
+        ]
+      },
+      {
+        "name": "model_structure/check_controls.py",
+        "argv": [
+          "{python}",
+          "research/model_structure/check_controls.py"
+        ]
+      },
+      {
+        "name": "tool_model_program/check_plan.py",
+        "argv": [
+          "{python}",
+          "research/tool_model_program/check_plan.py",
+          "--check-controls"
+        ]
+      },
+      {
+        "name": "-c from microforge.cli import bench_main; raise SystemExit(bench_main()) benchmarks/smoke.json",
+        "argv": [
+          "{python}",
+          "-c",
+          "from microforge.cli import bench_main; raise SystemExit(bench_main())",
+          "benchmarks/smoke.json",
+          "--evidence",
+          "mock"
+        ]
+      },
+      {
+        "name": "kernel_experiment.py",
+        "argv": [
+          "{python}",
+          "research/kernel_experiment.py"
+        ]
+      }
+    ],
+    "docs": [
+      {
+        "name": "local documentation links",
+        "argv": [
+          "{python}",
+          "tools/check_docs.py"
+        ]
+      },
+      {
+        "name": "check_measurement_register.py",
+        "argv": [
+          "{python}",
+          "research/check_measurement_register.py",
+          "--check-controls"
+        ]
+      }
+    ],
+    "engineering": [
+      {
+        "name": "engineering/check_suite.py",
+        "argv": [
+          "{python}",
+          "benchmarks/engineering/check_suite.py"
+        ]
+      },
+      {
+        "name": "engineering-cycle/prepare_feedback.py",
+        "argv": [
+          "{python}",
+          "research/engineering-cycle/prepare_feedback.py",
+          "{temp}/engineering-profile",
+          "--contracts",
+          "--counterexamples",
+          "--repair",
+          "--reference",
+          "earth-models=research/engineering-cycle/references/coordinate-frames.md"
+        ]
+      },
+      {
+        "name": "engineering/check_suite.py",
+        "argv": [
+          "{python}",
+          "benchmarks/engineering/check_suite.py",
+          "{temp}/engineering-profile/suite.json"
+        ]
+      },
+      {
+        "name": "engineering-cycle/prepare_feedback.py",
+        "argv": [
+          "{python}",
+          "research/engineering-cycle/prepare_feedback.py",
+          "{temp}/lease-operation-profile",
+          "--lease-operation-checks"
+        ]
+      },
+      {
+        "name": "engineering/check_suite.py",
+        "argv": [
+          "{python}",
+          "benchmarks/engineering/check_suite.py",
+          "{temp}/lease-operation-profile/suite.json"
+        ]
+      }
+    ],
+    "research": [
+      {
+        "name": "overnight/campaign.py",
+        "argv": [
+          "{python}",
+          "research/overnight/campaign.py",
+          "--check-controls"
+        ]
+      },
+      {
+        "name": "overnight/host.py",
+        "argv": [
+          "{python}",
+          "research/overnight/host.py",
+          "--check-controls"
+        ]
+      },
+      {
+        "name": "overnight/daytime.py",
+        "argv": [
+          "{python}",
+          "research/overnight/daytime.py",
+          "--check-controls"
+        ]
+      },
+      {
+        "name": "overnight/night.py",
+        "argv": [
+          "{python}",
+          "research/overnight/night.py",
+          "--check-controls"
+        ]
+      },
+      {
+        "name": "final_campaign/check_controls.py",
+        "argv": [
+          "{python}",
+          "research/final_campaign/check_controls.py"
+        ]
+      },
+      {
+        "name": "expanded/check_suite.py",
+        "argv": [
+          "{python}",
+          "benchmarks/expanded/check_suite.py",
+          "--seconds",
+          "300"
+        ]
+      },
+      {
+        "name": "expanded/check_suite.py",
+        "argv": [
+          "{python}",
+          "benchmarks/expanded/check_suite.py",
+          "benchmarks/expanded/ribbon-binary.json"
+        ]
+      },
+      {
+        "name": "expanded/check_suite.py",
+        "argv": [
+          "{python}",
+          "benchmarks/expanded/check_suite.py",
+          "benchmarks/expanded/lendline-architecture.json"
+        ]
+      },
+      {
+        "name": "expanded/check_suite.py",
+        "argv": [
+          "{python}",
+          "benchmarks/expanded/check_suite.py",
+          "benchmarks/expanded/mf2400-integration.json"
+        ]
+      },
+      {
+        "name": "expanded/check_suite.py",
+        "argv": [
+          "{python}",
+          "benchmarks/expanded/check_suite.py",
+          "benchmarks/expanded/workshop-mrp.json"
+        ]
+      },
+      {
+        "name": "expanded/check_suite.py",
+        "argv": [
+          "{python}",
+          "benchmarks/expanded/check_suite.py",
+          "benchmarks/expanded/spread-stability.json"
+        ]
+      },
+      {
+        "name": "expanded/check_suite.py",
+        "argv": [
+          "{python}",
+          "benchmarks/expanded/check_suite.py",
+          "benchmarks/expanded/spread-finite-domain.json"
+        ]
+      },
+      {
+        "name": "expanded/check_suite.py",
+        "argv": [
+          "{python}",
+          "benchmarks/expanded/check_suite.py",
+          "benchmarks/expanded/crew-scheduler.json"
+        ]
+      },
+      {
+        "name": "expanded/check_suite.py",
+        "argv": [
+          "{python}",
+          "benchmarks/expanded/check_suite.py",
+          "benchmarks/expanded/aster-api.json"
+        ]
+      },
+      {
+        "name": "expanded/check_suite.py",
+        "argv": [
+          "{python}",
+          "benchmarks/expanded/check_suite.py",
+          "benchmarks/expanded/plate-interoperability.json"
+        ]
+      },
+      {
+        "name": "expanded/check_suite.py",
+        "argv": [
+          "{python}",
+          "benchmarks/expanded/check_suite.py",
+          "benchmarks/expanded/quarry-recovery.json"
+        ]
+      },
+      {
+        "name": "expanded/check_suite.py",
+        "argv": [
+          "{python}",
+          "benchmarks/expanded/check_suite.py",
+          "benchmarks/expanded/rill-optimization.json"
+        ]
+      },
+      {
+        "name": "expanded/check_suite.py",
+        "argv": [
+          "{python}",
+          "benchmarks/expanded/check_suite.py",
+          "benchmarks/expanded/relay-plugins.json"
+        ]
+      },
+      {
+        "name": "expanded/stage_reference.py",
+        "argv": [
+          "{python}",
+          "research/expanded/stage_reference.py",
+          "benchmarks/expanded/relay-plugins.json",
+          "research/expanded/references/python-plugin-lifecycle.md",
+          "{temp}/relay-public",
+          "--public-check",
+          "research/expanded/public_checks/relay_lifecycle_public.py"
+        ]
+      },
+      {
+        "name": "expanded/check_suite.py",
+        "argv": [
+          "{python}",
+          "benchmarks/expanded/check_suite.py",
+          "{temp}/relay-public/relay-plugins.json"
+        ]
+      },
+      {
+        "name": "expanded/check_suite.py",
+        "argv": [
+          "{python}",
+          "benchmarks/expanded/check_suite.py",
+          "benchmarks/expanded/yard-simulation.json"
+        ]
+      },
+      {
+        "name": "expanded/yard_scope_probe.py",
+        "argv": [
+          "{python}",
+          "research/expanded/yard_scope_probe.py"
+        ]
+      },
+      {
+        "name": "expanded/yard_binding_probe.py",
+        "argv": [
+          "{python}",
+          "research/expanded/yard_binding_probe.py"
+        ]
+      },
+      {
+        "name": "expanded/symbol_edit_probe.py",
+        "argv": [
+          "{python}",
+          "research/expanded/symbol_edit_probe.py"
+        ]
+      },
+      {
+        "name": "expanded/adaptive_symbols_probe.py",
+        "argv": [
+          "{python}",
+          "research/expanded/adaptive_symbols_probe.py"
+        ]
+      },
+      {
+        "name": "expanded/range_edit_probe.py",
+        "argv": [
+          "{python}",
+          "research/expanded/range_edit_probe.py"
+        ]
+      },
+      {
+        "name": "expanded/swarm_lendline.py",
+        "argv": [
+          "{python}",
+          "research/expanded/swarm_lendline.py"
+        ]
+      },
+      {
+        "name": "expanded/swarm_peers.py",
+        "argv": [
+          "{python}",
+          "research/expanded/swarm_peers.py",
+          "--check-controls"
+        ]
+      },
+      {
+        "name": "expanded/swarm_peer_branch.py",
+        "argv": [
+          "{python}",
+          "research/expanded/swarm_peer_branch.py",
+          "--check-controls"
+        ]
+      },
+      {
+        "name": "expanded/check_counterexample_transport.py",
+        "argv": [
+          "{python}",
+          "research/expanded/check_counterexample_transport.py"
+        ]
+      },
+      {
+        "name": "expanded/swarm_citations.py",
+        "argv": [
+          "{python}",
+          "research/expanded/swarm_citations.py",
+          "--mode",
+          "scripted",
+          "--state",
+          "{temp}/lendline-citation-controls",
+          "--invocation-gate",
+          "--output-tokens",
+          "4096",
+          "--seconds",
+          "960"
+        ]
+      },
+      {
+        "name": "expanded/lendline_causal_control.py",
+        "argv": [
+          "{python}",
+          "research/expanded/lendline_causal_control.py"
+        ]
+      },
+      {
+        "name": "expanded/causal_collaboration.py",
+        "argv": [
+          "{python}",
+          "research/expanded/causal_collaboration.py",
+          "--case",
+          "lendline",
+          "--check-probes",
+          "--state",
+          "{temp}/lendline-collaboration-control"
+        ]
+      },
+      {
+        "name": "expanded/causal_collaboration.py",
+        "argv": [
+          "{python}",
+          "research/expanded/causal_collaboration.py",
+          "--case",
+          "quarry",
+          "--check-probes",
+          "--state",
+          "{temp}/quarry-collaboration-control"
+        ]
+      },
+      {
+        "name": "expanded/prediction_study.py",
+        "argv": [
+          "{python}",
+          "research/expanded/prediction_study.py",
+          "--check-controls"
+        ]
+      },
+      {
+        "name": "expanded/rule_prediction_study.py",
+        "argv": [
+          "{python}",
+          "research/expanded/rule_prediction_study.py",
+          "--check-controls"
+        ]
+      },
+      {
+        "name": "expanded/numeric_rule_diagnostic.py",
+        "argv": [
+          "{python}",
+          "research/expanded/numeric_rule_diagnostic.py",
+          "--check-controls"
+        ]
+      },
+      {
+        "name": "expanded/spread_repair_study.py",
+        "argv": [
+          "{python}",
+          "research/expanded/spread_repair_study.py",
+          "--check-controls"
+        ]
+      },
+      {
+        "name": "expanded/spread_knowledge_probe.py",
+        "argv": [
+          "{python}",
+          "research/expanded/spread_knowledge_probe.py",
+          "--check-controls"
+        ]
+      },
+      {
+        "name": "expanded/call_binding_study.py",
+        "argv": [
+          "{python}",
+          "research/expanded/call_binding_study.py",
+          "--check-controls"
+        ]
+      },
+      {
+        "name": "expanded/evidence_controls.py",
+        "argv": [
+          "{python}",
+          "research/expanded/evidence_controls.py"
+        ]
+      },
+      {
+        "name": "expanded/organization_probe.py",
+        "argv": [
+          "{python}",
+          "research/expanded/organization_probe.py",
+          "--output",
+          "{temp}/organization-study"
+        ]
+      },
+      {
+        "name": "expanded/organization_probe.py",
+        "argv": [
+          "{python}",
+          "research/expanded/organization_probe.py",
+          "--output",
+          "{temp}/organization-staffing",
+          "--line-contract",
+          "--staffing-choices",
+          "--arm",
+          "single",
+          "--arm",
+          "executive",
+          "--require-pass"
+        ]
+      },
+      {
+        "name": "expanded/organization_probe.py",
+        "argv": [
+          "{python}",
+          "research/expanded/organization_probe.py",
+          "--output",
+          "{temp}/organization-expressions",
+          "--expression-contract",
+          "--staffing-choices",
+          "--arm",
+          "single",
+          "--arm",
+          "executive",
+          "--require-pass"
+        ]
+      },
+      {
+        "name": "expanded/organization_probe.py",
+        "argv": [
+          "{python}",
+          "research/expanded/organization_probe.py",
+          "--output",
+          "{temp}/organization-diagnosis",
+          "--diagnosis-trial",
+          "--target-format",
+          "text",
+          "--require-pass"
+        ]
+      },
+      {
+        "name": "expanded/stage_localized_faults.py",
+        "argv": [
+          "{python}",
+          "research/expanded/stage_localized_faults.py",
+          "{temp}/localized-faults"
+        ]
+      },
+      {
+        "name": "expanded/semantic_edit_probe.py",
+        "argv": [
+          "{python}",
+          "research/expanded/semantic_edit_probe.py",
+          "{temp}/localized-faults/localized-faults.json"
+        ]
+      },
+      {
+        "name": "expanded/lendline_scale_probe.py",
+        "argv": [
+          "{python}",
+          "research/expanded/lendline_scale_probe.py",
+          "{temp}/lendline-scale",
+          "--sites",
+          "8",
+          "--budget",
+          "2400"
+        ],
+        "stdout": "{temp}/lendline-scale.json"
+      },
+      {
+        "name": "expanded/variants/materialize_lendline.py",
+        "argv": [
+          "{python}",
+          "benchmarks/expanded/variants/materialize_lendline.py",
+          "{temp}/lendline-validation"
+        ]
+      },
+      {
+        "name": "expanded/check_suite.py",
+        "argv": [
+          "{python}",
+          "benchmarks/expanded/check_suite.py",
+          "{temp}/lendline-validation/architecture-validation.json"
+        ]
+      },
+      {
+        "name": "expanded/swarm_workshop.py",
+        "argv": [
+          "{python}",
+          "research/expanded/swarm_workshop.py",
+          "--evidence",
+          "mock",
+          "--artifact-format",
+          "blocks",
+          "--population",
+          "3"
+        ]
+      },
+      {
+        "name": "expanded/swarm_workshop.py",
+        "argv": [
+          "{python}",
+          "research/expanded/swarm_workshop.py",
+          "--evidence",
+          "mock",
+          "--population",
+          "100"
+        ]
+      }
+    ]
+  }
+}

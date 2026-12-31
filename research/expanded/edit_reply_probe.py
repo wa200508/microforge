@@ -1,16 +1,22 @@
 """Check alternate edit delimiters for a recorded reply without new inference."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import argparse
 import json
 import re
-from pathlib import Path
 
 from microforge.agent import Budget, run
 from microforge.backend import Replay
 from microforge.bench import command_args, digest, read_support, runtime_fingerprint
 from microforge.workspace import snapshot, verify
 
-from symbol_edit_probe import sha
+from research.expanded.symbol_edit_probe import sha
 
 
 HEADER = re.compile(r"<<<REPLACE ([^:]+):([1-9][0-9]*)-([1-9][0-9]*)>>>")

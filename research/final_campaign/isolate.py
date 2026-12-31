@@ -6,18 +6,13 @@ import subprocess
 import sys
 import uuid
 
+
 IMAGE='sha256:b66f77a332babd8b2b0190f10a65eeb90c49d8da4696f7a3436baf1b1220eeec'
 LABEL='microforge.final-isolation=true'
 
 
 def sandbox(work):
     return [sys.executable,str(Path(__file__).resolve()),'--work',str(work)]
-
-
-def install():
-    import permissive_reference, counterexample_relay
-    permissive_reference.sandbox=sandbox
-    counterexample_relay.sandbox=sandbox
 
 
 def main(args):

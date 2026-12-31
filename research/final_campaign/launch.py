@@ -4,8 +4,14 @@ import os
 from pathlib import Path
 import subprocess
 
-from study import ROOT, read, save, source_inputs, asset_inputs
-import operations
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from research.final_campaign.study import ROOT, read, save, source_inputs, asset_inputs
+from research.final_campaign import operations
+
 
 
 def install(state):

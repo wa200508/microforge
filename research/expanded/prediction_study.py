@@ -1,9 +1,15 @@
 """Test probe selection and diagnosis using pre-observation predictions."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import argparse
 import hashlib
 import json
-from pathlib import Path
 from time import monotonic
 
 from microforge.backend import LocalBackend
@@ -11,10 +17,10 @@ from microforge.bench import digest, runtime_fingerprint
 from microforge.kernel import Kernel
 from microforge.workspace import snapshot, staged
 
-from causal_cases import ROOT
-from causal_collaboration import account, ask, choices
-from prediction_cases import CONTROL_OUTCOMES, DIAGNOSES, PANEL, REFERENCE, observe_probe
-from swarm_lendline import object_schema, read, sha, write_new
+from research.expanded.causal_cases import ROOT
+from research.expanded.causal_collaboration import account, ask, choices
+from research.expanded.prediction_cases import CONTROL_OUTCOMES, DIAGNOSES, PANEL, REFERENCE, observe_probe
+from research.expanded.swarm_lendline import object_schema, read, sha, write_new
 
 
 UNKNOWN = "unknown"

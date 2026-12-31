@@ -1,9 +1,15 @@
 """Compare staffing and supervision on an existing, independently judged repair."""
 
+from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+
 import argparse
 import hashlib
 import json
-from pathlib import Path
 from time import monotonic
 
 from microforge.backend import LocalBackend, Replay
@@ -12,8 +18,8 @@ from microforge.kernel import Kernel
 from microforge.organization import ExceptionPolicy, Organization
 from microforge.workspace import parse_edits, snapshot, verify
 
-from semantic_edit_probe import Catalogue
-from swarm_lendline import write_new
+from research.expanded.semantic_edit_probe import Catalogue
+from research.expanded.swarm_lendline import write_new
 
 
 ROOT = Path(__file__).resolve().parents[2] / "benchmarks" / "engineering"

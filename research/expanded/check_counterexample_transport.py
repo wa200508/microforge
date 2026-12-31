@@ -1,9 +1,15 @@
 """Verify that a capped native tool reply cannot poison later requests."""
 
-import tempfile
 from pathlib import Path
+# Keep historical direct-file entry points working alongside python -m.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from counterexample_relay import Limits, ToolReply, phase
+
+import tempfile
+
+from research.expanded.counterexample_relay import Limits, ToolReply, phase
 
 
 class CappedCall:
